@@ -99,3 +99,12 @@
 | 🪣 Raw archive in S3 | The DB is corrupted entirely | With raw data, the DB can always be rebuilt |
 
 🎤 **Interview line:** "Replication buys availability and backups buy recovery, so you need both; I set RTO/RPO per failure type and placed Multi-AZ, PITR and cross-region snapshots accordingly."
+## 12. Prioritization: impact × effort matrix, difference-in-differences, nowcasting
+
+💡 **In plain words:** when there's a lot to do, start with **high impact, low effort (top-left)**.
+
+- **Impact × effort matrix:** four boxes — ⚡ quick wins / 🏔️ big bets / 🧹 fill-ins / 🤔 later. The roadmap page (`dashboard/roadmap.html`) places all 12 items.
+- **Difference-in-differences (DiD):** subtract the change for Taiwan/Hong Kong visitors, who faced the same weak yen, to isolate the Korea-specific effect — a step from "moved together" toward "closer to causal".
+- **Nowcasting:** stats arrive 2–3 months late, so estimate **this month** from signals visible now (FX, search volume). Not the same as long-range forecasting.
+
+🎤 **Interview line:** "I ranked improvements by impact × effort to ship quick wins first, and planned to strengthen causal claims with a control-group (DiD) comparison."

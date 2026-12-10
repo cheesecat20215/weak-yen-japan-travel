@@ -74,8 +74,8 @@ dashboard/            HTML 대시보드 (한/영) + template.html
 ## 🖥️ 대시보드
 
 - [dashboard/dashboard.ko.html](dashboard/dashboard.ko.html) (한국어) · [dashboard/dashboard.html](dashboard/dashboard.html) (English)
-- 🏗️ 서비스 아키텍처: [dashboard/architecture.ko.html](dashboard/architecture.ko.html) · [English](dashboard/architecture.html). 서비스로 키울 때의 받기·쓰기·읽기·백업 구조(AWS + MariaDB), 장애별 대응(RTO/RPO), 단계별 월 비용, 실시간 환율 옵션
-- 🧭 작동 구조도: [dashboard/structure.ko.html](dashboard/structure.ko.html) · [English](dashboard/structure.html). 수집 → 가공 → 분석 → 빌드 → 화면 5단계와, 화면의 위젯이 어떤 데이터를 쓰는지 한 장에 보여줘요
+- 🏗️ **아키텍처** (한 파일, 다크, 한/영 전환): [dashboard/architecture.html](dashboard/architecture.html). 탭 5개: 전체 그림(AWS + MariaDB 받기·쓰기·읽기·백업) · 지금 구조 · 앱 구조 · 왜 이렇게? (설계 결정 8개) · 장애·비용
+- 🚀 **발전 로드맵**: [dashboard/roadmap.html](dashboard/roadmap.html). 보완점 12개를 효과 × 노력으로 정렬, 단계별 일정, 그로스 퍼널 지표
 - 다시 만들기: `analysis/analyze.ps1` → `analysis/build_dashboard.ps1` (PowerShell만 있으면 됨)
 
 ## ⏰ 환율 자동 갱신 (GitHub Actions)

@@ -1,192 +1,476 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Service architecture — ingest · write · read · backup</title>
+<title>엔저 여행 — 시스템 아키텍처 / System architecture</title>
 <style>
-  :root { --teal:#1F7A74; --mustard:#C8941A; --sage:#7FA07B; --ink:#1F2A2A; --muted:#5B6866; --line:#E4E9E6; --soft:#F6F8F5; --tbg:#EEF6F5; --mbg:#FBF4E0; --sbg:#EFF4EE; }
+  :root {
+    --bg:#0D1117; --panel:#141A22; --panel2:#1A212B; --line:#26303C; --ink:#E6EDF3; --muted:#8D9AAB; --dim:#5D6B7C;
+    --w:#F2C14E; --r:#3CC4B4; --b:#9CC5A1;
+  }
   * { box-sizing:border-box; }
-  html,body { margin:0; height:100%; color:var(--ink); background:#fff; font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
-  .page { height:100vh; display:grid; grid-template-rows:auto minmax(0,1.15fr) minmax(0,1fr) auto; gap:10px; padding:12px 18px 8px; }
-  header { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; }
-  h1 { margin:0; font-size:21px; font-weight:800; } h1 .hl { color:var(--teal); }
-  .sub { font-size:12px; color:var(--muted); margin-top:3px; }
-  .nav { font-size:12px; color:var(--muted); white-space:nowrap; } .nav a { color:var(--teal); font-weight:700; text-decoration:none; }
-  .diagram { border:1px solid var(--line); border-radius:12px; padding:4px 6px; min-height:0; display:flex; }
-  .diagram svg { width:100%; height:100%; }
-  svg text { font-family:"Pretendard","Malgun Gothic","Segoe UI",sans-serif; fill:var(--ink); }
-  .node { cursor:help; } .node:hover rect { filter:drop-shadow(0 2px 4px rgba(31,42,42,.25)); }
-  .cards { display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:10px; min-height:0; }
-  .card { border:1px solid var(--line); border-radius:12px; padding:9px 12px; min-height:0; overflow:hidden; }
-  .card h2 { margin:0 0 3px; font-size:14.5px; font-weight:800; }
-  .easy { font-size:11.5px; color:var(--muted); margin-bottom:5px; } .easy b { color:var(--ink); }
-  table { width:100%; border-collapse:collapse; font-size:11.8px; }
-  th { text-align:left; font-size:11px; color:var(--muted); font-weight:700; border-bottom:1px solid var(--line); padding:3px 4px; }
-  td { padding:4px 4px; border-bottom:1px solid #F0F3F1; vertical-align:top; line-height:1.35; }
-  td b { color:var(--teal); } .m { color:#9A6F0C; font-weight:700; }
-  .pill { display:inline-block; font-size:10.5px; font-weight:700; border-radius:8px; padding:0 6px; }
-  .ok { background:var(--tbg); color:var(--teal); } .warn { background:var(--mbg); color:#9A6F0C; } .slow { background:var(--sbg); color:#4F6B4C; }
-  .verdict { margin-top:6px; font-size:12px; background:var(--tbg); border-radius:8px; padding:6px 8px; line-height:1.45; }
-  footer { font-size:10.5px; color:var(--muted); line-height:1.4; display:flex; justify-content:space-between; gap:12px; }
-  .legend span { margin-left:12px; white-space:nowrap; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
+  body { background:radial-gradient(1200px 500px at 85% -10%, rgba(60,196,180,.10), transparent 60%), radial-gradient(900px 400px at -10% 110%, rgba(242,193,78,.07), transparent 60%), var(--bg); }
+  .app { height:100vh; display:grid; grid-template-rows:auto auto 1fr; padding:14px 22px 12px; gap:10px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .logo { width:38px; height:38px; border-radius:11px; display:grid; place-items:center; font-size:20px; background:linear-gradient(135deg, rgba(60,196,180,.25), rgba(242,193,78,.25)); border:1px solid var(--line); }
+  h1 { margin:0; font-size:20px; font-weight:800; letter-spacing:-.2px; }
+  h1 .hl { background:linear-gradient(90deg, var(--r), var(--w)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { font-size:12px; color:var(--muted); margin-top:2px; }
+  .right { display:flex; gap:10px; align-items:center; }
+  .links a { color:var(--muted); text-decoration:none; font-size:12.5px; font-weight:600; margin-left:12px; }
+  .links a:hover { color:var(--ink); }
+  .seg { display:flex; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:3px; }
+  .seg button { all:unset; cursor:pointer; padding:5px 11px; border-radius:7px; font-size:12px; font-weight:700; color:var(--muted); }
+  .seg button.on { background:var(--panel2); color:var(--ink); box-shadow:inset 0 0 0 1px var(--line); }
+  nav.tabs { display:flex; gap:6px; border-bottom:1px solid var(--line); }
+  nav.tabs button { all:unset; cursor:pointer; padding:9px 14px 10px; font-size:13.5px; font-weight:700; color:var(--muted); border-bottom:2px solid transparent; margin-bottom:-1px; }
+  nav.tabs button:hover { color:var(--ink); }
+  nav.tabs button.on { color:var(--ink); border-bottom-color:var(--r); }
+  nav.tabs .n { display:inline-grid; place-items:center; width:19px; height:19px; border-radius:6px; background:var(--panel2); font-size:11px; margin-right:6px; color:var(--muted); }
+  nav.tabs button.on .n { background:var(--r); color:#0D1117; }
+  main { min-height:0; position:relative; }
+  .view { display:none; height:100%; grid-template-rows:auto 1fr auto; gap:10px; }
+  .view.on { display:grid; }
+  .lead { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; }
+  .lead h2 { margin:0; font-size:18px; font-weight:800; }
+  .lead p { margin:3px 0 0; font-size:12.5px; color:var(--muted); }
+  .lead p b { color:var(--ink); }
+  .legend { display:flex; gap:14px; font-size:12px; color:var(--muted); white-space:nowrap; }
+  .legend i { display:inline-block; width:22px; height:0; border-top:2.5px solid; vertical-align:middle; margin-right:5px; }
+
+  /* diagram */
+  .dg { position:relative; min-height:0; background:rgba(20,26,34,.55); border:1px solid var(--line); border-radius:16px; padding:34px 22px 16px; display:grid; column-gap:50px; row-gap:10px; }
+  .dg svg.edges { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+  .lane-h { font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.3px; display:flex; align-items:center; gap:7px; }
+  .lane-h .k { display:inline-grid; place-items:center; width:20px; height:20px; border-radius:6px; background:var(--panel2); border:1px solid var(--line); color:var(--ink); font-size:11px; }
+  .lane { display:flex; flex-direction:column; gap:14px; justify-content:space-evenly; z-index:1; }
+  .band { z-index:1; display:flex; gap:14px; align-items:stretch; padding:26px 12px 10px; position:relative; }
+  .node { position:relative; display:flex; gap:11px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:11px 12px; cursor:help; transition:transform .15s, border-color .15s, box-shadow .15s; }
+  .node:hover { transform:translateY(-2px); border-color:#3A4757; }
+  .node.opt { border-style:dashed; background:rgba(20,26,34,.4); }
+  .node.w { box-shadow:inset 3px 0 0 var(--w); } .node.r { box-shadow:inset 3px 0 0 var(--r); } .node.b { box-shadow:inset 3px 0 0 var(--b); }
+  .ic { flex:0 0 38px; height:38px; border-radius:10px; display:grid; place-items:center; font-size:18px; }
+  .ic svg { width:21px; height:21px; }
+  .tx { min-width:0; }
+  .t { font-size:14px; font-weight:800; line-height:1.25; }
+  .s { font-size:12px; color:var(--muted); line-height:1.3; margin-top:1px; }
+  .tag { position:absolute; top:-8px; right:8px; font-size:10px; font-weight:800; padding:1px 7px; border-radius:7px; background:var(--panel2); border:1px solid var(--line); color:var(--muted); }
+  .chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
+  .chip { font-family:Consolas,"Cascadia Mono",monospace; font-size:10.5px; padding:1px 6px; border-radius:6px; background:var(--panel2); border:1px solid var(--line); color:#C9D4E0; }
+
+  /* strips & cards */
+  .strip { display:grid; gap:10px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:12px 14px; min-height:0; }
+  .card h3 { margin:0 0 6px; font-size:14px; font-weight:800; display:flex; align-items:center; gap:8px; }
+  .card p { font-size:12.5px; color:#C3CDD8; line-height:1.5; margin:0; }
+  .card p b { color:var(--ink); }
+  .flow { display:flex; align-items:center; gap:8px; }
+  .step { flex:1; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:9px 12px; font-size:12.5px; }
+  .step b { display:block; font-size:13px; margin-bottom:2px; }
+  .step > span { color:var(--muted); font-size:11.5px; }
+  .arrow { color:var(--dim); font-size:18px; }
+
+  /* why grid */
+  .why { display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:1fr; gap:12px; min-height:0; }
+  .dec { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 18px; display:flex; flex-direction:column; gap:14px; position:relative; overflow:hidden; }
+  .dec::before { content:""; position:absolute; inset:0 0 auto 0; height:3px; background:var(--c); }
+  .dec .hd { display:flex; align-items:center; gap:9px; }
+  .dec .hd .t { font-size:16.5px; } .dec .hd .ic { flex-basis:44px; height:44px; }
+  .dec .vs { font-size:12px; color:var(--dim); margin-top:2px; }
+  .row { font-size:14px; line-height:1.55; color:#D0D9E2; display:grid; grid-template-columns:62px 1fr; gap:8px; }
+  .row .k { font-weight:800; font-size:12px; color:var(--muted); padding-top:1px; }
+  .row.why .k { color:var(--r); } .row.cost .k { color:var(--w); } .row.when .k { color:var(--b); }
+
+  /* tables */
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th { text-align:left; font-size:11px; color:var(--muted); font-weight:700; border-bottom:1px solid var(--line); padding:6px 6px; }
+  td { padding:11px 8px; border-bottom:1px solid #1E2630; vertical-align:middle; color:#D5DEE7; }
+  td b { color:var(--ink); }
+  .pill { display:inline-block; font-size:11px; font-weight:800; border-radius:7px; padding:1px 8px; white-space:nowrap; }
+  .p-ok { background:rgba(60,196,180,.14); color:var(--r); } .p-mid { background:rgba(242,193,78,.14); color:var(--w); } .p-slow { background:rgba(156,197,161,.14); color:var(--b); }
+  .two { display:grid; grid-template-columns:1.15fr 1fr; gap:12px; min-height:0; }
+  .bars { display:flex; flex-direction:column; gap:13px; margin-top:8px; }
+  .bar { display:grid; grid-template-columns:170px 1fr 80px; gap:12px; align-items:center; font-size:13.5px; }
+  .bar .track { height:12px; background:var(--panel2); border-radius:6px; overflow:hidden; }
+  .bar .fill { height:100%; border-radius:6px; background:linear-gradient(90deg, var(--r), var(--w)); }
+  .bar .v { font-weight:800; text-align:right; }
+  .bar .nm b { display:block; } .bar .nm span { font-size:11px; color:var(--muted); }
+  .note { font-size:11.8px; color:var(--muted); line-height:1.5; }
+  .note b { color:var(--ink); }
+
+  #tip { position:fixed; z-index:50; max-width:320px; background:#0A0E13; border:1px solid #33404F; border-radius:10px; padding:9px 11px; font-size:12px; line-height:1.5; color:#D5DEE7; box-shadow:0 12px 30px rgba(0,0,0,.5); pointer-events:none; opacity:0; transition:opacity .12s; }
+  #tip b { color:var(--r); }
+  body.ko .en, body.en .ko { display:none !important; }
 </style>
 </head>
-<body>
-<div class="page">
+<body class="ko">
+<div class="app">
   <header>
-    <div>
-      <h1>If it becomes a service: <span class="hl">ingest → write → read → backup</span></h1>
-      <div class="sub">Target design on AWS Seoul + MariaDB (today we are at the GitHub Actions stage) · hover any box for details</div>
+    <div class="brand">
+      <div class="logo">💴</div>
+      <div>
+        <h1><span class="ko">엔저 여행 서비스 — <span class="hl">시스템 아키텍처</span></span><span class="en">Weak-yen travel service — <span class="hl">system architecture</span></span></h1>
+        <div class="sub"><span class="ko">데이터가 어디서 와서, 어디에 쓰이고, 어떻게 읽히고, 고장 나면 어떻게 버티는지 · 상자에 마우스를 올리면 설명</span><span class="en">Where data comes from, where it's written, how it's read, and how it survives failures · hover any box</span></div>
+      </div>
     </div>
-    <div class="nav"><a href="structure.html">← Current structure</a> · <a href="dashboard.html">Dashboard</a> · <a href="architecture.ko.html">한국어</a> · <b>English</b></div>
+    <div class="right">
+      <div class="links">
+        <a id="lnkDash" href="dashboard.ko.html"><span class="ko">📊 대시보드</span><span class="en">📊 Dashboard</span></a>
+        <a id="lnkRoad" href="roadmap.html"><span class="ko">🚀 발전 로드맵</span><span class="en">🚀 Roadmap</span></a>
+      </div>
+      <div class="seg"><button data-lang="ko">한국어</button><button data-lang="en">English</button></div>
+    </div>
   </header>
 
-  <section class="diagram">
-    <svg viewBox="0 0 1400 450" preserveAspectRatio="xMidYMid meet">
-      <defs>
-        <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C8941A"/></marker>
-        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F7A74"/></marker>
-        <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7FA07B"/></marker>
-      </defs>
+  <nav class="tabs" id="tabs"></nav>
 
-      <!-- lane titles -->
-      <g font-size="15" font-weight="800">
-        <text x="20" y="24">① Sources</text>
-        <text x="290" y="24">② Ingest (write path)</text>
-        <text x="585" y="24">③ Store — MariaDB</text>
-        <text x="1040" y="24">④ Serve (read path)</text>
-      </g>
+  <main>
+    <section class="view" id="v-full">
+      <div class="lead">
+        <div><h2><span class="ko">서비스가 되면: 받기 → 쓰기 → 읽기 → 백업</span><span class="en">As a service: ingest → write → read → back up</span></h2>
+          <p><span class="ko">💡 쉽게 말해: 하루 몇 번 <b>쓰고</b>, 수천 번 <b>읽고</b>, 언제든 <b>되살릴 수 있게</b> 역할을 나눈 구조 (AWS 서울 + MariaDB)</span><span class="en">💡 In plain words: write a few times a day, read thousands of times, and restore anytime — roles split apart (AWS Seoul + MariaDB)</span></p></div>
+        <div class="legend"><span><i style="border-color:var(--w)"></i><span class="ko">쓰기</span><span class="en">write</span></span><span><i style="border-color:var(--r)"></i><span class="ko">읽기</span><span class="en">read</span></span><span><i style="border-color:var(--b);border-top-style:dashed"></i><span class="ko">백업·복제</span><span class="en">backup</span></span></div>
+      </div>
+      <div class="dg" id="dg-full"></div>
+      <div class="flow">
+        <div class="step" style="box-shadow:inset 3px 0 0 var(--w)"><b><span class="ko">✍️ 쓰기 경로 · 하루 1번</span><span class="en">✍️ Write path · once a day</span></b><span><span class="ko">스케줄러가 수집기를 깨움 → 원본은 S3, 정제본은 프라이머리 DB</span><span class="en">Scheduler wakes the collector → raw to S3, clean rows to the primary</span></span></div>
+        <div class="arrow">›</div>
+        <div class="step" style="box-shadow:inset 3px 0 0 var(--r)"><b><span class="ko">👀 읽기 경로 · 수천 번</span><span class="en">👀 Read path · thousands of times</span></b><span><span class="ko">앱은 DB에 직접 안 붙고 API → 읽기 복제본 (자주 묻는 값은 캐시)</span><span class="en">Apps never touch the DB: API → read replica (hot values cached)</span></span></div>
+        <div class="arrow">›</div>
+        <div class="step" style="box-shadow:inset 3px 0 0 var(--b)"><b><span class="ko">🛟 백업 경로 · 항상</span><span class="en">🛟 Backup path · always</span></b><span><span class="ko">대기 DB(1~2분 자동 전환) + 시점 복원 + 도쿄 사본</span><span class="en">Standby (1–2 min failover) + point-in-time restore + Tokyo copy</span></span></div>
+      </div>
+    </section>
 
-      <!-- ① sources -->
-      <g class="node"><title>Bank of Korea ECOS Open API. KRW per 100 JPY reference rate, once per business day. Free (API key). The source in use today.</title>
-        <rect x="20" y="40" width="215" height="58" rx="10" fill="#FBF4E0" stroke="#E8CF86"/><text x="34" y="64" font-size="14" font-weight="800">🏦 Bank of Korea ECOS</text><text x="34" y="85" font-size="12" fill="#5B6866">Daily · free · primary</text></g>
-      <g class="node"><title>Korea Eximbank FX Open API. Once per business day, free. Fallback when ECOS is down.</title>
-        <rect x="20" y="110" width="215" height="58" rx="10" fill="#FBF4E0" stroke="#E8CF86"/><text x="34" y="134" font-size="14" font-weight="800">🏦 Korea Eximbank</text><text x="34" y="155" font-size="12" fill="#5B6866">Daily · free · fallback</text></g>
-      <g class="node"><title>Paid API added when near-real-time rates are needed (e.g. ExchangeRate-API, fastFOREX, Open Exchange Rates). Hourly to per-second, about $10–$54/month. Per-second streaming $199+.</title>
-        <rect x="20" y="180" width="215" height="58" rx="10" fill="#fff" stroke="#C8941A" stroke-dasharray="6 4"/><text x="34" y="204" font-size="14" font-weight="800">⚡ Commercial FX API</text><text x="34" y="225" font-size="12" fill="#5B6866">Hourly–1s · paid · optional</text></g>
-      <g class="node"><title>Japan MOJ immigration stats (e-Stat), Korean departure stats. Published monthly.</title>
-        <rect x="20" y="250" width="215" height="58" rx="10" fill="#EFF4EE" stroke="#C9D9C6"/><text x="34" y="274" font-size="14" font-weight="800">✈️ Travel statistics</text><text x="34" y="295" font-size="12" fill="#5B6866">Monthly · free (e-Stat etc.)</text></g>
+    <section class="view" id="v-now">
+      <div class="lead">
+        <div><h2><span class="ko">지금 실제로 돌아가는 구조 (v1 · 0원)</span><span class="en">What actually runs today (v1 · $0)</span></h2>
+          <p><span class="ko">💡 쉽게 말해: 서버·DB 없이 <b>GitHub가 실행기이자 저장소</b>. 평일 18시에 자동으로 환율을 받아 대시보드를 다시 만든다</span><span class="en">💡 In plain words: no server, no DB — <b>GitHub is both runner and storage</b>; every weekday at 18:00 it fetches FX and rebuilds the dashboard</span></p></div>
+        <div class="legend"><span><i style="border-color:var(--w)"></i><span class="ko">자동 (매일)</span><span class="en">automated (daily)</span></span><span><i style="border-color:var(--r)"></i><span class="ko">화면으로</span><span class="en">to screen</span></span><span><i style="border-color:var(--b);border-top-style:dashed"></i><span class="ko">수동 (월 1번)</span><span class="en">manual (monthly)</span></span></div>
+      </div>
+      <div class="dg" id="dg-now"></div>
+      <div class="strip" style="grid-template-columns:repeat(3,1fr)">
+        <div class="card"><h3>🗂️ <span class="ko">DB 대신 Git</span><span class="en">Git instead of a DB</span></h3><p><span class="ko">데이터가 몇백 줄이라 CSV면 충분. <b>커밋 기록이 곧 백업</b>이고, GitHub가 사본을 보관한다.</span><span class="en">A few hundred rows — CSV is enough. <b>Commit history is the backup</b>, and GitHub keeps the copies.</span></p></div>
+        <div class="card"><h3>🔁 <span class="ko">증분 + 멱등</span><span class="en">Incremental + idempotent</span></h3><p><span class="ko">마지막 날짜 이후만 받고, 같은 날짜는 덮어쓴다 → <b>몇 번 돌려도 결과가 같다</b>.</span><span class="en">Fetch only after the last date, overwrite same dates → <b>same result however often it runs</b>.</span></p></div>
+        <div class="card"><h3>📦 <span class="ko">HTML 한 파일</span><span class="en">One HTML file</span></h3><p><span class="ko">데이터를 HTML 안에 넣어 <b>서버 없이 어디서든</b> 열린다 (차트 라이브러리만 인터넷).</span><span class="en">Data is embedded, so it opens <b>anywhere without a server</b> (only the chart library loads online).</span></p></div>
+      </div>
+    </section>
 
-      <!-- ② collect -->
-      <g class="node"><title>Amazon EventBridge Scheduler: an alarm clock that wakes the collector. Daily → every minute for near-real-time.</title>
-        <rect x="290" y="45" width="220" height="58" rx="10" fill="#fff" stroke="#E4E9E6"/><text x="304" y="69" font-size="14" font-weight="800">⏰ Scheduler</text><text x="304" y="90" font-size="12" fill="#5B6866">EventBridge · daily / every min</text></g>
-      <g class="node"><title>AWS Lambda: a function that runs only when needed, no server to keep on. Call API → validate (missing values, outliers) → raw to S3, clean rows to the DB. On failure: retry, then the fallback source.</title>
-        <rect x="290" y="150" width="220" height="70" rx="10" fill="#FBF4E0" stroke="#C8941A" stroke-width="2"/><text x="304" y="176" font-size="14" font-weight="800">🐍 Collector (Lambda)</text><text x="304" y="196" font-size="12" fill="#5B6866">fetch → validate → write</text><text x="304" y="212" font-size="12" fill="#5B6866">retry · fallback on failure</text></g>
-      <g class="node"><title>Amazon S3: raw JSON kept as-is in dated files. With versioning, overwritten files keep old versions. If the DB is lost entirely, it can be refilled from here.</title>
-        <rect x="290" y="265" width="220" height="58" rx="10" fill="#EFF4EE" stroke="#7FA07B"/><text x="304" y="289" font-size="14" font-weight="800">🪣 Raw archive (S3)</text><text x="304" y="310" font-size="12" fill="#5B6866">dated JSON · versioned</text></g>
+    <section class="view" id="v-app">
+      <div class="lead">
+        <div><h2><span class="ko">앱 구조: 화면 → API → 기능 → 데이터 → 발송</span><span class="en">App structure: clients → API → services → data → delivery</span></h2>
+          <p><span class="ko">💡 쉽게 말해: 앱은 <b>창구(API)</b>에만 말을 걸고, 창구 뒤에서 계산·알림·저장이 따로 일한다 (3계층 구조)</span><span class="en">💡 In plain words: the app talks only to <b>a window (the API)</b>; behind it, calculation, alerts and storage work separately (3-tier)</span></p></div>
+        <div class="legend"><span><i style="border-color:var(--r)"></i><span class="ko">요청·조회</span><span class="en">request/read</span></span><span><i style="border-color:var(--w)"></i><span class="ko">저장</span><span class="en">write</span></span><span><i style="border-color:var(--b);border-top-style:dashed"></i><span class="ko">알림</span><span class="en">notify</span></span></div>
+      </div>
+      <div class="dg" id="dg-app"></div>
+      <div class="flow">
+        <div class="step"><b>① <span class="ko">앱 열기</span><span class="en">Open app</span></b><span><span class="ko">오늘 100엔 = 819원</span><span class="en">Today 100 JPY = 819 KRW</span></span></div><div class="arrow">›</div>
+        <div class="step"><b>② <span class="ko">가성비 확인</span><span class="en">Check value</span></b><span><span class="ko">5년 평균보다 12.6% 저렴</span><span class="en">12.6% cheaper than 5-yr avg</span></span></div><div class="arrow">›</div>
+        <div class="step"><b>③ <span class="ko">알림 설정</span><span class="en">Set alert</span></b><span><span class="ko">"800원 아래면 알려줘"</span><span class="en">"Tell me below 800"</span></span></div><div class="arrow">›</div>
+        <div class="step"><b>④ <span class="ko">알림 도착</span><span class="en">Alert arrives</span></b><span><span class="ko">카카오톡 / 푸시</span><span class="en">KakaoTalk / push</span></span></div><div class="arrow">›</div>
+        <div class="step" style="box-shadow:inset 3px 0 0 var(--w)"><b>⑤ <span class="ko">예약 → 수익</span><span class="en">Book → revenue</span></b><span><span class="ko">제휴 링크 수수료</span><span class="en">affiliate commission</span></span></div>
+      </div>
+    </section>
 
-      <!-- ③ store: region + AZs -->
-      <rect x="570" y="36" width="440" height="300" rx="14" fill="none" stroke="#1F7A74" stroke-width="1.5" stroke-dasharray="3 3"/>
-      <text x="584" y="56" font-size="12" font-weight="700" fill="#1F7A74">AWS Seoul region (ap-northeast-2) · RDS for MariaDB</text>
-      <rect x="582" y="66" width="200" height="260" rx="10" fill="#F6F8F5"/><text x="594" y="84" font-size="11.5" fill="#5B6866">Availability Zone A (data center 1)</text>
-      <rect x="798" y="66" width="200" height="260" rx="10" fill="#F6F8F5"/><text x="810" y="84" font-size="11.5" fill="#5B6866">Availability Zone C (data center 2)</text>
-      <g class="node"><title>Primary (formerly "master"): the only DB that takes writes (INSERT/UPDATE). Every change starts here.</title>
-        <rect x="594" y="96" width="176" height="70" rx="10" fill="#FBF4E0" stroke="#C8941A" stroke-width="2"/><text x="606" y="122" font-size="14" font-weight="800">🗄️ Primary</text><text x="606" y="142" font-size="12" fill="#5B6866">writes (formerly master)</text><text x="606" y="158" font-size="12" fill="#5B6866">INSERT · UPDATE</text></g>
-      <g class="node"><title>Multi-AZ standby: synchronously replicated (a write completes only once both copies have it). Idle normally; if the primary dies it becomes the new primary automatically in 1–2 minutes. Zero data loss.</title>
-        <rect x="810" y="96" width="176" height="70" rx="10" fill="#fff" stroke="#C8941A" stroke-dasharray="6 4"/><text x="822" y="122" font-size="14" font-weight="800">🛟 Standby</text><text x="822" y="142" font-size="12" fill="#5B6866">Multi-AZ auto failover</text><text x="822" y="158" font-size="12" fill="#5B6866">idle until needed</text></g>
-      <g class="node"><title>Read replica (formerly "slave"): receives the primary's changes a few seconds late (async). Serves app and dashboard reads (SELECT) to offload the primary. Can scale to several.</title>
-        <rect x="810" y="216" width="176" height="70" rx="10" fill="#EEF6F5" stroke="#1F7A74" stroke-width="2"/><text x="822" y="242" font-size="14" font-weight="800">📖 Read replica</text><text x="822" y="262" font-size="12" fill="#5B6866">reads (formerly slave)</text><text x="822" y="278" font-size="12" fill="#5B6866">SELECT · scale out</text></g>
-      <g class="node"><title>Automated backups: daily snapshot + change logs every 5 minutes → restore to any point within the retention window (7–35 days), i.e. PITR. For recovering accidental deletes.</title>
-        <rect x="594" y="216" width="176" height="70" rx="10" fill="#EFF4EE" stroke="#7FA07B"/><text x="606" y="242" font-size="14" font-weight="800">💾 Automated backup</text><text x="606" y="262" font-size="12" fill="#5B6866">daily snapshot + PITR</text><text x="606" y="278" font-size="12" fill="#5B6866">any point in 7–35 days</text></g>
+    <section class="view" id="v-why">
+      <div class="lead">
+        <div><h2><span class="ko">왜 이렇게 설계했나 — 8가지 결정</span><span class="en">Why it's designed this way — 8 decisions</span></h2>
+          <p><span class="ko">💡 원칙 하나: <b>작게 시작해서, 필요해지는 순간에 키운다</b> (v1 0원 → v3 월 ~$100)</span><span class="en">💡 One principle: <b>start small, scale the moment it's needed</b> (v1 $0 → v3 ~$100/month)</span></p></div>
+        <div class="legend"><span style="color:var(--r)">■ <span class="ko">이유</span><span class="en">why</span></span><span style="color:var(--w)">■ <span class="ko">대가</span><span class="en">cost</span></span><span style="color:var(--b)">■ <span class="ko">바꿀 때</span><span class="en">revisit when</span></span></div>
+      </div>
+      <div class="why" id="why"></div>
+      <div></div>
+    </section>
 
-      <!-- ④ serve -->
-      <g class="node"><title>Read API (API Gateway + Lambda): apps read through this window, never the DB directly. Frequent values (today's rate) are cached to cut DB queries.</title>
-        <rect x="1060" y="96" width="210" height="70" rx="10" fill="#EEF6F5" stroke="#1F7A74"/><text x="1074" y="122" font-size="14" font-weight="800">🔌 Read API</text><text x="1074" y="142" font-size="12" fill="#5B6866">API Gateway + Lambda</text><text x="1074" y="158" font-size="12" fill="#5B6866">cache lowers DB load</text></g>
-      <g class="node"><title>CloudFront (CDN) + S3: serves static files like the dashboard HTML fast from nearby edge servers.</title>
-        <rect x="1060" y="216" width="210" height="70" rx="10" fill="#EEF6F5" stroke="#1F7A74"/><text x="1074" y="242" font-size="14" font-weight="800">🌐 Web (CDN)</text><text x="1074" y="262" font-size="12" fill="#5B6866">CloudFront + S3</text><text x="1074" y="278" font-size="12" fill="#5B6866">dashboard HTML</text></g>
-      <g class="node"><title>End users: travel-app users (B2C), travel-agency staff (B2B).</title>
-        <rect x="1300" y="150" width="88" height="80" rx="10" fill="#fff" stroke="#1F7A74"/><text x="1344" y="182" font-size="22" text-anchor="middle">📱🖥️</text><text x="1344" y="208" font-size="12" text-anchor="middle" font-weight="700">Users</text></g>
-
-      <!-- ⑤ DR region -->
-      <rect x="290" y="355" width="720" height="86" rx="14" fill="#EFF4EE" stroke="#7FA07B" stroke-dasharray="3 3"/>
-      <text x="304" y="376" font-size="12" font-weight="700" fill="#4F6B4C">⑤ Disaster recovery — AWS Tokyo region (ap-northeast-1): copies that survive a full Seoul outage</text>
-      <g class="node"><title>S3 cross-region replication: raw JSON copied to Tokyo automatically.</title>
-        <rect x="304" y="385" width="206" height="46" rx="9" fill="#fff" stroke="#7FA07B"/><text x="318" y="413" font-size="13" font-weight="700">🪣 Raw copy (S3 replication)</text></g>
-      <g class="node"><title>DB snapshots copied to Tokyo daily. If Seoul goes down entirely, build a new DB in Tokyo from them (hours; up to a day of data lost).</title>
-        <rect x="594" y="385" width="392" height="46" rx="9" fill="#fff" stroke="#7FA07B"/><text x="608" y="413" font-size="13" font-weight="700">💾 DB snapshot copy → restore a DB in Tokyo in an emergency</text></g>
-
-      <!-- arrows: write (mustard) -->
-      <g stroke="#C8941A" stroke-width="2.2" fill="none" marker-end="url(#aw)">
-        <path d="M235 69 C265 69 262 175 288 178"/>
-        <path d="M235 139 C262 139 262 182 288 184"/>
-        <path d="M235 209 C262 209 262 192 288 192"/>
-        <path d="M235 279 C262 279 262 200 288 200"/>
-        <path d="M400 103 L400 148"/>
-        <path d="M510 175 C550 175 555 131 592 131"/>
-      </g>
-      <g stroke="#C8941A" stroke-width="2.2" fill="none" marker-end="url(#aw)" marker-start="url(#aw)"><path d="M772 131 L808 131"/></g>
-      <text x="514" y="122" font-size="11.5" font-weight="700" fill="#9A6F0C">write INSERT</text>
-      <text x="773" y="124" font-size="10.5" font-weight="700" fill="#9A6F0C">sync</text>
-      <!-- read (teal) -->
-      <g stroke="#1F7A74" stroke-width="2.2" fill="none" marker-end="url(#ar)">
-        <path d="M770 150 C800 180 790 230 808 240" stroke-dasharray="5 4"/>
-        <path d="M986 245 C1025 245 1020 140 1058 135"/>
-        <path d="M1270 131 C1290 131 1285 170 1298 178"/>
-        <path d="M1270 251 C1290 251 1285 212 1298 205"/>
-      </g>
-      <text x="726" y="200" font-size="10.5" font-weight="700" fill="#1F7A74">async</text>
-      <text x="992" y="196" font-size="11.5" font-weight="700" fill="#1F7A74">read SELECT</text>
-      <!-- backup (sage) -->
-      <g stroke="#7FA07B" stroke-width="2" fill="none" marker-end="url(#ab)" stroke-dasharray="5 4">
-        <path d="M400 223 L400 263"/>
-        <path d="M682 166 L682 214"/>
-        <path d="M400 323 L400 383"/>
-        <path d="M682 286 L682 383"/>
-      </g>
-      <text x="406" y="247" font-size="10.5" font-weight="700" fill="#4F6B4C">store raw</text>
-      <text x="688" y="342" font-size="10.5" font-weight="700" fill="#4F6B4C">daily copy</text>
-      <text x="406" y="342" font-size="10.5" font-weight="700" fill="#4F6B4C">auto replicate</text>
-    </svg>
-  </section>
-
-  <section class="cards">
-    <div class="card">
-      <h2>🚨 What if a server goes down?</h2>
-      <div class="easy">💡 <b>In plain words:</b> <b>RTO</b> = time until service is back, <b>RPO</b> = how much data is lost</div>
-      <table>
-        <tr><th>Failure</th><th>Response</th><th>RTO</th><th>RPO</th></tr>
-        <tr><td>Primary DB fails</td><td>Standby promoted <b>automatically</b></td><td><span class="pill ok">1–2 min</span></td><td><span class="pill ok">0</span></td></tr>
-        <tr><td>Data center (AZ) outage</td><td>Same (standby in another building)</td><td><span class="pill ok">1–2 min</span></td><td><span class="pill ok">0</span></td></tr>
-        <tr><td>Read replica fails</td><td>API falls back to primary; new replica</td><td><span class="pill ok">minutes</span></td><td><span class="pill ok">0</span></td></tr>
-        <tr><td>Data deleted by mistake</td><td>PITR: restore to <b>just before</b> the delete</td><td><span class="pill warn">tens of min</span></td><td><span class="pill warn">≤5 min</span></td></tr>
-        <tr><td>Whole Seoul region down</td><td>New DB from Tokyo snapshot (manual)</td><td><span class="pill slow">hours</span></td><td><span class="pill slow">≤1 day</span></td></tr>
-        <tr><td>FX source (API) down</td><td>Retry → fallback (Eximbank)</td><td><span class="pill ok">auto</span></td><td><span class="pill ok">0</span></td></tr>
-      </table>
-    </div>
-
-    <div class="card">
-      <h2>💰 Monthly cost by stage (rough)</h2>
-      <div class="easy">💡 <b>In plain words:</b> each safeguard (standby, replica, overseas copy) multiplies the DB cost</div>
-      <table>
-        <tr><th>Stage</th><th>Setup</th><th>Per month</th></tr>
-        <tr><td><b>v1 now</b></td><td>GitHub Actions + ECOS + static HTML</td><td><b>$0</b></td></tr>
-        <tr><td><b>v2 small service</b></td><td>1 small MariaDB (single AZ, 20 GB) + backups + Lambda/S3</td><td class="m">~$20–30</td></tr>
-        <tr><td><b>v3 resilient</b></td><td>+ standby (Multi-AZ, ×2) + read replica + Tokyo copy</td><td class="m">~$60–100</td></tr>
-        <tr><td>+ near-real-time FX</td><td>hourly ~$10 · 5 min ~$30 · 1 min $18–35</td><td class="m">+$10~35</td></tr>
-        <tr><td>+ per-second streaming</td><td>trading grade</td><td class="m">+$54~199↑</td></tr>
-      </table>
-      <div class="easy" style="margin-top:5px">Lambda, scheduler and API calls stay near the free tier at this scale. Prices are estimates from public sources; confirm with the AWS Pricing Calculator.</div>
-    </div>
-
-    <div class="card">
-      <h2>⚡ Do we really need real-time?</h2>
-      <div class="easy">💡 <b>In plain words:</b> match how fast the data changes and <b>how fast decisions are made</b></div>
-      <table>
-        <tr><th>Source</th><th>Refresh</th><th>Cost</th></tr>
-        <tr><td>Bank of Korea ECOS</td><td>daily</td><td>free ✅ in use</td></tr>
-        <tr><td>Korea Eximbank</td><td>daily</td><td>free (fallback)</td></tr>
-        <tr><td>Commercial FX API</td><td>hourly–1s</td><td>$10–199/mo</td></tr>
-        <tr><td>Google (Finance/Sheets)</td><td>up to ~20 min delay</td><td>no official API ⚠️ no redistribution</td></tr>
-      </table>
-      <div class="verdict">✅ <b>Recommendation:</b> travel is <b>decided over weeks</b> → <b>hourly refresh (~$10/mo)</b> is enough. Per-second data only matters for FX exchange or trading.<br>🔁 At 1-minute refresh that is 1,440 writes a day → that is when read/write separation starts to pay off.</div>
-    </div>
-  </section>
-
-  <footer>
-    <div>⚠️ <b>For MariaDB, AWS RDS</b> is the natural fit. Google Cloud SQL supports MySQL, PostgreSQL and SQL Server only, so on Google pick <b>MySQL</b>, MariaDB's close sibling. Costs are estimates from public prices and comparison sites as of 2026-12.</div>
-    <div class="legend"><span><b style="color:#C8941A">━ write</b></span><span><b style="color:#1F7A74">━ read</b></span><span><b style="color:#7FA07B">┅ backup/replication</b></span></div>
-  </footer>
+    <section class="view" id="v-ops">
+      <div class="lead">
+        <div><h2><span class="ko">고장 나면? 얼마 드나? 실시간은?</span><span class="en">What if it breaks? What does it cost? Real-time?</span></h2>
+          <p><span class="ko">💡 <b>RTO</b> = 다시 서비스되기까지 시간, <b>RPO</b> = 잃어버리는 데이터 양. 복제는 <b>계속 돌리기</b>, 백업은 <b>되돌리기</b> — 둘 다 필요</span><span class="en">💡 <b>RTO</b> = time to recover, <b>RPO</b> = data lost. Replication keeps it <b>running</b>, backups let you <b>roll back</b> — you need both</span></p></div>
+      </div>
+      <div class="two">
+        <div class="card" style="overflow:auto">
+          <h3>🚨 <span class="ko">장애별 대응</span><span class="en">Failure playbook</span></h3>
+          <table id="fail"></table>
+        </div>
+        <div style="display:grid; grid-template-rows:auto 1fr; gap:12px; min-height:0">
+          <div class="card">
+            <h3>💰 <span class="ko">월 비용 — 단계별 (추정)</span><span class="en">Monthly cost by stage (estimate)</span></h3>
+            <div class="bars" id="bars"></div>
+            <p class="note" style="margin-top:8px"><span class="ko">Lambda·스케줄러·API는 이 규모에선 거의 무료. 가격은 2026.12 공개 자료 기준 추정 → AWS 가격 계산기로 확정.</span><span class="en">Lambda, scheduler and API stay near free at this scale. Estimates from public prices (2026-12); confirm with the AWS Pricing Calculator.</span></p>
+          </div>
+          <div class="card">
+            <h3>⚡ <span class="ko">실시간 환율, 꼭 필요할까?</span><span class="en">Do we need real-time FX?</span></h3>
+            <table id="rt"></table>
+            <p class="note" style="margin-top:8px"><span class="ko">✅ <b>추천: 1시간 갱신 (월 ~$10)</b>. 여행은 주 단위로 결정한다. 초 단위는 환전·트레이딩용. ⚠️ MariaDB는 AWS RDS에서 (구글 Cloud SQL은 MariaDB 미지원 → MySQL 선택).</span><span class="en">✅ <b>Recommended: hourly refresh (~$10/mo)</b>. Travel is decided over weeks; per-second data is for FX exchange/trading. ⚠️ MariaDB means AWS RDS (Google Cloud SQL has no MariaDB → pick MySQL).</span></p>
+          </div>
+        </div>
+      </div>
+      <div></div>
+    </section>
+  </main>
 </div>
+<div id="tip"></div>
+
+<script>
+// Brand icons: Simple Icons (CC0), simpleicons.org
+const ICONS={"amazonapigateway":["#FF4F8B","M9.456 18.7h1.258v-.865H9.456Zm2.115 0h1.286v-.865h-1.286ZM6.43 1.127.857 3.892v17.19l5.572 1.885Zm.857 5.47v11.238H8.57v.865H7.286v4.868a.434.434 0 0 1-.429.432.425.425 0 0 1-.136-.022L.292 21.804a.432.432 0 0 1-.292-.41V3.623c0-.164.093-.315.24-.388L6.668.045a.424.424 0 0 1 .415.02.433.433 0 0 1 .203.367v5.3H8.57v.865ZM13.714 18.7H15v-.865h-1.286Zm.028-12.103H15v-.864h-1.258Zm-2.143 0h1.258v-.864H11.6Zm-2.143 0h1.258v-.864H9.456Zm13.687-2.705L17.57 1.127v21.84l5.572-1.884ZM24 21.394c0 .186-.117.35-.292.41l-6.429 2.174a.425.425 0 0 1-.386-.06.434.434 0 0 1-.179-.35V18.7h-.829v-.865h.83V6.597h-.83v-.864h.83v-5.3c0-.15.076-.289.202-.368a.424.424 0 0 1 .415-.02l6.428 3.19c.147.073.24.224.24.388ZM13.257 9.346l-.8-.31-2.143 5.618.8.31Zm2.903 2.744a.434.434 0 0 0 0-.612L14.446 9.75l-.606.612 1.411 1.423-1.411 1.423.606.611Zm-6.606 1.728L7.84 12.09a.434.434 0 0 1 0-.612L9.554 9.75l.606.612-1.411 1.423 1.411 1.423Z"],"amazoncloudwatch":["#FF4F8B","M18.454 14.905c0-1.676-1.372-3.039-3.059-3.039-1.686 0-3.058 1.363-3.058 3.039 0 1.675 1.372 3.038 3.058 3.038 1.687 0 3.059-1.363 3.059-3.038Zm.862 0c0 2.147-1.759 3.894-3.92 3.894-2.162 0-3.92-1.747-3.92-3.894 0-2.148 1.758-3.895 3.92-3.895 2.161 0 3.92 1.747 3.92 3.895Zm3.617 5.87-3.004-2.688c-.242.34-.523.649-.834.926l2.999 2.687c.256.23.654.208.885-.046a.623.623 0 0 0-.046-.88Zm-7.538-1.206c2.59 0 4.696-2.092 4.696-4.664 0-2.573-2.106-4.665-4.696-4.665-2.589 0-4.696 2.092-4.696 4.665 0 2.572 2.107 4.664 4.696 4.664Zm8.224 2.658c-.293.323-.7.487-1.107.487a1.49 1.49 0 0 1-.995-.378L18.399 19.542a5.543 5.543 0 0 1-3.004.883c-3.064 0-5.557-2.476-5.557-5.52 0-3.044 2.493-5.521 5.557-5.521 3.065 0 5.558 2.477 5.558 5.52 0 .874-.21 1.697-.576 2.432l3.133 2.803c.608.546.657 1.482.11 2.088ZM3.977 7.454c0 .222.014.444.04.659a.426.426 0 0 1-.352.473C2.605 8.858.862 9.681.862 12.148c0 1.863 1.034 2.892 1.902 3.427.297.185.647.284 1.017.288l5.195.005v.856l-5.2-.005a2.815 2.815 0 0 1-1.469-.418C1.447 15.77 0 14.524 0 12.148c0-2.864 1.971-3.923 3.129-4.297a6.093 6.093 0 0 1-.013-.397c0-2.34 1.598-4.767 3.716-5.645 2.478-1.031 5.104-.52 7.022 1.367a7.048 7.048 0 0 1 1.459 2.116 2.79 2.79 0 0 1 1.78-.644c1.287 0 2.735.97 2.993 3.092 1.205.276 3.751 1.24 3.751 4.441 0 1.278-.403 2.333-1.199 3.137l-.614-.6c.632-.638.952-1.491.952-2.537 0-2.8-2.36-3.495-3.374-3.664a.43.43 0 0 1-.353-.496c-.141-1.738-1.18-2.517-2.156-2.517-.616 0-1.193.298-1.584.818a.431.431 0 0 1-.75-.111c-.353-.971-.861-1.788-1.511-2.426-1.663-1.636-3.936-2.079-6.084-1.186-1.787.74-3.187 2.873-3.187 4.855Z"],"amazonrds":["#6E8BFF","M1.463.857 5.446 4.84l-.606.606L.857 1.463v3.251H0V.43A.43.43 0 0 1 .429 0h4.285v.857ZM24 .43v4.285h-.857v-3.25l-3.983 3.98-.606-.606L22.537.857h-3.251V0h4.285c.237 0 .429.192.429.429Zm-.857 18.857H24v4.285a.428.428 0 0 1-.429.429h-4.285v-.857h3.25l-3.982-3.983.606-.606 3.983 3.983Zm-.214-7.623c0-1.423-1.643-2.828-4.393-3.76l.274-.811c3.162 1.07 4.976 2.736 4.976 4.57 0 1.836-1.814 3.502-4.976 4.572l-.275-.812c2.751-.931 4.394-2.336 4.394-3.76Zm-21.834 0c0 1.363 1.538 2.73 4.113 3.66l-.291.806C1.944 15.057.238 13.43.238 11.664S1.944 8.27 4.917 7.197l.291.806c-2.575.93-4.113 2.297-4.113 3.66Zm4.35 7.497-3.982 3.983h3.251V24H.43a.428.428 0 0 1-.43-.429v-4.285h.857v3.25l3.983-3.982ZM12 8.265c-3.063 0-4.714-.79-4.714-1.114 0-.323 1.651-1.114 4.714-1.114 3.062 0 4.714.79 4.714 1.114 0 .323-1.652 1.114-4.714 1.114Zm.012 3.32c-2.932 0-4.726-.801-4.726-1.237V8.265c1.055.582 2.928.858 4.714.858 1.786 0 3.659-.276 4.714-.858v2.083c0 .436-1.785 1.237-4.702 1.237Zm0 3.272c-2.932 0-4.726-.8-4.726-1.237v-2.108c1.042.613 2.89.93 4.726.93 1.827 0 3.664-.317 4.702-.928v2.106c0 .437-1.785 1.237-4.702 1.237ZM12 17.793c-3.05 0-4.714-.82-4.714-1.24v-1.768c1.042.612 2.89.93 4.726.93 1.827 0 3.664-.317 4.702-.928v1.765c0 .422-1.664 1.241-4.714 1.241ZM12 5.18c-2.683 0-5.571.616-5.571 1.971v9.401c0 1.378 2.802 2.099 5.571 2.099 2.769 0 5.571-.721 5.571-2.099v-9.4c0-1.356-2.888-1.972-5.571-1.972Z"],"amazons3":["#7AA116","M20.913 13.147l.12-.895c.947.576 1.258.922 1.354 1.071-.16.031-.562.046-1.474-.176zm-2.174 7.988a.547.547 0 0 0-.005.073c0 .084-.207.405-1.124.768a10.28 10.28 0 0 1-1.438.432c-1.405.325-3.128.504-4.853.504-4.612 0-7.412-1.184-7.412-1.704a.547.547 0 0 0-.005-.073L1.81 5.602c.135.078.28.154.432.227.042.02.086.038.128.057.134.062.272.122.417.18l.179.069c.154.058.314.114.478.168.043.013.084.029.13.043.207.065.423.127.646.187l.176.044c.175.044.353.087.534.127a23.414 23.414 0 0 0 .843.17l.121.023c.252.045.508.085.768.122.071.011.144.02.216.03.2.027.4.053.604.077l.24.027c.245.026.49.05.74.07l.081.009c.275.022.552.04.83.056l.233.012c.21.01.422.018.633.025a33.088 33.088 0 0 0 2.795-.026l.232-.011c.278-.016.555-.034.83-.056l.08-.008c.25-.02.497-.045.742-.072l.238-.026c.205-.024.408-.05.609-.077.07-.01.141-.019.211-.03.261-.037.519-.078.772-.122l.111-.02c.215-.04.427-.082.634-.125l.212-.047c.186-.041.368-.085.546-.13l.166-.042c.225-.06.444-.122.654-.189.04-.012.077-.026.115-.038a10.6 10.6 0 0 0 .493-.173c.058-.021.114-.044.17-.066.15-.06.293-.12.43-.185.038-.017.079-.034.116-.052.153-.073.3-.15.436-.228l-.976 7.245c-2.488-.78-5.805-2.292-7.311-3a1.09 1.09 0 0 0-1.088-1.085c-.6 0-1.088.489-1.088 1.088 0 .6.488 1.089 1.088 1.089.196 0 .378-.056.537-.148 1.72.812 5.144 2.367 7.715 3.15zm-7.42-20.047c5.677 0 9.676 1.759 9.75 2.736l-.014.113c-.01.033-.031.067-.048.101-.015.028-.026.057-.047.087-.024.033-.058.068-.09.102-.028.03-.051.06-.084.09-.038.035-.087.07-.133.105-.04.03-.074.06-.119.091-.053.036-.116.071-.177.107-.05.03-.095.06-.15.09-.068.036-.147.073-.222.11-.059.028-.114.057-.177.085-.084.038-.177.074-.268.111-.068.027-.13.054-.203.082-.097.036-.205.072-.31.107-.075.026-.148.053-.228.079-.111.035-.233.069-.35.103-.085.024-.165.05-.253.073-.124.034-.258.065-.389.098-.093.022-.181.046-.278.068-.139.032-.287.061-.433.091-.098.02-.191.041-.293.06-.155.03-.32.057-.482.084-.1.018-.198.036-.302.052-.166.026-.342.048-.515.072-.11.014-.213.03-.325.044-.181.023-.372.041-.56.06-.11.012-.218.025-.332.036-.188.016-.386.029-.58.043-.122.009-.24.02-.364.028-.207.012-.422.02-.635.028-.12.005-.234.012-.354.016a35.605 35.605 0 0 1-2.069 0c-.12-.004-.234-.011-.352-.016-.214-.008-.43-.016-.637-.028-.122-.008-.238-.02-.36-.027-.195-.015-.394-.028-.584-.044-.11-.01-.215-.024-.324-.035-.19-.02-.384-.038-.568-.06l-.315-.044c-.176-.024-.355-.046-.525-.073-.1-.015-.192-.033-.29-.05-.167-.028-.335-.055-.494-.086-.096-.018-.183-.038-.276-.056-.151-.032-.305-.062-.45-.095-.09-.02-.173-.043-.26-.064-.138-.034-.277-.067-.407-.102-.082-.022-.157-.046-.235-.069a11.75 11.75 0 0 1-.368-.108c-.075-.024-.141-.049-.213-.073-.11-.037-.223-.075-.325-.113-.067-.025-.125-.051-.188-.077-.096-.038-.195-.076-.282-.115-.06-.027-.11-.054-.166-.08-.08-.039-.162-.077-.233-.116-.052-.028-.094-.055-.142-.084-.063-.038-.13-.075-.185-.113-.043-.029-.075-.058-.113-.086-.048-.037-.098-.073-.139-.11-.032-.029-.054-.057-.08-.087-.033-.035-.069-.07-.093-.104-.02-.03-.031-.058-.046-.086-.018-.035-.039-.068-.049-.102l-.015-.113c.076-.977 4.074-2.736 9.748-2.736zm12.182 12.124c-.118-.628-.84-1.291-2.31-2.128l.963-7.16a.531.531 0 0 0 .005-.073C22.16 1.581 16.447 0 11.32 0 6.194 0 .482 1.581.482 3.851a.58.58 0 0 0 .005.072L2.819 21.25c.071 2.002 5.236 2.75 8.5 2.75 1.805 0 3.615-.188 5.098-.531.598-.138 1.133-.3 1.592-.48 1.18-.467 1.789-1.053 1.813-1.739l.945-7.018c.557.131 1.016.197 1.389.197.54 0 .902-.137 1.134-.413a.956.956 0 0 0 .21-.804Z"],"amazonsimpleemailservice":["#DD344C","M11.9996 0C5.3833 0 0 5.3834 0 11.9998c0 2.5316.7813 4.9544 2.2599 7.0051l.6955-.5014C1.5827 16.5993.8571 14.3505.8571 11.9998.8571 5.856 5.856.8572 12.0004.8572c6.144 0 11.1425 4.999 11.1425 11.1426 0 2.3508-.7256 4.5995-2.0983 6.5037l.6955.5014C23.2187 16.9542 24 14.5314 24 11.9998 24 5.3834 18.6163 0 11.9996 0zM6 16.7142a.4285.4285 0 0 0-.4286.4285v1.7598c-.9643.2048-1.7143 1.0822-1.7143 2.0974 0 1.1615.9815 2.143 2.1429 2.143s2.1429-.9815 2.1429-2.143c0-1.0152-.75-1.8926-1.7143-2.0974v-1.3312h5.1428v2.1883c-.9643.2049-1.7143 1.0822-1.7143 2.0975C9.8571 23.0186 10.8386 24 12 24s2.1429-.9814 2.1429-2.1429c0-1.0153-.75-1.8926-1.7143-2.0975v-2.1883h5.1428v1.3312c-.9643.2048-1.7143 1.0822-1.7143 2.0974 0 1.1615.9815 2.143 2.1429 2.143s2.1429-.9815 2.1429-2.143c0-1.0152-.75-1.8926-1.7143-2.0974v-1.7598A.4285.4285 0 0 0 18 16.7142h-5.5714v-2.5715H18c.237 0 .4286-.192.4286-.4286V5.9997A.4285.4285 0 0 0 18 5.571H6a.4285.4285 0 0 0-.4286.4286v7.7144c0 .2366.1916.4286.4286.4286h5.5714v2.5715H6zm1.2857 4.2857c0 .697-.5889 1.2858-1.2857 1.2858s-1.2857-.5889-1.2857-1.2858c0-.6968.5889-1.2857 1.2857-1.2857S7.2857 20.3031 7.2857 21zm12 0c0 .697-.5889 1.2858-1.2857 1.2858s-1.2857-.5889-1.2857-1.2858c0-.6968.5889-1.2857 1.2857-1.2857s1.2857.5889 1.2857 1.2857zm-1.7143-8.248L14.259 9.7703l3.3124-2.8389v5.8205zm-.7298-6.3236-4.842 4.1499-4.8412-4.15h9.6832zm-10.413.5031L9.741 9.7707 6.4286 12.752V6.9314zm.6878 6.3541 3.2807-2.9525 1.3239 1.135a.4253.4253 0 0 0 .2786.1032.4253.4253 0 0 0 .2785-.1033l1.3243-1.1349 3.2812 2.9525H7.1164zM12 20.5714c.6968 0 1.2857.5888 1.2857 1.2857 0 .6969-.5889 1.2857-1.2857 1.2857s-1.2857-.5888-1.2857-1.2857c0-.6969.5889-1.2857 1.2857-1.2857z"],"amazonwebservices":["#FF9900","M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144.287-.096.543-.271.758-.51.128-.152.224-.32.272-.512.047-.191.08-.423.08-.694v-.335a6.66 6.66 0 0 0-.735-.136 6.02 6.02 0 0 0-.75-.048c-.535 0-.926.104-1.19.32-.263.215-.39.518-.39.917 0 .375.095.655.295.846.191.2.47.296.838.296zm6.41.862c-.144 0-.24-.024-.304-.08-.064-.048-.12-.16-.168-.311L7.586 5.55a1.398 1.398 0 0 1-.072-.32c0-.128.064-.2.191-.2h.783c.151 0 .255.025.31.08.065.048.113.16.16.312l1.342 5.284 1.245-5.284c.04-.16.088-.264.151-.312a.549.549 0 0 1 .32-.08h.638c.152 0 .256.025.32.08.063.048.12.16.151.312l1.261 5.348 1.381-5.348c.048-.16.104-.264.16-.312a.52.52 0 0 1 .311-.08h.743c.127 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 0 1-.056.2l-1.923 6.17c-.048.16-.104.263-.168.311a.51.51 0 0 1-.303.08h-.687c-.151 0-.255-.024-.32-.08-.063-.056-.119-.16-.15-.32l-1.238-5.148-1.23 5.14c-.04.16-.087.264-.15.32-.065.056-.177.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143-.399-.096-.71-.2-.918-.32-.128-.071-.215-.151-.247-.223a.563.563 0 0 1-.048-.224v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.319.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758.777.777 0 0 0-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 0 1-.4-1.158c0-.335.073-.63.216-.886.144-.255.335-.479.575-.654.24-.184.51-.32.83-.415.32-.096.655-.136 1.006-.136.175 0 .359.008.535.032.183.024.35.056.518.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 0 1 .24.2.43.43 0 0 1 .071.263v.375c0 .168-.064.256-.184.256a.83.83 0 0 1-.303-.096 3.652 3.652 0 0 0-1.532-.311c-.455 0-.815.071-1.062.223-.248.152-.375.383-.375.71 0 .224.08.416.24.567.159.152.454.304.877.44l1.134.358c.574.184.99.44 1.237.767.247.327.367.702.367 1.117 0 .343-.072.655-.207.926-.144.272-.336.511-.583.703-.248.2-.543.343-.886.447-.36.111-.734.167-1.142.167zM21.698 16.207c-2.626 1.94-6.442 2.969-9.722 2.969-4.598 0-8.74-1.7-11.87-4.526-.247-.223-.024-.527.272-.351 3.384 1.963 7.559 3.153 11.877 3.153 2.914 0 6.114-.607 9.06-1.852.439-.2.814.287.383.607zM22.792 14.961c-.336-.43-2.22-.207-3.074-.103-.255.032-.295-.192-.063-.36 1.5-1.053 3.967-.75 4.254-.399.287.36-.08 2.826-1.485 4.007-.215.184-.423.088-.327-.151.32-.79 1.03-2.57.695-2.994z"],"awslambda":["#FF9900","M4.9855 0c-.2941.0031-.5335.2466-.534.5482L4.446 5.456c0 .1451.06.2835.159.3891a.5322.5322 0 0 0 .3806.1562h3.4282l8.197 17.6805a.5365.5365 0 0 0 .4885.3181h5.811c.2969 0 .5426-.2448.5426-.5482V18.544c0-.3035-.2392-.5482-.5425-.5482h-2.0138L12.7394.3153C12.647.124 12.4564 0 12.2452 0h-7.254Zm.5397 1.0907h6.3678l8.16 17.6804a.5365.5365 0 0 0 .4885.3181h1.8178v3.8173H17.437L9.2402 5.226a.536.536 0 0 0-.4885-.318H5.5223Zm2.0137 8.2366c-.2098.0011-.3937.1193-.4857.3096L.6002 23.2133a.5506.5506 0 0 0 .0313.5282.5334.5334 0 0 0 .4544.25h6.169a.5468.5468 0 0 0 .497-.3096l3.38-7.166a.5405.5405 0 0 0-.0029-.4686L8.036 9.637a.5468.5468 0 0 0-.4942-.3096Zm.0057 1.8036 2.488 5.1522-3.1214 6.6206H1.9465Z"],"firebase":["#FFCA28","M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z"],"flutter":["#47C5FB","M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"],"github":["#E6EDF3","M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"],"githubactions":["#2088FF","M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"],"googlecloud":["#4285F4","M12.19 2.38a9.344 9.344 0 0 0-9.234 6.893c.053-.02-.055.013 0 0-3.875 2.551-3.922 8.11-.247 10.941l.006-.007-.007.03a6.717 6.717 0 0 0 4.077 1.356h5.173l.03.03h5.192c6.687.053 9.376-8.605 3.835-12.35a9.365 9.365 0 0 0-2.821-4.552l-.043.043.006-.05A9.344 9.344 0 0 0 12.19 2.38zm-.358 4.146c1.244-.04 2.518.368 3.486 1.15a5.186 5.186 0 0 1 1.862 4.078v.518c3.53-.07 3.53 5.262 0 5.193h-5.193l-.008.009v-.04H6.785a2.59 2.59 0 0 1-1.067-.23h.001a2.597 2.597 0 1 1 3.437-3.437l3.013-3.012A6.747 6.747 0 0 0 8.11 8.24c.018-.01.04-.026.054-.023a5.186 5.186 0 0 1 3.67-1.69z"],"googlesheets":["#34A853","M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"],"html5":["#E34F26","M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"],"javascript":["#F7DF1E","M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"],"json":["#E6EDF3","M12.043 23.968c.479-.004.953-.029 1.426-.094a11.805 11.805 0 003.146-.863 12.404 12.404 0 003.793-2.542 11.977 11.977 0 002.44-3.427 11.794 11.794 0 001.02-3.476c.149-1.16.135-2.346-.045-3.499a11.96 11.96 0 00-.793-2.788 11.197 11.197 0 00-.854-1.617c-1.168-1.837-2.861-3.314-4.81-4.3a12.835 12.835 0 00-2.172-.87h-.005c.119.063.24.132.345.201.12.074.239.146.351.225a8.93 8.93 0 011.559 1.33c1.063 1.145 1.797 2.548 2.218 4.041.284.982.434 1.998.495 3.017.044.743.044 1.491-.047 2.229-.149 1.27-.554 2.51-1.228 3.596a7.475 7.475 0 01-1.903 2.084c-1.244.928-2.877 1.482-4.436 1.114a3.916 3.916 0 01-.748-.258 4.692 4.692 0 01-.779-.45 6.08 6.08 0 01-1.244-1.105 6.507 6.507 0 01-1.049-1.747 7.366 7.366 0 01-.494-2.54c-.03-1.273.225-2.553.854-3.67a6.43 6.43 0 011.663-1.918c.225-.178.464-.333.704-.479l.016-.007a5.121 5.121 0 00-1.441-.12 4.963 4.963 0 00-1.228.24c-.359.12-.704.27-1.019.45a6.146 6.146 0 00-.733.494c-.211.18-.42.36-.615.555-1.123 1.153-1.768 2.682-2.022 4.256-.15.973-.15 1.96-.091 2.95.105 1.395.391 2.787.945 4.062a8.518 8.518 0 001.348 2.173 8.14 8.14 0 003.132 2.23 7.934 7.934 0 002.113.54c.074.015.149.015.209.015zm-2.934-.398a4.102 4.102 0 01-.45-.228 8.5 8.5 0 01-2.038-1.534c-1.094-1.137-1.827-2.566-2.247-4.08a15.184 15.184 0 01-.495-3.172 12.14 12.14 0 01.046-2.082c.135-1.257.495-2.501 1.124-3.58a6.889 6.889 0 011.783-2.053 6.23 6.23 0 011.633-.9 5.363 5.363 0 013.522-.045c.029 0 .029 0 .045.03.015.015.045.015.06.03.045.016.104.045.165.074.239.12.479.271.704.42a6.294 6.294 0 012.097 2.502c.42.914.615 1.934.631 2.938.014 1.079-.18 2.157-.645 3.146a6.42 6.42 0 01-2.638 2.832c.09.03.18.045.271.075.225.044.449.074.688.074 1.468.045 2.892-.66 3.94-1.647.195-.18.375-.375.54-.585.225-.27.435-.54.614-.823.239-.375.435-.75.614-1.154a8.112 8.112 0 00.509-1.664c.196-1.004.211-2.022.149-3.026-.135-2.022-.673-4.045-1.842-5.724a9.054 9.054 0 00-.555-.719 9.868 9.868 0 00-1.063-1.034 8.477 8.477 0 00-1.363-.915 9.927 9.927 0 00-1.692-.598l-.3-.06c-.209-.03-.42-.044-.634-.06a8.453 8.453 0 00-1.015.016c-.704.045-1.412.16-2.112.337C5.799 1.227 2.863 3.566 1.3 6.67A11.834 11.834 0 00.238 9.801a11.81 11.81 0 00-.104 3.775c.12 1.02.374 2.023.778 2.977.227.57.511 1.124.825 1.648 1.094 1.783 2.683 3.236 4.51 4.24.688.39 1.408.69 2.157.944.226.074.45.15.689.21z"],"kakaotalk":["#FFCD00","M22.125 0H1.875C.8394 0 0 .8394 0 1.875v20.25C0 23.1606.8394 24 1.875 24h20.25C23.1606 24 24 23.1606 24 22.125V1.875C24 .8394 23.1606 0 22.125 0zM12 18.75c-.591 0-1.1697-.0413-1.7317-.1209-.5626.3965-3.813 2.6797-4.1198 2.7225 0 0-.1258.0489-.2328-.0141s-.0876-.2282-.0876-.2282c.0322-.2198.8426-3.0183.992-3.5333-2.7452-1.36-4.5701-3.7686-4.5701-6.5135C2.25 6.8168 6.6152 3.375 12 3.375s9.75 3.4418 9.75 7.6875c0 4.2457-4.3652 7.6875-9.75 7.6875zM8.0496 9.8672h-.8777v3.3417c0 .2963-.2523.5372-.5625.5372s-.5625-.2409-.5625-.5372V9.8672h-.8777c-.3044 0-.552-.2471-.552-.5508s.2477-.5508.552-.5508h2.8804c.3044 0 .552.2471.552.5508s-.2477.5508-.552.5508zm10.9879 2.9566a.558.558 0 0 1 .108.4167.5588.5588 0 0 1-.2183.371.5572.5572 0 0 1-.3383.1135.558.558 0 0 1-.4493-.2236l-1.3192-1.7479-.1952.1952v1.2273a.5635.5635 0 0 1-.5627.5628.563.563 0 0 1-.5625-.5625V9.3281c0-.3102.2523-.5625.5625-.5625s.5625.2523.5625.5625v1.209l1.5694-1.5694c.0807-.0807.1916-.1252.312-.1252.1404 0 .2814.0606.3871.1661.0985.0984.1573.2251.1654.3566.0082.1327-.036.2542-.1241.3425l-1.2818 1.2817 1.3845 1.8344zm-8.3502-3.5023c-.095-.2699-.3829-.5475-.7503-.5557-.3663.0083-.6542.2858-.749.5551l-1.3455 3.5415c-.1708.5305-.0217.7272.1333.7988a.8568.8568 0 0 0 .3576.0776c.2346 0 .4139-.0952.4678-.2481l.2787-.7297 1.7152.0001.2785.7292c.0541.1532.2335.2484.4681.2484a.8601.8601 0 0 0 .3576-.0775c.1551-.0713.3041-.2681.1329-.7999l-1.3449-3.5398zm-1.3116 2.4433l.5618-1.5961.5618 1.5961H9.3757zm5.9056 1.3836c0 .2843-.2418.5156-.5391.5156h-1.8047c-.2973 0-.5391-.2314-.5391-.5156V9.3281c0-.3102.2576-.5625.5742-.5625s.5742.2523.5742.5625v3.3047h1.1953c.2974 0 .5392.2314.5392.5156z"],"mariadb":["#C49A6C","M23.157 4.412c-.676.284-.79.31-1.673.372-.65.045-.757.057-1.212.209-.75.246-1.395.75-2.02 1.59-.296.398-1.249 1.913-1.249 1.988 0 .057-.65.998-.915 1.32-.574.713-1.08 1.079-2.14 1.59-.77.36-1.224.524-4.102 1.477-1.073.353-2.133.738-2.367.864-.852.449-1.515 1.036-2.203 1.938-1.003 1.32-.972 1.313-3.042.947a12.264 12.264 0 00-.675-.063c-.644-.05-1.023.044-1.332.334L0 17.193l.177.088c.094.05.353.234.561.398.215.17.461.347.55.391.088.044.17.088.183.101.012.013-.089.17-.228.353-.435.581-.593.871-.574 1.048.019.164.032.17.43.17.517-.006.826-.056 1.261-.208.65-.233 2.058-.94 2.784-1.4.776-.5 1.717-.998 1.956-1.042.082-.02.354-.07.594-.114.58-.107 1.464-.095 2.587.05.108.013.373.045.6.064.227.025.43.057.454.076.026.012.474.037.998.056.934.026 1.104.007 1.3-.189.126-.133.385-.631.498-.985.209-.643.417-.921.366-.492-.113.966-.322 1.692-.713 2.411-.259.499-.663 1.092-.934 1.395-.322.347-.315.36.088.315.619-.063 1.471-.397 2.096-.82.827-.562 1.647-1.691 2.19-3.03.107-.27.22-.22.183.083-.013.094-.038.315-.057.498l-.031.328.353-.202c.833-.48 1.414-1.262 2.127-2.884.227-.518.877-2.922 1.073-3.976a9.64 9.64 0 01.271-1.042c.127-.429.196-.555.48-.858.183-.19.625-.555.978-.808.72-.505.953-.75 1.187-1.205.208-.417.284-1.13.132-1.357-.132-.202-.284-.196-.763.006Z"],"mysql":["#4DA3D9","M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.46-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.23 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.622zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.19.328.332 0 .593-.073.783-.22a.754.754 0 00.3-.615c0-.33-.23-.61-.648-.845-.388-.213-1.163-.657-1.163-.657-.422-.307-.632-.636-.632-1.177 0-.45.157-.81.47-1.085.315-.278.72-.415 1.22-.415.512 0 .98.136 1.4.41l-.213.476a2.726 2.726 0 00-1.064-.23c-.283 0-.502.068-.654.206a.685.685 0 00-.248.524c0 .328.234.61.666.85.393.215 1.187.67 1.187.67.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.293.213.44.313.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 00-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106.227-.06.435-.047.67-.106.106-.027.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.395a8.867 8.867 0 00-1.104-.823c-.21-.134-.476-.22-.697-.334-.08-.04-.214-.06-.26-.127-.12-.146-.19-.34-.275-.514a17.69 17.69 0 01-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.543-.2-.856-.274-.167-.008-.334-.02-.5-.027-.11-.047-.216-.174-.31-.235-.38-.24-1.364-.76-1.644-.072-.18.434.267.862.422 1.082.115.153.26.328.34.5.047.116.06.235.107.356.106.294.207.622.347.897.073.14.153.287.247.413.054.073.146.107.167.227-.094.136-.1.334-.154.5-.24.757-.146 1.693.194 2.25.107.166.362.534.703.393.3-.12.234-.5.32-.835.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555.206.328.566.668.867.895.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.445 3.445 0 01-.35-.4 8.76 8.76 0 01-.747-1.218c-.11-.21-.202-.436-.29-.643-.04-.08-.04-.2-.107-.24-.1.146-.247.273-.32.453-.127.288-.14.642-.188 1.01-.027.007-.014 0-.027.014-.214-.052-.287-.274-.367-.46-.2-.475-.233-1.238-.06-1.785.047-.14.247-.582.167-.716-.042-.127-.174-.2-.247-.303a2.478 2.478 0 01-.24-.427c-.16-.374-.24-.788-.414-1.162-.08-.173-.22-.354-.334-.513-.127-.18-.267-.307-.368-.52-.033-.073-.08-.194-.027-.274.014-.054.042-.075.094-.09.088-.072.335.022.422.062.247.1.455.194.662.334.094.066.195.193.315.226h.14c.214.047.455.014.655.073.355.114.675.28.962.46a5.953 5.953 0 012.085 2.286c.08.154.115.295.188.455.14.33.313.663.455.982.14.315.275.636.476.897.1.14.502.213.682.286.133.06.34.115.46.188.23.14.454.3.67.454.11.076.443.243.463.378z"],"plotly":["#7A76FF","M1.713.002A1.713 1.713 0 0 0 0 1.715a1.713 1.713 0 0 0 1.713 1.713 1.713 1.713 0 0 0 1.714-1.713A1.713 1.713 0 0 0 1.713.002Zm6.861 0a1.713 1.713 0 0 0-1.713 1.713 1.713 1.713 0 0 0 1.713 1.713 1.713 1.713 0 0 0 1.713-1.713A1.713 1.713 0 0 0 8.574.002Zm6.857 0a1.713 1.713 0 0 0-1.714 1.713 1.713 1.713 0 0 0 1.714 1.713 1.713 1.713 0 0 0 1.713-1.713A1.713 1.713 0 0 0 15.431.002zm6.856 0a1.713 1.713 0 0 0-1.713 1.713 1.713 1.713 0 0 0 1.713 1.713A1.713 1.713 0 0 0 24 1.715 1.713 1.713 0 0 0 22.287.002ZM1.713 6.859A1.713 1.713 0 0 0 0 8.572a1.713 1.713 0 0 0 1.713 1.713 1.713 1.713 0 0 0 1.714-1.713A1.713 1.713 0 0 0 1.713 6.86Zm6.861 0c-.948 0-1.713.765-1.713 1.713v13.713c0 .947.765 1.713 1.713 1.713.948 0 1.713-.766 1.713-1.713V8.572c0-.948-.765-1.713-1.713-1.713zm6.857 0a1.713 1.713 0 0 0-1.714 1.713 1.713 1.713 0 0 0 1.714 1.713 1.713 1.713 0 0 0 1.713-1.713 1.713 1.713 0 0 0-1.713-1.713zm6.856 0c-.947 0-1.713.765-1.713 1.713v13.713c0 .947.766 1.713 1.713 1.713.948 0 1.713-.766 1.713-1.713V8.572c0-.948-.765-1.713-1.713-1.713zM1.713 13.715C.766 13.715 0 14.48 0 15.428v6.857c0 .947.766 1.713 1.713 1.713.948 0 1.714-.766 1.714-1.713v-6.857c0-.948-.766-1.713-1.714-1.713zm13.718 0c-.948 0-1.714.765-1.714 1.713v6.857c0 .947.766 1.713 1.714 1.713.947 0 1.713-.766 1.713-1.713v-6.857c0-.948-.766-1.713-1.713-1.713z"],"postgresql":["#6FA0D8","M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"],"powershell":["#5391FE","M23.181 2.974c.568 0 .923.463.792 1.035l-3.659 15.982c-.13.572-.697 1.035-1.265 1.035H.819c-.568 0-.923-.463-.792-1.035L3.686 4.009c.13-.572.697-1.035 1.265-1.035zm-8.375 9.346c.251-.394.227-.905-.09-1.243L9.122 5.125c-.38-.404-1.037-.407-1.466-.003-.429.402-.468 1.056-.088 1.46l4.662 4.96v.11l-7.42 5.374c-.45.327-.533.977-.187 1.453.346.476.991.597 1.44.27l8.229-5.91c.28-.196.438-.365.514-.52zm-2.796 4.399a.928.928 0 00-.934.923c0 .51.418.923.934.923h4.433a.928.928 0 00.934-.923.928.928 0 00-.934-.923z"],"python":["#3776AB","M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"],"react":["#61DAFB","M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"],"slack":["#E01E5A","M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"],"supabase":["#3FCF8E","M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z"],"swift":["#F05138","M7.508 0c-.287 0-.573 0-.86.002-.241.002-.483.003-.724.01-.132.003-.263.009-.395.015A9.154 9.154 0 0 0 4.348.15 5.492 5.492 0 0 0 2.85.645 5.04 5.04 0 0 0 .645 2.848c-.245.48-.4.972-.495 1.5-.093.52-.122 1.05-.136 1.576a35.2 35.2 0 0 0-.012.724C0 6.935 0 7.221 0 7.508v8.984c0 .287 0 .575.002.862.002.24.005.481.012.722.014.526.043 1.057.136 1.576.095.528.25 1.02.495 1.5a5.03 5.03 0 0 0 2.205 2.203c.48.244.97.4 1.498.495.52.093 1.05.124 1.576.138.241.007.483.009.724.01.287.002.573.002.86.002h8.984c.287 0 .573 0 .86-.002.241-.001.483-.003.724-.01a10.523 10.523 0 0 0 1.578-.138 5.322 5.322 0 0 0 1.498-.495 5.035 5.035 0 0 0 2.203-2.203c.245-.48.4-.972.495-1.5.093-.52.124-1.05.138-1.576.007-.241.009-.481.01-.722.002-.287.002-.575.002-.862V7.508c0-.287 0-.573-.002-.86a33.662 33.662 0 0 0-.01-.724 10.5 10.5 0 0 0-.138-1.576 5.328 5.328 0 0 0-.495-1.5A5.039 5.039 0 0 0 21.152.645 5.32 5.32 0 0 0 19.654.15a10.493 10.493 0 0 0-1.578-.138 34.98 34.98 0 0 0-.722-.01C17.067 0 16.779 0 16.492 0H7.508zm6.035 3.41c4.114 2.47 6.545 7.162 5.549 11.131-.024.093-.05.181-.076.272l.002.001c2.062 2.538 1.5 5.258 1.236 4.745-1.072-2.086-3.066-1.568-4.088-1.043a6.803 6.803 0 0 1-.281.158l-.02.012-.002.002c-2.115 1.123-4.957 1.205-7.812-.022a12.568 12.568 0 0 1-5.64-4.838c.649.48 1.35.902 2.097 1.252 3.019 1.414 6.051 1.311 8.197-.002C9.651 12.73 7.101 9.67 5.146 7.191a10.628 10.628 0 0 1-1.005-1.384c2.34 2.142 6.038 4.83 7.365 5.576C8.69 8.408 6.208 4.743 6.324 4.86c4.436 4.47 8.528 6.996 8.528 6.996.154.085.27.154.36.213.085-.215.16-.437.224-.668.708-2.588-.09-5.548-1.893-7.992z"],"terraform":["#844FBA","M1.44 0v7.575l6.561 3.79V3.787zm21.12 4.227l-6.561 3.791v7.574l6.56-3.787zM8.72 4.23v7.575l6.561 3.787V8.018zm0 8.405v7.575L15.28 24v-7.578z"]};
+let LANG = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko";
+const L = o => (o && typeof o === "object" && ("ko" in o)) ? o[LANG] : o;
+const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; };
+const COL = { w:"#F2C14E", r:"#3CC4B4", b:"#9CC5A1", n:"#5D6B7C" };
+
+function icon(spec) {
+  if (spec && ICONS[spec]) { const [c, d] = ICONS[spec]; return `<div class="ic" style="background:${hexA(c,.14)};border:1px solid ${hexA(c,.35)}"><svg viewBox="0 0 24 24"><path fill="${c}" d="${d}"/></svg></div>`; }
+  return `<div class="ic" style="background:#1A212B;border:1px solid #26303C">${spec || "•"}</div>`;
+}
+function nodeHTML(n, extraStyle) {
+  const chips = n.chips ? `<div class="chips">${n.chips.map(c => `<span class="chip">${c}</span>`).join("")}</div>` : "";
+  return `<div class="node ${n.cls || ""}" id="${n.id}" ${extraStyle ? `style="${extraStyle}"` : ""} data-tip="${encodeURIComponent(JSON.stringify(n.tip || {}))}">
+    ${icon(n.i)}<div class="tx"><div class="t">${L(n.t)}</div>${n.s ? `<div class="s">${L(n.s)}</div>` : ""}${chips}</div>${n.tag ? `<div class="tag">${L(n.tag)}</div>` : ""}</div>`;
+}
+
+const T = (ko, en) => ({ ko, en });
+const D = {
+  full: {
+    lanes: [
+      { h:T("원천","Sources"), nodes:[
+        { id:"f-ecos", i:"🏦", cls:"w", t:T("한국은행 ECOS","Bank of Korea ECOS"), s:T("하루 1번 · 무료 · 주 원천","daily · free · primary"), tip:T("<b>Open API</b> · 원/100엔 매매기준율. 지금 실제로 쓰는 원천.","<b>Open API</b> · KRW per 100 JPY. The source in use today.") },
+        { id:"f-exim", i:"🏦", t:T("한국수출입은행","Korea Eximbank"), s:T("하루 1번 · 무료 · 예비","daily · free · fallback"), tip:T("ECOS가 멈추면 자동으로 이쪽에서 받는다.","Used automatically if ECOS is down.") },
+        { id:"f-fx", i:"⚡", cls:"opt", t:T("상용 환율 API","Commercial FX API"), s:T("1시간~1초 · 유료 · 선택","hourly–1s · paid · optional"), tip:T("준실시간이 필요할 때만. 1시간 ~$10, 1분 $18~35, 초 단위 스트리밍 $199+/월.","Only for near-real-time: hourly ~$10, 1-min $18–35, streaming $199+/month.") },
+        { id:"f-stat", i:"✈️", t:T("여행 통계","Travel statistics"), s:T("월 1번 · e-Stat · 관광공사","monthly · e-Stat · KTO"), tip:T("방일 한국인(일본 법무성), 출국자(관광지식정보시스템).","Visitors to Japan (MOJ), Korean departures (KTO).") }
+      ]},
+      { h:T("수집","Ingest"), nodes:[
+        { id:"f-sch", i:"amazonwebservices", t:"EventBridge", s:T("스케줄러 · 매일 / 1분마다","scheduler · daily / every min"), tip:T("<b>알람시계.</b> 정해진 시간에 수집기를 깨운다. 실시간으로 바꾸려면 주기만 1분으로.","<b>An alarm clock</b> that wakes the collector. Going real-time = change the period to 1 min.") },
+        { id:"f-lam", i:"awslambda", cls:"w", t:T("수집기","Collector"), s:"AWS Lambda", tip:T("<b>서버리스 함수.</b> 필요할 때만 실행돼 거의 무료. 받기 → 검증(빈 값·이상치) → 쓰기. 실패 시 재시도 후 예비 원천.","<b>Serverless function</b>: runs only when needed, nearly free. Fetch → validate → write. Retries, then fallback source.") },
+        { id:"f-s3", i:"amazons3", cls:"b", t:T("원본 보관","Raw archive"), s:T("S3 · 날짜별 JSON","S3 · dated JSON"), tip:T("받은 그대로 보관(버전 관리). 계산 로직이 바뀌거나 DB가 망가져도 <b>여기서 다시 만든다</b>.","Kept exactly as received (versioned). If logic changes or the DB breaks, <b>rebuild from here</b>.") }
+      ]},
+      { h:T("저장 · MariaDB","Store · MariaDB"), nodes:[
+        { id:"f-pri", i:"mariadb", cls:"w", tag:"AZ-A", t:T("프라이머리","Primary"), s:T("쓰기 전용 (옛 마스터)","writes (formerly master)"), tip:T("INSERT/UPDATE를 받는 <b>유일한</b> DB. RDS for MariaDB.","The <b>only</b> DB that takes writes. RDS for MariaDB.") },
+        { id:"f-stb", i:"amazonrds", cls:"opt", tag:"AZ-C", t:T("대기 DB","Standby"), s:T("Multi-AZ · 자동 전환","Multi-AZ · auto failover"), tip:T("<b>동기 복제</b>(양쪽 다 저장돼야 완료). 평소엔 쉬다가 프라이머리가 죽으면 <b>1~2분 안에 자동 승격</b>, 손실 0. 읽기엔 못 씀.","<b>Synchronous</b> copy. Idle until the primary dies, then <b>promoted in 1–2 min</b>, zero loss. Can't serve reads.") },
+        { id:"f-rep", i:"mariadb", cls:"r", tag:"AZ-C", t:T("읽기 복제본","Read replica"), s:T("읽기 전용 (옛 슬레이브)","reads (formerly slave)"), tip:T("<b>비동기</b>로 몇 초 늦게 따라온다. 조회를 대신 받아 프라이머리를 쉬게 함. 여러 대로 확장. <b>백업은 아님</b>(삭제도 복제됨).","<b>Async</b>, a few seconds behind. Takes reads off the primary; scale out. <b>Not a backup</b> (deletes replicate too).") },
+        { id:"f-bak", i:"amazonrds", cls:"b", t:T("자동 백업","Automated backup"), s:T("스냅샷 + PITR 7~35일","snapshot + PITR 7–35 days"), tip:T("매일 스냅샷 + 5분마다 변경 기록 → 보관 기간 안 <b>아무 시점으로나</b> 되돌리기.","Daily snapshot + 5-min logs → restore to <b>any point</b> in the window.") }
+      ]},
+      { h:T("제공","Serve"), nodes:[
+        { id:"f-api", i:"amazonapigateway", cls:"r", t:T("조회 API","Read API"), s:"API Gateway + Lambda", chips:["/fx/today","/value-index"], tip:T("앱은 DB에 직접 붙지 않고 이 <b>창구</b>로만 읽는다 → 보안·교체 쉬움. 오늘 환율은 캐시.","Apps read only through this <b>window</b> → safer, swappable. Today's rate is cached.") },
+        { id:"f-cdn", i:"amazonwebservices", t:T("웹 배포","Web delivery"), s:"CloudFront + S3", tip:T("대시보드 HTML 같은 정적 파일을 가까운 서버에서 빠르게.","Static files like the dashboard served from nearby edges.") },
+        { id:"f-cw", i:"amazoncloudwatch", t:T("모니터링","Monitoring"), s:T("CloudWatch · 실패 알람","CloudWatch · failure alarms"), tip:T("수집 실패·DB 부하·복제 지연을 감시하고 슬랙으로 알림.","Watches collection failures, DB load and replica lag; alerts to Slack.") }
+      ]},
+      { h:T("사용자","Users"), nodes:[
+        { id:"f-web", i:"html5", t:T("웹 대시보드","Web dashboard"), s:T("B2B 여행사","B2B agencies"), tip:T("여행사·마케팅 담당자용 분석 화면.","Analytics view for agencies and marketers.") },
+        { id:"f-app", i:"flutter", t:T("모바일 앱","Mobile app"), s:T("B2C 여행자","B2C travelers"), tip:T("가성비 지수 + 알림 + 제휴 예약.","Value index + alerts + affiliate booking.") },
+        { id:"f-alert", i:"kakaotalk", t:T("알림","Alerts"), s:T("카카오톡 · 푸시","KakaoTalk · push"), tip:T("\"100엔 800원 아래\" 같은 조건 충족 시 발송.","Sent when a condition like \"below 800\" is met.") }
+      ]}
+    ],
+    frames: [{ from:1, to:3, label:T("AWS 서울 리전 (ap-northeast-2)","AWS Seoul region (ap-northeast-2)"), color:"#3CC4B4" }],
+    band: { span:[2,4], label:T("🗾 재해 대비 · AWS 도쿄 리전 — 서울 전체가 멈춰도 살아남는 사본","🗾 Disaster recovery · AWS Tokyo region — copies that survive a full Seoul outage"), nodes:[
+      { id:"f-s3t", i:"amazons3", cls:"b", t:T("원본 사본","Raw copy"), s:T("S3 교차 리전 복제","S3 cross-region replication"), tip:T("원본 JSON을 도쿄에도 자동 복사.","Raw JSON auto-copied to Tokyo.") },
+      { id:"f-snap", i:"amazonrds", cls:"b", t:T("DB 스냅샷 사본","DB snapshot copy"), s:T("비상시 도쿄에서 DB 복원 (수 시간)","restore a DB in Tokyo (hours)"), tip:T("서울 리전 전체 장애 시 이 스냅샷으로 새 DB. 최대 하루치 손실.","On a full Seoul outage, build a new DB from it. Up to a day lost.") }
+    ]},
+    edges: [
+      ["f-ecos","f-lam","w"],["f-exim","f-lam","w"],["f-fx","f-lam","w"],["f-stat","f-lam","w"],
+      ["f-sch","f-lam","n",null,"v"],["f-lam","f-s3","b",null,"v"],
+      ["f-lam","f-pri","w",T("쓰기","write")],["f-pri","f-stb","w",T("동기","sync"),"v",true],["f-pri","f-rep","r",T("비동기","async"),"rr"],["f-pri","f-bak","b",null,"ll"],
+      ["f-rep","f-api","r"],["f-api","f-app","r"],["f-api","f-web","r"],["f-cdn","f-web","r"],["f-api","f-alert","b"],
+      ["f-s3","f-s3t","b",null,"v"],["f-bak","f-snap","b",null,"v"]
+    ]
+  },
+  now: {
+    lanes: [
+      { h:T("원천","Sources"), nodes:[
+        { id:"n-ecos", i:"🏦", cls:"w", t:T("한국은행 ECOS","Bank of Korea ECOS"), s:T("일별 원/100엔","daily KRW/100 JPY"), tip:T("평일 매일 자동 수집 (인증키는 GitHub Secrets).","Collected automatically every weekday (key in GitHub Secrets).") },
+        { id:"n-estat", i:"🗾", t:"e-Stat", s:T("방일 한국인 (월)","visitors to Japan (monthly)"), tip:T("일본 법무성 출입국통계. 신규 입국자 = 입국자 − 재입국자.","Japan MOJ immigration stats. New entrants = entrants − re-entrants.") },
+        { id:"n-fred", i:"💵", t:"FRED", s:T("월평균 환율 (분석용)","monthly FX (analysis)"), tip:T("원/달러 ÷ 엔/달러로 장기 월별 환율.","KRW/USD ÷ JPY/USD for long-run monthly FX.") },
+        { id:"n-kto", i:"✈️", t:T("관광지식정보","KTO stats"), s:T("한국인 출국자 (월)","Korean departures (monthly)"), tip:T("일본 비중의 분모.","Denominator for Japan's share.") }
+      ]},
+      { h:T("자동 실행","Automation"), nodes:[
+        { id:"n-gha", i:"githubactions", cls:"w", t:"GitHub Actions", s:T("평일 18:00 KST","weekdays 18:00 KST"), chips:["daily-fx.yml"], tip:T("GitHub의 무료 서버가 정해진 시간에 스크립트를 실행. 월 약 25분 사용(무료 2,000분).","GitHub's free runners run the scripts on schedule. ~25 min/month (2,000 free).") },
+        { id:"n-fetch", i:"powershell", cls:"w", t:T("환율 수집","FX collector"), s:"PowerShell", chips:["fetch_ecos_fx.ps1"], tip:T("마지막 날짜 3일 전부터 다시 받아 덮어씀 → 늦은 정정까지 반영, 멱등.","Refetches from 3 days before the last date → picks up corrections, idempotent.") },
+        { id:"n-an", i:"powershell", cls:"opt", t:T("분석","Analysis"), s:T("PowerShell · 수동","PowerShell · manual"), chips:["analyze.ps1"], tip:T("탄력성 회귀(최소제곱법)를 직접 구현. 월별 데이터가 나올 때 실행.","Hand-written least-squares regression. Run when monthly data arrives.") }
+      ]},
+      { h:T("저장 = Git","Storage = Git"), nodes:[
+        { id:"n-repo", i:"github", cls:"w", t:T("GitHub 저장소","GitHub repo"), s:T("비공개 · 커밋 = 백업","private · commits = backup"), chips:["fx_daily_ecos.csv","monthly_panel.csv","results.json"], tip:T("DB 대신 파일. 모든 변경이 커밋으로 남아 <b>언제든 되돌릴 수 있다</b>.","Files instead of a DB. Every change is a commit, so <b>you can always roll back</b>.") }
+      ]},
+      { h:T("빌드","Build"), nodes:[
+        { id:"n-build", i:"powershell", cls:"r", t:T("대시보드 빌드","Dashboard build"), s:"PowerShell", chips:["build_dashboard.ps1"], tip:T("데이터를 JSON으로 바꿔 템플릿 빈자리에 넣고 한/영 2개 파일 생성.","Turns data into JSON, fills the template, writes KO and EN files.") },
+        { id:"n-tpl", i:"html5", t:T("템플릿","Template"), s:T("레이아웃 + 차트 코드","layout + chart code"), chips:["template.html"], tip:T("화면 틀. 데이터 자리는 비워 둠.","The page shell with empty data slots.") }
+      ]},
+      { h:T("화면","Screen"), nodes:[
+        { id:"n-dash", i:"plotly", cls:"r", t:T("대시보드","Dashboard"), s:T("Plotly · 한/영","Plotly · KO/EN"), chips:["dashboard.ko.html","dashboard.html"], tip:T("KPI 4개, 추이·산점도·시차 차트, 가성비 슬라이더, 90일 환율 미니 차트.","4 KPIs, trend/scatter/lag charts, value slider, 90-day FX sparkline.") },
+        { id:"n-arch", i:"🏗️", t:T("이 아키텍처 페이지","This architecture page"), s:T("설계 설명","design story"), tip:T("지금 보고 있는 페이지.","The page you're looking at.") }
+      ]}
+    ],
+    frames: [{ from:1, to:3, label:T("GitHub (무료)","GitHub (free)"), color:"#8D9AAB" }],
+    edges: [
+      ["n-ecos","n-fetch","w"],["n-gha","n-fetch","w",null,"v"],["n-fetch","n-repo","w",T("커밋","commit")],
+      ["n-estat","n-an","b"],["n-fred","n-an","b"],["n-kto","n-an","b"],["n-an","n-repo","b"],
+      ["n-repo","n-build","r"],["n-tpl","n-build","r",null,"v"],["n-build","n-dash","r"],["n-dash","n-arch","n",null,"v"]
+    ]
+  },
+  app: {
+    lanes: [
+      { h:T("화면 (클라이언트)","Clients"), nodes:[
+        { id:"a-app", i:"flutter", cls:"r", t:T("모바일 앱","Mobile app"), s:"Flutter · iOS/Android", tip:T("한 코드로 iOS·안드로이드. 가성비 지수·알림 설정·예약 링크.","One codebase for iOS/Android: value index, alert settings, booking links.") },
+        { id:"a-web", i:"javascript", cls:"r", t:T("웹 대시보드","Web dashboard"), s:"HTML + Plotly", tip:T("지금 만든 대시보드를 API에서 데이터를 받도록 확장.","Today's dashboard, extended to load data from the API.") },
+        { id:"a-b2b", i:"📈", t:T("B2B 리포트","B2B report"), s:T("여행사 · 월간","agencies · monthly"), tip:T("\"엔저 구간, 수요 +16% 예상\" 같은 좌석 확보용 리포트.","Seat-planning reports like \"weak-yen period, demand +16%\".") }
+      ]},
+      { h:T("창구 (API)","Window (API)"), nodes:[
+        { id:"a-api", i:"amazonapigateway", cls:"r", t:"REST API", s:"API Gateway", chips:["GET /fx/today","GET /fx/history?days=90","GET /value-index?rate=","POST /alerts"], tip:T("앱이 부르는 4개 주소. 인증·요청 제한·캐시를 여기서.","The 4 endpoints apps call. Auth, rate limits and caching live here.") }
+      ]},
+      { h:T("기능 (서비스)","Services"), nodes:[
+        { id:"a-col", i:"awslambda", cls:"w", t:T("수집기","Collector"), s:"Lambda + EventBridge", tip:T("전체 그림 탭의 쓰기 경로.","The write path from the overview tab.") },
+        { id:"a-val", i:"awslambda", cls:"r", t:T("가성비 계산","Value index"), s:"Lambda", tip:T("(환율 ÷ 5년 평균)^탄력성 − 1 → \"과거 관계라면 방문객 +16%\". 예측 아님.","(rate ÷ 5-yr avg)^elasticity − 1 → \"past pattern: +16%\". Not a forecast.") },
+        { id:"a-alert", i:"awslambda", cls:"b", t:T("알림 판정","Alert engine"), s:T("Lambda · 매 수집 후","Lambda · after each fetch"), tip:T("새 환율이 들어오면 사용자 조건과 비교해 발송 대상만 고른다.","After each fetch, compare with users' thresholds and pick who to notify.") }
+      ]},
+      { h:T("데이터 (테이블)","Data (tables)"), nodes:[
+        { id:"a-fx", i:"mariadb", cls:"w", t:"fx_daily", chips:["date","krw_per_100jpy","source"], tip:T("일별 환율. 쓰기는 수집기만.","Daily FX. Only the collector writes.") },
+        { id:"a-vis", i:"mariadb", t:"visitors_monthly", chips:["month","visitors","outbound"], tip:T("월별 방문객·출국자. 탄력성 계산용.","Monthly visitors/departures for elasticity.") },
+        { id:"a-usr", i:"mariadb", cls:"b", t:"users · alerts", chips:["user_id","threshold","channel"], tip:T("알림 조건. 개인정보는 최소한만(채널 토큰 등).","Alert conditions. Minimal personal data (channel tokens only).") }
+      ]},
+      { h:T("외부 발송","Delivery"), nodes:[
+        { id:"a-aff", i:"🔗", cls:"w", t:T("제휴 예약","Affiliate booking"), s:T("항공·숙박 · 수수료","flights/hotels · commission"), tip:T("1단계 수익 모델. 앱에서 예약 링크를 누르면 예약당 수수료.","Phase-1 revenue: commission per booking from in-app links.") },
+        { id:"a-kakao", i:"kakaotalk", cls:"b", t:T("카카오톡","KakaoTalk"), s:T("알림톡","business messages"), tip:T("국내 도달률이 가장 높은 채널.","Highest reach in Korea.") },
+        { id:"a-push", i:"firebase", cls:"b", t:T("앱 푸시","App push"), s:"Firebase FCM", tip:T("무료 푸시 알림.","Free push notifications.") }
+      ]}
+    ],
+    edges: [
+      ["a-app","a-api","r"],["a-web","a-api","r"],["a-b2b","a-api","r"],
+      ["a-api","a-val","r"],["a-api","a-alert","r"],
+      ["a-val","a-fx","r",T("읽기","read")],["a-val","a-vis","r"],["a-col","a-fx","w",T("쓰기","write")],["a-col","a-alert","b",null,"ll"],["a-alert","a-usr","b"],
+      ["a-alert","a-kakao","b"],["a-alert","a-push","b"]
+    ]
+  }
+};
+
+const WHY = [
+  { i:"⏰", c:"#F2C14E", t:T("하루 1번 배치","Daily batch"), vs:T("vs 실시간 스트리밍","vs real-time streaming"), why:T("원천이 하루 1번 바뀌고, 여행은 주 단위로 결정","Source changes daily; trips are decided over weeks"), cost:T("장중 변동은 못 봄","Misses intraday moves"), when:T("환전·특가 알림을 붙일 때 → 1시간","Add FX exchange or flash deals → hourly") },
+  { i:"awslambda", c:"#FF9900", t:T("서버리스 (Lambda)","Serverless (Lambda)"), vs:T("vs 항상 켜 둔 서버(EC2)","vs always-on server (EC2)"), why:T("하루 몇 분만 일함 → 켜 둔 서버는 낭비, 거의 무료","Works a few minutes a day → near-free"), cost:T("한 번에 15분 실행 제한","15-minute run limit"), when:T("무거운 모델 학습이 생기면","Heavy model training appears") },
+  { i:"amazons3", c:"#7AA116", t:T("원본을 그대로 보관","Keep raw data"), vs:T("vs 정제본만 저장","vs clean data only"), why:T("로직이 바뀌거나 DB가 망가져도 다시 계산","Recompute after logic changes or DB loss"), cost:T("저장 비용 조금 (월 몇 센트)","A few cents/month of storage"), when:T("항상 유지","Always") },
+  { i:"mariadb", c:"#C49A6C", t:T("쓰기·읽기 분리","Split writes/reads"), vs:T("vs DB 한 대","vs one DB"), why:T("쓰기 하루 1번 vs 읽기 수천 번 → 읽기를 복제본으로","1 write/day vs thousands of reads → replicas"), cost:T("복제가 몇 초 늦음, DB 비용↑","Seconds of lag, higher DB cost"), when:T("읽기가 DB 한 대를 넘을 때 (v3)","Reads outgrow one DB (v3)") },
+  { i:"amazonrds", c:"#6E8BFF", t:T("Multi-AZ 대기 DB","Multi-AZ standby"), vs:T("vs 단일 DB","vs single DB"), why:T("서버·데이터센터가 고장 나도 1~2분, 손실 0","Server/AZ failure → 1–2 min, zero loss"), cost:T("DB 비용 약 2배","~2× DB cost"), when:T("돈 내는 사용자가 생길 때","Paying users arrive") },
+  { i:"amazonrds", c:"#C49A6C", t:"MariaDB on RDS", vs:T("vs 직접 설치","vs self-managed"), why:T("MySQL 호환·오픈소스, 백업·패치 자동","MySQL-compatible, open source, managed backups/patches"), cost:T("구글 Cloud SQL은 미지원 → AWS 선택","Not on Google Cloud SQL → AWS"), when:T("팀 표준이 PostgreSQL이면 교체","Team standard is PostgreSQL") },
+  { i:"amazonapigateway", c:"#FF4F8B", t:T("API 창구 + 캐시","API window + cache"), vs:T("vs 앱이 DB 직접 접속","vs app → DB directly"), why:T("DB 주소·비밀번호를 앱에 안 넣음, 뒤를 바꿔도 앱은 그대로","No DB credentials in apps; swap backends freely"), cost:T("한 단계 더 거침 (수십 ms)","One more hop (tens of ms)"), when:T("항상 유지","Always") },
+  { i:"githubactions", c:"#2088FF", t:T("키는 Secrets, 설정은 코드","Secrets + config as code"), vs:T("vs 코드에 키 직접","vs keys in code"), why:T("저장소가 공개돼도 키는 안전, 누구나 같은 환경 재현","Keys stay safe even if public; reproducible setup"), cost:T("처음 설정이 조금 번거로움","A bit of setup up front"), when:T("v2부터 Terraform으로 AWS도 코드화","From v2, Terraform for AWS") }
+];
+const FAIL = [
+  [T("DB 서버(프라이머리) 고장","Primary DB fails"), T("대기 DB가 <b>자동</b> 승격","Standby promoted <b>automatically</b>"), ["p-ok",T("1~2분","1–2 min")], ["p-ok","0"]],
+  [T("데이터센터(가용 영역) 정전","Data center (AZ) outage"), T("다른 건물의 대기 DB로 전환","Fail over to the standby in another AZ"), ["p-ok",T("1~2분","1–2 min")], ["p-ok","0"]],
+  [T("읽기 복제본 고장","Read replica fails"), T("API가 프라이머리로 우회 → 새 복제본","API falls back to primary → new replica"), ["p-ok",T("수 분","minutes")], ["p-ok","0"]],
+  [T("실수로 데이터 삭제","Data deleted by mistake"), T("PITR로 삭제 <b>직전 시점</b> 복원","PITR to <b>just before</b> the delete"), ["p-mid",T("수십 분","tens of min")], ["p-mid",T("≤5분","≤5 min")]],
+  [T("DB가 통째로 망가짐","DB corrupted entirely"), T("S3 원본으로 다시 적재","Reload from the S3 raw archive"), ["p-mid",T("1시간 내외","~1 hour")], ["p-ok","0"]],
+  [T("서울 리전 전체 장애","Whole Seoul region down"), T("도쿄 스냅샷으로 새 DB (수동)","New DB from Tokyo snapshot (manual)"), ["p-slow",T("수 시간","hours")], ["p-slow",T("≤하루","≤1 day")]],
+  [T("환율 원천(API) 장애","FX source (API) down"), T("재시도 → 예비 원천(수출입은행)","Retry → fallback (Eximbank)"), ["p-ok",T("자동","auto")], ["p-ok","0"]],
+  [T("수집기 실패","Collector fails"), T("CloudWatch 알람 → 슬랙 → 재실행","CloudWatch alarm → Slack → rerun"), ["p-ok",T("수 분","minutes")], ["p-ok","0"]]
+];
+const BARS = [
+  [T("v1 지금","v1 now"), T("GitHub Actions + 파일","GitHub Actions + files"), 0, "$0"],
+  [T("v2 작은 서비스","v2 small service"), T("MariaDB 1대 + Lambda·S3","1 MariaDB + Lambda/S3"), 25, "$20–30"],
+  [T("v3 장애 대비","v3 resilient"), T("+ 대기 DB + 복제본 + 도쿄","+ standby + replica + Tokyo"), 80, "$60–100"],
+  [T("+ 준실시간 환율","+ near-real-time FX"), T("1시간 ~ 1분 갱신","hourly to 1-min"), 22, "+$10–35"],
+  [T("+ 초 단위 스트리밍","+ per-second stream"), T("트레이딩급","trading grade"), 100, "+$199↑"]
+];
+const RT = [
+  [T("한국은행 ECOS","Bank of Korea ECOS"), T("하루 1번","daily"), T("무료 ✅ 사용 중","free ✅ in use")],
+  [T("한국수출입은행","Korea Eximbank"), T("하루 1번","daily"), T("무료 (예비)","free (fallback)")],
+  [T("상용 환율 API","Commercial FX API"), T("1시간 ~ 1초","hourly – 1s"), "$10–199/mo"],
+  [T("구글 금융·시트","Google Finance/Sheets"), T("최대 ~20분 지연","up to ~20 min delay"), T("공식 API 없음 ⚠️","no official API ⚠️")]
+];
+
+const TABS = [["v-full",T("전체 그림","Overview")],["v-now",T("지금 구조","Today")],["v-app",T("앱 구조","App")],["v-why",T("왜 이렇게?","Why")],["v-ops",T("장애·비용","Ops & cost")]];
+let current = "v-full";
+
+function renderDiagram(elId, spec) {
+  const el = document.getElementById(elId);
+  el.style.gridTemplateColumns = `repeat(${spec.lanes.length}, minmax(0,1fr))`;
+  el.style.gridTemplateRows = spec.band ? "auto 1fr auto" : "auto 1fr";
+  let html = spec.lanes.map((l, i) => `<div class="lane-h" style="grid-column:${i+1};grid-row:1"><span class="k">${i+1}</span>${L(l.h)}</div>`).join("");
+  html += spec.lanes.map((l, i) => `<div class="lane" data-lane="${i}" style="grid-column:${i+1};grid-row:2">${l.nodes.map(n => nodeHTML(n)).join("")}</div>`).join("");
+  if (spec.band) html += `<div class="band" data-band style="grid-column:${spec.band.span[0]} / ${spec.band.span[1]+1};grid-row:3">${spec.band.nodes.map(x => nodeHTML(x, "flex:1")).join("")}</div>`;
+  html += `<svg class="edges"></svg>`;
+  el.innerHTML = html;
+}
+function drawEdges(elId, spec) {
+  const el = document.getElementById(elId); if (!el.offsetParent) return;
+  const svg = el.querySelector("svg.edges"); const box = el.getBoundingClientRect();
+  const R = id => { const r = document.getElementById(id).getBoundingClientRect(); return { l:r.left-box.left, r:r.right-box.left, t:r.top-box.top, b:r.bottom-box.top, cx:(r.left+r.right)/2-box.left, cy:(r.top+r.bottom)/2-box.top }; };
+  let out = `<defs>${Object.entries(COL).map(([k,c]) => `<marker id="m-${elId}-${k}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join("")}</defs>`;
+  (spec.frames || []).forEach(f => {
+    const a = el.querySelector(`[data-lane="${f.from}"]`).getBoundingClientRect(), z = el.querySelector(`[data-lane="${f.to}"]`).getBoundingClientRect();
+    const hs = el.querySelectorAll(".lane-h")[f.from].getBoundingClientRect();
+    const x = a.left - box.left - 16, y = hs.top - box.top - 26, w = z.right - a.left + 32;
+    const lanesBottom = Math.max(...[...el.querySelectorAll(".lane")].slice(f.from, f.to + 1).map(e => e.getBoundingClientRect().bottom)) - box.top + 10;
+    out += `<rect x="${x}" y="${y}" width="${w}" height="${lanesBottom - y}" rx="14" fill="${hexA(f.color,.035)}" stroke="${hexA(f.color,.45)}" stroke-dasharray="4 4"/>`;
+    out += `<text x="${x + 14}" y="${y + 15}" font-size="11" font-weight="800" fill="${f.color}">${L(f.label)}</text>`;
+  });
+  if (spec.band) {
+    const b = el.querySelector("[data-band]").getBoundingClientRect();
+    out += `<rect x="${b.left-box.left}" y="${b.top-box.top+4}" width="${b.width}" height="${b.height-4}" rx="14" fill="rgba(156,197,161,.05)" stroke="rgba(156,197,161,.45)" stroke-dasharray="4 4"/>`;
+    out += `<text x="${b.left-box.left+14}" y="${b.top-box.top+20}" font-size="11" font-weight="800" fill="#9CC5A1">${L(spec.band.label)}</text>`;
+  }
+  spec.edges.forEach(([f, t, type, label, mode, both]) => {
+    const a = R(f), b = R(t), c = COL[type]; let p, mx, my;
+    if (mode === "rr" || mode === "ll") {
+      const s = mode === "rr" ? 1 : -1, x1 = s > 0 ? a.r : a.l, x2 = s > 0 ? b.r + 2 : b.l - 2, y1 = a.cy, y2 = b.cy, ox = Math.max(x1, x2) * (s > 0 ? 1 : 0) + Math.min(x1, x2) * (s > 0 ? 0 : 1) + s * 26;
+      p = `M${x1},${y1} C${ox},${y1} ${ox},${y2} ${x2},${y2}`; mx = ox - s * 6; my = (y1 + y2) / 2;
+    } else if (mode === "v") {
+      const down = b.cy > a.cy; const x1 = a.cx, y1 = down ? a.b : a.t, x2 = b.cx, y2 = down ? b.t - 2 : b.b + 2, k = Math.max(14, Math.abs(y2 - y1) / 2);
+      p = `M${x1},${y1} C${x1},${y1 + (down?k:-k)} ${x2},${y2 - (down?k:-k)} ${x2},${y2}`; mx = (x1+x2)/2; my = (y1+y2)/2;
+    } else {
+      const right = b.cx > a.cx; const x1 = right ? a.r : a.l, y1 = a.cy, x2 = right ? b.l - 2 : b.r + 2, y2 = b.cy, k = Math.max(20, Math.abs(x2 - x1) / 2);
+      p = `M${x1},${y1} C${x1 + (right?k:-k)},${y1} ${x2 - (right?k:-k)},${y2} ${x2},${y2}`; mx = (x1+x2)/2; my = (y1+y2)/2;
+    }
+    const dash = (type === "b" || type === "n") ? ` stroke-dasharray="5 4"` : "";
+    out += `<path d="${p}" fill="none" stroke="${c}" stroke-width="${type==="n"?1.5:2.2}" stroke-opacity=".9"${dash} marker-end="url(#m-${elId}-${type})"${both ? ` marker-start="url(#m-${elId}-${type})"` : ""}/>`;
+    if (label) { const txt = L(label), w = txt.length * (LANG==="ko" ? 10.5 : 6.6) + 14; out += `<rect x="${mx - w/2}" y="${my - 9}" width="${w}" height="17" rx="8" fill="#0D1117" stroke="${hexA(c,.6)}"/><text x="${mx}" y="${my + 4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${c}">${txt}</text>`; }
+  });
+  svg.innerHTML = out;
+}
+function renderWhy() {
+  document.getElementById("why").innerHTML = WHY.map(d => `<div class="dec" style="--c:${d.c}">
+    <div class="hd">${icon(d.i)}<div><div class="t">${L(d.t)}</div><div class="vs">${L(d.vs)}</div></div></div>
+    <div class="row why"><span class="k">${LANG==="ko"?"이유":"Why"}</span><span>${L(d.why)}</span></div>
+    <div class="row cost"><span class="k">${LANG==="ko"?"대가":"Cost"}</span><span>${L(d.cost)}</span></div>
+    <div class="row when"><span class="k">${LANG==="ko"?"바꿀 때":"Revisit"}</span><span>${L(d.when)}</span></div></div>`).join("");
+}
+function renderOps() {
+  document.getElementById("fail").innerHTML = `<tr><th>${LANG==="ko"?"무슨 일이?":"Failure"}</th><th>${LANG==="ko"?"대응":"Response"}</th><th>RTO</th><th>RPO</th></tr>` +
+    FAIL.map(r => `<tr><td>${L(r[0])}</td><td>${L(r[1])}</td><td><span class="pill ${r[2][0]}">${L(r[2][1])}</span></td><td><span class="pill ${r[3][0]}">${L(r[3][1])}</span></td></tr>`).join("");
+  document.getElementById("bars").innerHTML = BARS.map(b => `<div class="bar"><div class="nm"><b>${L(b[0])}</b><span>${L(b[1])}</span></div><div class="track"><div class="fill" style="width:${Math.max(b[2],1.5)}%"></div></div><div class="v">${b[3]}</div></div>`).join("");
+  document.getElementById("rt").innerHTML = `<tr><th>${LANG==="ko"?"원천":"Source"}</th><th>${LANG==="ko"?"갱신":"Refresh"}</th><th>${LANG==="ko"?"비용":"Cost"}</th></tr>` + RT.map(r => `<tr><td>${L(r[0])}</td><td>${L(r[1])}</td><td>${L(r[2])}</td></tr>`).join("");
+}
+function renderTabs() {
+  document.getElementById("tabs").innerHTML = TABS.map(([id, t], i) => `<button data-v="${id}" class="${id===current?"on":""}"><span class="n">${i+1}</span>${L(t)}</button>`).join("");
+  document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => show(b.dataset.v));
+}
+function show(id) {
+  current = id; document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === id));
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === id));
+  history.replaceState(null, "", `?lang=${LANG}#${id.slice(2)}`); redraw();
+}
+function redraw() { requestAnimationFrame(() => { drawEdges("dg-full", D.full); drawEdges("dg-now", D.now); drawEdges("dg-app", D.app); }); }
+function renderAll() {
+  document.body.className = LANG; document.documentElement.lang = LANG;
+  document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.lang === LANG));
+  document.getElementById("lnkDash").href = LANG === "ko" ? "dashboard.ko.html" : "dashboard.html";
+  document.getElementById("lnkRoad").href = `roadmap.html?lang=${LANG}`;
+  renderTabs(); renderDiagram("dg-full", D.full); renderDiagram("dg-now", D.now); renderDiagram("dg-app", D.app); renderWhy(); renderOps(); show(current);
+}
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { LANG = b.dataset.lang; renderAll(); });
+window.addEventListener("resize", redraw);
+
+const tip = document.getElementById("tip");
+document.addEventListener("mousemove", e => {
+  const n = e.target.closest && e.target.closest(".node[data-tip]");
+  if (!n) { tip.style.opacity = 0; return; }
+  const html = L(JSON.parse(decodeURIComponent(n.dataset.tip))); if (!html) { tip.style.opacity = 0; return; }
+  tip.innerHTML = html; tip.style.opacity = 1;
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - 340) + "px"; tip.style.top = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 10) + "px";
+});
+
+const hash = location.hash.slice(1); if (hash && document.getElementById("v-" + hash)) current = "v-" + hash;
+renderAll();
+</script>
 </body>
 </html>

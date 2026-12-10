@@ -74,8 +74,8 @@ dashboard/            HTML dashboards (EN/KO) + template.html
 ## 🖥️ Dashboard
 
 - [dashboard/dashboard.html](dashboard/dashboard.html) (English) · [dashboard/dashboard.ko.html](dashboard/dashboard.ko.html) (Korean)
-- 🏗️ Service architecture: [dashboard/architecture.html](dashboard/architecture.html) · [한국어](dashboard/architecture.ko.html). Ingest/write/read/backup design for running it as a service (AWS + MariaDB), failure handling (RTO/RPO), monthly cost by stage, real-time FX options
-- 🧭 How it works: [dashboard/structure.html](dashboard/structure.html) · [한국어](dashboard/structure.ko.html). One page showing the 5 steps (collect → process → analyze → build → screen) and which data each widget uses
+- 🏗️ **Architecture** (single file, dark, EN/KO toggle): [dashboard/architecture.html](dashboard/architecture.html). 5 tabs: overview (AWS + MariaDB ingest/write/read/backup) · today · app · why (8 design decisions) · ops & cost
+- 🚀 **Roadmap**: [dashboard/roadmap.html](dashboard/roadmap.html). 12 improvements ranked by impact × effort, phased timeline, growth-funnel metrics
 - Rebuild: `analysis/analyze.ps1` → `analysis/build_dashboard.ps1` (PowerShell only)
 
 ## ⏰ Daily FX refresh (GitHub Actions)
