@@ -114,7 +114,7 @@
       <div class="logo">💴</div>
       <div>
         <h1><span class="ko">엔저 여행 서비스 — <span class="hl">시스템 아키텍처</span></span><span class="en">Weak-yen travel service — <span class="hl">system architecture</span></span></h1>
-        <div class="sub"><span class="ko">데이터가 어디서 와서, 어디에 쓰이고, 어떻게 읽히고, 고장 나면 어떻게 버티는지 · 상자에 마우스를 올리면 설명</span><span class="en">Where data comes from, where it's written, how it's read, and how it survives failures · hover any box</span></div>
+        <div class="sub"><span class="ko">데이터가 어디서 와서, 어디에 저장되고, 어떻게 읽히고, 고장 나면 어떻게 버티는지 · 상자에 마우스를 올리면 설명</span><span class="en">Where data comes from, where it's written, how it's read, and how it survives failures · hover any box</span></div>
       </div>
     </div>
     <div class="right">
@@ -132,8 +132,8 @@
     <section class="view" id="v-full">
       <div class="lead">
         <div><h2><span class="ko">서비스가 되면: 받기 → 쓰기 → 읽기 → 백업</span><span class="en">As a service: ingest → write → read → back up</span></h2>
-          <p><span class="ko">💡 쉽게 말해: 하루 몇 번 <b>쓰고</b>, 수천 번 <b>읽고</b>, 언제든 <b>되살릴 수 있게</b> 역할을 나눈 구조 (AWS 서울 + MariaDB)</span><span class="en">💡 In plain words: write a few times a day, read thousands of times, and restore anytime — roles split apart (AWS Seoul + MariaDB)</span></p></div>
-        <div class="legend"><span><i style="border-color:var(--w)"></i><span class="ko">쓰기</span><span class="en">write</span></span><span><i style="border-color:var(--r)"></i><span class="ko">읽기</span><span class="en">read</span></span><span><i style="border-color:var(--b);border-top-style:dashed"></i><span class="ko">백업·복제</span><span class="en">backup</span></span></div>
+          <p><span class="ko">💡 쉽게 말해: 하루 한 번 <b>쓰고</b>, 수천 번 <b>읽고</b>, 언제든 <b>되살릴 수 있게</b> 역할을 나눈 구조 (AWS 서울 + MariaDB)</span><span class="en">💡 In plain words: write once a day, read thousands of times, and restore anytime — roles split apart (AWS Seoul + MariaDB)</span></p></div>
+        <div class="legend"><span><i style="border-color:var(--w)"></i><span class="ko">쓰기</span><span class="en">write</span></span><span><i style="border-color:var(--r)"></i><span class="ko">읽기</span><span class="en">read</span></span><span><i style="border-color:var(--b);border-top-style:dashed"></i><span class="ko">백업·복제</span><span class="en">backup/replica</span></span></div>
       </div>
       <div class="dg" id="dg-full"></div>
       <div class="flow">
@@ -154,22 +154,22 @@
       <div class="dg" id="dg-now"></div>
       <div class="strip" style="grid-template-columns:repeat(3,1fr)">
         <div class="card"><h3>🗂️ <span class="ko">DB 대신 Git</span><span class="en">Git instead of a DB</span></h3><p><span class="ko">데이터가 몇백 줄이라 CSV면 충분. <b>커밋 기록이 곧 백업</b>이고, GitHub가 사본을 보관한다.</span><span class="en">A few hundred rows — CSV is enough. <b>Commit history is the backup</b>, and GitHub keeps the copies.</span></p></div>
-        <div class="card"><h3>🔁 <span class="ko">증분 + 멱등</span><span class="en">Incremental + idempotent</span></h3><p><span class="ko">마지막 날짜 이후만 받고, 같은 날짜는 덮어쓴다 → <b>몇 번 돌려도 결과가 같다</b>.</span><span class="en">Fetch only after the last date, overwrite same dates → <b>same result however often it runs</b>.</span></p></div>
-        <div class="card"><h3>📦 <span class="ko">HTML 한 파일</span><span class="en">One HTML file</span></h3><p><span class="ko">데이터를 HTML 안에 넣어 <b>서버 없이 어디서든</b> 열린다 (차트 라이브러리만 인터넷).</span><span class="en">Data is embedded, so it opens <b>anywhere without a server</b> (only the chart library loads online).</span></p></div>
+        <div class="card"><h3>🔁 <span class="ko">증분 + 멱등</span><span class="en">Incremental + idempotent</span></h3><p><span class="ko">마지막 날짜 며칠 전부터 다시 받아 덮어쓴다 → <b>몇 번 돌려도 결과가 같다</b>.</span><span class="en">Refetch the last few days and overwrite them → <b>same result however often it runs</b>.</span></p></div>
+        <div class="card"><h3>📦 <span class="ko">HTML 한 파일</span><span class="en">One HTML file</span></h3><p><span class="ko">데이터를 HTML 안에 넣어 <b>서버 없이 어디서든</b> 열린다 (차트 라이브러리만 온라인 로드).</span><span class="en">Data is embedded, so it opens <b>anywhere without a server</b> (only the chart library loads online).</span></p></div>
       </div>
     </section>
 
     <section class="view" id="v-app">
       <div class="lead">
         <div><h2><span class="ko">앱 구조: 화면 → API → 기능 → 데이터 → 발송</span><span class="en">App structure: clients → API → services → data → delivery</span></h2>
-          <p><span class="ko">💡 쉽게 말해: 앱은 <b>창구(API)</b>에만 말을 걸고, 창구 뒤에서 계산·알림·저장이 따로 일한다 (3계층 구조)</span><span class="en">💡 In plain words: the app talks only to <b>a window (the API)</b>; behind it, calculation, alerts and storage work separately (3-tier)</span></p></div>
+          <p><span class="ko">💡 쉽게 말해: 앱은 <b>창구(API)</b>에만 말을 걸고, 창구 뒤에서 계산·알림·저장이 따로 일한다 (3계층 구조)</span><span class="en">💡 In plain words: the app talks only to <b>a front door (the API)</b>; behind it, calculation, alerts and storage work separately (3-tier)</span></p></div>
         <div class="legend"><span><i style="border-color:var(--r)"></i><span class="ko">요청·조회</span><span class="en">request/read</span></span><span><i style="border-color:var(--w)"></i><span class="ko">저장</span><span class="en">write</span></span><span><i style="border-color:var(--b);border-top-style:dashed"></i><span class="ko">알림</span><span class="en">notify</span></span></div>
       </div>
       <div class="dg" id="dg-app"></div>
       <div class="flow">
         <div class="step"><b>① <span class="ko">앱 열기</span><span class="en">Open app</span></b><span><span class="ko">오늘 100엔 = 819원</span><span class="en">Today 100 JPY = 819 KRW</span></span></div><div class="arrow">›</div>
         <div class="step"><b>② <span class="ko">가성비 확인</span><span class="en">Check value</span></b><span><span class="ko">5년 평균보다 12.6% 저렴</span><span class="en">12.6% cheaper than 5-yr avg</span></span></div><div class="arrow">›</div>
-        <div class="step"><b>③ <span class="ko">알림 설정</span><span class="en">Set alert</span></b><span><span class="ko">"800원 아래면 알려줘"</span><span class="en">"Tell me below 800"</span></span></div><div class="arrow">›</div>
+        <div class="step"><b>③ <span class="ko">알림 설정</span><span class="en">Set alert</span></b><span><span class="ko">"800원 아래면 알려줘"</span><span class="en">"Alert me under 800"</span></span></div><div class="arrow">›</div>
         <div class="step"><b>④ <span class="ko">알림 도착</span><span class="en">Alert arrives</span></b><span><span class="ko">카카오톡 / 푸시</span><span class="en">KakaoTalk / push</span></span></div><div class="arrow">›</div>
         <div class="step" style="box-shadow:inset 3px 0 0 var(--w)"><b>⑤ <span class="ko">예약 → 수익</span><span class="en">Book → revenue</span></b><span><span class="ko">제휴 링크 수수료</span><span class="en">affiliate commission</span></span></div>
       </div>
@@ -204,7 +204,7 @@
           <div class="card">
             <h3>⚡ <span class="ko">실시간 환율, 꼭 필요할까?</span><span class="en">Do we need real-time FX?</span></h3>
             <table id="rt"></table>
-            <p class="note" style="margin-top:8px"><span class="ko">✅ <b>추천: 1시간 갱신 (월 ~$10)</b>. 여행은 주 단위로 결정한다. 초 단위는 환전·트레이딩용. ⚠️ MariaDB는 AWS RDS에서 (구글 Cloud SQL은 MariaDB 미지원 → MySQL 선택).</span><span class="en">✅ <b>Recommended: hourly refresh (~$10/mo)</b>. Travel is decided over weeks; per-second data is for FX exchange/trading. ⚠️ MariaDB means AWS RDS (Google Cloud SQL has no MariaDB → pick MySQL).</span></p>
+            <p class="note" style="margin-top:8px"><span class="ko">✅ <b>추천: 1시간 갱신 (월 ~$10)</b>. 여행은 주 단위로 결정한다. 초 단위는 환전·트레이딩용. ⚠️ MariaDB는 AWS RDS에서 (구글 Cloud SQL은 MariaDB 미지원 → MySQL 선택).</span><span class="en">✅ <b>Recommended: hourly refresh (~$10/mo)</b>. Travel is decided over weeks; per-second data is for currency exchange/trading. ⚠️ MariaDB means AWS RDS (Google Cloud SQL has no MariaDB → pick MySQL).</span></p>
           </div>
         </div>
       </div>
@@ -240,7 +240,7 @@ const D = {
         { id:"f-ecos", i:"🏦", cls:"w", t:T("한국은행 ECOS","Bank of Korea ECOS"), s:T("하루 1번 · 무료 · 주 원천","daily · free · primary"), tip:T("<b>Open API</b> · 원/100엔 매매기준율. 지금 실제로 쓰는 원천.","<b>Open API</b> · KRW per 100 JPY. The source in use today.") },
         { id:"f-exim", i:"🏦", t:T("한국수출입은행","Korea Eximbank"), s:T("하루 1번 · 무료 · 예비","daily · free · fallback"), tip:T("ECOS가 멈추면 자동으로 이쪽에서 받는다.","Used automatically if ECOS is down.") },
         { id:"f-fx", i:"⚡", cls:"opt", t:T("상용 환율 API","Commercial FX API"), s:T("1시간~1초 · 유료 · 선택","hourly–1s · paid · optional"), tip:T("준실시간이 필요할 때만. 1시간 ~$10, 1분 $18~35, 초 단위 스트리밍 $199+/월.","Only for near-real-time: hourly ~$10, 1-min $18–35, streaming $199+/month.") },
-        { id:"f-stat", i:"✈️", t:T("여행 통계","Travel statistics"), s:T("월 1번 · e-Stat · 관광공사","monthly · e-Stat · KTO"), tip:T("방일 한국인(일본 법무성), 출국자(관광지식정보시스템).","Visitors to Japan (MOJ), Korean departures (KTO).") }
+        { id:"f-stat", i:"✈️", t:T("여행 통계","Travel statistics"), s:T("월 1번 · e-Stat · 관광지식정보","monthly · e-Stat · Tourism Info System"), tip:T("방일 한국인(일본 법무성), 출국자(관광지식정보시스템).","Visitors to Japan (Japan MOJ), Korean departures (Tourism Knowledge Info. System).") }
       ]},
       { h:T("수집","Ingest"), nodes:[
         { id:"f-sch", i:"amazonwebservices", t:"EventBridge", s:T("스케줄러 · 매일 / 1분마다","scheduler · daily / every min"), tip:T("<b>알람시계.</b> 정해진 시간에 수집기를 깨운다. 실시간으로 바꾸려면 주기만 1분으로.","<b>An alarm clock</b> that wakes the collector. Going real-time = change the period to 1 min.") },
@@ -254,7 +254,7 @@ const D = {
         { id:"f-bak", i:"amazonrds", cls:"b", t:T("자동 백업","Automated backup"), s:T("스냅샷 + PITR 7~35일","snapshot + PITR 7–35 days"), tip:T("매일 스냅샷 + 5분마다 변경 기록 → 보관 기간 안 <b>아무 시점으로나</b> 되돌리기.","Daily snapshot + 5-min logs → restore to <b>any point</b> in the window.") }
       ]},
       { h:T("제공","Serve"), nodes:[
-        { id:"f-api", i:"amazonapigateway", cls:"r", t:T("조회 API","Read API"), s:"API Gateway + Lambda", chips:["/fx/today","/value-index"], tip:T("앱은 DB에 직접 붙지 않고 이 <b>창구</b>로만 읽는다 → 보안·교체 쉬움. 오늘 환율은 캐시.","Apps read only through this <b>window</b> → safer, swappable. Today's rate is cached.") },
+        { id:"f-api", i:"amazonapigateway", cls:"r", t:T("조회 API","Read API"), s:"API Gateway + Lambda", chips:["/fx/today","/value-index"], tip:T("앱은 DB에 직접 붙지 않고 이 <b>창구</b>로만 읽는다 → 보안·교체 쉬움. 오늘 환율은 캐시.","Apps read only through this <b>front door</b> → safer, swappable. Today's rate is cached.") },
         { id:"f-cdn", i:"amazonwebservices", t:T("웹 배포","Web delivery"), s:"CloudFront + S3", tip:T("대시보드 HTML 같은 정적 파일을 가까운 서버에서 빠르게.","Static files like the dashboard served from nearby edges.") },
         { id:"f-cw", i:"amazoncloudwatch", t:T("모니터링","Monitoring"), s:T("CloudWatch · 실패 알람","CloudWatch · failure alarms"), tip:T("수집 실패·DB 부하·복제 지연을 감시하고 슬랙으로 알림.","Watches collection failures, DB load and replica lag; alerts to Slack.") }
       ]},
@@ -280,7 +280,7 @@ const D = {
   now: {
     lanes: [
       { h:T("원천","Sources"), nodes:[
-        { id:"n-ecos", i:"🏦", cls:"w", t:T("한국은행 ECOS","Bank of Korea ECOS"), s:T("일별 원/100엔","daily KRW/100 JPY"), tip:T("평일 매일 자동 수집 (인증키는 GitHub Secrets).","Collected automatically every weekday (key in GitHub Secrets).") },
+        { id:"n-ecos", i:"🏦", cls:"w", t:T("한국은행 ECOS","Bank of Korea ECOS"), s:T("일별 원/100엔","daily KRW/100 JPY"), tip:T("평일마다 자동 수집 (인증키는 GitHub Secrets).","Collected automatically every weekday (key in GitHub Secrets).") },
         { id:"n-estat", i:"🗾", t:"e-Stat", s:T("방일 한국인 (월)","visitors to Japan (monthly)"), tip:T("일본 법무성 출입국통계. 신규 입국자 = 입국자 − 재입국자.","Japan MOJ immigration stats. New entrants = entrants − re-entrants.") },
         { id:"n-fred", i:"💵", t:"FRED", s:T("월평균 환율 (분석용)","monthly FX (analysis)"), tip:T("원/달러 ÷ 엔/달러로 장기 월별 환율.","KRW/USD ÷ JPY/USD for long-run monthly FX.") },
         { id:"n-kto", i:"✈️", t:T("관광지식정보","KTO stats"), s:T("한국인 출국자 (월)","Korean departures (monthly)"), tip:T("일본 비중의 분모.","Denominator for Japan's share.") }
@@ -314,20 +314,20 @@ const D = {
       { h:T("화면 (클라이언트)","Clients"), nodes:[
         { id:"a-app", i:"flutter", cls:"r", t:T("모바일 앱","Mobile app"), s:"Flutter · iOS/Android", tip:T("한 코드로 iOS·안드로이드. 가성비 지수·알림 설정·예약 링크.","One codebase for iOS/Android: value index, alert settings, booking links.") },
         { id:"a-web", i:"javascript", cls:"r", t:T("웹 대시보드","Web dashboard"), s:"HTML + Plotly", tip:T("지금 만든 대시보드를 API에서 데이터를 받도록 확장.","Today's dashboard, extended to load data from the API.") },
-        { id:"a-b2b", i:"📈", t:T("B2B 리포트","B2B report"), s:T("여행사 · 월간","agencies · monthly"), tip:T("\"엔저 구간, 수요 +16% 예상\" 같은 좌석 확보용 리포트.","Seat-planning reports like \"weak-yen period, demand +16%\".") }
+        { id:"a-b2b", i:"📈", t:T("B2B 리포트","B2B report"), s:T("여행사 · 월간","agencies · monthly"), tip:T("\"엔저 구간, 과거 패턴상 수요 +16%\" 같은 좌석 확보용 리포트.","Seat-planning reports like \"weak yen: past pattern +16% demand\".") }
       ]},
-      { h:T("창구 (API)","Window (API)"), nodes:[
+      { h:T("창구 (API)","Front door (API)"), nodes:[
         { id:"a-api", i:"amazonapigateway", cls:"r", t:"REST API", s:"API Gateway", chips:["GET /fx/today","GET /fx/history?days=90","GET /value-index?rate=","POST /alerts"], tip:T("앱이 부르는 4개 주소. 인증·요청 제한·캐시를 여기서.","The 4 endpoints apps call. Auth, rate limits and caching live here.") }
       ]},
       { h:T("기능 (서비스)","Services"), nodes:[
         { id:"a-col", i:"awslambda", cls:"w", t:T("수집기","Collector"), s:"Lambda + EventBridge", tip:T("전체 그림 탭의 쓰기 경로.","The write path from the overview tab.") },
-        { id:"a-val", i:"awslambda", cls:"r", t:T("가성비 계산","Value index"), s:"Lambda", tip:T("(환율 ÷ 5년 평균)^탄력성 − 1 → \"과거 관계라면 방문객 +16%\". 예측 아님.","(rate ÷ 5-yr avg)^elasticity − 1 → \"past pattern: +16%\". Not a forecast.") },
+        { id:"a-val", i:"awslambda", cls:"r", t:T("가성비 계산","Value index"), s:"Lambda", tip:T("(환율 ÷ 5년 평균)^탄력성 − 1 → \"과거 패턴대로면 방문객 +16%\". 예측 아님.","(rate ÷ 5-yr avg)^elasticity − 1 → \"past pattern: +16%\". Not a forecast.") },
         { id:"a-alert", i:"awslambda", cls:"b", t:T("알림 판정","Alert engine"), s:T("Lambda · 매 수집 후","Lambda · after each fetch"), tip:T("새 환율이 들어오면 사용자 조건과 비교해 발송 대상만 고른다.","After each fetch, compare with users' thresholds and pick who to notify.") }
       ]},
       { h:T("데이터 (테이블)","Data (tables)"), nodes:[
         { id:"a-fx", i:"mariadb", cls:"w", t:"fx_daily", chips:["date","krw_per_100jpy","source"], tip:T("일별 환율. 쓰기는 수집기만.","Daily FX. Only the collector writes.") },
         { id:"a-vis", i:"mariadb", t:"visitors_monthly", chips:["month","visitors","outbound"], tip:T("월별 방문객·출국자. 탄력성 계산용.","Monthly visitors/departures for elasticity.") },
-        { id:"a-usr", i:"mariadb", cls:"b", t:"users · alerts", chips:["user_id","threshold","channel"], tip:T("알림 조건. 개인정보는 최소한만(채널 토큰 등).","Alert conditions. Minimal personal data (channel tokens only).") }
+        { id:"a-usr", i:"mariadb", cls:"b", t:"users · alerts", chips:["user_id","threshold","channel"], tip:T("알림 조건. 개인정보는 최소한만(채널 토큰 등).","Alert conditions. Minimal personal data (e.g. channel tokens).") }
       ]},
       { h:T("외부 발송","Delivery"), nodes:[
         { id:"a-aff", i:"🔗", cls:"w", t:T("제휴 예약","Affiliate booking"), s:T("항공·숙박 · 수수료","flights/hotels · commission"), tip:T("1단계 수익 모델. 앱에서 예약 링크를 누르면 예약당 수수료.","Phase-1 revenue: commission per booking from in-app links.") },
@@ -345,13 +345,13 @@ const D = {
 };
 
 const WHY = [
-  { i:"⏰", c:"#D9A520", t:T("하루 1번 배치","Daily batch"), vs:T("vs 실시간 스트리밍","vs real-time streaming"), why:T("원천이 하루 1번 바뀌고, 여행은 주 단위로 결정","Source changes daily; trips are decided over weeks"), cost:T("장중 변동은 못 봄","Misses intraday moves"), when:T("환전·특가 알림을 붙일 때 → 1시간","Add FX exchange or flash deals → hourly") },
-  { i:"awslambda", c:"#FF9900", t:T("서버리스 (Lambda)","Serverless (Lambda)"), vs:T("vs 항상 켜 둔 서버(EC2)","vs always-on server (EC2)"), why:T("하루 몇 분만 일함 → 켜 둔 서버는 낭비, 거의 무료","Works a few minutes a day → near-free"), cost:T("한 번에 15분 실행 제한","15-minute run limit"), when:T("무거운 모델 학습이 생기면","Heavy model training appears") },
+  { i:"⏰", c:"#D9A520", t:T("하루 1번 배치","Daily batch"), vs:T("vs 실시간 스트리밍","vs real-time streaming"), why:T("원천이 하루 1번 바뀌고, 여행은 주 단위로 결정","Source changes daily; trips are decided over weeks"), cost:T("장중 변동은 못 봄","Misses intraday moves"), when:T("환전·특가 알림을 붙일 때 → 1시간","Adding FX or flash-deal alerts → hourly") },
+  { i:"awslambda", c:"#FF9900", t:T("서버리스 (Lambda)","Serverless (Lambda)"), vs:T("vs 항상 켜 둔 서버(EC2)","vs always-on server (EC2)"), why:T("하루 몇 분만 일함 → 켜 둔 서버는 낭비, 거의 무료","Works a few minutes a day → near-free"), cost:T("한 번에 15분 실행 제한","15-minute run limit"), when:T("무거운 모델 학습이 생기면","Heavy model training is needed") },
   { i:"amazons3", c:"#7AA116", t:T("원본을 그대로 보관","Keep raw data"), vs:T("vs 정제본만 저장","vs clean data only"), why:T("로직이 바뀌거나 DB가 망가져도 다시 계산","Recompute after logic changes or DB loss"), cost:T("저장 비용 조금 (월 몇 센트)","A few cents/month of storage"), when:T("항상 유지","Always") },
   { i:"mariadb", c:"#C49A6C", t:T("쓰기·읽기 분리","Split writes/reads"), vs:T("vs DB 한 대","vs one DB"), why:T("쓰기 하루 1번 vs 읽기 수천 번 → 읽기를 복제본으로","1 write/day vs thousands of reads → replicas"), cost:T("복제가 몇 초 늦음, DB 비용↑","Seconds of lag, higher DB cost"), when:T("읽기가 DB 한 대를 넘을 때 (v3)","Reads outgrow one DB (v3)") },
   { i:"amazonrds", c:"#6E8BFF", t:T("Multi-AZ 대기 DB","Multi-AZ standby"), vs:T("vs 단일 DB","vs single DB"), why:T("서버·데이터센터가 고장 나도 1~2분, 손실 0","Server/AZ failure → 1–2 min, zero loss"), cost:T("DB 비용 약 2배","~2× DB cost"), when:T("돈 내는 사용자가 생길 때","Paying users arrive") },
   { i:"amazonrds", c:"#C49A6C", t:"MariaDB on RDS", vs:T("vs 직접 설치","vs self-managed"), why:T("MySQL 호환·오픈소스, 백업·패치 자동","MySQL-compatible, open source, managed backups/patches"), cost:T("구글 Cloud SQL은 미지원 → AWS 선택","Not on Google Cloud SQL → AWS"), when:T("팀 표준이 PostgreSQL이면 교체","Team standard is PostgreSQL") },
-  { i:"amazonapigateway", c:"#FF4F8B", t:T("API 창구 + 캐시","API window + cache"), vs:T("vs 앱이 DB 직접 접속","vs app → DB directly"), why:T("DB 주소·비밀번호를 앱에 안 넣음, 뒤를 바꿔도 앱은 그대로","No DB credentials in apps; swap backends freely"), cost:T("한 단계 더 거침 (수십 ms)","One more hop (tens of ms)"), when:T("항상 유지","Always") },
+  { i:"amazonapigateway", c:"#FF4F8B", t:T("API 창구 + 캐시","API front door + cache"), vs:T("vs 앱이 DB 직접 접속","vs app → DB directly"), why:T("DB 주소·비밀번호를 앱에 안 넣음, 뒤를 바꿔도 앱은 그대로","No DB credentials in apps; swap backends freely"), cost:T("한 단계 더 거침 (수십 ms)","One more hop (tens of ms)"), when:T("항상 유지","Always") },
   { i:"githubactions", c:"#2088FF", t:T("키는 Secrets, 설정은 코드","Secrets + config as code"), vs:T("vs 코드에 키 직접","vs keys in code"), why:T("저장소가 공개돼도 키는 안전, 누구나 같은 환경 재현","Keys stay safe even if public; reproducible setup"), cost:T("처음 설정이 조금 번거로움","A bit of setup up front"), when:T("v2부터 Terraform으로 AWS도 코드화","From v2, Terraform for AWS") }
 ];
 const FAIL = [
@@ -360,7 +360,7 @@ const FAIL = [
   [T("읽기 복제본 고장","Read replica fails"), T("API가 프라이머리로 우회 → 새 복제본","API falls back to primary → new replica"), ["p-ok",T("수 분","minutes")], ["p-ok","0"]],
   [T("실수로 데이터 삭제","Data deleted by mistake"), T("PITR로 삭제 <b>직전 시점</b> 복원","PITR to <b>just before</b> the delete"), ["p-mid",T("수십 분","tens of min")], ["p-mid",T("≤5분","≤5 min")]],
   [T("DB가 통째로 망가짐","DB corrupted entirely"), T("S3 원본으로 다시 적재","Reload from the S3 raw archive"), ["p-mid",T("1시간 내외","~1 hour")], ["p-ok","0"]],
-  [T("서울 리전 전체 장애","Whole Seoul region down"), T("도쿄 스냅샷으로 새 DB (수동)","New DB from Tokyo snapshot (manual)"), ["p-slow",T("수 시간","hours")], ["p-slow",T("≤하루","≤1 day")]],
+  [T("서울 리전 전체 장애","Whole Seoul region down"), T("도쿄 스냅샷으로 새 DB (수동)","New DB from Tokyo snapshot (manual)"), ["p-slow",T("수 시간","hours")], ["p-slow",T("≤1일","≤1 day")]],
   [T("환율 원천(API) 장애","FX source (API) down"), T("재시도 → 예비 원천(수출입은행)","Retry → fallback (Eximbank)"), ["p-ok",T("자동","auto")], ["p-ok","0"]],
   [T("수집기 실패","Collector fails"), T("CloudWatch 알람 → 슬랙 → 재실행","CloudWatch alarm → Slack → rerun"), ["p-ok",T("수 분","minutes")], ["p-ok","0"]]
 ];
@@ -369,7 +369,7 @@ const BARS = [
   [T("v2 작은 서비스","v2 small service"), T("MariaDB 1대 + Lambda·S3","1 MariaDB + Lambda/S3"), 25, "$20–30"],
   [T("v3 장애 대비","v3 resilient"), T("+ 대기 DB + 복제본 + 도쿄","+ standby + replica + Tokyo"), 80, "$60–100"],
   [T("+ 준실시간 환율","+ near-real-time FX"), T("1시간 ~ 1분 갱신","hourly to 1-min"), 22, "+$10–35"],
-  [T("+ 초 단위 스트리밍","+ per-second stream"), T("트레이딩급","trading grade"), 100, "+$199↑"]
+  [T("+ 초 단위 스트리밍","+ per-second stream"), T("트레이딩급","trading-grade"), 100, "+$199↑"]
 ];
 const RT = [
   [T("한국은행 ECOS","Bank of Korea ECOS"), T("하루 1번","daily"), T("무료 ✅ 사용 중","free ✅ in use")],

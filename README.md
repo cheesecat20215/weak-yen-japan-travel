@@ -2,7 +2,7 @@
 
 # 💴✈️ When the yen gets cheaper, how much does travel to Japan grow?
 
-> A growth-analytics mini-project that overlays the KRW/JPY exchange rate with monthly Korean visitors to Japan (2015–2026) to answer **"a 10% cheaper yen → X% more Japan trips"** with a number. (Growth data analyst portfolio, 2-day project, 2026-12-10 to 11)
+> A growth-analytics mini-project that overlays the KRW/JPY exchange rate with monthly Korean visitors to Japan (2015–2026) to answer **"a 10% cheaper yen → X% more Japan trips"** with a number. (Growth data analyst portfolio, 2-day project, Dec 10–11, 2026)
 
 ## 🎯 Purpose
 
@@ -10,14 +10,14 @@
 - Separate non-FX shocks (2019 boycott, COVID, visa-free reopening) and seasonality.
 - Ship an HTML dashboard a travel-app growth manager can use to time promotion budgets.
 
-💡 **In plain words:** "When the exchange rate moves 1%, how many % do Japan trips move?"
+💡 **In plain words:** "When the exchange rate moves 1%, by what % do Japan trips move?"
 
 ## ❓ Questions
 
-1. If the yen gets 10% cheaper, how many % more visitors?
+1. If the yen gets 10% cheaper, by what % do visitors rise?
 2. After how many months does the effect appear?
 3. How big were the non-FX shocks?
-4. Is the Japan boom overall travel recovery or the weak yen?
+4. Is the Japan boom driven by overall travel growth or the weak yen?
 
 ## 📂 Data
 
@@ -31,7 +31,7 @@ Definitions are in the [PRD](docs/PRD.md).
 
 ## 🛠️ Tech
 
-pandas · statsmodels (log-log regression) · Plotly · HTML dashboard · PowerShell (data collection)
+PowerShell (collection, log-log regression) · Plotly · HTML dashboard · GitHub Actions
 
 ## 📁 Structure
 
@@ -62,12 +62,12 @@ dashboard/            HTML dashboards (EN/KO) + template.html
 | FX elasticity (2024-04 to 2026-09) | **−1.40** (R² 0.61) → yen −10% ↔ visitors **about +16%** |
 | Japan's share of Korean trips abroad | **23.8%** in 2015–2018 → **31.8%** since 2023 |
 
-## 💬 Key insights (What → So what → Now what)
+## 💬 Key insights (What → Why → So what → Now what)
 
-1. **What:** since 2024, months when the yen was 10% cheaper than a year earlier saw about 16% more Japan trips. 2025+ alone gives −1.18, same direction.
+1. **What:** since 2024, months when the yen was 10% cheaper than a year earlier saw about 16% more Japan trips. 2025+ alone gives an elasticity of −1.18, same direction.
 2. **Why:** in 2016–2019 there was almost no link (elasticity −0.41, not significant) — **low-cost carrier expansion** drove growth then. The boycott (−62%) and COVID were far bigger shocks than FX.
 3. **So what:** share elasticity is −0.68, so **about half the weak-yen effect is demand switching from other destinations to Japan**.
-4. **Now what:** the response peaks in the same month and halves by month 6. Travel apps should run Japan promotions **without delay** in weak-yen periods and expect softer demand for other destinations at the same time.
+4. **Now what:** the response peaks in the same month and falls below half by month 6. Travel apps should run Japan promotions **without delay** in weak-yen periods and expect softer demand for other destinations (e.g. Southeast Asia) then.
 
 ⚠️ Association, not proof of causation. Methods and limits are in the [learning notes](LEARNING.md).
 

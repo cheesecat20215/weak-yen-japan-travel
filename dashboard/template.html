@@ -109,7 +109,7 @@ const lastMonthNum = +K.latest_month.slice(5);
 
 const T = {
   ko: {
-    title: `엔화가 10% 싸지면, 일본 여행은 <span class="hl">약 ${Math.round(K.visitors_change_per_10pct_cheaper*100)}%</span> 늘었다`,
+    title: `엔화가 10% 싸졌을 때, 일본 여행은 <span class="hl">약 ${Math.round(K.visitors_change_per_10pct_cheaper*100)}%</span> 늘었다`,
     subtitle: `방일 한국인 × 100엔당 원화 · 2015.01~${K.latest_month.replace("-", ".")} 월별`,
     lang: `<a href="architecture.html?lang=ko">🏗️ 아키텍처</a> · <a href="roadmap.html?lang=ko">🚀 로드맵</a> &nbsp;|&nbsp; <b>한국어</b> · <a href="dashboard.html">English</a>`,
     k: [
@@ -119,7 +119,7 @@ const T = {
       ["해외여행 중 일본 비중", (K.japan_share_2023_latest*100).toFixed(1) + "%", `2015~2018년 <b>${(K.japan_share_2015_2018*100).toFixed(1)}%</b>에서 상승`]
     ],
     c1t: "환율보다 큰 충격이 두 번 있었고, 2023년 이후 일본행은 사상 최대",
-    c1n: "막대 = 방일 한국인 (진한 색 = 분석 구간 2024.04~) · 선 = 100엔당 원화 · 음영 = 환율과 무관한 충격",
+    c1n: "막대 = 방일 한국인 (진한 색 = 분석 구간 2024.04~) · 선 = 100엔당 원화 · 음영 = 환율 외 충격·재개",
     shocks: { boycott: "노재팬", covid: "코로나 입국 제한", reopen: "무비자 재개" },
     yV: "방일 한국인 (명)", yF: "100엔당 원화",
     nameV: "방일 한국인", nameF: "100엔당 원화",
@@ -132,15 +132,15 @@ const T = {
     xL: "환율 변화 후 몇 개월?", yL: "탄력성", lagName: m => String(m),
     simt: "💴 여행 가성비 지수",
     simn: "슬라이더를 움직여 보세요 · 과거 관계 기반 참고치 (예측 아님)",
-    sim: (x, cheap, chg) => `100엔 = <b class="m">${fmt(x)}원</b><br>5년 평균보다 <b class="t">${cheap >= 0 ? Math.abs(cheap*100).toFixed(1) + "% 저렴" : Math.abs(cheap*100).toFixed(1) + "% 비쌈"}</b><br>과거 관계라면 방문객 <b class="t">${pct(chg,0)}</b>`,
+    sim: (x, cheap, chg) => `100엔 = <b class="m">${fmt(x)}원</b><br>5년 평균보다 <b class="t">${cheap >= 0 ? Math.abs(cheap*100).toFixed(1) + "% 저렴" : Math.abs(cheap*100).toFixed(1) + "% 비쌈"}</b><br>과거 패턴대로면 방문객 <b class="t">${pct(chg,0)}</b>`,
     nt: "💬 인사이트",
     notes: [
       ["What", `2024년 이후 엔화 10%↓ → 일본행 <b>약 ${Math.round(K.visitors_change_per_10pct_cheaper*100)}%↑</b>`],
       ["Why", `2019년 전엔 관계가 약했다 → 그땐 <b>저가항공</b>이 성장 주도`],
-      ["So what", `효과의 <b>약 절반</b>은 다른 여행지에서 일본으로 이동`],
+      ["So what", `효과의 <b>약 절반</b>은 다른 여행지에서 옮겨 온 수요`],
       ["Now what", `반응은 같은 달이 최대 → 엔저 땐 프로모션을 <b>바로</b> 집행`]
     ],
-    foot: `출처: 일본 법무성 출입국관리통계(e-Stat 00250011, 신규 입국자 = 입국자 − 재입국자), 미국 연준 FRED(EXKOUS·EXJPUS 월평균), 관광지식정보시스템(국민 해외관광객). 일별 환율: 한국은행 ECOS 원/100엔 매매기준율, 매일 자동 갱신(마지막 ${UPDATED} KST).
+    foot: `출처: 일본 법무성 출입국관리통계(e-Stat 00250011, 신규 입국자 = 입국자 − 재입국자), 미국 연준 FRED(EXKOUS·EXJPUS 월평균), 관광지식정보시스템(국민 해외관광객). 일별 환율: 한국은행 ECOS 원/100엔 매매기준율, 평일 자동 갱신(마지막 ${UPDATED} KST).
       일본 비중 = 방일 한국인 ÷ 한국인 해외관광객. 탄력성 = 전년 동월 대비 로그 변화의 회귀 기울기(2024.04~${K.latest_month.replace("-", ".")}, n=${R.yoy.post.lags[0].n}, 표준오차 ${R.yoy.post.lags[0].se}; 2025년 이후만 ${R.yoy.post_2025_only.elasticity}).
       ⚠️ 함께 움직임(연관)이지 원인을 증명하지는 않습니다. 노재팬 6개월 평균 ${pct(R.shocks.boycott_avg_yoy,0)}(전년 대비), 2018년 수준 회복은 ${R.shocks.recovered_to_2018.replace("-", ".")}.`
   },
@@ -155,28 +155,28 @@ const T = {
       ["Japan's share of trips abroad", (K.japan_share_2023_latest*100).toFixed(1) + "%", `up from <b>${(K.japan_share_2015_2018*100).toFixed(1)}%</b> in 2015–2018`]
     ],
     c1t: "Two shocks bigger than FX — and record Japan travel since 2023",
-    c1n: "Bars = Korean visitors (dark = analysis window from 2024-04) · line = KRW per 100 JPY · shading = non-FX shocks",
+    c1n: "Bars = Korean visitors (dark = analysis window from 2024-04) · line = KRW per 100 JPY · shading = non-FX shocks & reopening",
     shocks: { boycott: "Boycott", covid: "COVID entry limits", reopen: "Visa-free reopening" },
     yV: "Korean visitors", yF: "KRW per 100 JPY",
     nameV: "Korean visitors", nameF: "KRW per 100 JPY",
     c2t: "Since 2024, the cheaper the yen, the faster Japan trips grew",
     c2n: "One dot = one month · all changes vs same month last year",
     xS: "Change in KRW per 100 JPY", yS: "Change in visitors",
-    post: "2024-04 on", pre: "2016–2019-06", fit: `Fit (elasticity ${E.toFixed(2)})`,
-    c3t: "The response is strongest in the same month, under half by month 6",
+    post: "Since 2024-04", pre: "2016-01 to 2019-06", fit: `Trend line (elasticity ${E.toFixed(2)})`,
+    c3t: "Response peaks in the same month, falls below half by month 6",
     c3n: "0 = same month · lower bar = weaker response",
     xL: "Months after the FX change", yL: "Elasticity", lagName: m => String(m),
     simt: "💴 Travel value index",
-    simn: "Drag the slider · past-relationship estimate, not a forecast",
+    simn: "Drag the slider · based on the past pattern, not a forecast",
     sim: (x, cheap, chg) => `100 JPY = <b class="m">${fmt(x)} KRW</b><br><b class="t">${Math.abs(cheap*100).toFixed(1)}% ${cheap >= 0 ? "cheaper" : "pricier"}</b> than the 5-yr avg<br>Past pattern: visitors <b class="t">${pct(chg,0)}</b>`,
     nt: "💬 Insights",
     notes: [
       ["What", `Since 2024, yen −10% → Japan trips <b>~+${Math.round(K.visitors_change_per_10pct_cheaper*100)}%</b>`],
       ["Why", `Weak link before 2019 → <b>low-cost carriers</b> drove growth then`],
-      ["So what", `<b>About half</b> is travelers switching from other destinations`],
-      ["Now what", `Response peaks the same month → promote <b>right away</b>`]
+      ["So what", `<b>~Half</b> the effect is switching from other destinations`],
+      ["Now what", `Response peaks in the same month → promote <b>right away</b>`]
     ],
-    foot: `Sources: Japan Ministry of Justice immigration statistics (e-Stat 00250011; new entrants = entrants − re-entrants), FRED (EXKOUS, EXJPUS monthly averages), Korea Tourism Knowledge Information System (Korean departures). Daily FX: Bank of Korea ECOS KRW per 100 JPY, auto-refreshed daily (last ${UPDATED} KST).
+    foot: `Sources: Japan Ministry of Justice immigration statistics (e-Stat 00250011; new entrants = entrants − re-entrants), FRED (EXKOUS, EXJPUS monthly averages), Korea Tourism Knowledge Information System (Korean departures). Daily FX: Bank of Korea ECOS KRW per 100 JPY, auto-refreshed on weekdays (last ${UPDATED} KST).
       Japan share = Korean visitors to Japan ÷ Korean departures. Elasticity = regression slope of YoY log changes (2024-04 to ${K.latest_month}, n=${R.yoy.post.lags[0].n}, SE ${R.yoy.post.lags[0].se}; 2025+ only ${R.yoy.post_2025_only.elasticity}).
       ⚠️ Association, not proof of causation. Boycott 6-month average ${pct(R.shocks.boycott_avg_yoy,0)} YoY; back to 2018 levels in ${R.shocks.recovered_to_2018}.`
   }

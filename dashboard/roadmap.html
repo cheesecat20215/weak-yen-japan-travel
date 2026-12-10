@@ -118,7 +118,7 @@
 
   <div class="bottom">
     <div class="card">
-      <h3>🗓️ <span class="ko">언제 할까</span><span class="en">When</span> <small><span class="ko">작게 시작 → 필요할 때 키우기</span><span class="en">start small → scale when needed</span></small></h3>
+      <h3>🗓️ <span class="ko">언제 할까</span><span class="en">Timeline</span> <small><span class="ko">작게 시작 → 필요할 때 키우기</span><span class="en">start small → scale when needed</span></small></h3>
       <div class="tl" id="tl"></div>
     </div>
     <div class="card">
@@ -147,7 +147,7 @@ const CATS = [
   { k:"eng",  c:"#7FA882", h:T("🛠️ 엔지니어링 — 안 깨지게","🛠️ Engineering — keep it from breaking") }
 ];
 const ITEMS = [
-  { n:1,  cat:"data", i:"🛍️", imp:4,   eff:3.4,   t:T("소비 데이터 추가","Add spending data"), s:T("일본 관광청 1인당 지출 → \"가서 더 쓰나?\"","JTA per-capita spend → \"do they spend more?\""), tip:T("PRD 버전 B의 질문. 엔·원 두 기준으로 비교.","Version B's question. Compare in both JPY and KRW.") },
+  { n:1,  cat:"data", i:"🛍️", imp:4,   eff:3.4,   t:T("소비 데이터 추가","Add spending data"), s:T("일본 관광청 1인당 지출 → \"가서 더 쓰나?\"","JTA per-capita spend → \"do they spend more?\""), tip:T("PRD 버전 B의 질문. 엔·원 두 기준으로 비교.","From PRD version B. Compare in both JPY and KRW.") },
   { n:2,  cat:"data", i:"🔎", imp:4,   eff:1.5, t:T("검색량 = 선행 지표","Search volume as a leading signal"), s:T("네이버 데이터랩 '일본 여행' (무료 API)","Naver DataLab 'Japan travel' (free API)"), tip:T("예약보다 검색이 먼저 움직인다 → 수요를 몇 주 먼저 본다.","Searches move before bookings → see demand weeks earlier.") },
   { n:3,  cat:"data", i:"💱", imp:3,   eff:3.3, t:T("다른 통화로 확장","Expand to other currencies"), s:T("대만달러·유로·달러 → 다국가 비교","TWD, EUR, USD → multi-country"), tip:T("환율은 쉽고, 나라별 방문객 통계 확보가 어렵다.","FX is easy; per-country visitor stats are the hard part.") },
   { n:4,  cat:"data", i:"✈️", imp:4.5, eff:4.6, t:T("항공권 가격 데이터","Airfare data"), s:T("제휴·유료 API 필요","needs partner/paid API"), tip:T("\"엔저 → 수요↑ → 항공권↑\" 가설을 직접 검증.","Directly tests \"weak yen → demand ↑ → fares ↑\".") },
@@ -162,9 +162,9 @@ const ITEMS = [
 ];
 const PHASES = [
   { c:"#1F7A74", pin:"✅", t:T("v1 지금","v1 now"), when:T("완료","done"), its:[T("분석·대시보드","analysis & dashboard"), T("매일 환율 자동","daily FX automation"), T("아키텍처 문서","architecture docs")] },
-  { c:"#1F7A74", pin:"⚡", t:T("v1.5 다음 2주","v1.5 next 2 weeks"), when:T("바로 하기","quick wins"), its:["②","⑥","⑩","⑫"] },
-  { c:"#D9A520", pin:"🧱", t:T("v2 1~2개월","v2 1–2 months"), when:T("DB 1대 + 알림 MVP","1 DB + alert MVP"), its:["①","⑤","⑧","⑨","⑪"] },
-  { c:"#7A62C9", pin:"🏔️", t:T("v3 사용자 생기면","v3 with real users"), when:T("Multi-AZ · 복제본","Multi-AZ · replicas"), its:["③","④","⑦"] }
+  { c:"#1F7A74", pin:"⚡", t:T("v1.5 다음 2주","v1.5 next 2 weeks"), when:T("바로 하기 + 틈날 때","quick wins + fill-ins"), its:["②","⑥","⑩","⑫"] },
+  { c:"#D9A520", pin:"🧱", t:T("v2 1~2개월","v2 1–2 months"), when:T("DB 1대 + 알림 MVP","1 DB + alert MVP"), its:["①","③","⑤","⑧","⑨","⑪"] },
+  { c:"#7A62C9", pin:"🏔️", t:T("v3 사용자 생기면","v3 with real users"), when:T("Multi-AZ · 복제본","Multi-AZ · replicas"), its:["④","⑦"] }
 ];
 const FUNNEL = [
   [T("방문","Visit"), 100, T("주간 방문자","weekly visitors")],
