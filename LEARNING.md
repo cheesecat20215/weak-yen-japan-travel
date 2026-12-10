@@ -108,3 +108,14 @@
 - **Nowcasting:** stats arrive 2–3 months late, so estimate **this month** from signals visible now (FX, search volume). Not the same as long-range forecasting.
 
 🎤 **Interview line:** "I ranked improvements by impact × effort to ship quick wins first, and planned to strengthen causal claims with a control-group (DiD) comparison."
+## 13. Security basics: defense in depth, least privilege, secrets management
+
+💡 **In plain words:** don't rely on one lock — use **several layers**. Give each part **only the keys it needs**, and keep keys **in a vault outside the code**.
+
+- **Defense in depth:** edge (WAF, HTTPS) → front door (auth, rate limits) → app (IAM) → network (private subnet) → data (encryption). If one layer fails, the next still holds.
+- **Least privilege:** the read API uses a read-only DB user, so even if it's breached it can't change data.
+- **Secrets management:** API keys and DB passwords live in GitHub Secrets / AWS Secrets Manager and are fetched only at run time — never in code or logs.
+- **Data minimization:** store only the channel token and threshold that alerts need, and delete them on unsubscribe.
+- See the **Security tab** and the 🔒 marks on the architecture page.
+
+🎤 **Interview line:** "Instead of heavy security tooling, I layered least privilege, secret separation, a private database and encryption to get solid baseline security for about $10 a month."

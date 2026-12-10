@@ -75,7 +75,7 @@ dashboard/            HTML 대시보드 (한/영) + template.html
 
 - [dashboard/dashboard.ko.html](dashboard/dashboard.ko.html) (한국어) · [dashboard/dashboard.html](dashboard/dashboard.html) (English)
 - 🏠 **홈**: [dashboard/index.html](dashboard/index.html). 핵심 숫자와 읽는 순서(대시보드 → 아키텍처 → 로드맵). 모든 페이지 오른쪽 위 메뉴로 홈·대시보드·아키텍처·로드맵을 오갈 수 있다
-- 🏗️ **아키텍처** (한 파일, 한/영 전환): [dashboard/architecture.html](dashboard/architecture.html). 탭 5개: 지금 구조(v1) → 서비스가 되면(AWS + MariaDB) → 앱 구조 → 왜 이렇게? (설계 결정 8개) → 장애·비용. 그림마다 오른쪽 '읽는 순서'와 ▶ 따라가기로 흐름을 단계별로 볼 수 있다
+- 🏗️ **아키텍처** (한 파일, 한/영 전환): [dashboard/architecture.html](dashboard/architecture.html). 탭 6개: 지금 구조(v1) → 서비스가 되면(AWS + MariaDB) → 앱 구조 → 보안(5겹 방어) → 왜 이렇게? (설계 결정 8개) → 장애·비용. 그림마다 오른쪽 '읽는 순서'와 ▶ 따라가기로 흐름을 단계별로 볼 수 있다
 - 🚀 **발전 로드맵**: [dashboard/roadmap.html](dashboard/roadmap.html). 보완점 12개를 효과 × 노력으로 정렬, 단계별 일정, 그로스 퍼널 지표
 - 다시 만들기: `analysis/analyze.ps1` → `analysis/build_dashboard.ps1` (PowerShell만 있으면 됨)
 

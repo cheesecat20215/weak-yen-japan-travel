@@ -140,6 +140,26 @@
   .next { all:unset; cursor:pointer; background:var(--r); color:#fff; border-radius:14px; padding:12px 16px; display:flex; flex-direction:column; justify-content:center; gap:3px; }
   .next b { font-size:14px; } .next span { font-size:12px; opacity:.9; }
   .next:hover { filter:brightness(1.08); }
+  .lk { position:absolute; right:-7px; bottom:-7px; width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font-size:10.5px; background:#fff; border:1.5px solid var(--w); }
+  .secp { margin-top:6px !important; padding:6px 8px; border-radius:8px; background:rgba(217,165,32,.09); color:#5E4A10 !important; }
+  /* security tab */
+  .sec-body { display:grid; grid-template-columns:minmax(0,1fr) 370px; gap:12px; min-height:0; }
+  .layers { background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px 16px; display:flex; flex-direction:column; gap:7px; min-height:0; }
+  .lend { font-size:12px; font-weight:800; color:var(--muted); display:flex; align-items:center; gap:8px; }
+  .lend small { font-weight:600; color:var(--dim); }
+  .layer { flex:1; display:grid; grid-template-columns:168px minmax(0,1fr) 200px; gap:14px; align-items:center; border:1px solid var(--line); border-radius:12px; padding:8px 14px; background:var(--bgc); }
+  .layer .lh { display:flex; align-items:center; gap:10px; }
+  .layer .lh b { font-size:14px; display:block; } .layer .lh span { font-size:11px; color:var(--muted); }
+  .layer .num { position:absolute; }
+  .layer .what { font-size:12.8px; line-height:1.5; color:#33413F; }
+  .layer .what b { color:var(--ink); }
+  .layer .thr { font-size:11.5px; color:#8A5A00; background:rgba(217,165,32,.10); border-radius:8px; padding:5px 9px; line-height:1.4; }
+  .layer .thr b { display:block; font-size:10.5px; color:var(--dim); font-weight:800; }
+  .watch { font-size:12.3px; color:#33413F; border:1px dashed #C9D3CF; border-radius:12px; padding:8px 14px; display:flex; gap:10px; align-items:center; }
+  .side2 { display:flex; flex-direction:column; gap:12px; min-height:0; }
+  .side2 .card ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px; font-size:12.5px; line-height:1.45; color:#33413F; }
+  .side2 .card li b { color:var(--ink); }
+  .ok { color:var(--r); font-weight:800; margin-right:4px; }
   body.ko .en, body.en .ko { display:none !important; }
 </style>
 </head>
@@ -205,6 +225,41 @@
       </div>
     </section>
 
+    <section class="view" id="v-sec">
+      <div class="lead">
+        <div><h2><span class="ko">보안: 요청이 데이터에 닿기까지 5겹으로 막는다</span><span class="en">Security: five layers between a request and the data</span></h2>
+          <p><span class="ko">💡 쉽게 말해: 문 하나가 뚫려도 다음 문이 막도록 <b>겹겹이</b> 잠근다 (심층 방어). 거창한 장비 대신 <b>AWS 기본 기능</b>으로 월 ~$10</span><span class="en">💡 In plain words: lock it in <b>layers</b> so one broken door doesn't open the rest (defense in depth). Built from <b>AWS basics</b>, ~$10/month</span></p></div>
+      </div>
+      <div class="sec-body">
+        <div class="layers" id="layers"></div>
+        <div class="side2">
+          <div class="card"><h3>✅ <span class="ko">지금(v1)도 이미 하고 있는 것</span><span class="en">Already in place today (v1)</span></h3>
+            <ul>
+              <li><span class="ok">✓</span><span class="ko">ECOS 인증키는 <b>GitHub Secrets</b>에 (코드·로그에 안 남음)</span><span class="en">ECOS key in <b>GitHub Secrets</b> (never in code or logs)</span></li>
+              <li><span class="ok">✓</span><span class="ko"><b>비공개 저장소</b></span><span class="en"><b>Private repository</b></span></li>
+              <li><span class="ok">✓</span><span class="ko">워크플로 권한은 <b>커밋(contents: write) 하나만</b></span><span class="en">Workflow can <b>only commit</b> (contents: write)</span></li>
+              <li><span class="ok">✓</span><span class="ko"><b>개인정보 없음</b> — 공개 통계만 사용</span><span class="en"><b>No personal data</b> — public statistics only</span></li>
+            </ul></div>
+          <div class="card"><h3>🙋 <span class="ko">개인정보는 최소한만</span><span class="en">Minimal personal data</span></h3>
+            <ul>
+              <li><span class="ko">알림에 꼭 필요한 것만 저장: <b>채널 토큰 + 조건</b> (이름·전화번호 X)</span><span class="en">Store only what alerts need: <b>channel token + threshold</b> (no names or phone numbers)</span></li>
+              <li><span class="ko">수집 전 <b>동의</b>, 탈퇴하면 <b>즉시 삭제</b> (개인정보 보호법)</span><span class="en">Ask for <b>consent</b> first, <b>delete on unsubscribe</b> (Korea's privacy law, PIPA)</span></li>
+              <li><span class="ko">로그에는 토큰을 <b>가려서</b> 기록</span><span class="en"><b>Mask</b> tokens in logs</span></li>
+            </ul></div>
+          <div class="card"><h3>💰 <span class="ko">보안 비용 (추정)</span><span class="en">Security cost (estimate)</span></h3>
+            <ul>
+              <li><span class="ko">WAF 월 약 $6부터 · Secrets Manager 비밀 1개당 $0.40 · KMS 키 1개당 $1 · CloudTrail 기본 무료</span><span class="en">WAF from ~$6 · Secrets Manager $0.40 per secret · $1 per KMS key · CloudTrail basics free</span></li>
+              <li><span class="ko">→ v2·v3에 <b>월 약 $10</b> 추가</span><span class="en">→ about <b>+$10/month</b> on v2/v3</span></li>
+            </ul></div>
+        </div>
+      </div>
+      <div class="strip" style="grid-template-columns:repeat(3,1fr)">
+        <div class="card"><h3>✋ <span class="ko">최소 권한</span><span class="en">Least privilege</span></h3><p><span class="ko">각 부품은 <b>자기 일에 필요한 권한만</b>. 조회 API는 DB를 읽기만 할 수 있다.</span><span class="en">Each part gets <b>only the access its job needs</b>. The read API can only read the DB.</span></p></div>
+        <div class="card"><h3>🔑 <span class="ko">비밀은 코드 밖에</span><span class="en">Secrets stay out of code</span></h3><p><span class="ko">키·비밀번호는 <b>Secrets에 보관</b>하고 실행할 때만 꺼낸다. 저장소가 공개돼도 안전.</span><span class="en">Keys and passwords live <b>in a secrets store</b> and are fetched only at run time. Safe even if the repo goes public.</span></p></div>
+        <div class="card"><h3>🧅 <span class="ko">겹겹이 (심층 방어)</span><span class="en">Defense in depth</span></h3><p><span class="ko">엣지 → 입구 → 앱 → 네트워크 → 데이터. <b>한 겹이 뚫려도</b> 다음 겹이 막는다.</span><span class="en">Edge → front door → app → network → data. <b>If one layer fails</b>, the next still holds.</span></p></div>
+      </div>
+    </section>
+
     <section class="view" id="v-why">
       <div class="lead">
         <div><h2><span class="ko">왜 이렇게 설계했나 — 8가지 결정</span><span class="en">Why it's designed this way — 8 decisions</span></h2>
@@ -258,8 +313,8 @@ function icon(spec) {
 }
 function nodeHTML(n, extraStyle, sn) {
   const chips = n.chips ? `<div class="chips">${n.chips.map(c => `<span class="chip">${c}</span>`).join("")}</div>` : "";
-  return `<div class="node ${n.cls || ""}" id="${n.id}" ${extraStyle ? `style="${extraStyle}"` : ""} data-tip="${encodeURIComponent(JSON.stringify(n.tip || {}))}">
-    ${icon(n.i)}<div class="tx"><div class="t">${L(n.t)}</div>${n.s ? `<div class="s">${L(n.s)}</div>` : ""}${chips}</div>${n.tag ? `<div class="tag">${L(n.tag)}</div>` : ""}${sn ? `<div class="sn">${sn}</div>` : ""}</div>`;
+  return `<div class="node ${n.cls || ""}" id="${n.id}" ${extraStyle ? `style="${extraStyle}"` : ""} data-tip="${encodeURIComponent(JSON.stringify(n.tip || {}))}" data-sec="${encodeURIComponent(JSON.stringify(n.sec || ""))}">
+    ${icon(n.i)}<div class="tx"><div class="t">${L(n.t)}</div>${n.s ? `<div class="s">${L(n.s)}</div>` : ""}${chips}</div>${n.tag ? `<div class="tag">${L(n.tag)}</div>` : ""}${sn ? `<div class="sn">${sn}</div>` : ""}${n.sec ? `<div class="lk">🔒</div>` : ""}</div>`;
 }
 
 const T = (ko, en) => ({ ko, en });
@@ -274,18 +329,18 @@ const D = {
       ]},
       { h:T("수집","Ingest"), nodes:[
         { id:"f-sch", i:"amazonwebservices", t:"EventBridge", s:T("스케줄러 · 매일 / 1분마다","scheduler · daily / every min"), tip:T("<b>알람시계.</b> 정해진 시간에 수집기를 깨운다. 실시간으로 바꾸려면 주기만 1분으로.","<b>An alarm clock</b> that wakes the collector. Going real-time = change the period to 1 min.") },
-        { id:"f-lam", i:"awslambda", cls:"w", t:T("수집기","Collector"), s:"AWS Lambda", tip:T("<b>서버리스 함수.</b> 필요할 때만 실행돼 거의 무료. 받기 → 검증(빈 값·이상치) → 쓰기. 실패 시 재시도 후 예비 원천.","<b>Serverless function</b>: runs only when needed, nearly free. Fetch → validate → write. Retries, then fallback source.") },
-        { id:"f-s3", i:"amazons3", cls:"b", t:T("원본 보관","Raw archive"), s:T("S3 · 날짜별 JSON","S3 · dated JSON"), tip:T("받은 그대로 보관(버전 관리). 계산 로직이 바뀌거나 DB가 망가져도 <b>여기서 다시 만든다</b>.","Kept exactly as received (versioned). If logic changes or the DB breaks, <b>rebuild from here</b>.") }
+        { id:"f-lam", sec:T("함수마다 IAM 최소 권한 · DB 비밀번호·API 키는 Secrets Manager에서 실행 중에만 꺼냄","Least-privilege IAM per function · DB password and API keys pulled from Secrets Manager only at run time"), i:"awslambda", cls:"w", t:T("수집기","Collector"), s:"AWS Lambda", tip:T("<b>서버리스 함수.</b> 필요할 때만 실행돼 거의 무료. 받기 → 검증(빈 값·이상치) → 쓰기. 실패 시 재시도 후 예비 원천.","<b>Serverless function</b>: runs only when needed, nearly free. Fetch → validate → write. Retries, then fallback source.") },
+        { id:"f-s3", sec:T("저장 시 암호화(KMS) · 버전 관리로 덮어쓰기·삭제를 되돌림 · 외부 공개 차단","Encrypted at rest (KMS) · versioning undoes overwrites and deletes · public access blocked"), i:"amazons3", cls:"b", t:T("원본 보관","Raw archive"), s:T("S3 · 날짜별 JSON","S3 · dated JSON"), tip:T("받은 그대로 보관(버전 관리). 계산 로직이 바뀌거나 DB가 망가져도 <b>여기서 다시 만든다</b>.","Kept exactly as received (versioned). If logic changes or the DB breaks, <b>rebuild from here</b>.") }
       ]},
       { h:T("저장 · MariaDB","Store · MariaDB"), nodes:[
-        { id:"f-pri", i:"mariadb", cls:"w", tag:"AZ-A", t:T("프라이머리","Primary"), s:T("쓰기 전용 (옛 마스터)","writes (formerly master)"), tip:T("INSERT/UPDATE를 받는 <b>유일한</b> DB. RDS for MariaDB.","The <b>only</b> DB that takes writes. RDS for MariaDB.") },
+        { id:"f-pri", sec:T("VPC 프라이빗 서브넷(인터넷 주소 없음) · 보안 그룹으로 Lambda만 접근 · 저장 시 암호화","Private VPC subnet (no public IP) · security group lets only Lambda in · encrypted at rest"), i:"mariadb", cls:"w", tag:"AZ-A", t:T("프라이머리","Primary"), s:T("쓰기 전용 (옛 마스터)","writes (formerly master)"), tip:T("INSERT/UPDATE를 받는 <b>유일한</b> DB. RDS for MariaDB.","The <b>only</b> DB that takes writes. RDS for MariaDB.") },
         { id:"f-stb", i:"amazonrds", cls:"opt", tag:"AZ-C", t:T("대기 DB","Standby"), s:T("Multi-AZ · 자동 전환","Multi-AZ · auto failover"), tip:T("<b>동기 복제</b>(양쪽 다 저장돼야 완료). 평소엔 쉬다가 프라이머리가 죽으면 <b>1~2분 안에 자동 승격</b>, 손실 0. 읽기엔 못 씀.","<b>Synchronous</b> copy. Idle until the primary dies, then <b>promoted in 1–2 min</b>, zero loss. Can't serve reads.") },
-        { id:"f-rep", i:"mariadb", cls:"r", tag:"AZ-C", t:T("읽기 복제본","Read replica"), s:T("읽기 전용 (옛 슬레이브)","reads (formerly slave)"), tip:T("<b>비동기</b>로 몇 초 늦게 따라온다. 조회를 대신 받아 프라이머리를 쉬게 함. 여러 대로 확장. <b>백업은 아님</b>(삭제도 복제됨).","<b>Async</b>, a few seconds behind. Takes reads off the primary; scale out. <b>Not a backup</b> (deletes replicate too).") },
+        { id:"f-rep", sec:T("API는 읽기 전용 DB 계정으로만 접속 → 뚫려도 데이터를 바꿀 수 없다","The API connects with a read-only DB user → even if breached, it can't change data"), i:"mariadb", cls:"r", tag:"AZ-C", t:T("읽기 복제본","Read replica"), s:T("읽기 전용 (옛 슬레이브)","reads (formerly slave)"), tip:T("<b>비동기</b>로 몇 초 늦게 따라온다. 조회를 대신 받아 프라이머리를 쉬게 함. 여러 대로 확장. <b>백업은 아님</b>(삭제도 복제됨).","<b>Async</b>, a few seconds behind. Takes reads off the primary; scale out. <b>Not a backup</b> (deletes replicate too).") },
         { id:"f-bak", i:"amazonrds", cls:"b", t:T("자동 백업","Automated backup"), s:T("스냅샷 + PITR 7~35일","snapshot + PITR 7–35 days"), tip:T("매일 스냅샷 + 5분마다 변경 기록 → 보관 기간 안 <b>아무 시점으로나</b> 되돌리기.","Daily snapshot + 5-min logs → restore to <b>any point</b> in the window.") }
       ]},
       { h:T("제공","Serve"), nodes:[
-        { id:"f-api", i:"amazonapigateway", cls:"r", t:T("조회 API","Read API"), s:"API Gateway + Lambda", chips:["/fx/today","/value-index"], tip:T("앱은 DB에 직접 붙지 않고 이 <b>창구</b>로만 읽는다 → 보안·교체 쉬움. 오늘 환율은 캐시.","Apps read only through this <b>front door</b> → safer, swappable. Today's rate is cached.") },
-        { id:"f-cdn", i:"amazonwebservices", t:T("웹 배포","Web delivery"), s:"CloudFront + S3", tip:T("대시보드 HTML 같은 정적 파일을 가까운 서버에서 빠르게.","Static files like the dashboard served from nearby edges.") },
+        { id:"f-api", sec:T("HTTPS만 허용 · 요청 수 제한 · 알림 등록은 로그인 토큰 필요","HTTPS only · rate limits · alert sign-up requires a login token"), i:"amazonapigateway", cls:"r", t:T("조회 API","Read API"), s:"API Gateway + Lambda", chips:["/fx/today","/value-index"], tip:T("앱은 DB에 직접 붙지 않고 이 <b>창구</b>로만 읽는다 → 보안·교체 쉬움. 오늘 환율은 캐시.","Apps read only through this <b>front door</b> → safer, swappable. Today's rate is cached.") },
+        { id:"f-cdn", sec:T("WAF로 봇·해킹 시도 차단 · HTTPS 강제","WAF blocks bots and attack patterns · HTTPS enforced"), i:"amazonwebservices", t:T("웹 배포","Web delivery"), s:"CloudFront + S3", tip:T("대시보드 HTML 같은 정적 파일을 가까운 서버에서 빠르게.","Static files like the dashboard served from nearby edges.") },
         { id:"f-cw", i:"amazoncloudwatch", t:T("모니터링","Monitoring"), s:T("CloudWatch · 실패 알람","CloudWatch · failure alarms"), tip:T("수집 실패·DB 부하·복제 지연을 감시하고 슬랙으로 알림.","Watches collection failures, DB load and replica lag; alerts to Slack.") }
       ]},
       { h:T("사용자","Users"), nodes:[
@@ -316,12 +371,12 @@ const D = {
         { id:"n-kto", i:"✈️", t:T("관광지식정보","KTO stats"), s:T("한국인 출국자 (월)","Korean departures (monthly)"), tip:T("일본 비중의 분모.","Denominator for Japan's share.") }
       ]},
       { h:T("자동 실행","Automation"), nodes:[
-        { id:"n-gha", i:"githubactions", cls:"w", t:"GitHub Actions", s:T("평일 18:00 KST","weekdays 18:00 KST"), chips:["daily-fx.yml"], tip:T("GitHub의 무료 서버가 정해진 시간에 스크립트를 실행. 월 약 25분 사용(무료 2,000분).","GitHub's free runners run the scripts on schedule. ~25 min/month (2,000 free).") },
+        { id:"n-gha", sec:T("인증키는 GitHub Secrets에 (코드·로그에 안 남음) · 워크플로 권한은 커밋 하나만","API key lives in GitHub Secrets (never in code or logs) · workflow can only commit"), i:"githubactions", cls:"w", t:"GitHub Actions", s:T("평일 18:00 KST","weekdays 18:00 KST"), chips:["daily-fx.yml"], tip:T("GitHub의 무료 서버가 정해진 시간에 스크립트를 실행. 월 약 25분 사용(무료 2,000분).","GitHub's free runners run the scripts on schedule. ~25 min/month (2,000 free).") },
         { id:"n-fetch", i:"powershell", cls:"w", t:T("환율 수집","FX collector"), s:"PowerShell", chips:["fetch_ecos_fx.ps1"], tip:T("마지막 날짜 3일 전부터 다시 받아 덮어씀 → 늦은 정정까지 반영, 멱등.","Refetches from 3 days before the last date → picks up corrections, idempotent.") },
         { id:"n-an", i:"powershell", cls:"opt", t:T("분석","Analysis"), s:T("PowerShell · 수동","PowerShell · manual"), chips:["analyze.ps1"], tip:T("탄력성 회귀(최소제곱법)를 직접 구현. 월별 데이터가 나올 때 실행.","Hand-written least-squares regression. Run when monthly data arrives.") }
       ]},
       { h:T("저장 = Git","Storage = Git"), nodes:[
-        { id:"n-repo", i:"github", cls:"w", t:T("GitHub 저장소","GitHub repo"), s:T("비공개 · 커밋 = 백업","private · commits = backup"), chips:["fx_daily_ecos.csv","monthly_panel.csv","results.json"], tip:T("DB 대신 파일. 모든 변경이 커밋으로 남아 <b>언제든 되돌릴 수 있다</b>.","Files instead of a DB. Every change is a commit, so <b>you can always roll back</b>.") }
+        { id:"n-repo", sec:T("비공개 저장소 · 공개 통계만 저장 (개인정보 없음)","Private repo · public statistics only (no personal data)"), i:"github", cls:"w", t:T("GitHub 저장소","GitHub repo"), s:T("비공개 · 커밋 = 백업","private · commits = backup"), chips:["fx_daily_ecos.csv","monthly_panel.csv","results.json"], tip:T("DB 대신 파일. 모든 변경이 커밋으로 남아 <b>언제든 되돌릴 수 있다</b>.","Files instead of a DB. Every change is a commit, so <b>you can always roll back</b>.") }
       ]},
       { h:T("빌드","Build"), nodes:[
         { id:"n-build", i:"powershell", cls:"r", t:T("대시보드 빌드","Dashboard build"), s:"PowerShell", chips:["build_dashboard.ps1"], tip:T("데이터를 JSON으로 바꿔 템플릿 빈자리에 넣고 한/영 2개 파일 생성.","Turns data into JSON, fills the template, writes KO and EN files.") },
@@ -347,7 +402,7 @@ const D = {
         { id:"a-b2b", i:"📈", t:T("B2B 리포트","B2B report"), s:T("여행사 · 월간","agencies · monthly"), tip:T("\"엔저 구간, 과거 패턴상 수요 +16%\" 같은 좌석 확보용 리포트.","Seat-planning reports like \"weak yen: past pattern +16% demand\".") }
       ]},
       { h:T("창구 (API)","Front door (API)"), nodes:[
-        { id:"a-api", i:"amazonapigateway", cls:"r", t:"REST API", s:"API Gateway", chips:["GET /fx/today","GET /fx/history?days=90","GET /value-index?rate=","POST /alerts"], tip:T("앱이 부르는 4개 주소. 인증·요청 제한·캐시를 여기서.","The 4 endpoints apps call. Auth, rate limits and caching live here.") }
+        { id:"a-api", sec:T("조회는 공개·캐시 · 알림 등록은 로그인 토큰(Cognito) · B2B는 API 키 + 사용량 한도","Reads are public and cached · alert sign-up needs a login token (Cognito) · B2B uses API keys with quotas"), i:"amazonapigateway", cls:"r", t:"REST API", s:"API Gateway", chips:["GET /fx/today","GET /fx/history?days=90","GET /value-index?rate=","POST /alerts"], tip:T("앱이 부르는 4개 주소. 인증·요청 제한·캐시를 여기서.","The 4 endpoints apps call. Auth, rate limits and caching live here.") }
       ]},
       { h:T("기능 (서비스)","Services"), nodes:[
         { id:"a-col", i:"awslambda", cls:"w", t:T("수집기","Collector"), s:"Lambda + EventBridge", tip:T("전체 그림 탭의 쓰기 경로.","The write path from the overview tab.") },
@@ -357,7 +412,7 @@ const D = {
       { h:T("데이터 (테이블)","Data (tables)"), nodes:[
         { id:"a-fx", i:"mariadb", cls:"w", t:"fx_daily", chips:["date","krw_per_100jpy","source"], tip:T("일별 환율. 쓰기는 수집기만.","Daily FX. Only the collector writes.") },
         { id:"a-vis", i:"mariadb", t:"visitors_monthly", chips:["month","visitors","outbound"], tip:T("월별 방문객·출국자. 탄력성 계산용.","Monthly visitors/departures for elasticity.") },
-        { id:"a-usr", i:"mariadb", cls:"b", t:"users · alerts", chips:["user_id","threshold","channel"], tip:T("알림 조건. 개인정보는 최소한만(채널 토큰 등).","Alert conditions. Minimal personal data (e.g. channel tokens).") }
+        { id:"a-usr", sec:T("필요한 것만 저장(채널 토큰·조건) · 이름·전화번호는 저장 안 함 · 탈퇴 시 즉시 삭제","Store only what alerts need (channel token, threshold) · no names or phone numbers · deleted on unsubscribe"), i:"mariadb", cls:"b", t:"users · alerts", chips:["user_id","threshold","channel"], tip:T("알림 조건. 개인정보는 최소한만(채널 토큰 등).","Alert conditions. Minimal personal data (e.g. channel tokens).") }
       ]},
       { h:T("외부 발송","Delivery"), nodes:[
         { id:"a-aff", i:"🔗", cls:"w", t:T("제휴 예약","Affiliate booking"), s:T("항공·숙박 · 수수료","flights/hotels · commission"), tip:T("1단계 수익 모델. 앱에서 예약 링크를 누르면 예약당 수수료.","Phase-1 revenue: commission per booking from in-app links.") },
@@ -415,7 +470,8 @@ const STEPS = {
     { t:T("저장 = 커밋","Save = commit"), d:T("CSV에 덧붙여 커밋 → 기록이 곧 백업","Appends to a CSV and commits → history is the backup"), n:["n-fetch","n-repo"] },
     { t:T("월 1번 분석 (수동)","Monthly analysis (manual)"), d:T("방문객·출국자 통계로 탄력성을 다시 계산","Recomputes elasticity from visitor and departure stats"), n:["n-estat","n-fred","n-kto","n-an","n-repo"] },
     { t:T("대시보드 다시 만들기","Rebuild the dashboard"), d:T("데이터를 템플릿에 채워 한/영 HTML 생성","Fills the template with data → KO/EN HTML"), n:["n-repo","n-tpl","n-build","n-dash"] },
-    { t:T("화면에서 보기","View the results"), d:T("대시보드와 이 페이지에서 결과 확인","Results appear in the dashboard and on this page"), n:["n-dash","n-arch"] }
+    { t:T("화면에서 보기","View the results"), d:T("대시보드와 이 페이지에서 결과 확인","Results appear in the dashboard and on this page"), n:["n-dash","n-arch"] },
+    { t:T("🔒 지금의 보안","🔒 Security today"), d:T("키는 Secrets에, 저장소는 비공개, 개인정보 없음","Key in Secrets, private repo, no personal data"), n:["n-gha","n-repo"] }
   ],
   full: [
     { t:T("알람이 수집기를 깨움","Scheduler wakes the collector"), d:T("EventBridge가 매일(또는 1분마다) Lambda를 실행","EventBridge runs Lambda daily (or every minute)"), n:["f-sch","f-lam"] },
@@ -424,7 +480,8 @@ const STEPS = {
     { t:T("DB가 스스로 복제","The DB copies itself"), d:T("대기 DB(동기) · 읽기 복제본(비동기) · 자동 백업","Standby (sync) · read replica (async) · automated backup"), n:["f-pri","f-stb","f-rep","f-bak"] },
     { t:T("사용자는 API로 읽기","Users read through the API"), d:T("앱·웹·알림은 복제본을 읽는 API만 호출","Apps, web and alerts only call the API, which reads the replica"), n:["f-rep","f-api","f-cdn","f-web","f-app","f-alert"] },
     { t:T("서울이 멈춰도","If Seoul goes down"), d:T("원본·스냅샷 사본이 도쿄에 있다","Raw and snapshot copies live in Tokyo"), n:["f-s3","f-s3t","f-bak","f-snap"] },
-    { t:T("늘 지켜보기","Always watching"), d:T("수집 실패·DB 부하를 감시해 슬랙으로 알림","Watches failures and DB load, alerts to Slack"), n:["f-cw"] }
+    { t:T("늘 지켜보기","Always watching"), d:T("수집 실패·DB 부하를 감시해 슬랙으로 알림","Watches failures and DB load, alerts to Slack"), n:["f-cw"] },
+    { t:T("🔒 잠가 두기","🔒 Locking it down"), d:T("자물쇠 표시 = 보안 장치. 자세한 건 보안 탭","Lock icon = a security control. Details in the Security tab"), n:["f-cdn","f-api","f-lam","f-pri","f-rep","f-s3"] }
   ],
   app: [
     { t:T("화면에서 요청","A client sends a request"), d:T("앱·웹·리포트 모두 같은 API를 부른다","App, web and reports all call the same API"), n:["a-app","a-web","a-b2b","a-api"] },
@@ -436,7 +493,7 @@ const STEPS = {
   ]
 };
 const KEYS = ["now","full","app"];
-const TABS = [["v-now",T("지금 구조 (v1)","Today (v1)")],["v-full",T("서비스가 되면","As a service")],["v-app",T("앱 구조","App")],["v-why",T("왜 이렇게?","Why")],["v-ops",T("장애·비용","Ops & cost")]];
+const TABS = [["v-now",T("지금 구조 (v1)","Today (v1)")],["v-full",T("서비스가 되면","As a service")],["v-app",T("앱 구조","App")],["v-sec",T("보안","Security")],["v-why",T("왜 이렇게?","Why")],["v-ops",T("장애·비용","Ops & cost")]];
 let current = "v-now";
 const LOCK = {}, ACTIVE = {};
 let timer = null;
@@ -475,9 +532,9 @@ function renderGuide(key) {
   g.querySelector(".play").onclick = () => play(key);
 }
 function showDetail(key, nd) {
-  const tip = L(JSON.parse(decodeURIComponent(nd.dataset.tip))) || "";
+  const tip = L(JSON.parse(decodeURIComponent(nd.dataset.tip))) || "", sec = L(JSON.parse(decodeURIComponent(nd.dataset.sec || "%22%22")));
   const s = nd.querySelector(".s");
-  document.getElementById("d-" + key).innerHTML = `<div class="d-t">${nd.querySelector(".ic").outerHTML}<div><b>${nd.querySelector(".t").textContent}</b><span>${s ? s.textContent : ""}</span></div></div><p>${tip}</p>`;
+  document.getElementById("d-" + key).innerHTML = `<div class="d-t">${nd.querySelector(".ic").outerHTML}<div><b>${nd.querySelector(".t").textContent}</b><span>${s ? s.textContent : ""}</span></div></div><p>${tip}</p>${sec ? `<p class="secp">🔒 ${sec}</p>` : ""}`;
 }
 function apply(key, set) {
   const el = document.getElementById("dg-" + key);
@@ -529,7 +586,23 @@ function drawEdges(key) {
   });
   svg.innerHTML = out; restore(key);
 }
-function renderWhy() {
+const LAYERS = [
+  { i:"amazonwebservices", c:"#F4F8F7", h:T("엣지","Edge"), sub:"CloudFront + WAF", what:T("<b>HTTPS만</b> 허용 · WAF가 봇·SQL 인젝션 같은 공격 패턴 차단 · IP당 요청 수 제한","<b>HTTPS only</b> · WAF blocks bots and attack patterns like SQL injection · per-IP rate limits"), thr:T("디도스·봇·해킹 시도","DDoS, bots, attack attempts") },
+  { i:"amazonapigateway", c:"#EEF5F4", h:T("입구 (API)","Front door (API)"), sub:"API Gateway + Cognito", what:T("환율 조회는 공개·캐시 · <b>알림 등록은 로그인 토큰</b> 필요 · B2B는 API 키 + 사용량 한도","FX reads are public and cached · <b>alert sign-up needs a login token</b> · B2B uses API keys with quotas"), thr:T("남의 알림 조작, 과도한 호출","Tampering with others' alerts, abuse") },
+  { i:"awslambda", c:"#E7F1EF", h:T("앱","App"), sub:"Lambda + IAM + Secrets Manager", what:T("함수마다 <b>최소 권한</b> 역할 · DB 비밀번호·API 키는 <b>Secrets Manager</b>에서 실행 중에만 꺼냄 (자동 교체)","<b>Least-privilege</b> role per function · DB password and API keys pulled from <b>Secrets Manager</b> at run time (auto-rotated)"), thr:T("키 유출, 권한 남용","Leaked keys, privilege abuse") },
+  { i:"🧱", c:"#E0EDEA", h:T("네트워크","Network"), sub:T("VPC · 보안 그룹","VPC · security groups"), what:T("DB는 <b>프라이빗 서브넷</b> (인터넷 주소 없음) · 보안 그룹으로 <b>Lambda만</b> DB 포트(3306) 접근","DB in a <b>private subnet</b> (no public IP) · security group lets <b>only Lambda</b> reach the DB port (3306)"), thr:T("DB 직접 공격","Direct attacks on the DB") },
+  { i:"amazonrds", c:"#D8E9E5", h:T("데이터","Data"), sub:"RDS · S3 · KMS", what:T("<b>저장 시 암호화</b>(KMS: DB·S3·스냅샷) · 조회 API는 <b>읽기 전용 DB 계정</b> · S3 버전 관리로 삭제도 되돌림","<b>Encrypted at rest</b> (KMS: DB, S3, snapshots) · read API uses a <b>read-only DB user</b> · S3 versioning undoes deletes"), thr:T("데이터 유출·삭제","Data leaks or deletion") }
+];
+function renderSec() {
+  const ko = LANG === "ko";
+  document.getElementById("layers").innerHTML = `<div class="lend">👤 ${ko ? "사용자 요청" : "User request"} <small>↓ ${ko ? "바깥에서 안쪽으로" : "outside in"}</small></div>` +
+    LAYERS.map((l, i) => `<div class="layer" style="--bgc:${l.c};margin-left:${i * 14}px">
+      <div class="lh">${icon(l.i)}<div><b>${i + 1}. ${L(l.h)}</b><span>${L(l.sub)}</span></div></div>
+      <div class="what">${L(l.what)}</div>
+      <div class="thr"><b>${ko ? "막는 것" : "Stops"}</b>${L(l.thr)}</div></div>`).join("") +
+    `<div class="lend">🗄️ ${ko ? "데이터" : "Data"}</div>
+     <div class="watch">${icon("amazoncloudwatch")}<div><b>${ko ? "👀 모든 겹을 감시" : "👀 Watching every layer"}</b> — ${ko ? "CloudTrail이 <b>누가 무엇을 바꿨는지</b> 기록하고, 이상 징후(로그인 실패 급증·차단 급증)는 CloudWatch 알람 → 슬랙" : "CloudTrail records <b>who changed what</b>; anomalies (spikes in failed logins or blocks) trigger CloudWatch alarms → Slack"}</div></div>`;
+}function renderWhy() {
   document.getElementById("why").innerHTML = WHY.map(d => `<div class="dec" style="--c:${d.c}">
     <div class="hd">${icon(d.i)}<div><div class="t">${L(d.t)}</div><div class="vs">${L(d.vs)}</div></div></div>
     <div class="row why"><span class="k">${LANG==="ko"?"이유":"Why"}</span><span>${L(d.why)}</span></div>
@@ -554,7 +627,7 @@ function show(id) {
 function redraw() { requestAnimationFrame(() => KEYS.forEach(drawEdges)); }
 function renderAll() {
   document.body.className = LANG; document.documentElement.lang = LANG;
-  renderTabs(); KEYS.forEach(renderDiagram); renderWhy(); renderOps(); show(current);
+  renderTabs(); KEYS.forEach(renderDiagram); renderSec(); renderWhy(); renderOps(); show(current);
 }
 window.addEventListener("resize", redraw);
 const hash = location.hash.slice(1); if (hash && document.getElementById("v-" + hash)) current = "v-" + hash;
