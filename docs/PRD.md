@@ -6,7 +6,6 @@
 
 | Item | Detail |
 |---|---|
-| Nature | **Class mini-project** (SeSAC growth data analytics course). Scope: analysis + dashboard. May grow into a service after the course if it gets traction |
 | Timeline | 2026-12-10 to 12-11 (2-day mini-project) |
 | Deliverable | `dashboard/dashboard.html` + presentation |
 | User | **Growth/marketing manager** at a travel app, airline or travel agency (hypothetical decision-maker) |
