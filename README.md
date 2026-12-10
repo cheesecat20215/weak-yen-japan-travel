@@ -36,7 +36,9 @@ pandas · statsmodels (log-log regression) · Plotly · HTML dashboard · PowerS
 ## 📁 Structure
 
 ```
-docs/PRD.md           Plan (8-section PRD)
+docs/PRD.md           Plan version A (8-section PRD)
+docs/PRD-B.md         Plan version B (from my own draft: spending, auto-refresh, architecture)
+docs/PRD-compare.md   A vs B comparison and merged plan
 data/raw/             Raw data (FX, visitors, departures)
 data/                 Processed data (monthly KRW per 100 JPY)
 analysis/             Collection scripts, analysis code

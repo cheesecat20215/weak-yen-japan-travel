@@ -57,3 +57,23 @@
 
 - Elasticity means "moved together". Route expansions or social-media trends may have overlapped.
 - The dashboard says so, and the simulator is labeled **"based on the past relationship, not a forecast"**.
+
+## 8. Batch vs real-time
+
+💡 **In plain words:** real-time means "watching constantly"; batch means "collecting and processing at set times".
+
+- Bank of Korea reference rates come out once a day → a daily batch is enough, at near-zero cost.
+- Match the refresh cadence to **how often the data changes** and **how often decisions are made**; travel decisions take weeks.
+
+🎤 **Interview line:** "The source changes daily and decisions are weekly, so I chose a daily batch over costly real-time."
+
+## 9. Primary/replica (formerly master/slave)
+
+💡 **In plain words:** split the database into one machine for writes and several for reads, so heavy read traffic is shared out when writes are few.
+
+- Writes (INSERT) go only to the primary. Replicas receive copies automatically. App and dashboard reads (SELECT) hit the replicas.
+- Caveat: replication lags slightly, so just-written data may not show on a replica immediately.
+- AWS RDS and Google Cloud SQL both create read replicas in a few clicks.
+- Overkill at this project's scale; adopt it **when reads outgrow one database**.
+
+🎤 **Interview line:** "Reads vastly outnumber writes in this service, so I sketched a primary/replica setup to spread reads — and I can explain the threshold at which it stops being overkill."

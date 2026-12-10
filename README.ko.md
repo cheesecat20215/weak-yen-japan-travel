@@ -36,7 +36,9 @@ pandas · statsmodels(로그-로그 회귀) · Plotly · HTML 대시보드 · Po
 ## 📁 폴더 구조
 
 ```
-docs/PRD.ko.md        기획서 (PRD 8항목)
+docs/PRD.ko.md        기획서 버전 A (PRD 8항목)
+docs/PRD-B.ko.md      기획서 버전 B (직접 쓴 초안 기반: 소비·자동 갱신·데이터 구조)
+docs/PRD-compare.ko.md  A vs B 비교와 합친 최종안
 data/raw/             원본 데이터 (환율·방일 한국인·출국자)
 data/                 가공 데이터 (100엔당 원화 월별)
 analysis/             데이터 수집 스크립트, 분석 코드
