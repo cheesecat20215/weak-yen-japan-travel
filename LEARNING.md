@@ -119,3 +119,12 @@
 - See the **Security tab** and the 🔒 marks on the architecture page.
 
 🎤 **Interview line:** "Instead of heavy security tooling, I layered least privilege, secret separation, a private database and encryption to get solid baseline security for about $10 a month."
+## 14. Explain tech choices as "purpose → reason → alternatives"
+
+💡 **In plain words:** don't just list tool names. Say **what it's for → why this one → how it compares**. That comparison is the **trade-off**.
+
+- Example: Lambda **bills only for run time**, which suits a collector that works a few minutes a day — but its **15-minute limit** rules out heavy training.
+- Example: today the data lives in **CSV files in Git**, not a database. A few hundred rows don't justify a DB; move to MariaDB once there are users.
+- The **Tech stack tab** on the architecture page covers 21 tools by purpose, reason, alternatives and cost.
+
+🎤 **Interview line:** "I chose tools to fit the scale and budget, not the trend: $0 today with GitHub Actions and CSV, plus a clear trigger for moving to Lambda and MariaDB once users arrive."

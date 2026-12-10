@@ -160,6 +160,31 @@
   .side2 .card ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px; font-size:12.5px; line-height:1.45; color:#33413F; }
   .side2 .card li b { color:var(--ink); }
   .ok { color:var(--r); font-weight:800; margin-right:4px; }
+  /* tech stack tab */
+  .tech-body { display:grid; grid-template-columns:minmax(0,1fr) 370px; gap:12px; min-height:0; }
+  .tgrid { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:12px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 14px; align-content:start; min-height:0; overflow:auto; }
+  .tcol h4 { margin:0 0 12px; font-size:13px; font-weight:800; color:var(--muted); display:flex; align-items:center; gap:6px; min-height:30px; line-height:1.25; }
+  .titem { display:flex; gap:10px; align-items:flex-start; padding:14px 10px 12px; min-height:88px; border:1px solid var(--line); border-radius:11px; cursor:pointer; margin-bottom:14px; position:relative; background:#fff; transition:opacity .15s, border-color .15s, background .15s; }
+  .titem:hover { border-color:#B9C4BF; }
+  .titem.on { border-color:var(--r); background:#EEF6F5; box-shadow:0 0 0 2px rgba(31,122,116,.12); }
+  .titem.dim { opacity:.28; }
+  .titem .ic { flex:0 0 36px; height:36px; border-radius:9px; font-size:17px; } .titem .ic svg { width:19px; height:19px; }
+  .titem b { display:block; font-size:13.5px; line-height:1.25; }
+  .titem span.u { display:block; font-size:12px; color:var(--muted); line-height:1.35; margin-top:2px; }
+  .stg { position:absolute; top:-7px; right:6px; font-size:9.5px; font-weight:800; padding:0 6px; border-radius:6px; color:#fff; }
+  .stg.v1 { background:var(--r); } .stg.sv { background:var(--w); }
+  .tdetail { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px; display:flex; flex-direction:column; gap:16px; min-height:0; overflow:auto; }
+  .td-h { display:flex; gap:12px; align-items:center; }
+  .td-h .ic { flex:0 0 46px; height:46px; border-radius:12px; } .td-h .ic svg { width:24px; height:24px; }
+  .td-h b { font-size:19px; display:block; } .td-h span { font-size:12px; color:var(--muted); }
+  .td-r { display:grid; grid-template-columns:26px 1fr; gap:8px; font-size:14px; line-height:1.6; color:#33413F; }
+  .td-r .k { font-size:15px; }
+  .td-r b.kk { display:block; font-size:12px; margin-bottom:2px; color:var(--dim); font-weight:800; }
+  .td-go { all:unset; cursor:pointer; font-size:12px; font-weight:800; color:var(--r); margin-top:2px; }
+  .td-go:hover { text-decoration:underline; }
+  .filt { display:flex; background:#fff; border:1px solid var(--line); border-radius:10px; padding:3px; }
+  .filt button { all:unset; cursor:pointer; padding:4px 10px; border-radius:7px; font-size:12px; font-weight:700; color:var(--muted); }
+  .filt button.on { background:var(--panel2); color:var(--ink); }
   body.ko .en, body.en .ko { display:none !important; }
 </style>
 </head>
@@ -223,6 +248,19 @@
         <div class="step"><b>④ <span class="ko">알림 도착</span><span class="en">Alert arrives</span></b><span><span class="ko">카카오톡 / 푸시</span><span class="en">KakaoTalk / push</span></span></div><div class="arrow">›</div>
         <div class="step" style="box-shadow:inset 3px 0 0 var(--w)"><b>⑤ <span class="ko">예약 → 수익</span><span class="en">Book → revenue</span></b><span><span class="ko">제휴 링크 수수료</span><span class="en">affiliate commission</span></span></div>
       </div>
+    </section>
+
+    <section class="view" id="v-tech">
+      <div class="lead">
+        <div><h2><span class="ko">기술 스택: 무엇을, 어디에, 왜 썼나</span><span class="en">Tech stack: what, where and why</span></h2>
+          <p><span class="ko">💡 쉽게 말해: 도구마다 <b>용도 → 고른 이유 → 대안과 비교</b>. 카드를 누르면 오른쪽에 자세히 나와요 (<b>v1</b> = 지금 쓰는 것, <b>서비스</b> = 키울 때 쓸 것)</span><span class="en">💡 In plain words: for each tool, <b>what it does → why it was chosen → how it compares</b>. Click a card for details (<b>v1</b> = in use today, <b>service</b> = for scaling up)</span></p></div>
+        <div class="filt" id="tfilt"></div>
+      </div>
+      <div class="tech-body">
+        <div class="tgrid" id="tgrid"></div>
+        <aside class="tdetail" id="tdetail"></aside>
+      </div>
+      <div></div>
     </section>
 
     <section class="view" id="v-sec">
@@ -493,7 +531,7 @@ const STEPS = {
   ]
 };
 const KEYS = ["now","full","app"];
-const TABS = [["v-now",T("지금 구조 (v1)","Today (v1)")],["v-full",T("서비스가 되면","As a service")],["v-app",T("앱 구조","App")],["v-sec",T("보안","Security")],["v-why",T("왜 이렇게?","Why")],["v-ops",T("장애·비용","Ops & cost")]];
+const TABS = [["v-now",T("지금 구조 (v1)","Today (v1)")],["v-full",T("서비스가 되면","As a service")],["v-app",T("앱 구조","App")],["v-tech",T("기술 스택","Tech stack")],["v-sec",T("보안","Security")],["v-why",T("왜 이렇게?","Why")],["v-ops",T("장애·비용","Ops & cost")]];
 let current = "v-now";
 const LOCK = {}, ACTIVE = {};
 let timer = null;
@@ -602,6 +640,57 @@ function renderSec() {
       <div class="thr"><b>${ko ? "막는 것" : "Stops"}</b>${L(l.thr)}</div></div>`).join("") +
     `<div class="lend">🗄️ ${ko ? "데이터" : "Data"}</div>
      <div class="watch">${icon("amazoncloudwatch")}<div><b>${ko ? "👀 모든 겹을 감시" : "👀 Watching every layer"}</b> — ${ko ? "CloudTrail이 <b>누가 무엇을 바꿨는지</b> 기록하고, 이상 징후(로그인 실패 급증·차단 급증)는 CloudWatch 알람 → 슬랙" : "CloudTrail records <b>who changed what</b>; anomalies (spikes in failed logins or blocks) trigger CloudWatch alarms → Slack"}</div></div>`;
+}const TCATS = [
+  { k:"col", h:T("⏰ 수집·자동화","⏰ Collect & automate") },
+  { k:"sto", h:T("🗄️ 저장","🗄️ Store") },
+  { k:"srv", h:T("🔌 서버·API","🔌 Serve & API") },
+  { k:"cli", h:T("🖥️ 화면·앱","🖥️ Screens & apps") },
+  { k:"ntf", h:T("🔔 알림·연동","🔔 Notify") },
+  { k:"ops", h:T("🔒 보안·운영","🔒 Secure & operate") }
+];
+const TECH = [
+  { c:"col", st:"v1", i:"githubactions", n:"GitHub Actions", u:T("평일 18시 자동 실행","Weekday 18:00 runs"), use:T("평일 18시(한국 시간)에 환율 수집 → 대시보드 다시 만들기 → 커밋을 자동으로 실행한다.","Runs FX collection → dashboard rebuild → commit automatically every weekday at 18:00 KST."), why:T("코드와 같은 곳에서 관리되고, 서버 없이 무료(월 2,000분)로 돌아간다. 지금은 월 25분 정도만 쓴다.","Lives next to the code and runs serverless for free (2,000 min/month). It uses only ~25 min a month."), alt:T("크론 서버(EC2) → 24시간 켜 둬야 해서 비용·관리 부담. 서비스 단계에선 AWS 안 자원에 접근하기 쉬운 EventBridge로 옮긴다.","A cron server (EC2) must stay on 24/7 — cost and upkeep. At service scale it moves to EventBridge, which reaches AWS resources more easily."), go:"now", cost:T("무료","Free") },
+  { c:"col", st:"v1", i:"powershell", n:"PowerShell", u:T("수집·분석·빌드 스크립트","Collect, analyze, build"), use:T("ECOS 환율 수집, 탄력성 회귀(최소제곱법 직접 구현), 대시보드 HTML 생성까지 스크립트 3개로 처리한다.","Three scripts handle ECOS collection, the elasticity regression (hand-written least squares) and dashboard HTML generation."), why:T("이 PC(Windows)에 기본 설치돼 있어 추가 설치 없이 바로 실행되고, GitHub 실행 서버에도 들어 있다.","It ships with this Windows PC, so it runs with nothing to install, and it's on GitHub's runners too."), alt:T("Python(pandas·statsmodels) → 분석엔 더 강력하지만 설치가 필요. 분석이 복잡해지면 Python으로 옮기는 게 맞다.","Python (pandas, statsmodels) is stronger for analysis but needs setup. If the analysis grows, moving to Python makes sense."), go:"now", cost:T("무료","Free") },
+  { c:"col", st:"sv", i:"amazonwebservices", n:"EventBridge Scheduler", u:T("수집기를 깨우는 알람","Alarm that wakes the collector"), use:T("정해진 시간(매일, 또는 1분마다)에 수집 Lambda를 실행한다.","Triggers the collector Lambda on a schedule (daily, or every minute)."), why:T("서버 없이 주기만 적으면 된다. 실시간으로 바꿀 때도 주기 숫자만 바꾸면 끝.","No server — just declare the schedule. Going near-real-time means changing one number."), alt:T("GitHub Actions 계속 쓰기 → 최소 주기 5분, AWS 내부(DB·VPC) 접근 권한 관리가 번거롭다.","Keep GitHub Actions → 5-minute minimum interval and awkward access to private AWS resources (DB, VPC)."), go:"full", cost:T("사실상 무료","Effectively free") },
+  { c:"col", st:"sv", i:"awslambda", n:"AWS Lambda", u:T("수집·계산·알림 함수","Collect, compute, alert"), use:T("수집기, 가성비 지수 계산, 알림 판정을 각각 작은 함수로 실행한다.","Runs the collector, the value-index calculation and the alert engine as small functions."), why:T("실행된 시간만큼만 과금 → 하루 몇 분 일하는 작업에 딱 맞다. 사용자가 몰리면 자동으로 늘어난다.","Pay only for run time — ideal for jobs that work a few minutes a day. Scales out automatically under load."), alt:T("EC2·컨테이너 → 항상 켜져 있어 이 규모엔 낭비. 단, Lambda는 한 번에 15분 제한이 있어 무거운 학습엔 안 맞는다.","EC2 or containers stay on and waste money at this scale. Lambda has a 15-minute limit, so heavy training doesn't fit."), go:"full", cost:T("월 100만 건 무료","1M requests/month free") },
+  { c:"sto", st:"v1", i:"github", n:T("GitHub 저장소","GitHub repo"), u:T("CSV 저장 · 커밋 = 백업","CSV storage · commits = backup"), use:T("일별 환율 CSV, 월별 패널 CSV, 분석 결과 JSON을 저장한다.","Stores the daily FX CSV, the monthly panel CSV and the results JSON."), why:T("데이터가 몇백 줄이라 DB는 과하다. 모든 변경이 커밋으로 남아 언제든 되돌릴 수 있다.","A few hundred rows don't need a DB. Every change is a commit, so anything can be rolled back."), alt:T("DB(MariaDB 등) → 이 규모에선 비용과 관리만 늘어난다. 사용자가 생기면 그때 옮긴다.","A database adds cost and upkeep at this size. Move once there are users."), go:"now", cost:T("무료 (비공개 포함)","Free (private too)") },
+  { c:"sto", st:"sv", i:"mariadb", n:"MariaDB (RDS)", u:T("환율·방문객·알림 테이블","FX, visitor, alert tables"), use:T("fx_daily, visitors_monthly, users·alerts 테이블을 저장하고 프라이머리·대기·읽기 복제본으로 운영한다.","Holds fx_daily, visitors_monthly and users/alerts, run as primary + standby + read replica."), why:T("MySQL과 호환되는 오픈소스라 자료가 많고, 기획 초안에서 지정한 DB다. RDS가 백업·패치·복제를 대신 해 준다.","Open-source and MySQL-compatible with lots of resources, and it's the DB named in the plan draft. RDS handles backups, patches and replication."), alt:T("PostgreSQL(기능이 더 풍부), DynamoDB(키-값 구조라 조인이 불편). 구글 Cloud SQL은 MariaDB를 지원하지 않아 AWS를 골랐다.","PostgreSQL (richer features), DynamoDB (key-value, joins are awkward). Google Cloud SQL has no MariaDB, so AWS was chosen."), go:"full", cost:T("작은 인스턴스 월 ~$18 (서울)","~$18/month small instance (Seoul)") },
+  { c:"sto", st:"sv", i:"amazons3", n:"Amazon S3", u:T("원본 보관 · 웹 파일","Raw archive · web files"), use:T("API에서 받은 원본 JSON을 날짜별로 보관하고, 대시보드 같은 정적 웹 파일도 둔다.","Keeps raw API responses as dated JSON and hosts static files like the dashboard."), why:T("아주 싸고 거의 잃어버리지 않는다. 버전 관리로 덮어쓰기·삭제도 되돌릴 수 있어, DB가 망가져도 여기서 다시 만든다.","Very cheap and extremely durable. Versioning undoes overwrites and deletes, so the DB can be rebuilt from here."), alt:T("원본까지 DB에 저장 → 비싸고 무거워진다.","Storing raw data in the DB makes it costly and heavy."), go:"full", cost:T("월 몇 센트","A few cents/month") },
+  { c:"srv", st:"sv", i:"amazonapigateway", n:"API Gateway", u:T("앱이 부르는 창구","The apps' front door"), use:T("GET /fx/today 등 REST 주소 4개를 제공하고, 인증·요청 수 제한·캐시를 맡는다.","Serves the 4 REST endpoints (e.g. GET /fx/today) and handles auth, rate limits and caching."), why:T("앱이 DB에 직접 붙지 않게 막는다 → DB 비밀번호가 앱에 없고, 뒤쪽을 바꿔도 앱은 그대로.","Keeps apps off the DB → no DB credentials in apps, and the backend can change without touching them."), alt:T("직접 만든 API 서버(Express·FastAPI) → 서버를 계속 운영해야 한다.","A hand-built API server (Express, FastAPI) means running a server full time."), go:"app", cost:T("소규모는 무료 티어 안","Within the free tier at small scale") },
+  { c:"srv", st:"sv", i:"amazonwebservices", n:"CloudFront", u:T("웹을 빠르고 안전하게","Fast, secure web delivery"), use:T("대시보드·웹 파일을 사용자와 가까운 서버에서 HTTPS로 전달한다.","Delivers the dashboard and web files over HTTPS from servers near users."), why:T("빠르고, WAF(보안 방화벽)를 붙이기 쉽다.","Fast, and easy to put a WAF (web firewall) in front."), alt:T("GitHub Pages → 지금(v1) 공개 배포엔 이걸로 충분하다.","GitHub Pages — enough for a public v1 deploy."), go:"full", cost:T("월 1TB까지 무료","Free up to 1 TB/month") },
+  { c:"srv", st:"sv", i:"amazoncloudwatch", n:"CloudWatch", u:T("로그 · 실패 알람","Logs · failure alarms"), use:T("수집 실패, DB 부하, 복제 지연을 지켜보고 이상하면 슬랙으로 알린다.","Watches collection failures, DB load and replica lag; alerts Slack when something's off."), why:T("AWS 서비스 로그가 자동으로 모인다. 따로 설치할 게 없다.","Logs from AWS services land here automatically — nothing to install."), alt:T("Datadog 등 → 더 강력하지만 유료.","Datadog and similar — more powerful but paid."), go:"full", cost:T("기본 사용은 거의 무료","Basic use is near free") },
+  { c:"cli", st:"v1", i:"plotly", n:"Plotly.js", u:T("대시보드 차트","Dashboard charts"), use:T("이중 축 추이, 산점도와 추세선, 시차 막대, 90일 미니 차트를 그린다.","Draws the dual-axis trend, scatter with trend line, lag bars and the 90-day sparkline."), why:T("마우스를 올리면 값이 보이는 인터랙티브 차트를 코드 몇 줄로 만든다. 무료.","Interactive hover charts in a few lines of code, for free."), alt:T("Tableau·Power BI → 링크 하나로 공유하기 어렵다. Chart.js → 이중 축 같은 분석 차트가 덜 편하다.","Tableau or Power BI are hard to share as one link; Chart.js is clumsier for analytical charts like dual axes."), go:"now", cost:T("무료","Free") },
+  { c:"cli", st:"v1", i:"html5", n:T("HTML 한 파일","Single HTML file"), u:T("서버 없이 열리는 화면","Opens without a server"), use:T("데이터를 HTML 안에 넣어 대시보드와 이 페이지를 만든다.","Dashboard and this page are HTML files with the data embedded."), why:T("서버 없이 어디서든 열리고, 링크나 파일 하나로 공유된다.","Opens anywhere without a server and shares as one link or file."), alt:T("Streamlit·웹 서버 → 실행 환경이 필요하다.","Streamlit or a web server needs a running environment."), go:"now", cost:T("무료","Free") },
+  { c:"cli", st:"v1", i:"javascript", n:"JavaScript", u:T("슬라이더 · 탭 · 하이라이트","Slider, tabs, highlights"), use:T("가성비 슬라이더 계산, 한/영 전환, 탭, 읽는 순서 하이라이트를 처리한다.","Handles the value-slider math, KO/EN switch, tabs and reading-order highlights."), why:T("브라우저에 내장돼 있어 설치가 필요 없다.","Built into every browser — nothing to install."), alt:T("React 같은 프레임워크 → 이 규모엔 과하다. 화면이 많아지면 고려.","Frameworks like React are overkill here; consider them as screens multiply."), go:"now", cost:T("무료","Free") },
+  { c:"cli", st:"sv", i:"flutter", n:"Flutter", u:T("iOS·안드로이드 앱","iOS + Android app"), use:T("가성비 지수, 알림 설정, 예약 링크가 있는 모바일 앱을 만든다.","Builds the mobile app with the value index, alert settings and booking links."), why:T("코드 하나로 두 플랫폼을 만든다 → 1인 개발에 적합.","One codebase for both platforms — fits a solo developer."), alt:T("Swift + Kotlin 따로 → 작업이 두 배. React Native도 좋은 대안.","Separate Swift + Kotlin doubles the work; React Native is a fine alternative."), go:"app", cost:T("무료","Free") },
+  { c:"ntf", st:"sv", i:"kakaotalk", n:T("카카오 알림톡","KakaoTalk business messages"), u:T("\"800원 아래\" 알림","\"Below 800\" alerts"), use:T("사용자가 정한 환율 조건이 되면 카카오톡으로 알린다.","Messages users on KakaoTalk when their FX threshold is hit."), why:T("국내에서 가장 많이 보고, 가장 빨리 읽히는 채널이다.","Korea's most-used, most-read messaging channel."), alt:T("문자(SMS) → 비싸다. 이메일 → 잘 안 열어 본다.","SMS costs more; email gets ignored."), go:"app", cost:T("건당 몇 원","A few won per message") },
+  { c:"ntf", st:"sv", i:"firebase", n:"Firebase FCM", u:T("앱 푸시 알림","App push"), use:T("앱 사용자에게 푸시 알림을 보낸다.","Sends push notifications to app users."), why:T("무료이고 안드로이드·iOS를 한 번에 처리한다.","Free and covers Android and iOS together."), alt:T("APNs 등 플랫폼별 직접 구현 → 작업이 늘어난다.","Platform-specific setups like APNs add work."), go:"app", cost:T("무료","Free") },
+  { c:"ntf", st:"sv", i:"slack", n:"Slack", u:T("운영 알림 받는 곳","Where ops alerts land"), use:T("수집 실패, 보안 이상 징후를 운영자에게 알린다.","Notifies the operator about failed collection or security anomalies."), why:T("개발자가 늘 보고 있는 곳이라 바로 대응할 수 있다.","It's where developers already are, so issues get handled fast."), alt:T("이메일 → 늦게 본다.","Email gets seen late."), go:"full", cost:T("무료 플랜","Free plan") },
+  { c:"ops", st:"v1", i:"github", n:"GitHub Secrets", u:T("인증키 금고 (지금)","Key vault (today)"), use:T("ECOS 인증키를 보관하고 실행할 때만 스크립트에 넘긴다.","Stores the ECOS API key and passes it to the script only at run time."), why:T("키가 코드·로그에 남지 않는다. 저장소가 공개돼도 안전하다.","The key never appears in code or logs — safe even if the repo goes public."), alt:T("코드에 키 직접 쓰기 → 한 번 올라가면 이력에 영원히 남는다.","Hard-coding the key — once pushed, it stays in history forever."), go:"sec", cost:T("무료","Free") },
+  { c:"ops", st:"sv", i:"amazonwebservices", n:"Secrets Manager", u:T("DB 비밀번호 금고","DB password vault"), use:T("DB 비밀번호와 외부 API 키를 보관하고 주기적으로 자동 교체한다.","Stores the DB password and external API keys, and rotates them automatically."), why:T("Lambda가 실행 중에만 꺼내 쓴다 → 유출돼도 곧 바뀐다.","Lambda fetches them only at run time, and rotation limits the damage of a leak."), alt:T("환경 변수에 직접 → 교체가 어렵고 콘솔에 노출된다.","Plain environment variables are hard to rotate and visible in the console."), go:"sec", cost:T("비밀 1개당 월 $0.40","$0.40 per secret/month") },
+  { c:"ops", st:"sv", i:"amazonwebservices", n:"WAF + Cognito", u:T("방화벽 + 로그인","Firewall + sign-in"), use:T("WAF는 봇·공격 패턴을 막고, Cognito는 알림 등록 같은 개인 기능에 로그인을 붙인다.","WAF blocks bots and attack patterns; Cognito adds sign-in for personal features like alerts."), why:T("직접 만들면 실수하기 쉬운 보안 기능을 검증된 서비스로 해결한다.","Uses proven services for security features that are easy to get wrong when hand-built."), alt:T("직접 구현한 로그인·필터 → 보안 구멍이 생기기 쉽다.","Hand-rolled auth and filtering — easy to leave holes."), go:"sec", cost:T("WAF 월 약 $6부터","WAF from ~$6/month") },
+  { c:"ops", st:"sv", i:"terraform", n:"Terraform", u:T("인프라를 코드로","Infrastructure as code"), use:T("VPC, DB, Lambda, 권한 같은 AWS 구성을 코드 파일로 정의한다.","Defines the AWS setup — VPC, DB, Lambda, permissions — in code files."), why:T("클릭 실수 없이 똑같이 다시 만들 수 있고, 변경을 리뷰할 수 있다. 장애 때 복구도 빠르다.","Rebuilds the same setup without click errors, makes changes reviewable and speeds up recovery."), alt:T("콘솔에서 클릭으로 설정 → 재현이 어렵다. CloudFormation → AWS 전용.","Clicking in the console is hard to reproduce; CloudFormation is AWS-only."), go:"why", cost:T("무료 (오픈소스)","Free (open source)") }
+];
+let techSel = 0, techFilter = "all";
+const GO = { now:T("지금 구조","Today (v1)"), full:T("서비스가 되면","As a service"), app:T("앱 구조","App"), sec:T("보안","Security"), why:T("왜 이렇게?","Why") };
+function renderTech() {
+  const ko = LANG === "ko", stg = s => s === "v1" ? "v1" : (ko ? "서비스" : "service");
+  document.getElementById("tfilt").innerHTML = [["all", ko ? "전체" : "All"], ["v1", ko ? "지금(v1)" : "Today (v1)"], ["sv", ko ? "서비스" : "Service"]].map(([k, l]) => `<button data-f="${k}" class="${k === techFilter ? "on" : ""}">${l}</button>`).join("");
+  document.querySelectorAll("#tfilt button").forEach(b => b.onclick = () => { techFilter = b.dataset.f; renderTech(); });
+  document.getElementById("tgrid").innerHTML = TCATS.map(c => `<div class="tcol"><h4>${L(c.h)}</h4>${TECH.map((x, i) => x.c !== c.k ? "" :
+    `<div class="titem ${i === techSel ? "on" : ""} ${techFilter !== "all" && x.st !== techFilter ? "dim" : ""}" data-i="${i}"><span class="stg ${x.st}">${stg(x.st)}</span>${icon(x.i)}<div><b>${L(x.n)}</b><span class="u">${L(x.u)}</span></div></div>`).join("")}</div>`).join("");
+  document.querySelectorAll("#tgrid .titem").forEach(el => { el.onclick = () => { techSel = +el.dataset.i; renderTech(); }; el.onmouseenter = () => showTech(+el.dataset.i); el.onmouseleave = () => showTech(techSel); });
+  showTech(techSel);
+}
+function showTech(i) {
+  const x = TECH[i], ko = LANG === "ko";
+  const row = (k, kk, v) => `<div class="td-r"><span class="k">${k}</span><div><b class="kk">${kk}</b>${v}</div></div>`;
+  document.getElementById("tdetail").innerHTML = `<div class="td-h">${icon(x.i)}<div><b>${L(x.n)}</b><span>${x.st === "v1" ? (ko ? "✅ 지금(v1) 사용 중" : "✅ In use today (v1)") : (ko ? "🚀 서비스로 키울 때" : "🚀 When scaling to a service")} · ${L(TCATS.find(c => c.k === x.c).h)}</span></div></div>` +
+    row("🎯", ko ? "용도 — 무엇을 하나" : "What it does", L(x.use)) +
+    row("💡", ko ? "왜 이걸 골랐나" : "Why this one", L(x.why)) +
+    row("⚖️", ko ? "대안과 비교" : "Alternatives", L(x.alt)) +
+    row("💰", ko ? "비용" : "Cost", L(x.cost)) +
+    `<button class="td-go" onclick="show('v-${x.go}')">📍 ${ko ? `'${L(GO[x.go])}' 탭에서 위치 보기 →` : `See it in the '${L(GO[x.go])}' tab →`}</button>`;
 }function renderWhy() {
   document.getElementById("why").innerHTML = WHY.map(d => `<div class="dec" style="--c:${d.c}">
     <div class="hd">${icon(d.i)}<div><div class="t">${L(d.t)}</div><div class="vs">${L(d.vs)}</div></div></div>
@@ -627,7 +716,7 @@ function show(id) {
 function redraw() { requestAnimationFrame(() => KEYS.forEach(drawEdges)); }
 function renderAll() {
   document.body.className = LANG; document.documentElement.lang = LANG;
-  renderTabs(); KEYS.forEach(renderDiagram); renderSec(); renderWhy(); renderOps(); show(current);
+  renderTabs(); KEYS.forEach(renderDiagram); renderTech(); renderSec(); renderWhy(); renderOps(); show(current);
 }
 window.addEventListener("resize", redraw);
 const hash = location.hash.slice(1); if (hash && document.getElementById("v-" + hash)) current = "v-" + hash;
