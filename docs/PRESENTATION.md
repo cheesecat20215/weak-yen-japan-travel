@@ -1,6 +1,6 @@
 # Presentation script: When the yen gets cheaper, how much does Japan travel grow?
 
-> Order: **🏠 Home → 📊 Dashboard → ⚔️ Competition** · about **8 minutes 45 seconds** + Q&A
+> Order: **🏠 Home → 📊 Dashboard → ⚔️ Competition** · about **9 minutes** + Q&A
 > 💡 In plain words: **conclusion first → evidence (data) → a sober verdict → next steps**.
 > Legend: 🖱️ = on-screen action, ⏱️ = running time, **bold** = stress this
 > Same content as the slide speaker notes (source: `docs/script_notes.json`).
@@ -18,7 +18,7 @@
 
 ---
 
-## 1. 🏠 Home: the conclusion first (⏱️ 0:30–3:25)
+## 1. 🏠 Home: the conclusion first (⏱️ 0:30–3:35)
 
 💡 In plain words: one screen shows what I found and that the data pipeline really runs.
 
@@ -26,7 +26,7 @@
 
 > Let me start with the conclusion. Since April 2024, **when the yen got 10% cheaper, Korean visitors to Japan rose by about 16%.**
 > This relationship is called elasticity, and it's **−1.40**: a 1% move in the exchange rate went with a 1.4% move in visitors, in the opposite direction.
-> Why 16% and not 1.4 times 10, which is 14%? For a big move like 10%, the effect **compounds one percent at a time**, which gives about 16%.
+> Why 16% and not 1.4 times 10, which is 14%? For a big move like 10%, the effect **compounds one percent at a time**, which gives about 16%. I recomputed it with 18 different start months: the direction never changed, and the size stayed between 13 and 16%.
 
 🖱️ The "Today's yen" card on the right
 
@@ -58,7 +58,7 @@
 
 ---
 
-## 2. 📊 Dashboard: why it happens (⏱️ 3:25–5:25)
+## 2. 📊 Dashboard: why it happens (⏱️ 3:35–5:35)
 
 💡 In plain words: three charts show not just that things moved together, but when and how strongly.
 
@@ -96,7 +96,7 @@
 
 ---
 
-## 3. ⚔️ Competition: would it survive? (⏱️ 5:25–8:05)
+## 3. ⚔️ Competition: would it survive? (⏱️ 5:35–8:15)
 
 💡 In plain words: before building, check whether someone already does it for free, and say so when the answer is no.
 
@@ -140,12 +140,12 @@
 
 ---
 
-## 4. Closing (⏱️ 8:05–8:45)
+## 4. Closing (⏱️ 8:15–8:55)
 
 🖱️ Click **Home** in the top menu
 
 > To wrap up:
-> 1. **What happened:** when the yen got 10% cheaper, Japan trips rose about 16%.
+> 1. **What happened:** when the yen got 10% cheaper, Japan trips rose about 13 to 16%.
 > 2. **Why:** the response peaks in the same month and falls below half within six months.
 > 3. **So what:** strong free competitors already exist, so I'll start with a total trip cost index and demand validation.
 >
@@ -159,7 +159,7 @@
 | Question | Answer (under 30 seconds) |
 |---|---|
 | Is this causal? | No, it's **association**. Comparing with the same month last year removes seasonality, but fuel surcharges, seat capacity and holidays aren't controlled for yet. That's the next step. |
-| Why start from April 2024? | To measure the FX effect, I need to look **after demand returned to normal**, past the boycott and COVID shocks. The trade-off is a 30-month sample, so confidence intervals should be shown too. |
+| Why start from April 2024? | To measure the FX effect, I need to look **after demand returned to normal**, past the boycott and COVID shocks. The sample is only 30 months, so I re-ran it with 18 start months and checked confidence intervals: the effect stayed between 13 and 16%. |
 | Is the data really automated? | Yes. **GitHub Actions calls the Bank of Korea API every weekday at 6 p.m.** and appends daily FX. Monthly visitor stats come out late, so they're refreshed by hand. |
 | What would it cost? | **$0 today.** As a service, one database is **$20–30 a month**; with full resilience, **$60–100 a month**. AlimTalk costs ₩6.5–13 per message, so push notifications come first. |
 | So did the project fail? | The result is that **the data showed** the business idea is weak. Validating the market before building, to save time and money, is part of a growth analyst's job. |
