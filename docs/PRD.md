@@ -6,6 +6,7 @@
 
 | Item | Detail |
 |---|---|
+| Nature | **Class mini-project** (SeSAC growth data analytics course). Scope: analysis + dashboard. May grow into a service after the course if it gets traction |
 | Timeline | 2026-12-10 to 12-11 (2-day mini-project) |
 | Deliverable | `dashboard/dashboard.html` + presentation |
 | User | **Growth/marketing manager** at a travel app, airline or travel agency (hypothetical decision-maker) |
@@ -43,7 +44,7 @@
 | 🟥 **Must** | Visitors by rate band | Normal periods only: < 900 / 900–1,000 / ≥ 1,000 KRW per 100 JPY | ① |
 | 🟧 Should | Lag analysis | Correlation with the rate leading by 0–6 months → "how many months later?" | ② |
 | 🟧 Should | Japan share | Japan's share of all Korean departures (removes overall travel recovery) | ④ |
-| 🟦 Could | FX simulator | Slider "100 JPY = ___ KRW" → expected change in visitors | ① applied |
+| 🟦 Could | **Travel value index (service MVP)** | Current rate or slider "100 JPY = ___ KRW" → "travel __% cheaper than the 5-year average" + expected change in visitors | ① applied · seed of the service below |
 | 🟦 Could | Country comparison | Compare with Taiwan/Hong Kong visitors to Japan (common weak-yen effect) | ④ |
 
 ### 04 Layout & KPIs
@@ -124,11 +125,63 @@ flowchart LR
 
 ---
 
+## 🚀 Service vision (after the course · optional)
+
+💡 **In plain words:** this class builds only the **analysis + dashboard**. Thinking through "what if it became a service?" gives the talk a strong last slide and keeps a real business idea open.
+
+**Why "travel value", not "FX alerts"**
+
+| | Judgment |
+|---|---|
+| ❌ FX alerts | Banks and fintech apps already do it for free → can't compete |
+| ✅ Our edge | The analysis links **FX → travel demand** (elasticity): "how much cheaper is it to go now / when will crowds come" |
+
+**Service candidates**
+
+| | Service | Customer | Revenue | Difficulty |
+|---|---|---|---|---|
+| ⭐ B2C | **"Go now?" travel value index**: per country, "at today's rate travel is __% cheaper than usual" + alerts | Koreans in their 20s–30s planning trips | **Affiliate fees** on FX, flights, hotels | 🟩 |
+| ⭐ B2B | **Travel demand outlook report**: FX-based demand change by destination | Small travel agencies, travel-commerce marketing teams | Monthly report subscription / API | 🟨 forecast accuracy must be validated |
+| B2B extension | Inbound version: weak KRW → foreign visitors | Duty-free, retail districts, local governments | Consulting-style reports | 🟥 needs more data |
+
+```mermaid
+flowchart LR
+  A["1️⃣ Class, 2 days<br/>Japan analysis + dashboard<br/>value-index MVP"] --> B["2️⃣ 1–2 weeks<br/>more currencies<br/>USD · EUR · THB · VND"] --> C{"3️⃣ Validate demand<br/>landing page<br/>alert sign-ups"}
+  C -- "traction" --> D["4️⃣ Affiliate revenue<br/>→ B2B reports"]
+  C -- "weak" --> E["📚 Wrap up as portfolio<br/>write learnings"]
+  classDef step fill:#A5D8FF,stroke:#1971C2,stroke-width:2px,color:#212529
+  classDef q fill:#FFE066,stroke:#E67700,stroke-width:2px,color:#212529
+  classDef good fill:#8CE99A,stroke:#2B8A3E,stroke-width:2px,color:#212529
+  classDef key fill:#FFC078,stroke:#D9480F,stroke-width:2px,color:#212529
+  class A,B step
+  class C q
+  class D good
+  class E key
+  linkStyle default stroke:#495057,stroke-width:2px
+```
+
+**Adding currencies:** 🟩 FX and the value index are easy (FRED has USD, EUR, THB, VND… in the same format). 🟥 Visitors by destination (elasticity) are hard — every country publishes differently, and Korea's "departures by destination" query returned nothing. → Value index across currencies first; demand analysis starts with Japan.
+
+**Validation metrics (growth lens)**
+
+| Stage | Metric |
+|---|---|
+| Interest | Landing page visit → **alert sign-up rate** |
+| Activation | Weekly return rate, views by country (→ B2B report input) |
+| Revenue | Affiliate click-through → booking conversion |
+
+**⚠️ Before commercializing**
+- **No FX direction forecasts or investment advice.** Stay with facts ("how cheap is it now vs. the past"); get expert review before monetizing.
+- **Check reuse terms** of FRED, e-Stat and the tourism statistics system before a public service. Current use is class/personal analysis.
+
+---
+
 ## ✅ Success criteria
 
 - [ ] Answer question ① in **one sentence with a number**
 - [ ] The three Must features work in one HTML file
 - [ ] Three insights written as What → So what → Now what
 - [ ] Shocks and causality limits stated on the dashboard
+- [ ] One closing slide: "What if this became a service?" (value index · validation metrics)
 
 🎤 **Interview line:** "I quantified the weak-yen effect on Japan travel as an **exchange-rate elasticity**, separating seasonality and shocks like COVID rather than relying on raw correlation, and turned it into a promo-timing decision."
