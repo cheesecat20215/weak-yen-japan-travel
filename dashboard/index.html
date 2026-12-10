@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엔저 일본여행 분석 / Weak-yen Japan travel</title>
+<script src="nav.js"></script>
+<style>
+  :root { --teal:#1F7A74; --mustard:#D9A520; --sage:#7FA882; --ink:#1F2A2A; --muted:#5B6866; --dim:#8A9592; --line:#E1E6E3; --soft:#F3F6F3; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:#FAFBFA; color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
+  .app { min-height:100vh; display:grid; grid-template-rows:auto 1fr auto; padding:18px 28px 14px; gap:18px; max-width:1360px; margin:0 auto; }
+  header { display:flex; justify-content:space-between; align-items:center; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:15px; }
+  .logo { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:#EEF6F5; border:1px solid var(--line); font-size:18px; }
+  main { display:grid; grid-template-rows:auto auto auto; gap:28px; align-content:center; }
+  .hero { text-align:center; padding-top:6px; }
+  .eyebrow { font-size:12.5px; font-weight:800; color:var(--teal); letter-spacing:.4px; }
+  h1 { margin:8px 0 8px; font-size:34px; font-weight:800; letter-spacing:-.6px; line-height:1.25; }
+  h1 .hl { color:var(--teal); }
+  .lead { font-size:14.5px; color:var(--muted); line-height:1.6; margin:0 auto; max-width:760px; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; max-width:1040px; margin:0 auto; width:100%; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; }
+  .kpi.main { border-color:var(--teal); box-shadow:inset 0 3px 0 var(--teal); }
+  .kpi .l { font-size:12px; color:var(--muted); font-weight:700; }
+  .kpi .v { font-size:28px; font-weight:800; margin-top:3px; letter-spacing:-.4px; }
+  .kpi.main .v { color:var(--teal); }
+  .kpi .d { font-size:12px; color:var(--dim); margin-top:2px; }
+  .kpi .d b { color:var(--ink); }
+  .path { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:12px; align-items:stretch; max-width:1160px; margin:0 auto; width:100%; }
+  .go { display:flex; flex-direction:column; gap:10px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px; text-decoration:none; color:inherit; transition:transform .15s, box-shadow .15s, border-color .15s; position:relative; overflow:hidden; }
+  .go::before { content:""; position:absolute; inset:0 0 auto 0; height:4px; background:var(--c); }
+  .go:hover { transform:translateY(-3px); box-shadow:0 10px 24px rgba(31,42,42,.08); border-color:#C9D3CF; }
+  .go .top { display:flex; align-items:center; gap:10px; }
+  .go .n { width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:12.5px; font-weight:800; color:#fff; background:var(--c); }
+  .go .q { font-size:12px; font-weight:800; color:var(--c); }
+  .go h2 { margin:0; font-size:18px; font-weight:800; }
+  .go p { margin:0; font-size:13px; color:var(--muted); line-height:1.55; }
+  .go p b { color:var(--ink); }
+  .go .cta { margin-top:auto; font-size:12.5px; font-weight:800; color:var(--c); }
+  .arw { align-self:center; color:#C9D3CF; font-size:22px; }
+  footer { text-align:center; font-size:11.5px; color:var(--dim); }
+  footer a { color:var(--muted); }
+  body.ko .en, body.en .ko { display:none !important; }
+</style>
+</head>
+<body class="ko">
+<div class="app">
+  <header>
+    <div class="brand"><div class="logo">💴</div><span class="ko">엔저 일본여행 분석</span><span class="en">Weak-yen Japan travel</span></div>
+    <div id="nav"></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="ko">그로스 데이터 분석 포트폴리오</span><span class="en">GROWTH DATA ANALYSIS PORTFOLIO</span></div>
+      <h1><span class="ko">엔화가 10% 싸졌을 때,<br>일본 여행은 <span class="hl">약 16%</span> 늘었다</span><span class="en">When the yen got 10% cheaper,<br>Japan trips rose <span class="hl">about 16%</span></span></h1>
+      <p class="lead"><span class="ko">2015~2026년 월별 방일 한국인과 원/엔 환율로 관계를 숫자로 재고, 평일마다 환율을 자동으로 받아 갱신하는 대시보드와 서비스 설계까지 만들었습니다.</span><span class="en">I measured the link between Korean visitors to Japan and the KRW/JPY rate (monthly, 2015–2026), then built a dashboard with FX auto-updated every weekday and a service design around it.</span></p>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi"><div class="l"><span class="ko">2026년 1~9월 방일 한국인</span><span class="en">Korean visitors, Jan–Sep 2026</span></div><div class="v"><span class="ko">807만 명</span><span class="en">8.07M</span></div><div class="d"><span class="ko">전년 같은 기간 대비 <b>+22.1%</b></span><span class="en"><b>+22.1%</b> vs same period 2025</span></div></div>
+      <div class="kpi main"><div class="l"><span class="ko">환율 탄력성 (2024.04~)</span><span class="en">FX elasticity (since 2024-04)</span></div><div class="v">−1.40</div><div class="d"><span class="ko">엔화 10%↓ → 방문객 <b>+16%</b></span><span class="en">yen −10% → visitors <b>+16%</b></span></div></div>
+      <div class="kpi"><div class="l"><span class="ko">해외여행 중 일본 비중</span><span class="en">Japan's share of trips abroad</span></div><div class="v">31.8%</div><div class="d"><span class="ko">2015~2018년 <b>23.8%</b>에서 상승</span><span class="en">up from <b>23.8%</b> in 2015–2018</span></div></div>
+      <div class="kpi"><div class="l"><span class="ko">운영 비용 (지금)</span><span class="en">Running cost (today)</span></div><div class="v">$0</div><div class="d"><span class="ko">GitHub Actions로 <b>평일 자동 갱신</b></span><span class="en"><b>Weekday auto-refresh</b> on GitHub Actions</span></div></div>
+    </section>
+
+    <section class="path">
+      <a class="go" style="--c:#1F7A74" id="goDash" href="dashboard.ko.html">
+        <div class="top"><div class="n">1</div><div class="q"><span class="ko">무슨 일이 일어났나?</span><span class="en">What happened?</span></div></div>
+        <h2>📊 <span class="ko">대시보드</span><span class="en">Dashboard</span></h2>
+        <p><span class="ko">환율과 방문객 추이, <b>탄력성 −1.40</b>, 시차별 반응, 가성비 슬라이더와 인사이트를 한 화면에.</span><span class="en">FX vs visitor trends, <b>elasticity −1.40</b>, lagged response, a value slider and insights on one screen.</span></p>
+        <div class="cta"><span class="ko">분석 결과 보기 →</span><span class="en">See the analysis →</span></div>
+      </a>
+      <div class="arw">›</div>
+      <a class="go" style="--c:#D9A520" id="goArch" href="architecture.html?lang=ko">
+        <div class="top"><div class="n">2</div><div class="q"><span class="ko">어떻게 돌아가나?</span><span class="en">How does it run?</span></div></div>
+        <h2>🏗️ <span class="ko">아키텍처</span><span class="en">Architecture</span></h2>
+        <p><span class="ko"><b>지금 구조(v1, 0원)</b>부터 보고, 실제 서비스가 되면 AWS·MariaDB로 어떻게 바뀌는지, 왜 그렇게 설계했는지까지.</span><span class="en">Start with <b>today's setup (v1, $0)</b>, then see how it becomes an AWS + MariaDB service and why.</span></p>
+        <div class="cta"><span class="ko">구조 보기 →</span><span class="en">See the architecture →</span></div>
+      </a>
+      <div class="arw">›</div>
+      <a class="go" style="--c:#7FA882" id="goRoad" href="roadmap.html?lang=ko">
+        <div class="top"><div class="n">3</div><div class="q"><span class="ko">다음엔 뭘 하나?</span><span class="en">What's next?</span></div></div>
+        <h2>🚀 <span class="ko">로드맵</span><span class="en">Roadmap</span></h2>
+        <p><span class="ko">보완점 12개를 <b>효과 × 노력</b>으로 정렬하고, 단계별 일정과 성공 지표(그로스 퍼널)까지.</span><span class="en">12 improvements ranked by <b>impact × effort</b>, with a phased timeline and growth-funnel metrics.</span></p>
+        <div class="cta"><span class="ko">로드맵 보기 →</span><span class="en">See the roadmap →</span></div>
+      </a>
+    </section>
+  </main>
+
+  <footer><span class="ko">⚠️ 함께 움직인 관계(연관)이며 인과를 증명하지 않습니다 · 환율 예측이나 투자 조언이 아닙니다</span><span class="en">⚠️ Association, not proof of causation · not an FX forecast or investment advice</span></footer>
+</div>
+<script>
+let LANG = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko";
+function apply(l) {
+  LANG = l; document.body.className = l; document.documentElement.lang = l; history.replaceState(null, "", `?lang=${l}`);
+  document.getElementById("goDash").href = l === "ko" ? "dashboard.ko.html" : "dashboard.html";
+  document.getElementById("goArch").href = `architecture.html?lang=${l}`;
+  document.getElementById("goRoad").href = `roadmap.html?lang=${l}`;
+}
+apply(LANG);
+TopNav.render(document.getElementById("nav"), "home", LANG, apply);
+</script>
+</body>
+</html>

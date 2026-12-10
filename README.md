@@ -74,7 +74,8 @@ dashboard/            HTML dashboards (EN/KO) + template.html
 ## 🖥️ Dashboard
 
 - [dashboard/dashboard.html](dashboard/dashboard.html) (English) · [dashboard/dashboard.ko.html](dashboard/dashboard.ko.html) (Korean)
-- 🏗️ **Architecture** (single file, EN/KO toggle): [dashboard/architecture.html](dashboard/architecture.html). 5 tabs: overview (AWS + MariaDB ingest/write/read/backup) · today · app · why (8 design decisions) · ops & cost
+- 🏠 **Home**: [dashboard/index.html](dashboard/index.html). Headline numbers and a reading order (dashboard → architecture → roadmap). The top-right menu on every page links Home, Dashboard, Architecture and Roadmap
+- 🏗️ **Architecture** (single file, EN/KO toggle): [dashboard/architecture.html](dashboard/architecture.html). 5 tabs: today (v1) → as a service (AWS + MariaDB) → app → why (8 design decisions) → ops & cost. Each diagram has a reading-order panel and a ▶ walkthrough that steps through the flow
 - 🚀 **Roadmap**: [dashboard/roadmap.html](dashboard/roadmap.html). 12 improvements ranked by impact × effort, phased timeline, growth-funnel metrics
 - Rebuild: `analysis/analyze.ps1` → `analysis/build_dashboard.ps1` (PowerShell only)
 

@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+<script src="nav.js"></script>
 <style>
   :root { --teal:#1F7A74; --mustard:#D9A520; --sage:#9DB89A; --ink:#1F2A2A; --muted:#5B6866; --line:#E4E9E6; --bg:#FFFFFF; --soft:#F6F8F5; }
   * { box-sizing: border-box; }
   html, body { margin:0; height:100%; background:var(--bg); color:var(--ink);
     font-family: "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
   .page { height:100vh; display:grid; grid-template-rows:auto auto 1fr 1fr auto; gap:14px; padding:18px 28px 10px; background:#FAFBFA; }
-  header { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:16px; }
   h1 { margin:0; font-size:22px; font-weight:800; letter-spacing:-0.3px; }
   h1 .hl { color:var(--teal); }
   .sub { font-size:12px; color:var(--muted); margin-top:3px; }
@@ -53,7 +54,7 @@
       <h1 id="title"></h1>
       <div class="sub" id="subtitle"></div>
     </div>
-    <div class="lang" id="lang"></div>
+    <div id="nav"></div>
   </header>
 
   <section class="kpis" id="kpis"></section>
@@ -111,7 +112,6 @@ const T = {
   ko: {
     title: `엔화가 10% 싸졌을 때, 일본 여행은 <span class="hl">약 ${Math.round(K.visitors_change_per_10pct_cheaper*100)}%</span> 늘었다`,
     subtitle: `방일 한국인 × 100엔당 원화 · 2015.01~${K.latest_month.replace("-", ".")} 월별`,
-    lang: `<a href="architecture.html?lang=ko">🏗️ 아키텍처</a> · <a href="roadmap.html?lang=ko">🚀 로드맵</a> &nbsp;|&nbsp; <b>한국어</b> · <a href="dashboard.html">English</a>`,
     k: [
       ["2026년 1~" + lastMonthNum + "월 방일 한국인", man(K.ytd_visitors_2026), `전년 같은 기간 대비 <b>${pct(ytdGrowth)}</b>`, true],
       ["100엔당 원화 · " + fxDate.slice(5).replace("-", ".") + `<span class="live">매일 갱신</span>`, fmt(fxNow) + "원", `5년 평균 ${fmt(K.fx_5y_avg)}원 대비 <b>${pct(fxVs)}</b>`, false, true],
@@ -147,7 +147,6 @@ const T = {
   en: {
     title: `When the yen got 10% cheaper, Japan trips rose <span class="hl">about ${Math.round(K.visitors_change_per_10pct_cheaper*100)}%</span>`,
     subtitle: `Korean visitors to Japan × KRW per 100 JPY · monthly, 2015-01 to ${K.latest_month}`,
-    lang: `<a href="architecture.html?lang=en">🏗️ Architecture</a> · <a href="roadmap.html?lang=en">🚀 Roadmap</a> &nbsp;|&nbsp; <a href="dashboard.ko.html">한국어</a> · <b>English</b>`,
     k: [
       ["Korean visitors, Jan–" + new Date(2026, lastMonthNum-1, 1).toLocaleString("en-US",{month:"short"}) + " 2026", man(K.ytd_visitors_2026), `<b>${pct(ytdGrowth)}</b> vs same period 2025`, true],
       ["KRW per 100 JPY · " + fxDate.slice(5) + `<span class="live">daily</span>`, fmt(fxNow), `<b>${pct(fxVs)}</b> vs 5-yr avg ${fmt(K.fx_5y_avg)}`, false, true],
@@ -174,7 +173,7 @@ const T = {
       ["What", `Since 2024, yen −10% → Japan trips <b>~+${Math.round(K.visitors_change_per_10pct_cheaper*100)}%</b>`],
       ["Why", `Weak link before 2019 → <b>low-cost carriers</b> drove growth then`],
       ["So what", `<b>~Half</b> the effect is switching from other destinations`],
-      ["Now what", `Response peaks in the same month → promote <b>right away</b>`]
+      ["Now what", `Strongest in the same month → promote <b>right away</b>`]
     ],
     foot: `Sources: Japan Ministry of Justice immigration statistics (e-Stat 00250011; new entrants = entrants − re-entrants), FRED (EXKOUS, EXJPUS monthly averages), Korea Tourism Knowledge Information System (Korean departures). Daily FX: Bank of Korea ECOS KRW per 100 JPY, auto-refreshed on weekdays (last ${UPDATED} KST).
       Japan share = Korean visitors to Japan ÷ Korean departures. Elasticity = regression slope of YoY log changes (2024-04 to ${K.latest_month}, n=${R.yoy.post.lags[0].n}, SE ${R.yoy.post.lags[0].se}; 2025+ only ${R.yoy.post_2025_only.elasticity}).
@@ -184,7 +183,7 @@ const T = {
 
 // ---------- text ----------
 const $ = id => document.getElementById(id);
-$("title").innerHTML = T.title; $("subtitle").textContent = T.subtitle; $("lang").innerHTML = T.lang;
+$("title").innerHTML = T.title; $("subtitle").textContent = T.subtitle; TopNav.render($("nav"), "dash", LANG);
 $("kpis").innerHTML = T.k.map(k => `<div class="kpi ${k[3] ? "" : ""}${k[0].includes("탄력성") || k[0].includes("elasticity") ? " main" : ""}"><div class="label">${k[0]}</div><div class="value">${k[1]}</div><div class="delta">${k[2]}</div>${k[4] ? `<div class="spark" id="spark"></div>` : ""}</div>`).join("");
 ["c1t","c1n","c2t","c2n","c3t","c3n","simt","simn","nt"].forEach(id => $(id).textContent = T[id]);
 $("notes").innerHTML = T.notes.map(([k, n]) => `<li><span class="k">${k}</span><span>${n}</span></li>`).join("");

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>엔저 여행 — 발전 로드맵 / Roadmap</title>
+<script src="nav.js"></script>
 <style>
   :root { --bg:#FFFFFF; --panel:#FFFFFF; --panel2:#F3F6F3; --line:#E1E6E3; --ink:#1F2A2A; --muted:#5B6866; --dim:#8A9592; --w:#D9A520; --r:#1F7A74; --b:#7FA882; --p:#7A62C9; }
   * { box-sizing:border-box; }
@@ -43,10 +44,10 @@
 
   /* items */
   .cats { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:12px; min-height:0; }
-  .cat { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:11px 13px; display:flex; flex-direction:column; gap:7px; min-height:0; position:relative; overflow:hidden; }
+  .cat { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:10px 13px; display:flex; flex-direction:column; gap:3px; min-height:0; position:relative; overflow:hidden; }
   .cat::before { content:""; position:absolute; inset:0 0 auto 0; height:3px; background:var(--c); }
   .cat h4 { margin:0; font-size:13.5px; font-weight:800; display:flex; gap:7px; align-items:center; }
-  .item { display:grid; grid-template-columns:24px 30px 1fr auto; gap:9px; align-items:center; padding:6px 7px; border-radius:10px; cursor:default; transition:background .12s; }
+  .item { display:grid; grid-template-columns:24px 30px 1fr auto; gap:9px; align-items:center; padding:4px 7px; border-radius:10px; cursor:default; transition:background .12s; }
   .item:hover, .item.hl { background:var(--panel2); }
   .num { width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-size:11.5px; font-weight:800; color:#FFFFFF; }
   .ic { width:30px; height:30px; border-radius:8px; display:grid; place-items:center; font-size:15px; }
@@ -87,13 +88,7 @@
         <div class="sub"><span class="ko">12가지 보완점을 효과 × 노력으로 줄 세우고, 언제 할지와 무엇으로 성공을 잴지까지</span><span class="en">12 improvements ranked by impact × effort, with timing and how success is measured</span></div>
       </div>
     </div>
-    <div class="right">
-      <div class="links">
-        <a id="lnkDash" href="dashboard.ko.html"><span class="ko">📊 대시보드</span><span class="en">📊 Dashboard</span></a>
-        <a id="lnkArch" href="architecture.html"><span class="ko">🏗️ 아키텍처</span><span class="en">🏗️ Architecture</span></a>
-      </div>
-      <div class="seg"><button data-lang="ko">한국어</button><button data-lang="en">English</button></div>
-    </div>
+    <div id="nav"></div>
   </header>
 
   <div class="lead">
@@ -177,9 +172,6 @@ const CIRC = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫";
 
 function render() {
   document.body.className = LANG; document.documentElement.lang = LANG;
-  document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.lang === LANG));
-  document.getElementById("lnkDash").href = LANG === "ko" ? "dashboard.ko.html" : "dashboard.html";
-  document.getElementById("lnkArch").href = `architecture.html?lang=${LANG}`;
   const col = k => CATS.find(c => c.k === k).c;
   const mx = document.getElementById("mx"); mx.querySelectorAll(".dot").forEach(d => d.remove());
   ITEMS.forEach(it => { const d = document.createElement("div"); d.className = "dot"; d.dataset.n = it.n; d.textContent = it.n;
@@ -194,7 +186,7 @@ function render() {
   document.getElementById("funnel").innerHTML = FUNNEL.map((f, i) => `<div class="fs"><div class="barw" style="width:${Math.max(f[1], 26)}%;background:linear-gradient(90deg, #1F7A74, ${i === 4 ? "#D9A520" : "#6FB8B2"})">${L(f[0])}</div><div class="kpi">${L(f[2])}</div></div>`).join("") +
     `<div style="font-size:10.5px;color:var(--dim);margin-top:2px">${LANG==="ko"?"막대 길이는 예시 비율 (실측 전)":"Bar lengths are illustrative (not yet measured)"}</div>`;
 }
-document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { LANG = b.dataset.lang; history.replaceState(null, "", `?lang=${LANG}`); render(); });
+TopNav.render(document.getElementById("nav"), "road", LANG, l => { LANG = l; history.replaceState(null, "", `?lang=${LANG}`); render(); });
 
 const tip = document.getElementById("tip");
 document.addEventListener("mousemove", e => {

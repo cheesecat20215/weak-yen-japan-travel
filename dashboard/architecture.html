@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>엔저 여행 — 시스템 아키텍처 / System architecture</title>
+<script src="nav.js"></script>
 <style>
   :root {
     --bg:#FFFFFF; --panel:#FFFFFF; --panel2:#F3F6F3; --line:#E1E6E3; --ink:#1F2A2A; --muted:#5B6866; --dim:#8A9592;
@@ -43,12 +44,12 @@
   .legend i { display:inline-block; width:22px; height:0; border-top:2.5px solid; vertical-align:middle; margin-right:5px; }
 
   /* diagram */
-  .dg { position:relative; min-height:0; background:#FAFBF9; border:1px solid var(--line); border-radius:16px; padding:34px 22px 16px; display:grid; column-gap:50px; row-gap:10px; }
+  .dg { position:relative; min-height:0; background:#FAFBF9; border:1px solid var(--line); border-radius:16px; padding:34px 22px 16px; display:grid; column-gap:40px; row-gap:10px; }
   .dg svg.edges { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
   .lane-h { font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.3px; display:flex; align-items:center; gap:7px; }
   .lane-h .k { display:inline-grid; place-items:center; width:20px; height:20px; border-radius:6px; background:var(--panel2); border:1px solid var(--line); color:var(--ink); font-size:11px; }
   .lane { display:flex; flex-direction:column; gap:14px; justify-content:space-evenly; z-index:1; }
-  .band { z-index:1; display:flex; gap:14px; align-items:stretch; padding:26px 12px 10px; position:relative; }
+  .band { z-index:1; display:flex; gap:14px; align-items:stretch; padding:34px 12px 10px; position:relative; }
   .node { position:relative; display:flex; gap:11px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:11px 12px; cursor:help; transition:transform .15s, border-color .15s, box-shadow .15s; }
   .node:hover { transform:translateY(-2px); border-color:#B9C4BF; }
   .node.opt { border-style:dashed; background:#FAFBF9; }
@@ -104,6 +105,41 @@
 
   #tip { position:fixed; z-index:50; max-width:320px; background:#FFFFFF; border:1px solid #D5DCD8; border-radius:10px; padding:9px 11px; font-size:12px; line-height:1.5; color:#33413F; box-shadow:0 12px 30px rgba(31,42,42,.14); pointer-events:none; opacity:0; transition:opacity .12s; }
   #tip b { color:var(--r); }
+  /* reading-order guide */
+  .body { display:grid; grid-template-columns:minmax(0,1fr) 272px; gap:12px; min-height:0; }
+  .guide { background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px 12px 10px; display:flex; flex-direction:column; gap:10px; min-height:0; overflow:auto; }
+  .g-h { display:flex; justify-content:space-between; align-items:center; font-size:13.5px; font-weight:800; }
+  .play { all:unset; cursor:pointer; font-size:11.5px; font-weight:800; color:#fff; background:var(--r); padding:4px 10px; border-radius:8px; }
+  .play:hover { filter:brightness(1.1); }
+  .steps { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:3px; }
+  .steps li { display:grid; grid-template-columns:22px 1fr; gap:8px; padding:7px 7px; border-radius:10px; cursor:pointer; transition:background .12s; }
+  .steps li:hover, .steps li.on { background:#EEF6F5; }
+  .steps .no { width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font-size:11.5px; font-weight:800; color:var(--r); border:1.5px solid var(--r); }
+  .steps li.on .no { background:var(--r); color:#fff; }
+  .steps b { display:block; font-size:12.8px; line-height:1.3; }
+  .steps li > div > span { font-size:11.5px; color:var(--muted); line-height:1.4; display:none; } .steps li.on > div > span { display:block; }
+  .detail { margin-top:auto; border-top:1px dashed var(--line); padding-top:9px; }
+  .d-h { font-size:11.5px; font-weight:800; color:var(--dim); margin-bottom:6px; }
+  .d-b { font-size:12px; color:var(--muted); line-height:1.5; min-height:92px; }
+  .d-b .d-t { display:flex; gap:9px; align-items:center; margin-bottom:6px; }
+  .d-b .d-t b { display:block; font-size:13px; color:var(--ink); } .d-b .d-t span { font-size:11.5px; }
+  .d-b p { margin:0; color:#33413F; } .d-b p b { color:var(--r); }
+  .sn { position:absolute; top:-9px; left:-9px; width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font-size:10.5px; font-weight:800; color:#fff; background:var(--r); box-shadow:0 0 0 2px #fff; }
+  .dg .node, .dg g.e { transition:opacity .2s; }
+  .dg.focus .node:not(.on) { opacity:.28; }
+  .dg.focus .node.on { outline:2px solid rgba(31,122,116,.5); outline-offset:2px; }
+  .dg.focus g.e { opacity:.08; } .dg.focus g.e.on { opacity:1; }
+  .node { cursor:default; }
+  /* today → service change strip */
+  .change { display:grid; grid-template-columns:200px repeat(4,1fr); gap:10px; }
+  .ch-h { font-size:13px; font-weight:800; display:flex; align-items:center; line-height:1.35; }
+  .ch { background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px 12px; font-size:12.5px; }
+  .ch .a { color:var(--dim); font-weight:700; text-decoration:line-through; text-decoration-color:rgba(138,149,146,.6); }
+  .ch .b { color:var(--r); font-weight:800; }
+  .ch small { display:block; font-size:11.3px; color:var(--muted); margin-top:2px; }
+  .next { all:unset; cursor:pointer; background:var(--r); color:#fff; border-radius:14px; padding:12px 16px; display:flex; flex-direction:column; justify-content:center; gap:3px; }
+  .next b { font-size:14px; } .next span { font-size:12px; opacity:.9; }
+  .next:hover { filter:brightness(1.08); }
   body.ko .en, body.en .ko { display:none !important; }
 </style>
 </head>
@@ -114,16 +150,10 @@
       <div class="logo">💴</div>
       <div>
         <h1><span class="ko">엔저 여행 서비스 — <span class="hl">시스템 아키텍처</span></span><span class="en">Weak-yen travel service — <span class="hl">system architecture</span></span></h1>
-        <div class="sub"><span class="ko">데이터가 어디서 와서, 어디에 저장되고, 어떻게 읽히고, 고장 나면 어떻게 버티는지 · 상자에 마우스를 올리면 설명</span><span class="en">Where data comes from, where it's written, how it's read, and how it survives failures · hover any box</span></div>
+        <div class="sub"><span class="ko">데이터가 어디서 와서, 어디에 저장되고, 어떻게 읽히고, 고장 나면 어떻게 버티는지 · 오른쪽 <b>읽는 순서</b>를 따라가 보세요</span><span class="en">Where data comes from, where it's written, how it's read, and how it survives failures · follow the <b>reading order</b> on the right</span></div>
       </div>
     </div>
-    <div class="right">
-      <div class="links">
-        <a id="lnkDash" href="dashboard.ko.html"><span class="ko">📊 대시보드</span><span class="en">📊 Dashboard</span></a>
-        <a id="lnkRoad" href="roadmap.html"><span class="ko">🚀 발전 로드맵</span><span class="en">🚀 Roadmap</span></a>
-      </div>
-      <div class="seg"><button data-lang="ko">한국어</button><button data-lang="en">English</button></div>
-    </div>
+    <div id="nav"></div>
   </header>
 
   <nav class="tabs" id="tabs"></nav>
@@ -135,27 +165,27 @@
           <p><span class="ko">💡 쉽게 말해: 하루 한 번 <b>쓰고</b>, 수천 번 <b>읽고</b>, 언제든 <b>되살릴 수 있게</b> 역할을 나눈 구조 (AWS 서울 + MariaDB)</span><span class="en">💡 In plain words: write once a day, read thousands of times, and restore anytime — roles split apart (AWS Seoul + MariaDB)</span></p></div>
         <div class="legend"><span><i style="border-color:var(--w)"></i><span class="ko">쓰기</span><span class="en">write</span></span><span><i style="border-color:var(--r)"></i><span class="ko">읽기</span><span class="en">read</span></span><span><i style="border-color:var(--b);border-top-style:dashed"></i><span class="ko">백업·복제</span><span class="en">backup/replica</span></span></div>
       </div>
-      <div class="dg" id="dg-full"></div>
-      <div class="flow">
-        <div class="step" style="box-shadow:inset 3px 0 0 var(--w)"><b><span class="ko">✍️ 쓰기 경로 · 하루 1번</span><span class="en">✍️ Write path · once a day</span></b><span><span class="ko">스케줄러가 수집기를 깨움 → 원본은 S3, 정제본은 프라이머리 DB</span><span class="en">Scheduler wakes the collector → raw to S3, clean rows to the primary</span></span></div>
-        <div class="arrow">›</div>
-        <div class="step" style="box-shadow:inset 3px 0 0 var(--r)"><b><span class="ko">👀 읽기 경로 · 수천 번</span><span class="en">👀 Read path · thousands of times</span></b><span><span class="ko">앱은 DB에 직접 안 붙고 API → 읽기 복제본 (자주 묻는 값은 캐시)</span><span class="en">Apps never touch the DB: API → read replica (hot values cached)</span></span></div>
-        <div class="arrow">›</div>
-        <div class="step" style="box-shadow:inset 3px 0 0 var(--b)"><b><span class="ko">🛟 백업 경로 · 항상</span><span class="en">🛟 Backup path · always</span></b><span><span class="ko">대기 DB(1~2분 자동 전환) + 시점 복원 + 도쿄 사본</span><span class="en">Standby (1–2 min failover) + point-in-time restore + Tokyo copy</span></span></div>
+      <div class="body"><div class="dg" id="dg-full"></div><aside class="guide" id="g-full"></aside></div>
+      <div class="change">
+        <div class="ch-h">🔄 <span class="ko">지금(v1)에서<br>이렇게 바뀐다</span><span class="en">What changes<br>from today (v1)</span></div>
+        <div class="ch"><span class="a">GitHub Actions</span> → <span class="b">EventBridge + Lambda</span><small><span class="ko">정해진 시간 실행은 그대로, 1분 주기도 가능</span><span class="en">Same scheduled runs, down to every minute</span></small></div>
+        <div class="ch"><span class="a"><span class="ko">Git에 저장한 CSV</span><span class="en">CSV in Git</span></span> → <span class="b">MariaDB + S3</span><small><span class="ko">여러 사용자가 동시에 읽고 써도 안전</span><span class="en">Safe with many readers and writers at once</span></small></div>
+        <div class="ch"><span class="a"><span class="ko">HTML 파일</span><span class="en">HTML file</span></span> → <span class="b"><span class="ko">API + 웹·앱</span><span class="en">API + web/app</span></span><small><span class="ko">앱·알림이 같은 데이터를 API로 받음</span><span class="en">Apps and alerts get the same data via the API</span></small></div>
+        <div class="ch"><span class="a"><span class="ko">커밋 = 백업</span><span class="en">Commits = backup</span></span> → <span class="b">Multi-AZ · PITR · <span class="ko">도쿄 사본</span><span class="en">Tokyo copy</span></span><small><span class="ko">고장 나도 1~2분 안에 자동 전환</span><span class="en">Automatic failover within 1–2 min</span></small></div>
       </div>
     </section>
-
-    <section class="view" id="v-now">
+<section class="view" id="v-now">
       <div class="lead">
         <div><h2><span class="ko">지금 실제로 돌아가는 구조 (v1 · 0원)</span><span class="en">What actually runs today (v1 · $0)</span></h2>
           <p><span class="ko">💡 쉽게 말해: 서버·DB 없이 <b>GitHub가 실행기이자 저장소</b>. 평일 18시에 자동으로 환율을 받아 대시보드를 다시 만든다</span><span class="en">💡 In plain words: no server, no DB — <b>GitHub is both runner and storage</b>; every weekday at 18:00 it fetches FX and rebuilds the dashboard</span></p></div>
         <div class="legend"><span><i style="border-color:var(--w)"></i><span class="ko">자동 (매일)</span><span class="en">automated (daily)</span></span><span><i style="border-color:var(--r)"></i><span class="ko">화면으로</span><span class="en">to screen</span></span><span><i style="border-color:var(--b);border-top-style:dashed"></i><span class="ko">수동 (월 1번)</span><span class="en">manual (monthly)</span></span></div>
       </div>
-      <div class="dg" id="dg-now"></div>
-      <div class="strip" style="grid-template-columns:repeat(3,1fr)">
+      <div class="body"><div class="dg" id="dg-now"></div><aside class="guide" id="g-now"></aside></div>
+      <div class="strip" style="grid-template-columns:repeat(3,1fr) 230px">
         <div class="card"><h3>🗂️ <span class="ko">DB 대신 Git</span><span class="en">Git instead of a DB</span></h3><p><span class="ko">데이터가 몇백 줄이라 CSV면 충분. <b>커밋 기록이 곧 백업</b>이고, GitHub가 사본을 보관한다.</span><span class="en">A few hundred rows — CSV is enough. <b>Commit history is the backup</b>, and GitHub keeps the copies.</span></p></div>
         <div class="card"><h3>🔁 <span class="ko">증분 + 멱등</span><span class="en">Incremental + idempotent</span></h3><p><span class="ko">마지막 날짜 며칠 전부터 다시 받아 덮어쓴다 → <b>몇 번 돌려도 결과가 같다</b>.</span><span class="en">Refetch the last few days and overwrite them → <b>same result however often it runs</b>.</span></p></div>
         <div class="card"><h3>📦 <span class="ko">HTML 한 파일</span><span class="en">One HTML file</span></h3><p><span class="ko">데이터를 HTML 안에 넣어 <b>서버 없이 어디서든</b> 열린다 (차트 라이브러리만 온라인 로드).</span><span class="en">Data is embedded, so it opens <b>anywhere without a server</b> (only the chart library loads online).</span></p></div>
+        <button class="next" onclick="show('v-full')"><b><span class="ko">다음: 서비스가 되면 →</span><span class="en">Next: as a service →</span></b><span><span class="ko">같은 흐름을 AWS·MariaDB로 키우면</span><span class="en">The same flow, scaled on AWS + MariaDB</span></span></button>
       </div>
     </section>
 
@@ -165,7 +195,7 @@
           <p><span class="ko">💡 쉽게 말해: 앱은 <b>창구(API)</b>에만 말을 걸고, 창구 뒤에서 계산·알림·저장이 따로 일한다 (3계층 구조)</span><span class="en">💡 In plain words: the app talks only to <b>a front door (the API)</b>; behind it, calculation, alerts and storage work separately (3-tier)</span></p></div>
         <div class="legend"><span><i style="border-color:var(--r)"></i><span class="ko">요청·조회</span><span class="en">request/read</span></span><span><i style="border-color:var(--w)"></i><span class="ko">저장</span><span class="en">write</span></span><span><i style="border-color:var(--b);border-top-style:dashed"></i><span class="ko">알림</span><span class="en">notify</span></span></div>
       </div>
-      <div class="dg" id="dg-app"></div>
+      <div class="body"><div class="dg" id="dg-app"></div><aside class="guide" id="g-app"></aside></div>
       <div class="flow">
         <div class="step"><b>① <span class="ko">앱 열기</span><span class="en">Open app</span></b><span><span class="ko">오늘 100엔 = 819원</span><span class="en">Today 100 JPY = 819 KRW</span></span></div><div class="arrow">›</div>
         <div class="step"><b>② <span class="ko">가성비 확인</span><span class="en">Check value</span></b><span><span class="ko">5년 평균보다 12.6% 저렴</span><span class="en">12.6% cheaper than 5-yr avg</span></span></div><div class="arrow">›</div>
@@ -212,7 +242,7 @@
     </section>
   </main>
 </div>
-<div id="tip"></div>
+
 
 <script>
 // Brand icons: Simple Icons (CC0), simpleicons.org
@@ -226,10 +256,10 @@ function icon(spec) {
   if (spec && ICONS[spec]) { const [c, d] = ICONS[spec]; return `<div class="ic" style="background:${hexA(c,.14)};border:1px solid ${hexA(c,.35)}"><svg viewBox="0 0 24 24"><path fill="${c}" d="${d}"/></svg></div>`; }
   return `<div class="ic" style="background:#F3F6F3;border:1px solid #E1E6E3">${spec || "•"}</div>`;
 }
-function nodeHTML(n, extraStyle) {
+function nodeHTML(n, extraStyle, sn) {
   const chips = n.chips ? `<div class="chips">${n.chips.map(c => `<span class="chip">${c}</span>`).join("")}</div>` : "";
   return `<div class="node ${n.cls || ""}" id="${n.id}" ${extraStyle ? `style="${extraStyle}"` : ""} data-tip="${encodeURIComponent(JSON.stringify(n.tip || {}))}">
-    ${icon(n.i)}<div class="tx"><div class="t">${L(n.t)}</div>${n.s ? `<div class="s">${L(n.s)}</div>` : ""}${chips}</div>${n.tag ? `<div class="tag">${L(n.tag)}</div>` : ""}</div>`;
+    ${icon(n.i)}<div class="tx"><div class="t">${L(n.t)}</div>${n.s ? `<div class="s">${L(n.s)}</div>` : ""}${chips}</div>${n.tag ? `<div class="tag">${L(n.tag)}</div>` : ""}${sn ? `<div class="sn">${sn}</div>` : ""}</div>`;
 }
 
 const T = (ko, en) => ({ ko, en });
@@ -378,21 +408,92 @@ const RT = [
   [T("구글 금융·시트","Google Finance/Sheets"), T("최대 ~20분 지연","up to ~20 min delay"), T("공식 API 없음 ⚠️","no official API ⚠️")]
 ];
 
-const TABS = [["v-full",T("전체 그림","Overview")],["v-now",T("지금 구조","Today")],["v-app",T("앱 구조","App")],["v-why",T("왜 이렇게?","Why")],["v-ops",T("장애·비용","Ops & cost")]];
-let current = "v-full";
+const STEPS = {
+  now: [
+    { t:T("평일 18시, 자동 실행","Weekdays 18:00, auto-run"), d:T("GitHub Actions가 알람처럼 수집 스크립트를 깨운다","GitHub Actions wakes the collector like an alarm"), n:["n-gha","n-fetch"] },
+    { t:T("환율 받기","Fetch FX"), d:T("한국은행 ECOS에서 원/100엔 환율을 받는다","Pulls KRW per 100 JPY from Bank of Korea ECOS"), n:["n-ecos","n-fetch"] },
+    { t:T("저장 = 커밋","Save = commit"), d:T("CSV에 덧붙여 커밋 → 기록이 곧 백업","Appends to a CSV and commits → history is the backup"), n:["n-fetch","n-repo"] },
+    { t:T("월 1번 분석 (수동)","Monthly analysis (manual)"), d:T("방문객·출국자 통계로 탄력성을 다시 계산","Recomputes elasticity from visitor and departure stats"), n:["n-estat","n-fred","n-kto","n-an","n-repo"] },
+    { t:T("대시보드 다시 만들기","Rebuild the dashboard"), d:T("데이터를 템플릿에 채워 한/영 HTML 생성","Fills the template with data → KO/EN HTML"), n:["n-repo","n-tpl","n-build","n-dash"] },
+    { t:T("화면에서 보기","View the results"), d:T("대시보드와 이 페이지에서 결과 확인","Results appear in the dashboard and on this page"), n:["n-dash","n-arch"] }
+  ],
+  full: [
+    { t:T("알람이 수집기를 깨움","Scheduler wakes the collector"), d:T("EventBridge가 매일(또는 1분마다) Lambda를 실행","EventBridge runs Lambda daily (or every minute)"), n:["f-sch","f-lam"] },
+    { t:T("원천에서 받기","Pull from sources"), d:T("ECOS가 기본, 멈추면 수출입은행으로","ECOS first, Eximbank if it's down"), n:["f-ecos","f-exim","f-fx","f-stat","f-lam"] },
+    { t:T("원본 보관 + DB에 쓰기","Archive raw + write to the DB"), d:T("받은 그대로 S3에, 정제본은 프라이머리에만","Raw copy to S3, clean rows only to the primary"), n:["f-lam","f-s3","f-pri"] },
+    { t:T("DB가 스스로 복제","The DB copies itself"), d:T("대기 DB(동기) · 읽기 복제본(비동기) · 자동 백업","Standby (sync) · read replica (async) · automated backup"), n:["f-pri","f-stb","f-rep","f-bak"] },
+    { t:T("사용자는 API로 읽기","Users read through the API"), d:T("앱·웹·알림은 복제본을 읽는 API만 호출","Apps, web and alerts only call the API, which reads the replica"), n:["f-rep","f-api","f-cdn","f-web","f-app","f-alert"] },
+    { t:T("서울이 멈춰도","If Seoul goes down"), d:T("원본·스냅샷 사본이 도쿄에 있다","Raw and snapshot copies live in Tokyo"), n:["f-s3","f-s3t","f-bak","f-snap"] },
+    { t:T("늘 지켜보기","Always watching"), d:T("수집 실패·DB 부하를 감시해 슬랙으로 알림","Watches failures and DB load, alerts to Slack"), n:["f-cw"] }
+  ],
+  app: [
+    { t:T("화면에서 요청","A client sends a request"), d:T("앱·웹·리포트 모두 같은 API를 부른다","App, web and reports all call the same API"), n:["a-app","a-web","a-b2b","a-api"] },
+    { t:T("API가 기능 호출","The API calls a service"), d:T("가성비 계산 또는 알림 등록","Value index or alert sign-up"), n:["a-api","a-val","a-alert"] },
+    { t:T("계산은 DB에서 읽기","The calculation reads the DB"), d:T("환율·방문객 테이블로 가성비 지수 계산","Value index from the FX and visitor tables"), n:["a-val","a-fx","a-vis"] },
+    { t:T("새 환율이 들어오면","When a new rate arrives"), d:T("수집기가 fx_daily에 쓰고 알림 판정을 깨운다","The collector writes fx_daily and wakes the alert engine"), n:["a-col","a-fx","a-alert"] },
+    { t:T("알림 대상 찾기","Find who to alert"), d:T("사용자 조건(예: 800원 아래)과 비교","Compares with user thresholds (e.g. under 800)"), n:["a-alert","a-usr"] },
+    { t:T("발송 → 예약 → 수익","Send → book → revenue"), d:T("카카오톡·푸시 발송, 제휴 링크로 예약하면 수수료","KakaoTalk/push sent; commission on affiliate bookings"), n:["a-alert","a-kakao","a-push","a-aff"] }
+  ]
+};
+const KEYS = ["now","full","app"];
+const TABS = [["v-now",T("지금 구조 (v1)","Today (v1)")],["v-full",T("서비스가 되면","As a service")],["v-app",T("앱 구조","App")],["v-why",T("왜 이렇게?","Why")],["v-ops",T("장애·비용","Ops & cost")]];
+let current = "v-now";
+const LOCK = {}, ACTIVE = {};
+let timer = null;
 
-function renderDiagram(elId, spec) {
-  const el = document.getElementById(elId);
+function renderDiagram(key) {
+  const spec = D[key], el = document.getElementById("dg-" + key), sn = {};
+  STEPS[key].forEach((s, i) => s.n.forEach(id => { if (!(id in sn)) sn[id] = i + 1; }));
   el.style.gridTemplateColumns = `repeat(${spec.lanes.length}, minmax(0,1fr))`;
   el.style.gridTemplateRows = spec.band ? "auto 1fr auto" : "auto 1fr";
-  let html = spec.lanes.map((l, i) => `<div class="lane-h" style="grid-column:${i+1};grid-row:1"><span class="k">${i+1}</span>${L(l.h)}</div>`).join("");
-  html += spec.lanes.map((l, i) => `<div class="lane" data-lane="${i}" style="grid-column:${i+1};grid-row:2">${l.nodes.map(n => nodeHTML(n)).join("")}</div>`).join("");
-  if (spec.band) html += `<div class="band" data-band style="grid-column:${spec.band.span[0]} / ${spec.band.span[1]+1};grid-row:3">${spec.band.nodes.map(x => nodeHTML(x, "flex:1")).join("")}</div>`;
+  let html = spec.lanes.map((l, i) => `<div class="lane-h" style="grid-column:${i+1};grid-row:1">${L(l.h)}</div>`).join("");
+  html += spec.lanes.map((l, i) => `<div class="lane" data-lane="${i}" style="grid-column:${i+1};grid-row:2">${l.nodes.map(n => nodeHTML(n, null, sn[n.id])).join("")}</div>`).join("");
+  if (spec.band) html += `<div class="band" data-band style="grid-column:${spec.band.span[0]} / ${spec.band.span[1]+1};grid-row:3">${spec.band.nodes.map(x => nodeHTML(x, "flex:1", sn[x.id])).join("")}</div>`;
   html += `<svg class="edges"></svg>`;
   el.innerHTML = html;
+  renderGuide(key);
+  el.querySelectorAll(".node").forEach(nd => {
+    nd.onmouseenter = () => {
+      showDetail(key, nd); const ids = new Set([nd.id]);
+      spec.edges.forEach(e => { if (e[0] === nd.id) ids.add(e[1]); if (e[1] === nd.id) ids.add(e[0]); });
+      ACTIVE[key] = null; apply(key, ids);
+    };
+    nd.onmouseleave = () => restore(key);
+  });
 }
-function drawEdges(elId, spec) {
-  const el = document.getElementById(elId); if (!el.offsetParent) return;
+function renderGuide(key) {
+  const g = document.getElementById("g-" + key), ko = LANG === "ko";
+  g.innerHTML = `<div class="g-h"><span>🧭 ${ko ? "읽는 순서" : "Reading order"}</span><button class="play">${ko ? "▶ 따라가기" : "▶ Walk through"}</button></div>
+    <ol class="steps">${STEPS[key].map((s, i) => `<li data-i="${i}"><span class="no">${i+1}</span><div><b>${L(s.t)}</b><span>${L(s.d)}</span></div></li>`).join("")}</ol>
+    <div class="detail"><div class="d-h">🔎 ${ko ? "상자 설명" : "Box details"}</div><div class="d-b" id="d-${key}">${ko ? "그림 속 상자에 마우스를 올리면 여기에 설명이 나와요. 단계를 누르면 그 단계가 고정돼요." : "Hover any box in the diagram to see its details here. Click a step to pin it."}</div></div>`;
+  g.querySelectorAll(".steps li").forEach(li => {
+    const i = +li.dataset.i;
+    li.onmouseenter = () => { stopPlay(); ACTIVE[key] = i; apply(key, new Set(STEPS[key][i].n)); };
+    li.onclick = () => { stopPlay(); LOCK[key] = LOCK[key] === i ? null : i; restore(key); };
+  });
+  g.querySelector(".steps").onmouseleave = () => restore(key);
+  g.querySelector(".play").onclick = () => play(key);
+}
+function showDetail(key, nd) {
+  const tip = L(JSON.parse(decodeURIComponent(nd.dataset.tip))) || "";
+  const s = nd.querySelector(".s");
+  document.getElementById("d-" + key).innerHTML = `<div class="d-t">${nd.querySelector(".ic").outerHTML}<div><b>${nd.querySelector(".t").textContent}</b><span>${s ? s.textContent : ""}</span></div></div><p>${tip}</p>`;
+}
+function apply(key, set) {
+  const el = document.getElementById("dg-" + key);
+  el.classList.toggle("focus", !!set);
+  el.querySelectorAll(".node").forEach(n => n.classList.toggle("on", !!set && set.has(n.id)));
+  el.querySelectorAll("g.e").forEach(g => g.classList.toggle("on", !!set && set.has(g.dataset.f) && set.has(g.dataset.t)));
+  document.querySelectorAll(`#g-${key} .steps li`).forEach((li, i) => li.classList.toggle("on", i === ACTIVE[key]));
+}
+function restore(key) { const i = LOCK[key]; ACTIVE[key] = i == null ? null : i; apply(key, i == null ? null : new Set(STEPS[key][i].n)); }
+function stopPlay() { if (timer) { clearInterval(timer); timer = null; } }
+function play(key) {
+  stopPlay(); let i = 0; LOCK[key] = 0; restore(key);
+  timer = setInterval(() => { i++; if (i >= STEPS[key].length) { stopPlay(); LOCK[key] = null; restore(key); return; } LOCK[key] = i; restore(key); }, 2200);
+}
+function drawEdges(key) {
+  const spec = D[key], elId = "dg-" + key, el = document.getElementById(elId); if (!el.offsetParent) return;
   const svg = el.querySelector("svg.edges"); const box = el.getBoundingClientRect();
   const R = id => { const r = document.getElementById(id).getBoundingClientRect(); return { l:r.left-box.left, r:r.right-box.left, t:r.top-box.top, b:r.bottom-box.top, cx:(r.left+r.right)/2-box.left, cy:(r.top+r.bottom)/2-box.top }; };
   let out = `<defs>${Object.entries(COL).map(([k,c]) => `<marker id="m-${elId}-${k}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join("")}</defs>`;
@@ -412,7 +513,7 @@ function drawEdges(elId, spec) {
   spec.edges.forEach(([f, t, type, label, mode, both]) => {
     const a = R(f), b = R(t), c = COL[type]; let p, mx, my;
     if (mode === "rr" || mode === "ll") {
-      const s = mode === "rr" ? 1 : -1, x1 = s > 0 ? a.r : a.l, x2 = s > 0 ? b.r + 2 : b.l - 2, y1 = a.cy, y2 = b.cy, ox = Math.max(x1, x2) * (s > 0 ? 1 : 0) + Math.min(x1, x2) * (s > 0 ? 0 : 1) + s * 26;
+      const s = mode === "rr" ? 1 : -1, x1 = s > 0 ? a.r : a.l, x2 = s > 0 ? b.r + 2 : b.l - 2, y1 = a.cy, y2 = b.cy, ox = (s > 0 ? Math.max(x1, x2) : Math.min(x1, x2)) + s * 26;
       p = `M${x1},${y1} C${ox},${y1} ${ox},${y2} ${x2},${y2}`; mx = ox - s * 6; my = (y1 + y2) / 2;
     } else if (mode === "v") {
       const down = b.cy > a.cy; const x1 = a.cx, y1 = down ? a.b : a.t, x2 = b.cx, y2 = down ? b.t - 2 : b.b + 2, k = Math.max(14, Math.abs(y2 - y1) / 2);
@@ -422,10 +523,11 @@ function drawEdges(elId, spec) {
       p = `M${x1},${y1} C${x1 + (right?k:-k)},${y1} ${x2 - (right?k:-k)},${y2} ${x2},${y2}`; mx = (x1+x2)/2; my = (y1+y2)/2;
     }
     const dash = (type === "b" || type === "n") ? ` stroke-dasharray="5 4"` : "";
-    out += `<path d="${p}" fill="none" stroke="${c}" stroke-width="${type==="n"?1.5:2.2}" stroke-opacity=".9"${dash} marker-end="url(#m-${elId}-${type})"${both ? ` marker-start="url(#m-${elId}-${type})"` : ""}/>`;
+    out += `<g class="e" data-f="${f}" data-t="${t}"><path d="${p}" fill="none" stroke="${c}" stroke-width="${type==="n"?1.5:2.2}" stroke-opacity=".9"${dash} marker-end="url(#m-${elId}-${type})"${both ? ` marker-start="url(#m-${elId}-${type})"` : ""}/>`;
     if (label) { const txt = L(label), w = txt.length * (LANG==="ko" ? 10.5 : 6.6) + 14; out += `<rect x="${mx - w/2}" y="${my - 9}" width="${w}" height="17" rx="8" fill="#FFFFFF" stroke="${hexA(c,.6)}"/><text x="${mx}" y="${my + 4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${c}">${txt}</text>`; }
+    out += `</g>`;
   });
-  svg.innerHTML = out;
+  svg.innerHTML = out; restore(key);
 }
 function renderWhy() {
   document.getElementById("why").innerHTML = WHY.map(d => `<div class="dec" style="--c:${d.c}">
@@ -445,32 +547,18 @@ function renderTabs() {
   document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => show(b.dataset.v));
 }
 function show(id) {
-  current = id; document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === id));
+  stopPlay(); current = id; document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === id));
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === id));
   history.replaceState(null, "", `?lang=${LANG}#${id.slice(2)}`); redraw();
 }
-function redraw() { requestAnimationFrame(() => { drawEdges("dg-full", D.full); drawEdges("dg-now", D.now); drawEdges("dg-app", D.app); }); }
+function redraw() { requestAnimationFrame(() => KEYS.forEach(drawEdges)); }
 function renderAll() {
   document.body.className = LANG; document.documentElement.lang = LANG;
-  document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.lang === LANG));
-  document.getElementById("lnkDash").href = LANG === "ko" ? "dashboard.ko.html" : "dashboard.html";
-  document.getElementById("lnkRoad").href = `roadmap.html?lang=${LANG}`;
-  renderTabs(); renderDiagram("dg-full", D.full); renderDiagram("dg-now", D.now); renderDiagram("dg-app", D.app); renderWhy(); renderOps(); show(current);
+  renderTabs(); KEYS.forEach(renderDiagram); renderWhy(); renderOps(); show(current);
 }
-document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { LANG = b.dataset.lang; renderAll(); });
 window.addEventListener("resize", redraw);
-
-const tip = document.getElementById("tip");
-document.addEventListener("mousemove", e => {
-  const n = e.target.closest && e.target.closest(".node[data-tip]");
-  if (!n) { tip.style.opacity = 0; return; }
-  const html = L(JSON.parse(decodeURIComponent(n.dataset.tip))); if (!html) { tip.style.opacity = 0; return; }
-  tip.innerHTML = html; tip.style.opacity = 1;
-  tip.style.left = Math.min(e.clientX + 14, innerWidth - 340) + "px"; tip.style.top = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 10) + "px";
-});
-
 const hash = location.hash.slice(1); if (hash && document.getElementById("v-" + hash)) current = "v-" + hash;
-renderAll();
-</script>
+TopNav.render(document.getElementById("nav"), "arch", LANG, l => { LANG = l; renderAll(); });
+renderAll();</script>
 </body>
 </html>
