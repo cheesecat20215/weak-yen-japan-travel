@@ -74,8 +74,10 @@ dashboard/            HTML 대시보드 (한/영) + template.html
 ## 🖥️ 대시보드
 
 - [dashboard/dashboard.ko.html](dashboard/dashboard.ko.html) (한국어) · [dashboard/dashboard.html](dashboard/dashboard.html) (English)
-- 🏠 **홈**: [dashboard/index.html](dashboard/index.html). 핵심 결론(엔화 10%↓ → 방문객 +16%), **오늘의 엔화**(평일 자동 갱신, 5년 평균 대비·90일 추이), KPI, **데이터가 실제로 들어오는지**(자동/수동/계획 구분)와 받기→검증→저장→가공→화면 5단계, 읽는 순서. 빌드 때마다 최신 환율로 다시 만들어진다`n- ⚔️ **경쟁·실현 가능성**: [dashboard/competition.html](dashboard/competition.html). 토스·트래블월렛·구글 항공권 등 실제 경쟁 서비스 비교, 포지셔닝 맵, 혼자 실행 가능한지(법·사업자 요건), 제휴 수익 계산, 보완할 5가지. 결론: 사업으로는 아직 약하고 포트폴리오로는 강하다`n- 💰 모든 페이지의 금액은 노란색으로 강조된다. 모든 페이지 오른쪽 위 메뉴로 홈·대시보드·아키텍처·로드맵·경쟁 분석을 오갈 수 있다
-- 🏗️ **아키텍처** (한 파일, 한/영 전환): [dashboard/architecture.html](dashboard/architecture.html). 탭 7개: 지금 구조(v1) → 서비스가 되면(AWS + MariaDB) → 앱 구조 → 기술 스택(도구 21개의 용도·선택 이유·대안) → 보안(5겹 방어) → 왜 이렇게? (설계 결정 8개) → 장애·비용. 그림마다 오른쪽 '읽는 순서'와 ▶ 따라가기로 흐름을 단계별로 볼 수 있다
+- 🏠 **홈**: [dashboard/index.html](dashboard/index.html). 핵심 결론(엔화 10%↓ → 방문객 +16%), **오늘의 엔화**(평일 자동 갱신, 5년 평균 대비·90일 추이), KPI, **데이터가 실제로 들어오는지**(자동/수동/계획 구분)와 받기→검증→저장→가공→화면 5단계, 읽는 순서. 빌드 때마다 최신 환율로 다시 만들어진다
+- ⚔️ **경쟁·실현 가능성**: [dashboard/competition.html](dashboard/competition.html). 토스·트래블월렛·구글 항공권 등 실제 경쟁 서비스 비교, 포지셔닝 맵, 혼자 실행 가능한지(법·사업자 요건), 제휴 수익 계산, 보완할 5가지. 결론: 사업으로는 아직 약하고 포트폴리오로는 강하다
+- 💰 모든 페이지의 금액은 노란색으로 강조된다. 모든 페이지 오른쪽 위 메뉴로 홈·대시보드·아키텍처·로드맵·경쟁 분석을 오갈 수 있다
+- 🏗️ **아키텍처** (한 파일, 한/영 전환): [dashboard/architecture.html](dashboard/architecture.html). 탭 7개: 지금 구조(v1) → 서비스가 되면(AWS + MariaDB) → 앱 구조 → 기술 스택(도구 21개의 용도·선택 이유·대안) → 보안(5겹 방어) → 왜 이렇게? (설계 결정 8개) → 장애·비용. 그림마다 오른쪽 '읽는 순서'와 ▶ 따라가기로 흐름을 단계별로 볼 수 있고, 상자마다 💰 월·건당 비용과 탭마다 월 최소~최대 비용(지금 $0 → 서비스 $20~100)이 표시된다
 - 🚀 **발전 로드맵**: [dashboard/roadmap.html](dashboard/roadmap.html). 보완점 12개를 효과 × 노력으로 정렬, 단계별 일정, 그로스 퍼널 지표
 - 다시 만들기: `analysis/analyze.ps1` → `analysis/build_dashboard.ps1` (PowerShell만 있으면 됨)
 

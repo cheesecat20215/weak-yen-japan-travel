@@ -10,12 +10,12 @@
     { k: "comp", i: "⚔️", ko: "경쟁 분석", en: "Competition", href: l => `competition.html?lang=${l}` }
   ];
   const css = `
-  .topnav { display:flex; align-items:center; gap:8px; font-family:inherit; }
+  .topnav { display:flex; align-items:center; gap:8px; font-family:inherit; flex-shrink:0; }
   .topnav .pill { display:flex; gap:2px; background:#fff; border:1px solid #E1E6E3; border-radius:12px; padding:3px; box-shadow:0 2px 8px rgba(31,42,42,.06); }
   .topnav a { display:flex; align-items:center; gap:5px; padding:6px 11px; border-radius:9px; font-size:12.5px; font-weight:700; color:#5B6866; text-decoration:none; white-space:nowrap; transition:background .12s, color .12s; }
   .topnav a:hover { background:#F3F6F3; color:#1F2A2A; }
   .topnav a.on { background:#1F7A74; color:#fff; }
-  .topnav .lg { display:flex; background:#fff; border:1px solid #E1E6E3; border-radius:10px; padding:3px; }
+  .topnav .lg { flex-shrink:0; white-space:nowrap; display:flex; background:#fff; border:1px solid #E1E6E3; border-radius:10px; padding:3px; }
   .topnav .lg button { all:unset; cursor:pointer; padding:5px 9px; border-radius:7px; font-size:11.5px; font-weight:700; color:#8A9592; }
   .topnav .lg button.on { background:#F3F6F3; color:#1F2A2A; }`;
   function render(el, active, lang, onLang) {
@@ -38,7 +38,7 @@
   const st = document.createElement("style");
   st.textContent = `.money { display:inline-block; font-weight:800; color:#7A5200; background:#FFF3D1; border:1px solid #F1D48A; border-radius:7px; padding:0 6px; line-height:1.35; font-variant-numeric:tabular-nums; white-space:nowrap; }`;
   document.head.appendChild(st);
-  const RE = /(?:[$₩]\d[\d.,]*(?:\s?[–~-]\s?[$₩]?\d[\d.,]*)?[kKM]?\+?)|(?:(?<![A-Za-z\d.,])\d[\d,.]*(?:\s?[–~]\s?\d[\d,.]*)?(?:\s?만\s?원|\s?천\s?원|\s?억\s?원|원|\s?KRW))/g;
+  const RE = /(?:[$₩]\d[\d.,]*(?:\s?[–~-]\s?[$₩]?\d[\d.,]*)?[kKM]?\+?)|(?:(?<![A-Za-z\d.,])\d[\d,.]*만?(?:\s?[–~]\s?\d[\d,.]*)?(?:\s?만\s?원|\s?천\s?원|\s?억\s?원|원|\s?KRW))/g;
   const HAS = new RegExp(RE.source);
   const SKIP = "script,style,svg,textarea,input,select,.money,.nomoney,code";
   function wrap(root) {
