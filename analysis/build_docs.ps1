@@ -1,6 +1,8 @@
 ﻿# 문서(docx) 생성: 발표 대본(md) + 기술 해설(learn.html 문서 모드)을 Word로 저장한다. Google Drive에 올리면 Google Docs로 열린다.
 # 💡 쉽게 말해: 마크다운/HTML → Word 파일. 그림은 파일 안에 넣어(임베드) 어디서 열어도 보인다.
-# 필요: Word, Microsoft Edge, 로컬 서버(serve.ps1, 8765 포트), docs/img 캡처
+# 필요: Word, Microsoft Edge, 로컬 서버(8765 포트), docs/img 캡처
+# -ScriptOnly: 발표 대본 docx만 다시 만든다 (로컬 서버 없이 실행 가능)
+param([switch]$ScriptOnly)
 $ErrorActionPreference = 'Stop'
 # 공개 저장소에 올리므로 Office 파일 작성자(계정 이름)를 프로젝트 이름으로 바꾼다
 function Clear-OfficeAuthor([string]$path) {
@@ -56,6 +58,7 @@ foreach ($l in 'ko', 'en') {
   $html = "<html><head><meta charset='utf-8'>$CSS</head><body>$(Md2Html $md $imgs)</body></html>"
   $p = Join-Path $tmp "script-$l.html"; [IO.File]::WriteAllText($p, $html, (New-Object Text.UTF8Encoding $true))
   $jobs += @{ html = $p; out = Join-Path $root $(if ($l -eq 'ko') { 'docs/발표_대본_엔저여행.docx' } else { 'docs/presentation_script_en.docx' }) }
+  if ($ScriptOnly) { continue }
   # 2) 기술 해설 (learn.html 문서 모드를 Edge로 렌더링해 DOM을 받는다)
   $edge = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
   $dumpFile = Join-Path $tmp "dump-$l.html"
