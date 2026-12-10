@@ -97,8 +97,8 @@
   <section class="hero">
     <div class="pitch">
       <div class="eyebrow"><span class="ko">그로스 데이터 분석 포트폴리오 · 2015~2026 월별 데이터</span><span class="en">GROWTH DATA ANALYSIS PORTFOLIO · MONTHLY DATA 2015–2026</span></div>
-      <h1><span class="ko">엔화가 10% 싸졌을 때, 일본 여행은</span><span class="en">When the yen got 10% cheaper, Japan trips rose</span></h1>
-      <div class="big"><span class="num" id="bigNum">+16%</span><span class="unit"><span class="ko">늘었다</span><span class="en">more</span></span></div>
+      <h1><span class="ko">엔화가 10% 싸졌을 때, 일본 여행은</span><span class="en">When the yen got 10% cheaper, Japan trips were</span></h1>
+      <div class="big"><span class="num" id="bigNum">+16%</span><span class="unit"><span class="ko">늘었다</span><span class="en">higher</span></span></div>
       <p><span class="ko">방일 한국인과 원/엔 환율의 관계를 숫자로 재고(탄력성 <b>−1.40</b>), 환율을 평일마다 자동으로 받아 오는 대시보드와 서비스 설계까지 만들었습니다.</span><span class="en">I measured how Korean trips to Japan move with the KRW/JPY rate (elasticity <b>−1.40</b>), then built a dashboard that pulls FX every weekday and a service design around it.</span></p>
       <div class="ctas">
         <a class="btn p" id="ctaDash" href="dashboard.ko.html">📊 <span class="ko">분석 결과 보기</span><span class="en">See the analysis</span></a>
@@ -131,7 +131,7 @@
         <tr><td><b><span class="ko">실시간 환율 · 항공권 가격</span><span class="en">Real-time FX · airfares</span></b></td><td><span class="ko">상용 API (1시간 갱신 <span class="money">월 ~$10</span>)</span><span class="en">Commercial APIs (hourly refresh <span class="money">~$10/mo</span>)</span></td><td><span class="st plan">⚪ <span class="ko">계획 (v2)</span><span class="en">planned (v2)</span></span></td><td>—</td></tr>
         <tr><td><b><span class="ko">사용자 · 알림 데이터</span><span class="en">User · alert data</span></b></td><td><span class="ko">앱 출시 후 MariaDB에 저장</span><span class="en">Stored in MariaDB after app launch</span></td><td><span class="st plan">⚪ <span class="ko">계획 (v2)</span><span class="en">planned (v2)</span></span></td><td>—</td></tr>
       </table>
-      <div class="warn"><span class="ko">⚠️ 솔직하게: 지금은 ECOS <b>테스트용 공개 키</b>로 받고 있다(요청당 10건 제한, 하루 몇 건이면 충분). 정식 인증키를 받아 저장소 Secrets에 등록하는 게 다음 할 일. 월별 통계는 발표가 2~3개월 늦어 자동화 효과가 작아 수동으로 둔다.</span><span class="en">⚠️ To be honest: collection currently uses ECOS's <b>public test key</b> (10 rows per request — enough for a few days at a time). Registering a real key in the repo's Secrets is next. Monthly stats are published 2–3 months late, so automating them adds little; they stay manual.</span></div>
+      <div class="warn"><span class="ko">⚠️ 솔직하게: 지금은 ECOS <b>테스트용 공개 키</b>로 받고 있다(요청당 10건 제한, 하루 몇 건이면 충분). 정식 인증키를 받아 저장소 Secrets에 등록하는 게 다음 할 일. 월별 통계는 발표가 2~3개월 늦어 자동화 효과가 작아 수동으로 둔다.</span><span class="en">⚠️ To be honest: collection currently uses ECOS's <b>public test key</b> (10 rows per request — plenty, since each run needs only a few rows). Registering a real key in the repo's Secrets is next. Monthly stats are published 2–3 months late, so automating them adds little; they stay manual.</span></div>
     </div>
     <div class="panel">
       <div style="font-size:13.5px;font-weight:800;margin-bottom:10px">⚙️ <span class="ko">어떻게 받고 가공하나 (일별 환율)</span><span class="en">How it's fetched and processed (daily FX)</span></div>
@@ -177,7 +177,7 @@ function render() {
     `<span class="chip">${ko ? `최근 ${FXD.length}영업일` : `Last ${FXD.length} business days`} <b>${pct(d90)}</b></span>`;
   document.getElementById("vi").innerHTML = `<span>${ko ? "🧳 여행 가성비 지수 · 과거 패턴이라면 방문객" : "🧳 Travel value index · past pattern suggests visitors"}</span><b class="t">${pct(chg, 0)}</b>`;
   document.getElementById("fxFoot").innerHTML = ko ? `🟢 평일 18:00 자동 갱신 · 마지막 빌드 ${UPDATED} KST · 예측이 아니라 과거 관계 기반 참고치` : `🟢 Auto-refreshed weekdays 18:00 KST · last build ${UPDATED} KST · a past-pattern reference, not a forecast`;
-  document.getElementById("fxLatest").innerHTML = last ? `<b>${last.d}</b><small>${ko ? `${FXD.length}영업일 표시` : `${FXD.length} days shown`}</small>` : "—";
+  document.getElementById("fxLatest").innerHTML = last ? `<b>${last.d}</b><small>${ko ? `${FXD.length}영업일 표시` : `${FXD.length} business days shown`}</small>` : "—";
   ["mLatest1", "mLatest2", "mLatest3"].forEach(id => document.getElementById(id).innerHTML = `<b>${PANEL_LAST}</b><small>${ko ? "발표 2~3개월 지연" : "published 2–3 months late"}</small>`);
   // sparkline
   if (FXD.length > 1) {

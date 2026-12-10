@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엔저 여행 — 기술 해설 / Tech explained</title>
+<script src="nav.js"></script>
+<style>
+  :root { --teal:#1F7A74; --mustard:#D9A520; --sage:#7FA882; --ink:#1F2A2A; --muted:#5B6866; --dim:#8A9592; --line:#E1E6E3; --soft:#F3F6F3; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  html, body { margin:0; background:#FAFBFA; color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:rgba(250,251,250,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  .hd { max-width:1360px; margin:0 auto; padding:12px 28px; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .logo { width:38px; height:38px; border-radius:11px; display:grid; place-items:center; font-size:20px; background:#EEF6F5; border:1px solid var(--line); }
+  h1 { margin:0; font-size:20px; font-weight:800; } h1 .hl { color:var(--teal); }
+  .sub { font-size:12px; color:var(--muted); margin-top:2px; }
+  .chap { max-width:1360px; margin:0 auto; padding:6px 28px 0; display:flex; gap:6px; flex-wrap:wrap; }
+  .chap a { font-size:12.5px; font-weight:800; text-decoration:none; color:var(--muted); background:#fff; border:1px solid var(--line); border-radius:10px; padding:5px 11px; margin-bottom:10px; }
+  .chap a:hover { color:var(--teal); border-color:var(--teal); }
+  main { max-width:1360px; margin:0 auto; padding:18px 28px 40px; }
+  .how { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:26px; }
+  .how div { background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; font-size:12.8px; color:var(--muted); line-height:1.5; }
+  .how b { display:block; color:var(--ink); font-size:13.5px; margin-bottom:3px; }
+  section.ch { margin-bottom:40px; scroll-margin-top:110px; }
+  .ch-h { display:flex; align-items:baseline; gap:12px; margin-bottom:4px; }
+  .ch-h .no { font-size:13px; font-weight:900; color:#fff; background:var(--c); border-radius:9px; padding:3px 10px; }
+  .ch-h h2 { margin:0; font-size:22px; }
+  .ch-lead { font-size:13.5px; color:var(--muted); margin:4px 0 12px; line-height:1.6; } .ch-lead b { color:var(--ink); }
+  .frame { background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:0 6px 20px rgba(31,42,42,.05); }
+  .frame .bar { display:flex; justify-content:space-between; align-items:center; padding:8px 14px; border-bottom:1px solid var(--line); font-size:12px; color:var(--muted); background:#FCFDFC; }
+  .frame .bar a { color:var(--teal); font-weight:800; text-decoration:none; }
+  .frame iframe { width:100%; height:780px; border:0; display:block; }
+  .script { margin:16px 0 14px; background:#fff; border:1px solid var(--line); border-left:5px solid var(--c); border-radius:14px; padding:14px 18px; }
+  .script h3 { margin:0 0 8px; font-size:15px; }
+  .script ol { margin:0; padding-left:0; list-style:none; display:grid; gap:7px; }
+  .script li { display:grid; grid-template-columns:28px 1fr; gap:8px; font-size:13.5px; line-height:1.6; color:#33413F; }
+  .script li .n { width:24px; height:24px; border-radius:50%; background:var(--c); color:#fff; font-size:12px; font-weight:900; display:grid; place-items:center; margin-top:1px; }
+  .script li b { color:var(--ink); }
+  .tools { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .tool { background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 15px; display:flex; flex-direction:column; gap:7px; }
+  .tool .top { display:flex; align-items:center; gap:10px; }
+  .tool .ic { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; font-size:17px; background:var(--soft); border:1px solid var(--line); flex:0 0 34px; }
+  .tool .top b { font-size:15px; } .tool .top small { display:block; font-size:11.5px; color:var(--dim); font-weight:600; }
+  .row { display:grid; grid-template-columns:22px 1fr; gap:6px; font-size:12.8px; line-height:1.55; color:#33413F; }
+  .row b { color:var(--ink); }
+  .row.say { background:#F6FAF9; border-radius:9px; padding:6px 8px; margin-top:2px; }
+  .row.cost { color:#7A5200; font-weight:700; }
+  .gloss { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; }
+  .g { background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 15px; font-size:12.8px; line-height:1.55; color:#33413F; }
+  .g b { display:block; font-size:14px; color:var(--ink); margin-bottom:3px; }
+  .g .ex { display:block; color:var(--dim); font-size:12px; margin-top:3px; }
+  footer { text-align:center; font-size:11.5px; color:var(--dim); margin-top:10px; }
+  body.ko .en, body.en .ko { display:none !important; }
+</style>
+</head>
+<body class="ko">
+<header>
+  <div class="hd">
+    <div class="brand"><div class="logo">📖</div><div>
+      <h1><span class="ko">기술 해설 — <span class="hl">그림으로 읽는 기술 스택</span></span><span class="en">Tech explained — <span class="hl">the stack, read through our diagrams</span></span></h1>
+      <div class="sub"><span class="ko">각 도구가 무엇이고, 우리 프로젝트에서 어떻게 쓰이며, 면접에서 어떻게 말하면 되는지 (읽기용 대본)</span><span class="en">What each tool is, how this project uses it, and how to say it in an interview (a script to read)</span></div></div></div>
+    <div id="nav"></div>
+  </div>
+  <div class="chap" id="chap"></div>
+</header>
+
+<main>
+  <div class="how">
+    <div><b>① <span class="ko">그림 먼저</span><span class="en">Diagram first</span></b><span class="ko">각 장 위에 아키텍처 페이지의 <b>실제 그림</b>이 있어요. 상자에 마우스를 올리면 설명이 나옵니다.</span><span class="en">Each chapter opens with the <b>real diagram</b> from the architecture page. Hover a box for details.</span></div>
+    <div><b>② <span class="ko">흐름 대본</span><span class="en">Flow script</span></b><span class="ko">그림의 <b>번호 순서대로</b> 소리 내 읽으면 되는 설명이에요. ▶ 따라가기와 함께 보세요.</span><span class="en">Read it aloud <b>in the diagram's number order</b>. Pair it with ▶ Walk through.</span></div>
+    <div><b>③ <span class="ko">도구 카드</span><span class="en">Tool cards</span></b><span class="ko">🧩 정체 · 🍳 비유 · 🔧 우리 프로젝트에서 · 💰 비용 · 🎤 이렇게 말하기</span><span class="en">🧩 What · 🍳 Analogy · 🔧 In this project · 💰 Cost · 🎤 Say it like this</span></div>
+    <div><b>④ <span class="ko">용어 사전</span><span class="en">Glossary</span></b><span class="ko">API, 서버리스, 멱등, 캐시처럼 <b>자꾸 나오는 말</b>은 맨 아래에 모았어요.</span><span class="en"><b>Recurring terms</b> like API, serverless, idempotent and cache are collected at the bottom.</span></div>
+  </div>
+  <div id="chapters"></div>
+  <section class="ch" id="glossary" style="--c:#5B6866">
+    <div class="ch-h"><span class="no">📚</span><h2><span class="ko">용어 사전</span><span class="en">Glossary</span></h2></div>
+    <p class="ch-lead"><span class="ko">💡 쉽게 말해: 이 단어들만 알면 아키텍처 설명의 80%는 알아들을 수 있어요.</span><span class="en">💡 In plain words: know these words and you'll follow 80% of any architecture talk.</span></p>
+    <div class="gloss" id="gloss"></div>
+  </section>
+  <footer><span class="ko">비용은 2026년 12월 공개 가격 기준 추정치 · 지역·사용량에 따라 달라집니다</span><span class="en">Costs are estimates from public prices (December 2026) and vary by region and usage</span></footer>
+</main>
+
+<script>
+let LANG = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko";
+const T = (ko, en) => ({ ko, en }); const L = o => (o && typeof o === "object" && "ko" in o) ? o[LANG] : o;
+// tool: [icon, name, sub, what, like, here, cost, say]
+const CH = [
+ { id:"now", c:"#1F7A74", no:"1", t:T("지금 구조 (v1): 서버 없이 0원으로 돌아간다","Today (v1): runs with no server, for $0"),
+   lead:T("💡 쉽게 말해: <b>GitHub 하나가 알람시계 + 작업자 + 창고</b> 역할을 다 한다. 평일 저녁 6시에 깨어나 환율을 받고, 파일에 저장하고, 대시보드를 다시 만든다.","💡 In plain words: <b>GitHub alone is the alarm clock, the worker and the warehouse.</b> Every weekday at 6 p.m. it wakes up, fetches FX, saves it to a file and rebuilds the dashboard."),
+   flow:[
+    T("<b>평일 18:00, 자동 실행.</b> GitHub Actions가 정해 둔 시간(cron)에 GitHub의 무료 컴퓨터를 하나 빌려 켭니다.","<b>Weekdays 18:00, auto-run.</b> GitHub Actions borrows a free GitHub computer at the scheduled time (cron)."),
+    T("<b>환율 받기.</b> 그 컴퓨터가 PowerShell 스크립트를 실행해 한국은행 ECOS API에 \"원/100엔 환율 주세요\"라고 요청합니다. 인증키는 GitHub Secrets에서 꺼내 씁니다.","<b>Fetch FX.</b> That computer runs a PowerShell script that asks the Bank of Korea ECOS API for KRW per 100 JPY. The key comes from GitHub Secrets."),
+    T("<b>저장 = 커밋.</b> 받은 값을 CSV 파일에 합치고 커밋합니다. 데이터베이스 대신 <b>Git 기록 자체가 저장소이자 백업</b>이에요.","<b>Save = commit.</b> New values are merged into a CSV and committed. Instead of a database, <b>Git history is the storage and the backup.</b>"),
+    T("<b>월별 분석 (수동).</b> 방문객 통계가 나오면 제 PC에서 분석 스크립트로 탄력성(−1.40)을 다시 계산합니다.","<b>Monthly analysis (manual).</b> When visitor stats arrive, an analysis script on my PC recalculates elasticity (−1.40)."),
+    T("<b>대시보드 다시 만들기.</b> 빌드 스크립트가 데이터를 HTML 템플릿의 빈자리에 넣어 한/영 대시보드와 홈을 새로 만듭니다.","<b>Rebuild the dashboard.</b> The build script fills the HTML template's data slots and writes the KO/EN dashboards and the home page."),
+    T("<b>결과 보기.</b> 완성된 HTML은 서버 없이 브라우저로 바로 열립니다. 차트는 Plotly.js가 그립니다.","<b>View the results.</b> The finished HTML opens straight in a browser, no server needed. Plotly.js draws the charts.")
+   ],
+   tools:[
+    ["⚙️","GitHub Actions",T("자동 실행기","automation runner"),T("GitHub 저장소에 붙어 있는 <b>자동 작업 실행기</b>. 정해진 시간이나 코드 변경 때 스크립트를 돌린다.","An <b>automation runner</b> built into GitHub repos: runs scripts on a schedule or on code changes."),T("평일마다 같은 시간에 출근해 일하고 퇴근하는 <b>무료 아르바이트생</b>.","A <b>free part-timer</b> who clocks in at the same time every weekday, does the job and leaves."),T("<code>daily-fx.yml</code>에 \"평일 18시(cron <code>0 9 * * 1-5</code>, UTC)\"를 적어 두면 환율 수집 → 커밋 → 대시보드 빌드를 해 준다.","<code>daily-fx.yml</code> says \"weekdays 18:00 KST (cron <code>0 9 * * 1-5</code> UTC)\"; it runs fetch → commit → dashboard build."),T("무료 (월 2,000분 중 약 25분)","free (~25 of 2,000 min/month)"),T("\"서버를 띄우지 않고 GitHub Actions의 스케줄 기능으로 평일마다 데이터를 수집해 운영비 0원으로 만들었습니다.\"","\"Instead of running a server, I used GitHub Actions' scheduler to collect data every weekday at zero cost.\"")],
+    ["🏦","ECOS Open API",T("한국은행 데이터 창구","Bank of Korea data API"),T("한국은행이 통계를 <b>프로그램이 가져갈 수 있게</b> 열어 둔 주소(API).","A Bank of Korea address (API) that lets <b>programs</b> pull its statistics."),T("은행 창구에 <b>번호표(인증키)</b>를 내고 서류를 받는 것.","Handing a <b>ticket (API key)</b> to a bank teller and getting the paperwork back."),T("통계표 731Y001의 '원/100엔' 항목을 날짜 범위로 요청한다. 지금은 테스트 키로, 정식 키를 받으면 Secrets에 넣는다.","Requests table 731Y001, item KRW/100 JPY, by date range. A test key for now; a real key goes into Secrets."),T("무료","free"),T("\"공식 기관 API를 원천으로 써서 데이터 신뢰성을 확보했습니다.\"","\"I used an official central-bank API as the source, so the data is trustworthy.\"")],
+    ["💻","PowerShell",T("스크립트 언어","scripting language"),T("윈도우에 기본으로 들어 있는 <b>명령어·스크립트 언어</b>. 파일 읽기, 웹 요청, 계산을 할 수 있다.","A <b>shell and scripting language</b> that ships with Windows: reads files, calls the web, does math."),T("컴퓨터에게 주는 <b>작업 지시서</b>.","A <b>work order</b> you hand to the computer."),T("수집(<code>fetch_ecos_fx.ps1</code>), 분석(<code>analyze.ps1</code>, 회귀를 직접 구현), 빌드(<code>build_dashboard.ps1</code>) 세 스크립트. 설치 없이 바로 돌아간다.","Three scripts: fetch (<code>fetch_ecos_fx.ps1</code>), analysis (<code>analyze.ps1</code>, hand-written regression), build (<code>build_dashboard.ps1</code>). No installs needed."),T("무료","free"),T("\"추가 설치 없이 기본 도구로 수집·분석·빌드 파이프라인을 만들었습니다.\"","\"I built the fetch, analysis and build pipeline with built-in tools, no extra installs.\"")],
+    ["🗂️",T("GitHub 저장소 (Git + CSV)","GitHub repo (Git + CSV)"),T("데이터 창고","data store"),T("파일의 <b>모든 변경 기록</b>을 남기는 저장소. 우리는 DB 대신 CSV 파일을 여기에 둔다.","A store that keeps <b>every change</b> to files. We keep CSV files here instead of a database."),T("저장할 때마다 사진을 찍어 두는 <b>타임머신 서랍</b>.","A <b>time-machine drawer</b> that takes a photo every time you save."),T("<code>fx_daily_ecos.csv</code>, <code>monthly_panel.csv</code>, <code>results.json</code>. 데이터가 몇백 줄이라 DB는 과하다. 잘못돼도 커밋을 되돌리면 끝.","<code>fx_daily_ecos.csv</code>, <code>monthly_panel.csv</code>, <code>results.json</code>. A few hundred rows don't need a DB; mistakes are undone by reverting a commit."),T("무료 (비공개 저장소)","free (private repo)"),T("\"데이터 규모에 맞춰 DB 대신 Git을 써서, 버전 관리와 백업을 동시에 해결했습니다.\"","\"Sized to the data, I used Git instead of a DB, which gave me versioning and backup at once.\"")],
+    ["🔑","GitHub Secrets",T("비밀 금고","secret vault"),T("API 키 같은 <b>비밀 값을 코드 밖에</b> 보관하는 곳. 실행 중에만 꺼내 쓰고 로그에도 가려진다.","Keeps <b>secrets like API keys outside the code</b>; available only at run time and masked in logs."),T("열쇠를 코드에 붙여 두지 않고 <b>금고</b>에 넣는 것.","Putting the key in a <b>safe</b> instead of taping it to the door."),T("<code>ECOS_API_KEY</code>를 여기에 둔다. 코드에는 <code>$env:ECOS_API_KEY</code>로 이름만 적힌다.","Holds <code>ECOS_API_KEY</code>; the code only names it as <code>$env:ECOS_API_KEY</code>."),T("무료","free"),T("\"키를 코드에 넣지 않고 Secrets로 분리해 유출 위험을 줄였습니다.\"","\"I kept keys out of the code with Secrets to reduce leak risk.\"")],
+    ["📊","HTML + JavaScript + Plotly.js",T("화면","the screen"),T("HTML은 화면의 뼈대, JavaScript는 움직임(슬라이더·언어 전환), Plotly.js는 <b>차트를 그려 주는 라이브러리</b>.","HTML is the page skeleton, JavaScript the behaviour (slider, language switch), and Plotly.js a <b>charting library</b>."),T("HTML = 종이, JavaScript = 손, Plotly = <b>그래프 그리는 자</b>.","HTML = paper, JavaScript = hands, Plotly = a <b>graph-drawing ruler</b>."),T("데이터를 HTML 안에 넣어 <b>파일 하나</b>로 만든다 → 서버 없이 더블클릭으로 열린다. 막대·산점도·시차 차트와 가성비 슬라이더.","Data is embedded so it's <b>one file</b> → opens with a double-click, no server. Bar, scatter and lag charts plus the value slider."),T("무료 (오픈소스)","free (open source)"),T("\"분석 결과를 HTML 한 파일로 만들어, 누구나 설치 없이 열어 볼 수 있게 했습니다.\"","\"I shipped the analysis as a single HTML file anyone can open without installing anything.\"")]
+   ] },
+ { id:"full", c:"#D9A520", no:"2", t:T("서비스가 되면: AWS로 옮긴다","As a service: moving to AWS"),
+   lead:T("💡 쉽게 말해: 사용자가 생기면 <b>역할을 나눈다</b>. 받는 곳(수집), 쓰는 곳(DB), 읽는 곳(API), 지키는 곳(백업·감시)이 따로 일한다. 비용은 월 $20~100.","💡 In plain words: once there are users, <b>split the roles</b>: ingest, write (DB), read (API) and protect (backup, monitoring) each work separately. $20–100 a month."),
+   flow:[
+    T("<b>알람시계가 수집기를 깨운다.</b> EventBridge가 정해진 시간에 Lambda를 실행합니다. (지금의 GitHub Actions 역할)","<b>The alarm clock wakes the collector.</b> EventBridge triggers Lambda on schedule (today's GitHub Actions role)."),
+    T("<b>원천에서 받기.</b> Lambda가 한국은행 ECOS에서 환율을 받고, 실패하면 수출입은행 같은 예비 원천으로 바꿉니다.","<b>Pull from sources.</b> Lambda fetches FX from ECOS, falling back to a backup source like Korea Eximbank on failure."),
+    T("<b>원본 보관 + DB에 쓰기.</b> 받은 그대로를 S3에 남기고, 정리한 값을 MariaDB 프라이머리에 씁니다.","<b>Archive raw + write to the DB.</b> The raw response goes to S3; cleaned values go to the MariaDB primary."),
+    T("<b>DB가 스스로 복제.</b> 대기 DB에는 똑같이(동기), 읽기 복제본에는 몇 초 늦게(비동기) 복사됩니다.","<b>The DB copies itself.</b> Identically to the standby (synchronous) and a few seconds later to the read replica (asynchronous)."),
+    T("<b>사용자는 API로 읽는다.</b> 앱·웹은 DB에 직접 붙지 않고 API Gateway를 거쳐 복제본에서 읽습니다. 웹 파일은 CloudFront가 빠르게 배달합니다.","<b>Users read through the API.</b> Apps never touch the DB directly; they read from the replica via API Gateway. CloudFront delivers the web files."),
+    T("<b>서울이 멈추면.</b> 도쿄 리전에 복사해 둔 원본과 DB 스냅샷으로 새로 세웁니다.","<b>If Seoul goes down.</b> Rebuild from the raw data and DB snapshots copied to the Tokyo region."),
+    T("<b>항상 감시.</b> CloudWatch가 수집 실패·DB 부하를 보고 슬랙으로 알립니다.","<b>Always watching.</b> CloudWatch tracks collection failures and DB load and alerts Slack.")
+   ],
+   tools:[
+    ["☁️",T("AWS (클라우드)","AWS (the cloud)"),T("컴퓨터를 빌려 쓰는 곳","rented computing"),T("아마존이 운영하는 <b>컴퓨터·저장소·DB 임대 서비스</b>. 쓴 만큼만 낸다. 서울 같은 지역을 '리전'이라 부른다.","Amazon's <b>rent-a-computer, storage and database</b> service; pay for what you use. Locations like Seoul are called regions."),T("집을 사지 않고 <b>필요한 방만 월세</b>로 빌리는 것.","Renting <b>just the rooms you need</b> instead of buying a house."),T("서울 리전(ap-northeast-2)에 서비스를 두고, 비상용 사본은 도쿄 리전에.","The service lives in Seoul (ap-northeast-2), with emergency copies in Tokyo."),T("쓴 만큼 (아래 합계 월 $20~100)","pay-as-you-go (total $20–100/mo)"),T("\"초기엔 무료 도구로 검증하고, 사용자가 생기면 AWS로 옮기는 단계별 계획을 세웠습니다.\"","\"I validate on free tools first and move to AWS once there are users, in planned stages.\"")],
+    ["⏰","EventBridge Scheduler",T("알람시계","alarm clock"),T("AWS의 <b>예약 실행</b> 서비스. 매일·매시간·매분 같은 주기로 다른 서비스를 깨운다.","AWS's <b>scheduled trigger</b>: wakes other services daily, hourly or every minute."),T("<b>알람시계</b>. 시간이 되면 울려서 일꾼을 깨운다.","An <b>alarm clock</b> that rings and wakes the worker."),T("매일 수집기(Lambda)를 깨운다. 실시간이 필요하면 주기만 1분으로 바꾸면 된다.","Wakes the collector (Lambda) daily; for near-real-time, just change the period to 1 minute."),T("월 1,400만 회 무료 → $0","14M runs/month free → $0"),T("\"수집 주기를 설정 하나로 바꿀 수 있게 스케줄러와 실행기를 분리했습니다.\"","\"I separated the scheduler from the worker so the collection frequency is a one-line change.\"")],
+    ["λ","AWS Lambda",T("서버리스 함수","serverless function"),T("서버를 켜 두지 않고 <b>필요할 때만 코드를 실행</b>하는 서비스. 실행한 시간만큼만 낸다. 최대 15분.","Runs code <b>only when needed</b>, with no server to keep on; billed by run time; max 15 minutes."),T("상주 직원이 아니라 <b>부를 때만 오는 출장 기사</b>.","Not a full-time employee but a <b>technician who comes only when called</b>."),T("수집기, 가성비 계산, 알림 판정. 하루 몇 분만 일하니 거의 무료.","The collector, the value-index calculator and the alert engine; working minutes a day, nearly free."),T("월 100만 건 무료 → $0","1M requests/month free → $0"),T("\"하루 몇 분 일하는 작업이라 상시 서버 대신 Lambda로 비용을 거의 0으로 유지했습니다.\"","\"The job runs minutes a day, so Lambda instead of an always-on server keeps cost near zero.\"")],
+    ["🪣","Amazon S3",T("파일 창고","file storage"),T("파일을 거의 무한히 싸게 넣어 두는 <b>저장소</b>. 버전 관리로 덮어쓴 파일도 되살린다.","Cheap, near-unlimited <b>file storage</b>; versioning recovers overwritten files."),T("받은 택배 상자를 <b>뜯지 않고 그대로</b> 보관하는 창고.","A warehouse that keeps parcels <b>unopened</b>."),T("API 응답 원본을 날짜별 JSON으로 저장. 계산이 틀렸거나 DB가 망가지면 여기서 다시 만든다.","Stores raw API responses as dated JSON; if logic was wrong or the DB breaks, rebuild from here."),T("GB당 월 $0.025 → $1 미만","$0.025/GB-month → under $1"),T("\"원본을 따로 보관해, 가공 로직이 바뀌어도 언제든 재처리할 수 있게 했습니다.\"","\"I kept raw data separately, so it can be reprocessed whenever the logic changes.\"")],
+    ["🐬",T("MariaDB (RDS) 프라이머리","MariaDB (RDS) primary"),T("쓰기 DB","write database"),T("표 형태로 데이터를 저장·조회하는 <b>관계형 데이터베이스</b>. RDS는 AWS가 설치·패치·백업을 대신 해 주는 관리형 서비스.","A <b>relational database</b> storing data in tables; RDS is AWS's managed service that handles install, patching and backups."),T("모든 기록을 적는 <b>원장(장부)</b>. 쓰는 사람은 한 명뿐.","The <b>master ledger</b>; only one person writes in it."),T("환율·방문객·사용자 알림 조건을 저장. 쓰기는 수집기만 한다.","Stores FX, visitors and users' alert settings; only the collector writes."),T("월 ~$18~20 (작은 인스턴스)","~$18–20/month (small instance)"),T("\"쓰기는 프라이머리 한 곳으로 모아 데이터 일관성을 지켰습니다.\"","\"All writes go to a single primary to keep the data consistent.\"")],
+    ["🛟",T("대기 DB (Multi-AZ)","Standby (Multi-AZ)"),T("자동 교대","automatic failover"),T("다른 건물(가용 영역)에 둔 <b>똑같은 DB</b>. 프라이머리가 죽으면 1~2분 안에 자동으로 대신한다.","An <b>identical DB</b> in another building (Availability Zone); takes over automatically within 1–2 minutes."),T("본 선수가 다치면 바로 들어가는 <b>후보 선수</b>.","The <b>substitute</b> who steps in the moment the starter is hurt."),T("동기 복제라 손실 0. 평소엔 읽기에도 쓰지 않는다.","Synchronous, so zero data loss; it doesn't serve reads."),T("+월 ~$18","+~$18/month"),T("\"장애 시간(RTO)을 1~2분, 데이터 손실(RPO)을 0으로 잡았습니다.\"","\"I targeted 1–2 minutes of downtime (RTO) and zero data loss (RPO).\"")],
+    ["📖",T("읽기 복제본","Read replica"),T("조회 전담","reads only"),T("프라이머리를 몇 초 늦게 따라오는 <b>읽기 전용 사본</b>. 조회가 많아지면 여러 대로 늘린다.","A <b>read-only copy</b> a few seconds behind the primary; add more as reads grow."),T("원장을 <b>복사해 둔 열람실</b>. 손님은 여기서만 본다.","A <b>reading room</b> with copies of the ledger; visitors read only here."),T("앱의 조회는 전부 여기로 → 프라이머리는 쓰기만. 단, 삭제도 복제되니 <b>백업은 아니다</b>.","All app reads go here, so the primary only writes. Deletes replicate too, so it's <b>not a backup</b>."),T("+월 ~$18","+~$18/month"),T("\"하루 1번 쓰고 수천 번 읽는 패턴이라 읽기와 쓰기를 분리했습니다.\"","\"Write once a day, read thousands of times, so I split reads from writes.\"")],
+    ["⏪",T("자동 백업 · PITR","Automated backup · PITR"),T("되돌리기","rewind"),T("매일 스냅샷 + 5분마다 변경 기록 → 보관 기간(7~35일) 안 <b>아무 시점으로나</b> 복원.","Daily snapshot + 5-minute change logs → restore to <b>any point</b> within 7–35 days."),T("게임의 <b>세이브 포인트</b>. 실수하면 그 시점으로 돌아간다.","A game's <b>save points</b>: make a mistake, go back."),T("누가 실수로 표를 지워도 지우기 직전으로 되돌린다.","Even if someone deletes a table, roll back to just before it."),T("DB 크기만큼 무료 → ~$0","free up to DB size → ~$0"),T("\"복제본과 백업은 다르다는 점을 구분해 실수 삭제에 대비했습니다.\"","\"I distinguished replicas from backups to guard against accidental deletes.\"")],
+    ["🚪","API Gateway",T("정문","front door"),T("앱이 데이터를 요청하는 <b>주소(API)들의 관문</b>. 인증·요청 수 제한·캐시를 여기서 처리한다.","The <b>gateway for API addresses</b> apps call; handles auth, rate limits and caching."),T("건물 <b>안내 데스크</b>. 손님은 창고에 직접 못 들어간다.","A <b>front desk</b>: visitors never walk into the warehouse."),T("<code>/fx/today</code>, <code>/value-index</code> 같은 주소를 제공. DB를 바꿔도 앱은 그대로.","Serves addresses like <code>/fx/today</code> and <code>/value-index</code>; swap the DB and apps don't change."),T("100만 건당 ~$3.5","~$3.5 per 1M requests"),T("\"앱이 DB에 직접 붙지 않게 API 계층을 두어 보안과 교체 가능성을 높였습니다.\"","\"An API layer keeps apps off the DB, improving security and making parts swappable.\"")],
+    ["🌐","CloudFront",T("배달망 (CDN)","delivery network (CDN)"),T("웹 파일을 전 세계 가까운 서버에 복사해 두고 <b>빠르게 배달</b>하는 서비스.","Copies web files to nearby servers worldwide and <b>delivers them fast</b>."),T("본점 대신 <b>동네 편의점</b>에서 같은 물건을 사는 것.","Buying the same thing at the <b>corner store</b> instead of the head office."),T("대시보드 HTML을 배포. 앞단에 WAF를 붙여 봇·공격을 막는다.","Serves the dashboard HTML, with WAF in front to block bots and attacks."),T("월 1TB 무료 + WAF ~$6","1 TB/month free + WAF ~$6"),T("\"정적 파일은 CDN으로 배포해 서버 부담 없이 빠르게 제공합니다.\"","\"Static files go through a CDN: fast, with no server load.\"")],
+    ["📈","CloudWatch",T("감시 카메라","monitoring"),T("AWS 서비스들의 <b>상태를 기록하고 이상하면 알리는</b> 감시 도구.","<b>Records the health</b> of AWS services and alerts on anomalies."),T("가게의 <b>CCTV + 화재경보기</b>.","A shop's <b>CCTV and fire alarm</b>."),T("수집 실패, DB 부하, 복제 지연을 보고 슬랙으로 알림.","Watches collection failures, DB load and replica lag; alerts to Slack."),T("알람 1개 $0.10 → $1 미만","$0.10 per alarm → under $1"),T("\"장애를 사용자보다 먼저 알 수 있게 알람을 설계했습니다.\"","\"I designed alarms so I hear about failures before users do.\"")],
+    ["🗾",T("도쿄 사본 (재해 복구)","Tokyo copy (disaster recovery)"),T("최후의 보험","last-resort insurance"),T("원본(S3)과 DB 스냅샷을 <b>다른 리전</b>에 자동 복사해 둔다.","Raw data (S3) and DB snapshots are auto-copied to <b>another region</b>."),T("집이 통째로 불나도 남는 <b>은행 금고 속 사본</b>.","A <b>copy in a bank vault</b> that survives even if the house burns down."),T("서울 리전 전체가 멈추면 도쿄에서 새 DB를 세운다 (수 시간, 최대 하루치 손실).","If all of Seoul fails, build a new DB in Tokyo (hours, up to a day of data lost)."),T("월 ~$2","~$2/month"),T("\"장애 범위별로 대책을 나눠 비용과 안정성의 균형을 잡았습니다.\"","\"I matched each failure scope to a remedy to balance cost and resilience.\"")]
+   ] },
+ { id:"app", c:"#7FA882", no:"3", t:T("앱 구조: 화면 → API → 기능 → 데이터 → 발송","App: clients → API → services → data → delivery"),
+   lead:T("💡 쉽게 말해: 앱은 <b>창구(API)에만</b> 말을 건다. 창구 뒤에서 계산·알림·저장이 각자 일한다 (3계층). 고정비 월 $20~30, 알림 발송비는 별도.","💡 In plain words: the app talks <b>only to the front door (API)</b>; behind it, calculation, alerts and storage work separately (3 tiers). $20–30/month fixed, messaging extra."),
+   flow:[
+    T("<b>화면에서 요청.</b> 앱·웹·B2B 리포트가 \"오늘 환율\", \"가성비 지수\"를 요청합니다.","<b>Request from the screen.</b> The app, web and B2B report ask for today's rate and the value index."),
+    T("<b>API가 기능을 호출.</b> REST API가 요청을 받아 알맞은 Lambda 함수에 넘깁니다.","<b>The API calls a service.</b> The REST API hands the request to the right Lambda function."),
+    T("<b>계산은 DB에서 읽어서.</b> 가성비 계산 함수가 환율·방문객 표를 읽어 (환율 ÷ 5년 평균)^탄력성 − 1을 계산합니다.","<b>Calculations read the DB.</b> The value-index function reads the FX and visitor tables and computes (rate ÷ 5-yr avg)^elasticity − 1."),
+    T("<b>새 환율이 들어오면.</b> 수집기가 fx_daily 표에 새 값을 씁니다.","<b>When a new rate arrives.</b> The collector writes it to the fx_daily table."),
+    T("<b>알림 대상 찾기.</b> 알림 판정 함수가 사용자 조건(예: 800원 아래)과 비교해 보낼 사람만 고릅니다.","<b>Find who to alert.</b> The alert engine compares with user thresholds (e.g. under 800) and picks recipients."),
+    T("<b>발송 → 예약 → 수익.</b> 카카오톡·앱 푸시로 알리고, 사용자가 제휴 링크로 예약하면 수수료가 생깁니다.","<b>Send → book → revenue.</b> Notify via KakaoTalk or push; a booking through an affiliate link earns a commission.")
+   ],
+   tools:[
+    ["📱","Flutter",T("앱 개발 도구","app framework"),T("구글이 만든 <b>한 코드로 iOS·안드로이드 앱을 동시에</b> 만드는 도구.","Google's toolkit for building <b>iOS and Android apps from one codebase</b>."),T("한 번 만든 <b>틀로 붕어빵 두 종류</b>를 굽는 것.","One <b>mould that bakes two kinds</b> of pastry."),T("가성비 지수 화면, 알림 설정, 예약 링크.","Value-index screen, alert settings, booking links."),T("애플 연 $99 · 구글 1회 $25 (스토어 등록비)","Apple $99/yr · Google $25 once (store fees)"),T("\"1인 개발이라 크로스플랫폼 Flutter로 개발 시간을 절반으로 줄이는 계획입니다.\"","\"As a solo builder, I'd use cross-platform Flutter to halve development time.\"")],
+    ["🔌","REST API",T("약속된 주소들","agreed addresses"),T("\"이 주소로 이렇게 물으면 이렇게 답한다\"는 <b>규칙</b>. GET은 읽기, POST는 쓰기.","A <b>contract</b>: ask this address this way, get this answer. GET reads, POST writes."),T("식당 <b>메뉴판</b>. 메뉴에 있는 것만 주문할 수 있다.","A restaurant <b>menu</b>: you can order only what's on it."),T("<code>GET /fx/today</code>, <code>GET /fx/history?days=90</code>, <code>GET /value-index?rate=</code>, <code>POST /alerts</code> 네 개.","Four endpoints: <code>GET /fx/today</code>, <code>GET /fx/history?days=90</code>, <code>GET /value-index?rate=</code>, <code>POST /alerts</code>."),T("100만 건당 ~$3.5","~$3.5 per 1M requests"),T("\"앱과 백엔드를 API 계약으로 분리해 각자 독립적으로 바꿀 수 있게 했습니다.\"","\"An API contract decouples the app from the backend so each can change independently.\"")],
+    ["🧮",T("가성비 계산 · 알림 판정 (Lambda)","Value index · alert engine (Lambda)"),T("기능 담당","the services"),T("각 기능을 <b>작은 함수 하나씩</b>으로 나눈 것 (서버리스).","Each feature is <b>its own small function</b> (serverless)."),T("주방의 <b>파트별 요리사</b>. 굽는 사람, 담는 사람이 따로.","Kitchen <b>stations</b>: one cook grills, another plates."),T("가성비 계산은 요청 때마다, 알림 판정은 새 환율이 들어올 때마다 실행.","The value index runs per request; the alert engine runs after each new rate."),T("월 100만 건 무료 → $0","1M requests/month free → $0"),T("\"기능별로 함수를 나눠, 한 기능이 고장 나도 다른 기능은 계속 돌게 했습니다.\"","\"Splitting features into functions means one failing doesn't stop the others.\"")],
+    ["🗄️",T("테이블 (fx_daily · visitors · users/alerts)","Tables (fx_daily · visitors · users/alerts)"),T("데이터 설계","data design"),T("DB 안의 <b>표</b>. 환율, 월별 방문객, 사용자 알림 조건을 따로 담는다.","<b>Tables</b> in the DB: FX, monthly visitors and users' alert settings, kept apart."),T("서랍장의 <b>칸 나누기</b>.","<b>Dividers</b> in a chest of drawers."),T("개인정보는 최소한만: 이름·전화번호 없이 채널 토큰과 조건만 저장, 탈퇴 시 바로 삭제.","Minimal personal data: no names or phone numbers, just a channel token and threshold; deleted on unsubscribe."),T("DB 1대에 함께 (월 ~$18~20)","all in one DB (~$18–20/month)"),T("\"필요한 데이터만 저장하는 원칙으로 개인정보 위험을 줄였습니다.\"","\"Storing only what's needed reduces privacy risk.\"")],
+    ["💬",T("카카오 알림톡","KakaoTalk AlimTalk"),T("알림 발송","notifications"),T("기업이 카카오톡으로 보내는 <b>정보성 알림 메시지</b>. 사업자 등록과 인증 채널이 필요하다.","<b>Informational messages</b> businesses send via KakaoTalk; needs a business registration and verified channel."),T("<b>등기 우편</b>. 확실히 도착하지만 건당 돈이 든다.","<b>Registered mail</b>: reliable, but each one costs."),T("\"100엔 800원 아래\" 같은 조건이 맞으면 발송.","Sent when a condition like \"under 800 per 100 yen\" is met."),T("건당 6.5~13원 (1만 명 주 1회 = 월 26만~52만 원)","₩6.5–13 each (10k users weekly ≈ ₩260k–520k/month)"),T("\"도달률은 높지만 비용이 커서, 무료 푸시를 먼저 쓰는 순서로 설계했습니다.\"","\"High reach but costly, so I sequenced free push first.\"")],
+    ["🔔","Firebase FCM",T("앱 푸시","app push"),T("구글의 <b>무료 앱 푸시 알림</b> 서비스.","Google's <b>free push notification</b> service."),T("<b>무료 전단지</b>. 앱을 깐 사람에게만 간다.","A <b>free flyer</b> that reaches only people with the app."),T("알림톡의 무료 대안. 앱 설치자에게 먼저 쓴다.","The free alternative to AlimTalk, used first for app users."),T("무료","free"),T("\"채널별 비용을 비교해 무료 채널부터 확장하도록 했습니다.\"","\"I compared channel costs and expand from the free one.\"")],
+    ["🔗",T("제휴 예약 링크","Affiliate booking link"),T("수익 모델","revenue model"),T("사용자가 우리 링크로 항공·숙소를 예약하면 <b>수수료</b>를 받는 방식.","Earn a <b>commission</b> when users book flights or hotels through our links."),T("가게를 <b>소개해 주고 받는 소개비</b>.","A <b>referral fee</b> for sending customers to a shop."),T("숙소 예약 1건에 약 4~7% (15만 원이면 약 7,500원). 광고 표시 의무가 있다.","About 4–7% per hotel booking (~₩7,500 on ₩150,000); must be disclosed as an ad."),T("비용 $0 · 수익은 예약당 4~7%","cost $0 · earns 4–7% per booking"),T("\"유닛 이코노믹스를 계산해 보니 규모가 필요해, 수요 검증을 먼저 하기로 했습니다.\"","\"The unit economics showed it needs scale, so I chose to validate demand first.\"")]
+   ] },
+ { id:"sec", c:"#C2553D", no:"4", t:T("보안: 5겹으로 막는다","Security: five layers"),
+   lead:T("💡 쉽게 말해: 문 하나가 뚫려도 <b>다음 문이 막도록</b> 겹겹이 잠근다 (심층 방어). 비싼 장비 없이 AWS 기본 기능으로 월 ~$10.","💡 In plain words: lock it in <b>layers</b> so one broken door doesn't open the rest (defense in depth). AWS basics, ~$10/month."),
+   flow:[
+    T("<b>엣지:</b> WAF가 봇과 해킹 패턴을 입구 밖에서 걸러 냅니다.","<b>Edge:</b> WAF filters bots and attack patterns before they get in."),
+    T("<b>입구:</b> API Gateway가 HTTPS만 받고, 요청 수를 제한하고, 알림 등록엔 로그인 토큰(Cognito)을 요구합니다.","<b>Entrance:</b> API Gateway accepts HTTPS only, rate-limits, and requires a login token (Cognito) to sign up for alerts."),
+    T("<b>앱:</b> 함수마다 꼭 필요한 권한만(IAM 최소 권한), 비밀번호는 Secrets Manager에서 실행 중에만 꺼냅니다.","<b>App:</b> each function gets only the permissions it needs (IAM least privilege); passwords come from Secrets Manager at run time only."),
+    T("<b>네트워크:</b> DB는 인터넷 주소가 없는 프라이빗 서브넷에 두고, Lambda만 들어올 수 있게 합니다.","<b>Network:</b> the DB sits in a private subnet with no public address; only Lambda can reach it."),
+    T("<b>데이터:</b> 저장할 때 KMS로 암호화하고, 개인정보는 최소한만 저장합니다. CloudTrail이 모든 겹을 기록합니다.","<b>Data:</b> encrypted at rest with KMS, minimal personal data; CloudTrail records every layer.")
+   ],
+   tools:[
+    ["🛡️","AWS WAF",T("웹 방화벽","web firewall"),T("웹 요청을 검사해 <b>나쁜 요청을 막는</b> 방화벽.","A firewall that inspects web requests and <b>blocks bad ones</b>."),T("건물 앞 <b>보안 검색대</b>.","The <b>security check</b> at the building entrance."),T("CloudFront와 API 앞에서 봇·SQL 인젝션 같은 공격 패턴을 차단.","Blocks bots and patterns like SQL injection in front of CloudFront and the API."),T("월 ~$6부터 ($5 + 규칙당 $1)","from ~$6/month ($5 + $1 per rule)"),T("\"가장 바깥에서 공격을 거르는 1차 방어선으로 WAF를 뒀습니다.\"","\"WAF is the outermost line, filtering attacks first.\"")],
+    ["🪪","Amazon Cognito",T("로그인","sign-in"),T("회원가입·로그인을 대신 처리하고 <b>로그인 토큰</b>을 발급하는 서비스.","Handles sign-up and sign-in and issues <b>login tokens</b>."),T("입장할 때 받는 <b>출입증</b>.","The <b>visitor badge</b> you get at the door."),T("조회는 누구나, 알림 등록(POST)은 출입증이 있어야.","Anyone can read; registering an alert (POST) needs a badge."),T("소규모는 무료 한도 안","small scale fits the free tier"),T("\"쓰기 요청에만 인증을 걸어 사용성과 보안을 같이 챙겼습니다.\"","\"Auth only on writes balances usability and security.\"")],
+    ["👮",T("IAM 최소 권한","IAM least privilege"),T("권한 관리","permissions"),T("누가 무엇을 할 수 있는지 정하는 AWS 권한 시스템. 원칙: <b>필요한 것만</b> 준다.","AWS's permission system; the rule is to grant <b>only what's needed</b>."),T("청소 직원에겐 <b>청소 도구실 열쇠만</b>.","The cleaner gets <b>only the supply-closet key</b>."),T("수집기는 '쓰기'만, API는 '읽기 전용 DB 계정'만 → 뚫려도 피해가 작다.","The collector can only write; the API uses a read-only DB user → a breach does less damage."),T("무료","free"),T("\"최소 권한 원칙으로 한 부분이 뚫려도 피해 범위를 줄였습니다.\"","\"Least privilege limits the blast radius if one part is breached.\"")],
+    ["🏠",T("VPC 프라이빗 서브넷","VPC private subnet"),T("내부망","private network"),T("인터넷에서 <b>직접 접근할 수 없는</b> 나만의 가상 네트워크 구역.","A virtual network zone <b>unreachable from the internet</b>."),T("건물 <b>안쪽 금고실</b>. 바깥 문이 없다.","The <b>inner vault room</b> with no outside door."),T("MariaDB를 여기에 두고, 보안 그룹으로 Lambda만 들어오게.","MariaDB lives here; security groups let only Lambda in."),T("무료 (기본 구성)","free (basic setup)"),T("\"DB를 인터넷에서 분리해 직접 공격 경로를 없앴습니다.\"","\"Isolating the DB from the internet removes the direct attack path.\"")],
+    ["🗝️","Secrets Manager",T("비밀번호 금고","password vault"),T("DB 비밀번호·API 키를 보관하고 <b>주기적으로 자동 교체</b>하는 금고.","Stores DB passwords and API keys and <b>rotates them automatically</b>."),T("<b>매달 번호가 바뀌는 금고</b>.","A <b>safe whose combination changes</b> every month."),T("Lambda가 실행 중에만 꺼내 쓴다 → 유출돼도 곧 바뀐다. (지금의 GitHub Secrets 역할)","Lambda fetches secrets only at run time, so a leak expires quickly (today's GitHub Secrets role)."),T("비밀 1개당 월 $0.40","$0.40 per secret per month"),T("\"비밀은 코드 밖에, 그리고 자동 교체로 관리했습니다.\"","\"Secrets live outside the code and rotate automatically.\"")],
+    ["🔐","KMS · CloudTrail",T("암호화 · 기록","encryption · audit"),T("KMS는 <b>암호화 열쇠</b> 관리, CloudTrail은 <b>누가 언제 무엇을 했는지</b> 기록.","KMS manages <b>encryption keys</b>; CloudTrail logs <b>who did what, when</b>."),T("KMS = <b>자물쇠</b>, CloudTrail = <b>출입 기록부</b>.","KMS = the <b>lock</b>; CloudTrail = the <b>sign-in log</b>."),T("S3·DB 저장 데이터를 암호화하고, 설정 변경을 모두 기록.","Encrypts S3 and DB data at rest and logs every config change."),T("KMS 키 1개 월 $1 · CloudTrail 기본 무료","KMS $1 per key/month · CloudTrail basics free"),T("\"저장 데이터 암호화와 감사 기록으로 사고 후 추적까지 가능하게 했습니다.\"","\"Encryption at rest plus an audit trail makes incidents traceable.\"")]
+   ] }
+];
+const GLOSS = [
+ [T("API","API"),T("프로그램끼리 데이터를 주고받는 <b>약속된 창구</b>.","An <b>agreed window</b> for programs to exchange data."),T("예: ECOS API에 날짜를 보내면 환율이 돌아온다.","e.g. send dates to the ECOS API, get FX back.")],
+ [T("서버리스","Serverless"),T("서버를 켜 두지 않고 <b>필요할 때만 실행</b>. 쓴 만큼만 낸다.","No always-on server; <b>runs only when needed</b>, pay per use."),T("예: AWS Lambda, GitHub Actions","e.g. AWS Lambda, GitHub Actions")],
+ [T("cron (크론)","cron"),T("\"언제 실행할지\"를 적는 <b>시간표 문법</b>.","A <b>schedule syntax</b> for when to run."),T("예: 0 9 * * 1-5 = 월~금 9시(UTC) = 한국 18시","e.g. 0 9 * * 1-5 = Mon–Fri 09:00 UTC = 18:00 KST")],
+ [T("멱등 (idempotent)","Idempotent"),T("<b>몇 번 실행해도 결과가 같은</b> 성질.","<b>Same result however many times</b> it runs."),T("예: 같은 날짜는 덮어쓰기 → 두 번 돌려도 중복 없음","e.g. overwrite same dates → no duplicates on rerun")],
+ [T("증분 수집","Incremental load"),T("전부 다시 받지 않고 <b>새로 생긴 것만</b> 받기.","Fetch <b>only what's new</b>, not everything."),T("예: 마지막 날짜 3일 전부터만 요청","e.g. request from 3 days before the last date")],
+ [T("캐시","Cache"),T("자주 쓰는 답을 <b>잠깐 저장해 두고</b> 바로 돌려주기.","<b>Keep frequent answers</b> briefly and return them instantly."),T("예: 오늘 환율은 하루 한 번만 바뀌니 캐시","e.g. today's rate changes once a day, so cache it")],
+ [T("CDN","CDN"),T("파일을 <b>사용자 가까운 서버</b>에 복사해 빠르게 배달.","Copies files to <b>servers near users</b> for fast delivery."),T("예: CloudFront","e.g. CloudFront")],
+ [T("동기 / 비동기 복제","Sync / async replication"),T("동기 = 양쪽 다 저장돼야 완료(손실 0), 비동기 = 몇 초 늦게 따라옴(빠름).","Sync = done only when both copies save (zero loss); async = follows seconds later (faster)."),T("예: 대기 DB = 동기, 읽기 복제본 = 비동기","e.g. standby = sync, read replica = async")],
+ [T("RTO · RPO","RTO · RPO"),T("RTO = <b>다시 서비스되기까지 시간</b>, RPO = <b>잃어버리는 데이터 양</b>.","RTO = <b>time to recover</b>; RPO = <b>data you lose</b>."),T("예: Multi-AZ는 RTO 1~2분, RPO 0","e.g. Multi-AZ: RTO 1–2 min, RPO 0")],
+ [T("3계층 구조","3-tier architecture"),T("화면 / 처리(API·기능) / 데이터를 <b>층으로 나눈</b> 구조.","Splitting screens / logic (API, services) / data <b>into layers</b>."),T("한 층을 바꿔도 다른 층은 그대로","change one layer, the others stay put")],
+ [T("IaC (Terraform)","IaC (Terraform)"),T("서버·DB 설정을 <b>코드로 적어</b> 똑같이 다시 만들 수 있게 하는 것.","Writing infrastructure <b>as code</b> so it can be rebuilt identically."),T("예: 도쿄에 같은 환경을 명령 한 줄로","e.g. recreate the same setup in Tokyo with one command")],
+ [T("탄력성 (elasticity)","Elasticity"),T("한 값이 1% 변할 때 다른 값이 <b>몇 % 변하나</b>.","How many % one value moves when another moves 1%."),T("예: −1.40 → 엔화 10%↓면 방문객 약 +16%","e.g. −1.40 → yen −10% ≈ visitors +16%")]
+];
+function render() {
+  document.body.className = LANG; document.documentElement.lang = LANG;
+  const ko = LANG === "ko";
+  document.getElementById("chap").innerHTML = CH.map(c => `<a href="#ch-${c.id}">${c.no}. ${L(c.t).split(":")[0]}</a>`).join("") + `<a href="#glossary">📚 ${ko ? "용어 사전" : "Glossary"}</a>`;
+  document.getElementById("chapters").innerHTML = CH.map(c => `
+    <section class="ch" id="ch-${c.id}" style="--c:${c.c}">
+      <div class="ch-h"><span class="no">${c.no}</span><h2>${L(c.t)}</h2></div>
+      <p class="ch-lead">${L(c.lead)}</p>
+      <div class="frame"><div class="bar"><span>🖼️ ${ko ? "아키텍처 페이지의 실제 그림 · 상자에 마우스를 올려 보세요" : "The real diagram from the architecture page · hover the boxes"}</span><a href="architecture.html?lang=${LANG}#${c.id}" target="_blank">${ko ? "크게 보기 ↗" : "Open full size ↗"}</a></div>
+        <iframe loading="lazy" src="architecture.html?embed=1&lang=${LANG}#${c.id}" title="${L(c.t)}"></iframe></div>
+      <div class="script"><h3>🎙️ ${ko ? "흐름 대본 · 그림의 번호 순서대로 읽기" : "Flow script · read in the diagram's number order"}</h3>
+        <ol>${c.flow.map((f, i) => `<li><span class="n">${i + 1}</span><span>${L(f)}</span></li>`).join("")}</ol></div>
+      <div class="tools">${c.tools.map(t => `<div class="tool">
+        <div class="top"><div class="ic">${t[0]}</div><div><b>${L(t[1])}</b><small>${L(t[2])}</small></div></div>
+        <div class="row"><span>🧩</span><span>${L(t[3])}</span></div>
+        <div class="row"><span>🍳</span><span>${L(t[4])}</span></div>
+        <div class="row"><span>🔧</span><span>${L(t[5])}</span></div>
+        <div class="row cost"><span>💰</span><span>${L(t[6])}</span></div>
+        <div class="row say"><span>🎤</span><span>${L(t[7])}</span></div></div>`).join("")}</div>
+    </section>`).join("");
+  document.getElementById("gloss").innerHTML = GLOSS.map(g => `<div class="g"><b>${L(g[0])}</b>${L(g[1])}<span class="ex">${L(g[2])}</span></div>`).join("");
+}
+render();
+TopNav.render(document.getElementById("nav"), "learn", LANG, l => { LANG = l; history.replaceState(null, "", `?lang=${l}${location.hash}`); render(); });
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 
 ## 1. Elasticity
 
-💡 **In plain words:** "when A moves 1%, how many % does B move?" Here: **when the exchange rate moves 1%, how many % do Japan visitors move?**
+💡 **In plain words:** "when A moves 1%, by what % does B move?" Here: **when the exchange rate moves 1%, by what % do Japan visitors move?**
 
 - Elasticity −1.40 = yen 1% pricier → visitors −1.4%; yen 10% cheaper → about +16% (0.9^−1.40 − 1)
 - |elasticity| > 1 means "sensitive", < 1 means "insensitive"
@@ -79,7 +79,7 @@
 🎤 **Interview line:** "Reads vastly outnumber writes in this service, so I sketched a primary/replica setup to spread reads — and I can explain the threshold at which it stops being overkill."
 ## 10. Incremental collection + scheduled GitHub Actions
 
-💡 **In plain words:** instead of re-downloading everything, fetch **only what's new since the last date** and append it. GitHub's free runners do this **every day at a set time**.
+💡 **In plain words:** instead of re-downloading everything, fetch **only the last few days onward** and append it. GitHub's free runners do this **every weekday at a set time**.
 
 - `fetch_ecos_fx.ps1` re-fetches from 3 days before the CSV's last date, so late corrections are picked up. Existing dates are overwritten, so **running it twice gives the same result** (idempotent).
 - `.github/workflows/daily-fx.yml` runs weekdays at 18:00 KST, and rebuilds and commits the dashboard only when there is new data.

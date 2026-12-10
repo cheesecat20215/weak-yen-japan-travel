@@ -114,7 +114,7 @@ const T = {
     subtitle: `방일 한국인 × 100엔당 원화 · 2015.01~${K.latest_month.replace("-", ".")} 월별`,
     k: [
       ["2026년 1~" + lastMonthNum + "월 방일 한국인", man(K.ytd_visitors_2026), `전년 같은 기간 대비 <b>${pct(ytdGrowth)}</b>`, true],
-      ["100엔당 원화 · " + fxDate.slice(5).replace("-", ".") + `<span class="live">매일 갱신</span>`, fmt(fxNow) + "원", `5년 평균 ${fmt(K.fx_5y_avg)}원 대비 <b>${pct(fxVs)}</b>`, false, true],
+      ["100엔당 원화 · " + fxDate.slice(5).replace("-", ".") + `<span class="live">평일 갱신</span>`, fmt(fxNow) + "원", `5년 평균 ${fmt(K.fx_5y_avg)}원 대비 <b>${pct(fxVs)}</b>`, false, true],
       ["환율 탄력성 (2024.04~)", E.toFixed(2), `엔화 10%↓ → 방문객 <b>${pct(K.visitors_change_per_10pct_cheaper,0)}</b> (R² ${R.yoy.post.lags[0].r2})`],
       ["해외여행 중 일본 비중", (K.japan_share_2023_latest*100).toFixed(1) + "%", `2015~2018년 <b>${(K.japan_share_2015_2018*100).toFixed(1)}%</b>에서 상승`]
     ],
@@ -149,7 +149,7 @@ const T = {
     subtitle: `Korean visitors to Japan × KRW per 100 JPY · monthly, 2015-01 to ${K.latest_month}`,
     k: [
       ["Korean visitors, Jan–" + new Date(2026, lastMonthNum-1, 1).toLocaleString("en-US",{month:"short"}) + " 2026", man(K.ytd_visitors_2026), `<b>${pct(ytdGrowth)}</b> vs same period 2025`, true],
-      ["KRW per 100 JPY · " + fxDate.slice(5) + `<span class="live">daily</span>`, fmt(fxNow), `<b>${pct(fxVs)}</b> vs 5-yr avg ${fmt(K.fx_5y_avg)}`, false, true],
+      ["KRW per 100 JPY · " + fxDate.slice(5) + `<span class="live">weekdays</span>`, fmt(fxNow), `<b>${pct(fxVs)}</b> vs 5-yr avg ${fmt(K.fx_5y_avg)}`, false, true],
       ["FX elasticity (since 2024-04)", E.toFixed(2), `yen −10% → visitors <b>${pct(K.visitors_change_per_10pct_cheaper,0)}</b> (R² ${R.yoy.post.lags[0].r2})`],
       ["Japan's share of trips abroad", (K.japan_share_2023_latest*100).toFixed(1) + "%", `up from <b>${(K.japan_share_2015_2018*100).toFixed(1)}%</b> in 2015–2018`]
     ],

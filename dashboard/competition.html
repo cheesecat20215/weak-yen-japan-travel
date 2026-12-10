@@ -121,7 +121,7 @@ let LANG = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "k
 const T = (ko, en) => ({ ko, en }); const L = o => (o && typeof o === "object" && "ko" in o) ? o[LANG] : o;
 const M = s => `<span class="money">${s}</span>`;
 const VERD = [
-  { t:T("B2C 환율 알림","B2C FX alerts"), lv:1, l:T("낮음","Low"), c:"low", p:T("수천만 명이 쓰는 은행·핀테크 앱이 <b>무료</b>로, <b>환전까지</b> 해 준다","Banks and fintechs with tens of millions of users do it <b>free</b>, <b>with exchange</b>") },
+  { t:T("B2C 환율 알림","B2C FX alerts"), lv:1, l:T("낮음","Low"), c:"low", p:T("수천만 명이 쓰는 은행·핀테크 앱이 <b>무료</b>로, <b>환전까지</b> 해 준다","Banks and fintechs with tens of millions of users offer it <b>free</b>, <b>exchange included</b>") },
   { t:T("제휴 예약 수익","Affiliate revenue"), lv:1, l:T("낮음","Low"), c:"low", p:T("예약 1건에 몇천 원 → 혼자서 닿기 어려운 <b>규모</b>가 필요","A few thousand won per booking → needs <b>scale</b> a solo builder rarely reaches") },
   { t:T("B2B 리포트","B2B reports"), lv:2, l:T("유료 낮음 · 무료 중간","Paid low · free medium"), c:"mid", p:T("항공사·대형 여행사는 <b>자체 예약 데이터</b>가 더 좋다. 무료 리포트로 <b>고객 확보용</b>은 가능","Airlines and big agencies have <b>better booking data</b>. Works as a <b>free lead magnet</b>") },
   { t:T("포트폴리오 가치","Portfolio value"), lv:5, l:T("높음","High"), c:"high", p:T("수집 자동화 → 탄력성 분석 → KPI → 경쟁 분석 → <b>냉정한 판단</b>까지 그로스 분석 전 과정","Pipeline → elasticity → KPIs → competition → an <b>honest go/no-go</b>: the full growth-analyst loop") }
@@ -130,11 +130,11 @@ const COMP = [
   { g:T("💱 환율 알림·환전 (가장 강한 경쟁)","💱 FX alerts & exchange (strongest competition)") },
   { n:T("토스뱅크 외화통장","Toss Bank FX account"), o:T("목표 환율 알림 + <b>자동 환전</b>, 17개 통화","Target-rate alerts + <b>auto-exchange</b>, 17 currencies"), p:T(`환전 수수료 ${M("0원")} (공식 안내)`,`${M("₩0")} exchange fee (official)`), s:T("대형","Large"), v:["r", T("우리보다 강함","Stronger")] },
   { n:T("트래블월렛","Travel Wallet"), o:T("목표 환율 도달 시 <b>자동 충전</b>","<b>Auto top-up</b> at a target rate"), p:T("무료 환전","Free exchange"), s:T("MAU 160만 · 카드 800만 장 (2025.07 보도)","1.6M MAU · 8M cards (Jul 2025 press)"), v:["r", T("우리보다 강함","Stronger")] },
-  { n:T("하나 트래블로그","Hana Travelog"), o:T("여행 카드 + 무료 환전","Travel card + free exchange"), p:T("무료 환전","Free exchange"), s:T("가입자 1,000만+ (2025.12 보도)","10M+ subscribers (Dec 2025 press)"), v:["r", T("우리보다 강함","Stronger")] },
+  { n:T("하나 트래블로그","Hana Travelog"), o:T("여행 카드 + 무료 환전","Travel card + free exchange"), p:T("무료 환전","Free exchange"), s:T("가입자 1,000만+ (2025.12 보도)","10M+ members (Dec 2025 press)"), v:["r", T("우리보다 강함","Stronger")] },
   { n:T("카카오뱅크 · 신한 SOL트래블","KakaoBank · Shinhan SOL Travel"), o:T("목표 환율 알림(카카오뱅크) · 여행 카드","Target-rate alerts (KakaoBank) · travel card"), p:T("무료 · 우대 환율","Free · preferential rates"), s:T("대형 · SOL트래블 카드 200만+ (보도)","Large · SOL Travel 2M+ cards (press)"), v:["r", T("우리보다 강함","Stronger")] },
   { g:T("✈️ 항공·숙소 가격 알림","✈️ Flight & hotel price alerts") },
   { n:T("구글 항공권 · 스카이스캐너","Google Flights · Skyscanner"), o:T("노선·날짜별 <b>가격 하락 알림</b>","<b>Price-drop alerts</b> by route and date"), p:T("무료","Free"), s:T("글로벌","Global"), v:["r", T("가격 데이터 압도적","Far better price data")] },
-  { n:T("마이리얼트립 · 여기어때 · NOL","MyRealTrip · Yeogi · NOL"), o:T("자체 특가·푸시","Own deals and push"), p:T("무료","Free"), s:T("대형","Large"), v:["y", T("환율은 안 봄","Ignore FX")] },
+  { n:T("마이리얼트립 · 여기어때 · NOL","MyRealTrip · Yeogi · NOL"), o:T("자체 특가·푸시","Own deals and push"), p:T("무료","Free"), s:T("대형","Large"), v:["y", T("환율은 안 봄","Don't track FX")] },
   { g:T("📊 B2B 수요 데이터","📊 B2B demand data") },
   { n:"ForwardKeys · OAG", o:T("예약·발권·좌석 기반 수요 데이터","Booking, ticketing and seat-based demand data"), p:T("견적 문의 (비공개)","Quote only"), s:T("글로벌 기업용","Global enterprise"), v:["r", T("데이터 질 압도적","Far better data")] },
   { n:T("JNTO · 한국관광 데이터랩","JNTO · Korea Tourism Data Lab"), o:T("월별 방문객 공식 통계","Official monthly visitor stats"), p:T("무료","Free"), s:T("공공","Public"), v:["y", T("우리 원천 데이터","Our own source")] },
@@ -152,7 +152,7 @@ const FIX = [
   T("<b>총 여행비 지수</b>: 환율만이 아니라 항공권·숙소·유류할증료를 합친 원화 금액으로 \"지금이 싼가\"를 보여 준다 → 유일한 차별점","<b>Total trip cost index</b>: FX + flights + hotels + fuel surcharge as one KRW figure → the only real differentiator"),
   T("<b>알림 기준을 백분위로</b>: \"800원\" 같은 고정값 대신 \"최근 5년 중 가장 싼 20%\", 과거에 몇 번 울렸을지 <b>백테스트</b>","<b>Percentile thresholds</b>: \"cheapest 20% of the last 5 years\" instead of a fixed 800, with a <b>backtest</b> of how often it fires"),
   T("<b>모델을 튼튼하게</b>: 계절·연휴·유류할증료·저가항공 좌석 수 통제, 신뢰구간, 기간 밖 검증. \"연관\"으로 표현","<b>Sturdier model</b>: control for season, holidays, surcharge, LCC seats; confidence intervals; out-of-sample checks; say \"associated with\""),
-  T("<b>사업자 없이 되는 채널부터</b>: 웹 푸시·이메일·텔레그램 → 알림톡은 사업자 등록 후. 개인정보·광고·투자 고지는 첫날부터","<b>Start with channels that need no business</b>: web push, email, Telegram → AlimTalk after registering. Privacy, ad and investment notices from day one"),
+  T("<b>사업자 없이 되는 채널부터</b>: 웹 푸시·이메일·텔레그램 → 알림톡은 사업자 등록 후. 개인정보·광고·투자 고지는 첫날부터","<b>Start with channels that need no business registration</b>: web push, email, Telegram → AlimTalk after registering. Privacy, ad and investment notices from day one"),
   T("<b>앱보다 수요 검증 먼저</b>: 랜딩 페이지 + 뉴스레터로 <b>100명</b> 모으기, 알림 클릭률·제휴 전환율을 퍼널 KPI로 측정","<b>Validate demand before the app</b>: landing page + newsletter to <b>100 sign-ups</b>; track alert CTR and affiliate conversion as funnel KPIs")
 ];
 function render() {

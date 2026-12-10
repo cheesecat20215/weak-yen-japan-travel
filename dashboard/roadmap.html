@@ -65,6 +65,7 @@
   .ph { padding:0 10px 0 0; position:relative; }
   .ph .pin { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-size:14px; background:var(--panel2); border:2px solid var(--c); position:relative; z-index:1; }
   .ph b { display:block; font-size:13px; margin-top:6px; } .ph .when { font-size:11px; color:var(--muted); }
+  .ph .pc { margin-top:4px; font-size:12px; font-weight:800; color:#7A5200; } .ph .pc .money { font-size:12.5px; } .ph .pc small { font-weight:600; font-size:10.5px; color:#8A6A1F; }
   .ph .its { display:flex; gap:4px; flex-wrap:wrap; margin-top:5px; }
   .ph .its span { font-size:11px; padding:1px 7px; border-radius:7px; background:var(--panel2); border:1px solid var(--line); color:#33413F; }
   .funnel { display:flex; flex-direction:column; gap:5px; }
@@ -92,7 +93,7 @@
   </header>
 
   <div class="lead">
-    <div><h2><span class="ko">빈칸은 4곳: 데이터 · 분석 · 제품 · 엔지니어링</span><span class="en">Four gaps: data · analysis · product · engineering</span></h2>
+    <div><h2><span class="ko">보완할 영역 4곳: 데이터 · 분석 · 제품 · 엔지니어링</span><span class="en">Four gaps: data · analysis · product · engineering</span></h2>
       <p><span class="ko">💡 쉽게 말해: 왼쪽 위(<b>효과 큼 · 쉬움</b>)부터 한다. 번호에 마우스를 올리면 오른쪽 항목과 함께 빛난다</span><span class="en">💡 In plain words: start top-left (<b>high impact · easy</b>). Hover a number to highlight it on both sides</span></p></div>
   </div>
 
@@ -156,10 +157,10 @@ const ITEMS = [
   { n:12, cat:"eng",  i:"githubactions", imp:4.2, eff:1.3, t:T("공개 배포 + 방문 분석","Public deploy + visitor analytics"), s:T("Pages 배포, 퍼널 측정 시작","deploy to Pages, start funnel tracking"), tip:T("포트폴리오 링크 + 실제 사용 데이터. 공개 전환이 필요하므로 결정 후 진행.","Portfolio link + real usage data. Needs the repo public — decide first.") }
 ];
 const PHASES = [
-  { c:"#1F7A74", pin:"✅", t:T("v1 지금","v1 now"), when:T("완료","done"), its:[T("분석·대시보드","analysis & dashboard"), T("매일 환율 자동","daily FX automation"), T("아키텍처 문서","architecture docs")] },
-  { c:"#1F7A74", pin:"⚡", t:T("v1.5 다음 2주","v1.5 next 2 weeks"), when:T("바로 하기 + 틈날 때","quick wins + fill-ins"), its:["②","⑥","⑩","⑫"] },
-  { c:"#D9A520", pin:"🧱", t:T("v2 1~2개월","v2 1–2 months"), when:T("DB 1대 + 알림 MVP","1 DB + alert MVP"), its:["①","③","⑤","⑧","⑨","⑪"] },
-  { c:"#7A62C9", pin:"🏔️", t:T("v3 사용자 생기면","v3 with real users"), when:T("Multi-AZ · 복제본","Multi-AZ · replicas"), its:["④","⑦"] }
+  { c:"#1F7A74", pin:"✅", t:T("v1 지금","v1 now"), when:T("완료","done"), cost:T("월 $0","$0/mo"), cn:T("GitHub 무료","GitHub free tier"), its:[T("분석·대시보드","analysis & dashboard"), T("평일 환율 자동 수집","weekday FX automation"), T("아키텍처 문서","architecture docs")] },
+  { c:"#1F7A74", pin:"⚡", t:T("v1.5 다음 2주","v1.5 next 2 weeks"), when:T("바로 하기 + 틈날 때","quick wins + fill-ins"), cost:T("월 $0","$0/mo"), cn:T("Pages·ECOS 키 무료","Pages and ECOS key are free"), its:["②","⑥","⑩","⑫"] },
+  { c:"#D9A520", pin:"🧱", t:T("v2 1~2개월","v2 1–2 months"), when:T("DB 1대 + 알림 MVP","1 DB + alert MVP"), cost:T("월 $20~30","$20–30/mo"), cn:T("+ 알림 발송비 (푸시는 무료)","+ messaging (push is free)"), its:["①","③","⑤","⑧","⑨","⑪"] },
+  { c:"#7A62C9", pin:"🏔️", t:T("v3 사용자 생기면","v3 with real users"), when:T("Multi-AZ · 복제본","Multi-AZ · replicas"), cost:T("월 $60~100","$60–100/mo"), cn:T("대기 DB·복제본·도쿄 사본","standby, replica, Tokyo copy"), its:["④","⑦"] }
 ];
 const FUNNEL = [
   [T("방문","Visit"), 100, T("주간 방문자","weekly visitors")],
@@ -182,7 +183,7 @@ function render() {
     <div class="item" data-n="${it.n}" data-tip="<b>${it.n}. ${L(it.t)}</b><br>${L(it.tip).replace(/"/g,"&quot;")}"><div class="num" style="background:${c.c}">${it.n}</div>${icon(it.i)}
       <div><div class="it-t">${L(it.t)}</div><div class="it-s">${L(it.s)}</div></div>
       <div class="meter"><div>${LANG==="ko"?"효과":"impact"} ${meter(it.imp,"imp")}</div><div>${LANG==="ko"?"노력":"effort"} ${meter(it.eff,"eff")}</div></div></div>`).join("")}</div>`).join("");
-  document.getElementById("tl").innerHTML = PHASES.map(p => `<div class="ph" style="--c:${p.c}"><div class="pin">${p.pin}</div><b>${L(p.t)}</b><div class="when">${L(p.when)}</div><div class="its">${p.its.map(x => `<span>${L(x)}</span>`).join("")}</div></div>`).join("");
+  document.getElementById("tl").innerHTML = PHASES.map(p => `<div class="ph" style="--c:${p.c}"><div class="pin">${p.pin}</div><b>${L(p.t)}</b><div class="when">${L(p.when)}</div><div class="pc">💰 ${L(p.cost)} <small>${L(p.cn)}</small></div><div class="its">${p.its.map(x => `<span>${L(x)}</span>`).join("")}</div></div>`).join("");
   document.getElementById("funnel").innerHTML = FUNNEL.map((f, i) => `<div class="fs"><div class="barw" style="width:${Math.max(f[1], 26)}%;background:linear-gradient(90deg, #1F7A74, ${i === 4 ? "#D9A520" : "#6FB8B2"})">${L(f[0])}</div><div class="kpi">${L(f[2])}</div></div>`).join("") +
     `<div style="font-size:10.5px;color:var(--dim);margin-top:2px">${LANG==="ko"?"막대 길이는 예시 비율 (실측 전)":"Bar lengths are illustrative (not yet measured)"}</div>`;
 }
