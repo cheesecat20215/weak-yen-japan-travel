@@ -1,0 +1,59 @@
+**English** | [한국어](LEARNING.ko.md)
+
+# 📚 Learning notes — concepts used in this project
+
+## 1. Elasticity
+
+💡 **In plain words:** "when A moves 1%, how many % does B move?" Here: **when the exchange rate moves 1%, how many % do Japan visitors move?**
+
+- Elasticity −1.40 = yen 1% pricier → visitors −1.4%; yen 10% cheaper → about +16% (0.9^−1.40 − 1)
+- |elasticity| > 1 means "sensitive", < 1 means "insensitive"
+
+🎤 **Interview line:** "Elasticity is %-change over %-change, so it's unit-free — I use it to explain how much an external factor like price or FX moves demand."
+
+## 2. Log-log regression
+
+💡 **In plain words:** take logs of both sides and the slope *is* the elasticity.
+
+- log(visitors) = a + b × log(rate) → b is the elasticity
+- Logs treat 1.0M → 1.1M and 100K → 110K as the same 10% change
+
+🎤 **Interview line:** "To compare periods of very different scale I worked in logs, so the slope reads as an elasticity."
+
+## 3. Year-over-year differencing — the key choice here
+
+💡 **In plain words:** comparing "this September vs last September" automatically removes **seasonality** and **level shifts between eras** (LCC boom, post-COVID structure).
+
+- ⚠️ A first model on levels gave **+1.5** — "pricier yen, more trips", which makes no sense.
+  - Cause: in 2016–2018 the yen was pricey but **low-cost carriers** made trips surge; the trend masked the FX effect (**confounding**).
+- With YoY changes, the post-2024 elasticity became clear: **−1.40 (R² 0.61)**.
+
+🎤 **Interview line:** "My first model had the wrong sign, so I suspected trend confounding and used YoY differences to strip out seasonality and structural shifts."
+
+## 4. Lag analysis
+
+💡 **In plain words:** to see how many months later people react, I re-ran the regression with the rate leading by 0–6 months.
+
+- Result: **strongest in the same month (1.40), down to 0.60 by month 6**
+- Why: Japan trips are short and close, so the booking-to-departure window is short
+
+🎤 **Interview line:** "Comparing lags showed the response is immediate, so I recommended launching Japan promotions without delay when the yen weakens."
+
+## 5. Separating the "switching" effect with share
+
+💡 **In plain words:** to tell "more travel overall" from "choosing Japan instead of elsewhere", I also estimated elasticity on **Japan's share of all departures**.
+
+- Visitor elasticity −1.40 vs share elasticity −0.68 → **about half the effect is travelers switching destinations**
+
+🎤 **Interview line:** "Analyzing share as well as volume split the weak-yen effect into new demand versus destination switching."
+
+## 6. Isolating shocks (structural breaks)
+
+💡 **In plain words:** the boycott (from 2019-07), COVID (2020-03 to 2022-09) and the visa-free reopening (2022-10 to 2023-03) swing the numbers regardless of FX, so I excluded them from the elasticity and **reported their size separately**.
+
+- Boycott: −62% YoY on average over 6 months; COVID low: 10 visitors in 2020-06; back to 2018 levels by 2023-07
+
+## 7. Association ≠ causation
+
+- Elasticity means "moved together". Route expansions or social-media trends may have overlapped.
+- The dashboard says so, and the simulator is labeled **"based on the past relationship, not a forecast"**.

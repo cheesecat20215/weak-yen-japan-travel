@@ -1,0 +1,337 @@
+﻿{
+    "generated":  "2026-12-10",
+    "kpi":  {
+                "latest_month":  "2026-09",
+                "latest_visitors":  812802,
+                "latest_yoy":  0.2622,
+                "fx_month":  "2026-11",
+                "fx_now":  844.6,
+                "fx_5y_avg":  937.2,
+                "fx_vs_5y":  -0.0988,
+                "ytd_visitors_2026":  8072010,
+                "ytd_visitors_2025_same":  6611239,
+                "headline_elasticity":  -1.397,
+                "visitors_change_per_10pct_cheaper":  0.1586,
+                "value_index_implied_change":  0.1564,
+                "japan_share_2015_2018":  0.2378,
+                "japan_share_2023_latest":  0.3178
+            },
+    "yoy":  {
+                "pre":  {
+                            "window":  "2016-01~2019-06",
+                            "lags":  [
+                                         {
+                                             "elasticity":  -0.405,
+                                             "se":  0.361,
+                                             "r2":  0.03,
+                                             "n":  42,
+                                             "lag":  0
+                                         },
+                                         {
+                                             "elasticity":  -0.244,
+                                             "se":  0.367,
+                                             "r2":  0.011,
+                                             "n":  42,
+                                             "lag":  1
+                                         },
+                                         {
+                                             "elasticity":  -0.241,
+                                             "se":  0.37,
+                                             "r2":  0.01,
+                                             "n":  42,
+                                             "lag":  2
+                                         },
+                                         {
+                                             "elasticity":  -0.214,
+                                             "se":  0.369,
+                                             "r2":  0.008,
+                                             "n":  42,
+                                             "lag":  3
+                                         },
+                                         {
+                                             "elasticity":  -0.038,
+                                             "se":  0.37,
+                                             "r2":  0,
+                                             "n":  42,
+                                             "lag":  4
+                                         },
+                                         {
+                                             "elasticity":  0.262,
+                                             "se":  0.366,
+                                             "r2":  0.013,
+                                             "n":  42,
+                                             "lag":  5
+                                         },
+                                         {
+                                             "elasticity":  0.512,
+                                             "se":  0.355,
+                                             "r2":  0.049,
+                                             "n":  42,
+                                             "lag":  6
+                                         }
+                                     ]
+                        },
+                "post":  {
+                             "window":  "2024-04~2026-09",
+                             "lags":  [
+                                          {
+                                              "elasticity":  -1.397,
+                                              "se":  0.21,
+                                              "r2":  0.612,
+                                              "n":  30,
+                                              "lag":  0
+                                          },
+                                          {
+                                              "elasticity":  -1.237,
+                                              "se":  0.237,
+                                              "r2":  0.493,
+                                              "n":  30,
+                                              "lag":  1
+                                          },
+                                          {
+                                              "elasticity":  -1.113,
+                                              "se":  0.255,
+                                              "r2":  0.405,
+                                              "n":  30,
+                                              "lag":  2
+                                          },
+                                          {
+                                              "elasticity":  -1.034,
+                                              "se":  0.262,
+                                              "r2":  0.357,
+                                              "n":  30,
+                                              "lag":  3
+                                          },
+                                          {
+                                              "elasticity":  -0.932,
+                                              "se":  0.269,
+                                              "r2":  0.3,
+                                              "n":  30,
+                                              "lag":  4
+                                          },
+                                          {
+                                              "elasticity":  -0.82,
+                                              "se":  0.269,
+                                              "r2":  0.249,
+                                              "n":  30,
+                                              "lag":  5
+                                          },
+                                          {
+                                              "elasticity":  -0.598,
+                                              "se":  0.289,
+                                              "r2":  0.133,
+                                              "n":  30,
+                                              "lag":  6
+                                          }
+                                      ]
+                         },
+                "post_share":  {
+                                   "elasticity":  -0.675,
+                                   "se":  0.264,
+                                   "r2":  0.189,
+                                   "n":  30
+                               },
+                "post_2025_only":  {
+                                       "elasticity":  -1.177,
+                                       "se":  0.289,
+                                       "r2":  0.465,
+                                       "n":  21
+                                   }
+            },
+    "level_models_reference":  {
+                                   "visitors_season":  {
+                                                           "elasticity":  1.525,
+                                                           "se":  0.563,
+                                                           "r2":  0.542,
+                                                           "n":  96
+                                                       },
+                                   "visitors_season_trend":  {
+                                                                 "elasticity":  -0.086,
+                                                                 "se":  0.282,
+                                                                 "r2":  0.901,
+                                                                 "n":  96
+                                                             },
+                                   "share_season":  {
+                                                        "elasticity":  0.536,
+                                                        "se":  0.275,
+                                                        "r2":  0.675,
+                                                        "n":  96
+                                                    },
+                                   "share_season_trend":  {
+                                                              "elasticity":  -0.071,
+                                                              "se":  0.208,
+                                                              "r2":  0.84,
+                                                              "n":  96
+                                                          }
+                               },
+    "level_lags_reference":  [
+                                 {
+                                     "lag":  0,
+                                     "elasticity":  1.525,
+                                     "se":  0.563,
+                                     "r2":  0.542,
+                                     "share_elasticity":  0.536,
+                                     "share_r2":  0.675
+                                 },
+                                 {
+                                     "lag":  1,
+                                     "elasticity":  1.685,
+                                     "se":  0.564,
+                                     "r2":  0.55,
+                                     "share_elasticity":  0.707,
+                                     "share_r2":  0.686
+                                 },
+                                 {
+                                     "lag":  2,
+                                     "elasticity":  1.724,
+                                     "se":  0.571,
+                                     "r2":  0.551,
+                                     "share_elasticity":  0.795,
+                                     "share_r2":  0.692
+                                 },
+                                 {
+                                     "lag":  3,
+                                     "elasticity":  1.581,
+                                     "se":  0.574,
+                                     "r2":  0.543,
+                                     "share_elasticity":  0.733,
+                                     "share_r2":  0.687
+                                 },
+                                 {
+                                     "lag":  4,
+                                     "elasticity":  1.583,
+                                     "se":  0.568,
+                                     "r2":  0.544,
+                                     "share_elasticity":  0.789,
+                                     "share_r2":  0.692
+                                 },
+                                 {
+                                     "lag":  5,
+                                     "elasticity":  1.745,
+                                     "se":  0.56,
+                                     "r2":  0.554,
+                                     "share_elasticity":  0.929,
+                                     "share_r2":  0.705
+                                 },
+                                 {
+                                     "lag":  6,
+                                     "elasticity":  1.751,
+                                     "se":  0.559,
+                                     "r2":  0.554,
+                                     "share_elasticity":  1.042,
+                                     "share_r2":  0.717
+                                 }
+                             ],
+    "bands":  [
+                  {
+                      "band":  "lt900",
+                      "months":  10,
+                      "avg_share":  0.304,
+                      "avg_visitors":  677404
+                  },
+                  {
+                      "band":  "900to1000",
+                      "months":  53,
+                      "avg_share":  0.2835,
+                      "avg_visitors":  638910
+                  },
+                  {
+                      "band":  "ge1000",
+                      "months":  33,
+                      "avg_share":  0.2409,
+                      "avg_visitors":  524802
+                  }
+              ],
+    "shocks":  {
+                   "boycott_avg_yoy":  -0.625,
+                   "covid_min_month":  "2020-06",
+                   "covid_min_visitors":  10,
+                   "recovered_to_2018":  "2023-07"
+               },
+    "annual":  [
+                   {
+                       "year":  "2015",
+                       "visitors":  3850460,
+                       "outbound":  19310430,
+                       "avg_fx":  934.3,
+                       "months":  12
+                   },
+                   {
+                       "year":  "2016",
+                       "visitors":  4916255,
+                       "outbound":  22383190,
+                       "avg_fx":  1067.8,
+                       "months":  12
+                   },
+                   {
+                       "year":  "2017",
+                       "visitors":  6946352,
+                       "outbound":  26496447,
+                       "avg_fx":  1007.1,
+                       "months":  12
+                   },
+                   {
+                       "year":  "2018",
+                       "visitors":  7325595,
+                       "outbound":  28695983,
+                       "avg_fx":  995.7,
+                       "months":  12
+                   },
+                   {
+                       "year":  "2019",
+                       "visitors":  5339079,
+                       "outbound":  28714247,
+                       "avg_fx":  1069,
+                       "months":  12
+                   },
+                   {
+                       "year":  "2020",
+                       "visitors":  432707,
+                       "outbound":  4276006,
+                       "avg_fx":  1104.7,
+                       "months":  12
+                   },
+                   {
+                       "year":  "2021",
+                       "visitors":  5500,
+                       "outbound":  1222541,
+                       "avg_fx":  1042.7,
+                       "months":  12
+                   },
+                   {
+                       "year":  "2022",
+                       "visitors":  952743,
+                       "outbound":  6554031,
+                       "avg_fx":  984.9,
+                       "months":  12
+                   },
+                   {
+                       "year":  "2023",
+                       "visitors":  6810987,
+                       "outbound":  22715841,
+                       "avg_fx":  931.2,
+                       "months":  12
+                   },
+                   {
+                       "year":  "2024",
+                       "visitors":  8629184,
+                       "outbound":  28686435,
+                       "avg_fx":  900.7,
+                       "months":  12
+                   },
+                   {
+                       "year":  "2025",
+                       "visitors":  9230875,
+                       "outbound":  29550177,
+                       "avg_fx":  950.5,
+                       "months":  12
+                   },
+                   {
+                       "year":  "2026",
+                       "visitors":  8072010,
+                       "outbound":  22081445,
+                       "avg_fx":  921.6,
+                       "months":  9
+                   }
+               ]
+}

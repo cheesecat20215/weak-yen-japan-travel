@@ -107,7 +107,7 @@ flowchart LR
 
 | Area | Rule |
 |---|---|
-| 🎨 Color | **Navy for visitors + coral for the rate**, shocks as light shading; no dull grey/blue palette |
+| 🎨 Color | **Teal (visitors) + mustard (rate) + sage (secondary, shock shading)**; no overused grey/blue or coral/navy |
 | 📐 Layout | One screen at 100%: KPIs → trend → detail |
 | 📊 Charts | Trend → line, comparison → bar, relationship → scatter; tooltips everywhere |
 | 🔤 Text | **Chart title = insight**, units (KRW per 100 JPY, visitors), period and source shown, bold emphasis |

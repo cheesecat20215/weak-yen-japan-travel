@@ -40,17 +40,36 @@ docs/PRD.md           Plan (8-section PRD)
 data/raw/             Raw data (FX, visitors, departures)
 data/                 Processed data (monthly KRW per 100 JPY)
 analysis/             Collection scripts, analysis code
-dashboard/            HTML dashboard (coming)
+dashboard/            HTML dashboards (EN/KO) + template.html
 ```
 
 ## 📌 Status
 
 - [x] Topic & PRD
 - [x] Data secured (3 sources)
-- [ ] Analysis: elasticity, lag, share
-- [ ] HTML dashboard
+- [x] Analysis: elasticity, lag, share
+- [x] HTML dashboard (Korean/English)
 - [ ] Presentation & retrospective
 
-## 💬 Key insights
+## 📊 Key metrics
 
-To be filled in as What → So what → Now what after the analysis.
+| Metric | Value |
+|---|---|
+| Korean visitors to Japan, Jan–Sep 2026 | **8.07M** (**+22.1%** vs same period 2025) |
+| KRW per 100 JPY (2026-11) | **845** (**−9.9%** vs 5-yr avg 937) |
+| FX elasticity (2024-04 to 2026-09) | **−1.40** (R² 0.61) → yen −10% ↔ visitors **about +16%** |
+| Japan's share of Korean trips abroad | **23.8%** in 2015–2018 → **31.8%** since 2023 |
+
+## 💬 Key insights (What → So what → Now what)
+
+1. **What:** since 2024, months when the yen was 10% cheaper than a year earlier saw about 16% more Japan trips. 2025+ alone gives −1.18, same direction.
+2. **Why:** in 2016–2019 there was almost no link (elasticity −0.41, not significant) — **low-cost carrier expansion** drove growth then. The boycott (−62%) and COVID were far bigger shocks than FX.
+3. **So what:** share elasticity is −0.68, so **about half the weak-yen effect is demand switching from other destinations to Japan**.
+4. **Now what:** the response peaks in the same month and halves by month 6. Travel apps should run Japan promotions **without delay** in weak-yen periods and expect softer demand for other destinations at the same time.
+
+⚠️ Association, not proof of causation. Methods and limits are in the [learning notes](LEARNING.md).
+
+## 🖥️ Dashboard
+
+- [dashboard/dashboard.html](dashboard/dashboard.html) (English) · [dashboard/dashboard.ko.html](dashboard/dashboard.ko.html) (Korean)
+- Rebuild: `analysis/analyze.ps1` → `analysis/build_dashboard.ps1` (PowerShell only)
