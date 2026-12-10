@@ -33,6 +33,11 @@
   .card h2 { margin:0 0 3px; font-size:14.5px; font-weight:800; }
   .card .note { font-size:11.5px; color:#8A9592; margin-bottom:4px; }
   .chart { flex:1; min-height:0; }
+  .c1h { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .seg { display:flex; gap:4px; background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:3px; flex-shrink:0; }
+  .seg button { border:0; background:transparent; font:inherit; font-size:12px; font-weight:800; color:var(--muted); padding:5px 11px; border-radius:7px; cursor:pointer; white-space:nowrap; }
+  .seg button.on { background:#fff; color:var(--teal); box-shadow:0 1px 3px rgba(31,42,42,.12); }
+  .seg button .new { font-size:9.5px; color:#fff; background:var(--mustard); border-radius:5px; padding:0 4px; margin-left:4px; vertical-align:1px; }
   .row2 { display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:14px; min-height:0; }
   .side { display:flex; flex-direction:column; gap:14px; min-height:0; }
   .sim { background:#fff; }
@@ -60,8 +65,8 @@
   <section class="kpis" id="kpis"></section>
 
   <section class="card">
-    <h2 id="c1t"></h2>
-    <div class="note" id="c1n"></div>
+    <div class="c1h"><div><h2 id="c1t"></h2>
+    <div class="note" id="c1n"></div></div><div class="seg" id="seg"></div></div>
     <div class="chart" id="c1"></div>
   </section>
 
@@ -236,6 +241,394 @@ const R = {
                                        "n":  21
                                    }
             },
+    "corr":  {
+                 "post":  {
+                              "window":  "2024-04~2026-09",
+                              "r":  -0.783,
+                              "t":  -6.65,
+                              "p":  3.2E-07,
+                              "n":  30,
+                              "cheaper_months":  11,
+                              "cheaper_avg_visitors_yoy":  0.2773,
+                              "pricier_months":  19,
+                              "pricier_avg_visitors_yoy":  0.0926,
+                              "series":  [
+                                             {
+                                                 "m":  "2024-04",
+                                                 "fx":  -0.1026,
+                                                 "v":  0.4176
+                                             },
+                                             {
+                                                 "m":  "2024-05",
+                                                 "fx":  -0.096,
+                                                 "v":  0.4209
+                                             },
+                                             {
+                                                 "m":  "2024-06",
+                                                 "fx":  -0.0481,
+                                                 "v":  0.3077
+                                             },
+                                             {
+                                                 "m":  "2024-07",
+                                                 "fx":  -0.0357,
+                                                 "v":  0.2078
+                                             },
+                                             {
+                                                 "m":  "2024-08",
+                                                 "fx":  0.0121,
+                                                 "v":  0.0719
+                                             },
+                                             {
+                                                 "m":  "2024-09",
+                                                 "fx":  0.0315,
+                                                 "v":  0.1382
+                                             },
+                                             {
+                                                 "m":  "2024-10",
+                                                 "fx":  0.006,
+                                                 "v":  0.1693
+                                             },
+                                             {
+                                                 "m":  "2024-11",
+                                                 "fx":  0.0384,
+                                                 "v":  0.1534
+                                             },
+                                             {
+                                                 "m":  "2024-12",
+                                                 "fx":  0.0334,
+                                                 "v":  0.1029
+                                             },
+                                             {
+                                                 "m":  "2025-01",
+                                                 "fx":  0.0239,
+                                                 "v":  0.1179
+                                             },
+                                             {
+                                                 "m":  "2025-02",
+                                                 "fx":  0.0712,
+                                                 "v":  0.0334
+                                             },
+                                             {
+                                                 "m":  "2025-03",
+                                                 "fx":  0.1007,
+                                                 "v":  0.0416
+                                             },
+                                             {
+                                                 "m":  "2025-04",
+                                                 "fx":  0.1239,
+                                                 "v":  0.0897
+                                             },
+                                             {
+                                                 "m":  "2025-05",
+                                                 "fx":  0.0969,
+                                                 "v":  0.1178
+                                             },
+                                             {
+                                                 "m":  "2025-06",
+                                                 "fx":  0.0812,
+                                                 "v":  0.0383
+                                             },
+                                             {
+                                                 "m":  "2025-07",
+                                                 "fx":  0.068,
+                                                 "v":  -0.1117
+                                             },
+                                             {
+                                                 "m":  "2025-08",
+                                                 "fx":  0.0193,
+                                                 "v":  0.0739
+                                             },
+                                             {
+                                                 "m":  "2025-09",
+                                                 "fx":  0.012,
+                                                 "v":  0.0163
+                                             },
+                                             {
+                                                 "m":  "2025-10",
+                                                 "fx":  0.0345,
+                                                 "v":  0.1837
+                                             },
+                                             {
+                                                 "m":  "2025-11",
+                                                 "fx":  0.0369,
+                                                 "v":  0.0958
+                                             },
+                                             {
+                                                 "m":  "2025-12",
+                                                 "fx":  0.0039,
+                                                 "v":  0.1249
+                                             },
+                                             {
+                                                 "m":  "2026-01",
+                                                 "fx":  0.0012,
+                                                 "v":  0.2284
+                                             },
+                                             {
+                                                 "m":  "2026-02",
+                                                 "fx":  -0.0211,
+                                                 "v":  0.2862
+                                             },
+                                             {
+                                                 "m":  "2026-03",
+                                                 "fx":  -0.0399,
+                                                 "v":  0.1508
+                                             },
+                                             {
+                                                 "m":  "2026-04",
+                                                 "fx":  -0.0665,
+                                                 "v":  0.2201
+                                             },
+                                             {
+                                                 "m":  "2026-05",
+                                                 "fx":  -0.0201,
+                                                 "v":  0.1541
+                                             },
+                                             {
+                                                 "m":  "2026-06",
+                                                 "fx":  0.0072,
+                                                 "v":  0.0738
+                                             },
+                                             {
+                                                 "m":  "2026-07",
+                                                 "fx":  -0.023,
+                                                 "v":  0.3281
+                                             },
+                                             {
+                                                 "m":  "2026-08",
+                                                 "fx":  -0.0621,
+                                                 "v":  0.2955
+                                             },
+                                             {
+                                                 "m":  "2026-09",
+                                                 "fx":  -0.0776,
+                                                 "v":  0.2622
+                                             }
+                                         ]
+                          },
+                 "pre":  {
+                             "window":  "2016-01~2019-06",
+                             "r":  -0.174,
+                             "t":  -1.12,
+                             "p":  0.26923804,
+                             "n":  42,
+                             "cheaper_months":  19,
+                             "cheaper_avg_visitors_yoy":  0.2956,
+                             "pricier_months":  23,
+                             "pricier_avg_visitors_yoy":  0.1522,
+                             "series":  [
+                                            {
+                                                "m":  "2016-01",
+                                                "fx":  0.1061,
+                                                "v":  0.4544
+                                            },
+                                            {
+                                                "m":  "2016-02",
+                                                "fx":  0.1441,
+                                                "v":  0.5397
+                                            },
+                                            {
+                                                "m":  "2016-03",
+                                                "fx":  0.1319,
+                                                "v":  0.4194
+                                            },
+                                            {
+                                                "m":  "2016-04",
+                                                "fx":  0.1524,
+                                                "v":  0.1636
+                                            },
+                                            {
+                                                "m":  "2016-05",
+                                                "fx":  0.1922,
+                                                "v":  -0.0596
+                                            },
+                                            {
+                                                "m":  "2016-06",
+                                                "fx":  0.2296,
+                                                "v":  0.3791
+                                            },
+                                            {
+                                                "m":  "2016-07",
+                                                "fx":  0.1776,
+                                                "v":  0.3022
+                                            },
+                                            {
+                                                "m":  "2016-08",
+                                                "fx":  0.1447,
+                                                "v":  0.176
+                                            },
+                                            {
+                                                "m":  "2016-09",
+                                                "fx":  0.1047,
+                                                "v":  0.4448
+                                            },
+                                            {
+                                                "m":  "2016-10",
+                                                "fx":  0.1401,
+                                                "v":  0.2137
+                                            },
+                                            {
+                                                "m":  "2016-11",
+                                                "fx":  0.14,
+                                                "v":  0.1892
+                                            },
+                                            {
+                                                "m":  "2016-12",
+                                                "fx":  0.0604,
+                                                "v":  0.19
+                                            },
+                                            {
+                                                "m":  "2017-01",
+                                                "fx":  0.0085,
+                                                "v":  0.2176
+                                            },
+                                            {
+                                                "m":  "2017-02",
+                                                "fx":  -0.0481,
+                                                "v":  0.2274
+                                            },
+                                            {
+                                                "m":  "2017-03",
+                                                "fx":  -0.0403,
+                                                "v":  0.3146
+                                            },
+                                            {
+                                                "m":  "2017-04",
+                                                "fx":  -0.015,
+                                                "v":  0.5817
+                                            },
+                                            {
+                                                "m":  "2017-05",
+                                                "fx":  -0.0704,
+                                                "v":  0.9046
+                                            },
+                                            {
+                                                "m":  "2017-06",
+                                                "fx":  -0.0782,
+                                                "v":  0.6575
+                                            },
+                                            {
+                                                "m":  "2017-07",
+                                                "fx":  -0.0806,
+                                                "v":  0.4409
+                                            },
+                                            {
+                                                "m":  "2017-08",
+                                                "fx":  -0.0614,
+                                                "v":  0.3625
+                                            },
+                                            {
+                                                "m":  "2017-09",
+                                                "fx":  -0.0619,
+                                                "v":  0.3095
+                                            },
+                                            {
+                                                "m":  "2017-10",
+                                                "fx":  -0.0776,
+                                                "v":  0.3897
+                                            },
+                                            {
+                                                "m":  "2017-11",
+                                                "fx":  -0.0908,
+                                                "v":  0.4672
+                                            },
+                                            {
+                                                "m":  "2017-12",
+                                                "fx":  -0.0599,
+                                                "v":  0.3794
+                                            },
+                                            {
+                                                "m":  "2018-01",
+                                                "fx":  -0.0636,
+                                                "v":  0.2915
+                                            },
+                                            {
+                                                "m":  "2018-02",
+                                                "fx":  -0.0111,
+                                                "v":  0.1796
+                                            },
+                                            {
+                                                "m":  "2018-03",
+                                                "fx":  0.0048,
+                                                "v":  0.2754
+                                            },
+                                            {
+                                                "m":  "2018-04",
+                                                "fx":  -0.037,
+                                                "v":  0.1461
+                                            },
+                                            {
+                                                "m":  "2018-05",
+                                                "fx":  -0.0208,
+                                                "v":  0.1532
+                                            },
+                                            {
+                                                "m":  "2018-06",
+                                                "fx":  -0.0248,
+                                                "v":  0.0664
+                                            },
+                                            {
+                                                "m":  "2018-07",
+                                                "fx":  -0.0005,
+                                                "v":  -0.0556
+                                            },
+                                            {
+                                                "m":  "2018-08",
+                                                "fx":  -0.0192,
+                                                "v":  -0.0468
+                                            },
+                                            {
+                                                "m":  "2018-09",
+                                                "fx":  -0.0221,
+                                                "v":  -0.153
+                                            },
+                                            {
+                                                "m":  "2018-10",
+                                                "fx":  0.0024,
+                                                "v":  -0.0852
+                                            },
+                                            {
+                                                "m":  "2018-11",
+                                                "fx":  0.0185,
+                                                "v":  -0.0573
+                                            },
+                                            {
+                                                "m":  "2018-12",
+                                                "fx":  0.0433,
+                                                "v":  0.002
+                                            },
+                                            {
+                                                "m":  "2019-01",
+                                                "fx":  0.0698,
+                                                "v":  -0.0339
+                                            },
+                                            {
+                                                "m":  "2019-02",
+                                                "fx":  0.0169,
+                                                "v":  0.0098
+                                            },
+                                            {
+                                                "m":  "2019-03",
+                                                "fx":  0.0091,
+                                                "v":  -0.0598
+                                            },
+                                            {
+                                                "m":  "2019-04",
+                                                "fx":  0.0312,
+                                                "v":  -0.121
+                                            },
+                                            {
+                                                "m":  "2019-05",
+                                                "fx":  0.0959,
+                                                "v":  -0.065
+                                            },
+                                            {
+                                                "m":  "2019-06",
+                                                "fx":  0.0924,
+                                                "v":  0.0064
+                                            }
+                                        ]
+                         }
+             },
     "level_models_reference":  {
                                    "visitors_season":  {
                                                            "elasticity":  1.525,
@@ -434,7 +827,7 @@ const R = {
                ]
 }
 ;
-const FXD = [{"d":"2026-08-12","v":888.4},{"d":"2026-08-13","v":887.84},{"d":"2026-08-14","v":887.33},{"d":"2026-08-18","v":888.02},{"d":"2026-08-19","v":884.31},{"d":"2026-08-20","v":886.45},{"d":"2026-08-21","v":876.43},{"d":"2026-08-24","v":870.44},{"d":"2026-08-25","v":867.95},{"d":"2026-08-26","v":868.64},{"d":"2026-08-27","v":869.42},{"d":"2026-08-28","v":866.12},{"d":"2026-08-31","v":859.27},{"d":"2026-09-01","v":859.49},{"d":"2026-09-02","v":855.21},{"d":"2026-09-03","v":862.15},{"d":"2026-09-04","v":871.2},{"d":"2026-09-07","v":867.66},{"d":"2026-09-08","v":871.54},{"d":"2026-09-09","v":873.23},{"d":"2026-09-10","v":872.42},{"d":"2026-09-11","v":866.49},{"d":"2026-09-14","v":876.25},{"d":"2026-09-15","v":872.07},{"d":"2026-09-16","v":871.97},{"d":"2026-09-17","v":875.96},{"d":"2026-09-18","v":885.29},{"d":"2026-09-21","v":881.01},{"d":"2026-09-22","v":879.84},{"d":"2026-09-23","v":863.68},{"d":"2026-09-28","v":857.9},{"d":"2026-09-29","v":863.9},{"d":"2026-09-30","v":863.16},{"d":"2026-10-01","v":861.28},{"d":"2026-10-02","v":860.32},{"d":"2026-10-06","v":860.16},{"d":"2026-10-07","v":849.1},{"d":"2026-10-08","v":847.46},{"d":"2026-10-12","v":845.42},{"d":"2026-10-13","v":842.3},{"d":"2026-10-14","v":846.57},{"d":"2026-10-15","v":846.65},{"d":"2026-10-16","v":853.02},{"d":"2026-10-19","v":850.24},{"d":"2026-10-20","v":840.18},{"d":"2026-10-21","v":839.07},{"d":"2026-10-22","v":838.26},{"d":"2026-10-23","v":846.12},{"d":"2026-10-26","v":843.83},{"d":"2026-10-27","v":839.83},{"d":"2026-10-28","v":838.3},{"d":"2026-10-29","v":846.89},{"d":"2026-10-30","v":846.41},{"d":"2026-11-02","v":848.21},{"d":"2026-11-03","v":849.03},{"d":"2026-11-04","v":845.17},{"d":"2026-11-05","v":846.35},{"d":"2026-11-06","v":852.31},{"d":"2026-11-09","v":856.72},{"d":"2026-11-10","v":858.42},{"d":"2026-11-11","v":846.44},{"d":"2026-11-12","v":837.45},{"d":"2026-11-13","v":833.45},{"d":"2026-11-16","v":834.37},{"d":"2026-11-17","v":837.17},{"d":"2026-11-18","v":839.45},{"d":"2026-11-19","v":835.23},{"d":"2026-11-20","v":833.73},{"d":"2026-11-23","v":842.95},{"d":"2026-11-24","v":846.76},{"d":"2026-11-25","v":843.41},{"d":"2026-11-26","v":844.37},{"d":"2026-11-27","v":842.95},{"d":"2026-11-30","v":840.92},{"d":"2026-12-01","v":835.39},{"d":"2026-12-02","v":823.82},{"d":"2026-12-03","v":824.84},{"d":"2026-12-04","v":820.9},{"d":"2026-12-07","v":819.7},{"d":"2026-12-08","v":820.1},{"d":"2026-12-09","v":819.13},{"d":"2026-12-10","v":819.44}], UPDATED = "2026-12-10 16:13";
+const FXD = [{"d":"2026-08-12","v":888.4},{"d":"2026-08-13","v":887.84},{"d":"2026-08-14","v":887.33},{"d":"2026-08-18","v":888.02},{"d":"2026-08-19","v":884.31},{"d":"2026-08-20","v":886.45},{"d":"2026-08-21","v":876.43},{"d":"2026-08-24","v":870.44},{"d":"2026-08-25","v":867.95},{"d":"2026-08-26","v":868.64},{"d":"2026-08-27","v":869.42},{"d":"2026-08-28","v":866.12},{"d":"2026-08-31","v":859.27},{"d":"2026-09-01","v":859.49},{"d":"2026-09-02","v":855.21},{"d":"2026-09-03","v":862.15},{"d":"2026-09-04","v":871.2},{"d":"2026-09-07","v":867.66},{"d":"2026-09-08","v":871.54},{"d":"2026-09-09","v":873.23},{"d":"2026-09-10","v":872.42},{"d":"2026-09-11","v":866.49},{"d":"2026-09-14","v":876.25},{"d":"2026-09-15","v":872.07},{"d":"2026-09-16","v":871.97},{"d":"2026-09-17","v":875.96},{"d":"2026-09-18","v":885.29},{"d":"2026-09-21","v":881.01},{"d":"2026-09-22","v":879.84},{"d":"2026-09-23","v":863.68},{"d":"2026-09-28","v":857.9},{"d":"2026-09-29","v":863.9},{"d":"2026-09-30","v":863.16},{"d":"2026-10-01","v":861.28},{"d":"2026-10-02","v":860.32},{"d":"2026-10-06","v":860.16},{"d":"2026-10-07","v":849.1},{"d":"2026-10-08","v":847.46},{"d":"2026-10-12","v":845.42},{"d":"2026-10-13","v":842.3},{"d":"2026-10-14","v":846.57},{"d":"2026-10-15","v":846.65},{"d":"2026-10-16","v":853.02},{"d":"2026-10-19","v":850.24},{"d":"2026-10-20","v":840.18},{"d":"2026-10-21","v":839.07},{"d":"2026-10-22","v":838.26},{"d":"2026-10-23","v":846.12},{"d":"2026-10-26","v":843.83},{"d":"2026-10-27","v":839.83},{"d":"2026-10-28","v":838.3},{"d":"2026-10-29","v":846.89},{"d":"2026-10-30","v":846.41},{"d":"2026-11-02","v":848.21},{"d":"2026-11-03","v":849.03},{"d":"2026-11-04","v":845.17},{"d":"2026-11-05","v":846.35},{"d":"2026-11-06","v":852.31},{"d":"2026-11-09","v":856.72},{"d":"2026-11-10","v":858.42},{"d":"2026-11-11","v":846.44},{"d":"2026-11-12","v":837.45},{"d":"2026-11-13","v":833.45},{"d":"2026-11-16","v":834.37},{"d":"2026-11-17","v":837.17},{"d":"2026-11-18","v":839.45},{"d":"2026-11-19","v":835.23},{"d":"2026-11-20","v":833.73},{"d":"2026-11-23","v":842.95},{"d":"2026-11-24","v":846.76},{"d":"2026-11-25","v":843.41},{"d":"2026-11-26","v":844.37},{"d":"2026-11-27","v":842.95},{"d":"2026-11-30","v":840.92},{"d":"2026-12-01","v":835.39},{"d":"2026-12-02","v":823.82},{"d":"2026-12-03","v":824.84},{"d":"2026-12-04","v":820.9},{"d":"2026-12-07","v":819.7},{"d":"2026-12-08","v":820.1},{"d":"2026-12-09","v":819.13},{"d":"2026-12-10","v":819.44}], UPDATED = "2026-12-10 17:33";
 const FXL = FXD.length ? FXD[FXD.length - 1] : null;
 const fxNow = FXL ? FXL.v : R.kpi.fx_now, fxVs = fxNow / R.kpi.fx_5y_avg - 1, fxDate = FXL ? FXL.d : R.kpi.fx_month;
 
@@ -457,6 +850,10 @@ const T = {
     ],
     c1t: "환율보다 큰 충격이 두 번 있었고, 2023년 이후 일본행은 사상 최대",
     c1n: "막대 = 방일 한국인 (진한 색 = 분석 구간 2024.04~) · 선 = 100엔당 원화 · 음영 = 환율 외 충격·재개",
+    seg: ["📈 전체 추이", "🔗 엔저 ↔ 여행객"], segNew: "상관",
+    c1t2: `엔화가 작년보다 싸진 달엔 일본행도 더 늘었다 · 상관계수 r = ${R.corr.post.r.toFixed(2).replace("-", "−")} (p < 0.001)`,
+    c1n2: `💡 쉽게 말해: 노란 선이 위로 갈수록 엔화가 작년보다 싸진 달, 막대가 높을수록 일본 간 사람이 작년보다 많이 늘어난 달. 둘이 함께 오르내리면 관계가 있다는 뜻 · 2024.04~ (${R.corr.post.n}개월)`,
+    nameY: "방일 한국인 변화 (전년 같은 달 대비)", nameC: "엔화가 작년보다 싼 정도", yY: "방문객 변화", yC: "엔화 저렴도",
     shocks: { boycott: "노재팬", covid: "코로나 입국 제한", reopen: "무비자 재개" },
     yV: "방일 한국인 (명)", yF: "100엔당 원화",
     nameV: "방일 한국인", nameF: "100엔당 원화",
@@ -492,6 +889,10 @@ const T = {
     ],
     c1t: "Two shocks bigger than FX — and record Japan travel since 2023",
     c1n: "Bars = Korean visitors (dark = analysis window from 2024-04) · line = KRW per 100 JPY · shading = non-FX shocks & reopening",
+    seg: ["📈 Full trend", "🔗 Cheap yen ↔ trips"], segNew: "corr.",
+    c1t2: `In months the yen was cheaper than a year earlier, Japan trips grew faster · correlation r = ${R.corr.post.r.toFixed(2).replace("-", "−")} (p < 0.001)`,
+    c1n2: `💡 In plain words: the higher the yellow line, the cheaper the yen vs a year earlier; the taller the bar, the more visitors grew vs a year earlier. When they rise and fall together, they are related · since 2024-04 (${R.corr.post.n} months)`,
+    nameY: "Visitor change vs same month last year", nameC: "How much cheaper the yen was", yY: "Visitor change", yC: "Yen discount",
     shocks: { boycott: "Boycott", covid: "COVID entry limits", reopen: "Visa-free reopening" },
     yV: "Korean visitors", yF: "KRW per 100 JPY",
     nameV: "Korean visitors", nameF: "KRW per 100 JPY",
@@ -522,7 +923,7 @@ const T = {
 const $ = id => document.getElementById(id);
 $("title").innerHTML = T.title; $("subtitle").textContent = T.subtitle; TopNav.render($("nav"), "dash", LANG);
 $("kpis").innerHTML = T.k.map(k => `<div class="kpi ${k[3] ? "" : ""}${k[0].includes("탄력성") || k[0].includes("elasticity") ? " main" : ""}"><div class="label">${k[0]}</div><div class="value">${k[1]}</div><div class="delta">${k[2]}</div>${k[4] ? `<div class="spark" id="spark"></div>` : ""}</div>`).join("");
-["c1t","c1n","c2t","c2n","c3t","c3n","simt","simn","nt"].forEach(id => $(id).textContent = T[id]);
+["c2t","c2n","c3t","c3n","simt","simn","nt"].forEach(id => $(id).textContent = T[id]);
 $("notes").innerHTML = T.notes.map(([k, n]) => `<li><span class="k">${k}</span><span>${n}</span></li>`).join("");
 $("foot").innerHTML = `<details><summary>ⓘ <b>${LANG === "ko" ? "출처 · 방법 · 주의" : "Sources · method · caveats"}</b> — ${LANG === "ko" ? "연관이지 인과 증명은 아님 · 환율 마지막 갱신 " : "association, not causation · FX last updated "}${UPDATED} KST</summary><div class="src">${T.foot}</div></details>`;
 
@@ -532,21 +933,48 @@ const base = { margin:{l:52,r:52,t:6,b:34}, paper_bgcolor:"rgba(0,0,0,0)", plot_
   showlegend:true, legend:{orientation:"h", x:0, y:1.12, font:{size:11}} };
 const cfg = { displayModeBar:false, responsive:true };
 
-// ---------- chart 1: dual axis ----------
+// ---------- chart 1: dual axis (view 1) / correlation time series (view 2) ----------
 const months = PANEL.map(r => r.month + "-01");
 const shockBands = [["boycott","2019-07-01","2020-02-28"],["covid","2020-03-01","2022-09-30"],["reopen","2022-10-01","2023-03-31"]];
-Plotly.newPlot("c1", [
-  { type:"bar", x:months, y:PANEL.map(r => r.visitors), name:T.nameV, marker:{color:PANEL.map(r => r.month >= "2024-04" ? C.teal : "#B9D6D2")},
-    hovertemplate:"%{x|%Y.%m}<br>" + T.nameV + " <b>%{y:,}</b><extra></extra>" },
-  { type:"scatter", mode:"lines", x:months, y:PANEL.map(r => r.krw_per_100jpy), name:T.nameF, yaxis:"y2",
-    line:{color:C.mustard, width:2.2}, hovertemplate:"%{x|%Y.%m}<br>" + T.nameF + " <b>%{y:,.0f}</b><extra></extra>" }
-], { ...base, bargap:0.15,
-  xaxis:{type:"date", showgrid:false, tickformat:"%Y"},
-  yaxis:{gridcolor:C.grid, tickformat:"~s", tickfont:{color:"#8A9592"}},
-  yaxis2:{overlaying:"y", side:"right", showgrid:false, range:[700, 1200], tickfont:{color:"#B08414"}},
-  shapes: shockBands.map(s => ({ type:"rect", xref:"x", yref:"paper", x0:s[1], x1:s[2], y0:0, y1:1, fillcolor:"rgba(31,42,42,0.04)", line:{width:0}, layer:"below" })),
-  annotations: shockBands.map(s => ({ x:s[1], y:0.98, xref:"x", yref:"paper", text:T.shocks[s[0]], showarrow:false, xanchor:"left", font:{size:10, color:"#8A9592"} }))
-}, cfg);
+function drawTrend() {
+  $("c1t").textContent = T.c1t; $("c1n").textContent = T.c1n;
+  Plotly.react("c1", [
+    { type:"bar", x:months, y:PANEL.map(r => r.visitors), name:T.nameV, marker:{color:PANEL.map(r => r.month >= "2024-04" ? C.teal : "#B9D6D2")},
+      hovertemplate:"%{x|%Y.%m}<br>" + T.nameV + " <b>%{y:,}</b><extra></extra>" },
+    { type:"scatter", mode:"lines", x:months, y:PANEL.map(r => r.krw_per_100jpy), name:T.nameF, yaxis:"y2",
+      line:{color:C.mustard, width:2.2}, hovertemplate:"%{x|%Y.%m}<br>" + T.nameF + " <b>%{y:,.0f}</b><extra></extra>" }
+  ], { ...base, bargap:0.15,
+    xaxis:{type:"date", showgrid:false, tickformat:"%Y"},
+    yaxis:{gridcolor:C.grid, tickformat:"~s", tickfont:{color:"#8A9592"}},
+    yaxis2:{overlaying:"y", side:"right", showgrid:false, range:[700, 1200], tickfont:{color:"#B08414"}},
+    shapes: shockBands.map(s => ({ type:"rect", xref:"x", yref:"paper", x0:s[1], x1:s[2], y0:0, y1:1, fillcolor:"rgba(31,42,42,0.04)", line:{width:0}, layer:"below" })),
+    annotations: shockBands.map(s => ({ x:s[1], y:0.98, xref:"x", yref:"paper", text:T.shocks[s[0]], showarrow:false, xanchor:"left", font:{size:10, color:"#8A9592"} }))
+  }, cfg);
+}
+function drawCorr() {
+  // 막대 = 방문객 변화, 선 = 엔화 저렴도(작년 같은 달보다 몇 % 싼가). 두 축의 0을 같은 높이에 맞춰 왜곡을 줄인다.
+  $("c1t").textContent = T.c1t2; $("c1n").textContent = T.c1n2;
+  const S = R.corr.post.series, xm = S.map(p => p.m + "-01"), cheap = S.map(p => 1 / (1 + p.fx) - 1);
+  const yr = [-0.2, 0.5], k = Math.max(...cheap.map(Math.abs)) / 0.2 * 1.05;   // 왼축 아래쪽 −20%에 엔화 저렴도 최솟값이 오도록
+  Plotly.react("c1", [
+    { type:"bar", x:xm, y:S.map(p => p.v), name:T.nameY, marker:{color:cheap.map(c => c > 0 ? C.teal : "#B9D6D2")},
+      hovertemplate:"%{x|%Y.%m}<br>" + T.nameY + " <b>%{y:+.1%}</b><extra></extra>" },
+    { type:"scatter", mode:"lines+markers", x:xm, y:cheap, name:T.nameC, yaxis:"y2", line:{color:C.mustard, width:2.6}, marker:{size:5},
+      hovertemplate:"%{x|%Y.%m}<br>" + T.nameC + " <b>%{y:+.1%}</b><extra></extra>" }
+  ], { ...base, bargap:0.2,
+    xaxis:{type:"date", showgrid:false, tickformat:"%Y.%m", dtick:"M3"},
+    yaxis:{gridcolor:C.grid, tickformat:"+.0%", range:yr, zeroline:true, zerolinecolor:"#B9C4C0"},
+    yaxis2:{overlaying:"y", side:"right", showgrid:false, tickformat:"+.0%", range:[yr[0] * k, yr[1] * k], zeroline:false, tickfont:{color:"#B08414"}},
+    shapes:[], annotations:[{ xref:"paper", yref:"paper", x:0.995, y:0.97, xanchor:"right", showarrow:false, align:"right", bgcolor:"rgba(255,255,255,.9)", bordercolor:"#E4E9E6", borderpad:6,
+      font:{size:11.5, color:C.ink}, text: LANG === "ko"
+        ? `<b>r = ${R.corr.post.r.toFixed(2).replace("-", "−")}</b> · 엔화 싸진 달 평균 <b>${pct(R.corr.post.cheaper_avg_visitors_yoy)}</b> vs 비싸진 달 <b>${pct(R.corr.post.pricier_avg_visitors_yoy)}</b>`
+        : `<b>r = ${R.corr.post.r.toFixed(2).replace("-", "−")}</b> · cheaper-yen months avg <b>${pct(R.corr.post.cheaper_avg_visitors_yoy)}</b> vs pricier <b>${pct(R.corr.post.pricier_avg_visitors_yoy)}</b>` }]
+  }, cfg);
+}
+let VIEW = new URLSearchParams(location.search).get("view") === "corr" ? "corr" : "trend";
+const drawC1 = () => { (VIEW === "corr" ? drawCorr : drawTrend)(); $("seg").innerHTML = ["trend", "corr"].map((v, i) => `<button class="${v === VIEW ? "on" : ""}" data-v="${v}">${T.seg[i]}${i ? `<span class="new">${T.segNew}</span>` : ""}</button>`).join(""); };
+$("seg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { VIEW = b.dataset.v; drawC1(); } });
+drawC1();
 
 // ---------- chart 2: scatter ----------
 const inWin = (m, a, b) => m >= a && m <= b;

@@ -4,6 +4,8 @@
 
 > A growth-analytics mini-project that overlays the KRW/JPY exchange rate with monthly Korean visitors to Japan (2015–2026) to answer **"a 10% cheaper yen → X% more Japan trips"** with a number. (Growth data analyst portfolio, 2-day project, Dec 10–11, 2026)
 
+🌐 **Live site:** [https://cheesecat20215.github.io/weak-yen-japan-travel/](https://cheesecat20215.github.io/weak-yen-japan-travel/) (Home · Dashboard · Architecture · Roadmap · Competition · Tech explained, EN/KO)
+
 ## 🎯 Purpose
 
 - Test the claim "the weak yen made Japan trips explode" as an **exchange-rate elasticity**.
@@ -15,9 +17,10 @@
 ## ❓ Questions
 
 1. If the yen gets 10% cheaper, by what % do visitors rise?
-2. After how many months does the effect appear?
-3. How big were the non-FX shocks?
-4. Is the Japan boom driven by overall travel growth or the weak yen?
+2. Is the relationship real or chance? (correlation · p-value)
+3. After how many months does the effect appear?
+4. How big were the non-FX shocks?
+5. Is the Japan boom driven by overall travel growth or the weak yen?
 
 ## 📂 Data
 
@@ -31,14 +34,16 @@ Definitions are in the [PRD](docs/PRD.md).
 
 ## 🛠️ Tech
 
-PowerShell (collection, log-log regression) · Plotly · HTML dashboard · GitHub Actions
+PowerShell (collection, log-difference regression, Pearson correlation and t-test) · Plotly · HTML dashboard · GitHub Actions · GitHub Pages · PowerPoint/Word automation (COM)
 
 ## 📁 Structure
 
 ```
-docs/PRD.md           Plan version A (8-section PRD)
+docs/PRD.md           Final PRD v2 (8 sections, with results, correlation test, competition and costs)
 docs/PRD-B.md         Plan version B (from my own draft: spending, auto-refresh, architecture)
 docs/PRD-compare.md   A vs B comparison and merged plan
+docs/*.pptx · *.docx   Slides (script in speaker notes) · presentation script · tech explained (EN/KO; open as Google Slides/Docs after uploading to Google Drive)
+docs/img/             Page screenshots (EN/KO)
 data/raw/             Raw data (FX, visitors, departures)
 data/                 Processed data (monthly KRW per 100 JPY)
 analysis/             Collection scripts, analysis code
@@ -51,6 +56,7 @@ dashboard/            HTML dashboards (EN/KO) + template.html
 - [x] Data secured (3 sources)
 - [x] Analysis: elasticity, lag, share
 - [x] HTML dashboard (Korean/English)
+- [x] Correlation test (r = −0.78, p < 0.001) · public site
 - [ ] Presentation & retrospective
 
 ## 📊 Key metrics
@@ -61,6 +67,7 @@ dashboard/            HTML dashboards (EN/KO) + template.html
 | KRW per 100 JPY (2026-11) | **845** (**−9.9%** vs 5-yr avg 937) |
 | FX elasticity (2024-04 to 2026-09) | **−1.40** (R² 0.61) → yen −10% ↔ visitors **about +16%** |
 | Japan's share of Korean trips abroad | **23.8%** in 2015–2018 → **31.8%** since 2023 |
+| Correlation (2024-04 to 2026-09) | **r = −0.78**, p < 0.001 → cheaper-yen months: visitors **+27.7%** vs pricier months **+9.3%** |
 
 ## 💬 Key insights (What → Why → So what → Now what)
 
@@ -74,6 +81,8 @@ dashboard/            HTML dashboards (EN/KO) + template.html
 ## 🖥️ Dashboard
 
 - [dashboard/dashboard.html](dashboard/dashboard.html) (English) · [dashboard/dashboard.ko.html](dashboard/dashboard.ko.html) (Korean)
+- 📈 **Is it real? (correlation test)**: Home shows a 30-month scatter + correlation r = −0.78, the p-value and a cheaper-yen vs pricier-yen month comparison; the dashboard's first chart has a **📈 Full trend ⇄ 🔗 Cheap yen ↔ trips** toggle (visitor-change bars and a yen-discount line overlaid, to show whether they rise and fall together)
+- 📑 **Slides & documents**: [slides](docs/presentation_weak-yen_en.pptx) (15 slides, script in speaker notes) · [presentation script](docs/presentation_script_en.docx) · [tech explained](docs/tech_explained_en.docx). Upload to Google Drive to open them as Google Slides/Docs. Rebuild: `analysis/build_slides.ps1` · `analysis/build_docs.ps1`
 - 🏠 **Home**: [dashboard/index.html](dashboard/index.html). The headline (yen −10% → visitors +16%), **today's yen** (auto-refreshed on weekdays, vs. the 5-year average, 90-day trend), KPIs, **whether data is actually flowing** (auto / manual / planned) with the fetch → validate → store → process → publish pipeline, and a reading order. Regenerated with the latest FX every weekday
 - ⚔️ **Competition & viability**: [dashboard/competition.html](dashboard/competition.html). Real competitors (Toss, Travel Wallet, Google Flights …), a positioning map, whether a solo builder can ship it (legal and business requirements), affiliate revenue math, and five fixes. Verdict: weak as a business so far, strong as a portfolio
 - 📖 **Tech explained**: [dashboard/learn.html](dashboard/learn.html). Embeds the real architecture diagrams, with a flow script that follows the diagram numbers, 31 tool cards (🧩 what · 🍳 analogy · 🔧 in this project · 💰 cost · 🎤 interview line) and a 12-term glossary
@@ -92,4 +101,4 @@ dashboard/            HTML dashboards (EN/KO) + template.html
 | Workflow | `.github/workflows/daily-fx.yml` (can also be run manually from the Actions tab) |
 | Collection | `analysis/fetch_ecos_fx.ps1` → `data/fx_daily_ecos.csv` (incremental) |
 | API key | Repository secret `ECOS_API_KEY`; without it, the Bank of Korea public test key (10 rows per request) is used |
-| Cost | ~1 min per run, ~25 min/month (free quota for private repos: 2,000 min) |
+| Cost | ~1 min per run, ~25 min/month (free for public repositories) |

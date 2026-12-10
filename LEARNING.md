@@ -138,3 +138,15 @@
 - **A sober verdict is a deliverable too:** deciding **not** to do something, with evidence ("weak business, strong portfolio"), is part of the analyst's job.
 
 🎤 **Interview line:** "Once I counted substitutes, I found yen alerts were already free. So I narrowed to the empty spot on the positioning map, a total trip cost index, and chose to validate demand with a landing page before building an app."
+
+## 16. Correlation and p-values: "Do they really move together?"
+
+💡 **In plain words:** the correlation **r** shows how closely two numbers move together, from **−1 to +1**. The further from 0, the stronger the link; negative means one goes up as the other goes down. The **p-value** is "the chance of seeing this much by luck if there were really no link".
+
+- **In this project:** 30 months from 2024-04 to 2026-09, YoY changes in the rate (KRW per 100 JPY) and in visitors → **r = −0.78, p < 0.001**. The lower KRW per 100 JPY (the cheaper the yen), the higher visitor growth.
+- **An easier comparison:** in the 11 months the yen was cheaper than a year earlier, visitors averaged **+27.7%**; in the 19 pricier months, **+9.3%**, about 3×. Anyone gets it without statistics.
+- **How it differs from elasticity:** elasticity (slope −1.40) says "**how much**"; correlation says "**how reliably** they move together". In a simple regression, r² = R² (0.61).
+- **A control period:** 2016–2019 gives r −0.17, p 0.27 → indistinguishable from chance. Showing that the link can differ by period makes the analysis more credible.
+- **Caveat:** correlation ≠ causation. Seasonality is removed (same-month comparisons), but other factors such as fuel surcharges and low-cost seats remain.
+
+🎤 **Interview line:** "I didn't stop at the slope: a correlation of −0.78 and its p-value showed it wasn't chance, and I translated it into a comparison anyone can grasp: cheaper-yen months +28% vs pricier months +9%."

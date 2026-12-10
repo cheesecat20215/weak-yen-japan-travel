@@ -37,6 +37,12 @@
 > - Japan's share of Korean trips abroad rose **from 23.8% to 31.8%**.
 > - Running all of this costs **$0 a month**.
 
+🖱️ Scroll down to the "Is it real?" scatter
+
+> But is this a real relationship? I plotted each of the 30 months as a dot. **Further right means the yen was cheaper than a year earlier; higher means more people went to Japan.**
+> The dots rise to the right. The correlation is **−0.78** and the p-value is **below 0.001**, so it's hard to put down to chance.
+> In plain words: in months the yen got cheaper, visitors rose **27.7%** on average; in months it got pricier, **9.3%**, about a **3×** gap.
+
 🖱️ Scroll down to "Is the data actually flowing?"
 
 > And to be honest about it: **daily FX is automated; monthly visitor stats are updated by hand.** Japan's statistics come out two to three months late, so automating them adds little.

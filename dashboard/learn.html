@@ -203,8 +203,27 @@ function render() {
     </section>`).join("");
   document.getElementById("gloss").innerHTML = GLOSS.map(g => `<div class="g"><b>${L(g[0])}</b>${L(g[1])}<span class="ex">${L(g[2])}</span></div>`).join("");
 }
+// 문서 모드(?doc=1): Word/Google Docs로 옮기기 쉬운 단순한 HTML로 다시 그린다 (iframe 대신 캡처 이미지)
+function renderDoc() {
+  const ko = LANG === "ko", R = (k, v) => `<tr><td style="width:24%;background:#F3F6F3"><b>${k}</b></td><td>${v}</td></tr>`;
+  const lab = ko ? ["🧩 정체", "🍳 비유", "🔧 이 프로젝트에서", "💰 비용", "🎤 이렇게 말하기"] : ["🧩 What it is", "🍳 Analogy", "🔧 In this project", "💰 Cost", "🎤 Say it like this"];
+  let h = `<h1>${ko ? "기술 해설: 그림으로 읽는 기술 스택" : "Tech explained: the stack, read through our diagrams"}</h1>
+    <p>${ko ? "각 도구가 무엇이고, 이 프로젝트에서 어떻게 쓰이며, 면접에서 어떻게 말하면 되는지 정리한 읽기용 대본입니다. 그림은 아키텍처 페이지의 실제 화면입니다." : "A script to read: what each tool is, how this project uses it, and how to say it in an interview. Diagrams are real screenshots of the architecture page."}</p>
+    <p><b>${ko ? "읽는 법" : "How to read"}</b>: ${ko ? "① 그림을 보고 → ② 흐름 대본을 번호 순서대로 읽고 → ③ 도구 표로 하나씩 이해하기. 자주 나오는 말은 맨 끝 용어 사전에." : "① look at the diagram → ② read the flow script in number order → ③ learn each tool from its table. Recurring terms are in the glossary at the end."}</p>`;
+  CH.forEach(c => {
+    h += `<h2>${c.no}. ${L(c.t)}</h2><p>${L(c.lead)}</p><p><img src="../docs/img/arch-${c.id}-${LANG}.png" style="width:16.5cm"></p>
+      <h3>🎙️ ${ko ? "흐름 대본 (그림의 번호 순서대로)" : "Flow script (in the diagram's number order)"}</h3><ol>${c.flow.map(f => `<li>${L(f)}</li>`).join("")}</ol>
+      <h3>🧰 ${ko ? "도구별 설명" : "Tool by tool"}</h3>`;
+    c.tools.forEach(t => { h += `<h4>${t[0]} ${L(t[1])} · ${L(t[2])}</h4><table border="1" cellpadding="6" style="border-collapse:collapse;width:100%">${[3,4,5,6,7].map((k, i) => R(lab[i], L(t[k]))).join("")}</table>`; });
+  });
+  h += `<h2>📚 ${ko ? "용어 사전" : "Glossary"}</h2><table border="1" cellpadding="6" style="border-collapse:collapse;width:100%"><tr><th>${ko ? "용어" : "Term"}</th><th>${ko ? "뜻" : "Meaning"}</th><th>${ko ? "예" : "Example"}</th></tr>${GLOSS.map(g => `<tr><td><b>${L(g[0])}</b></td><td>${L(g[1])}</td><td>${L(g[2])}</td></tr>`).join("")}</table>
+    <p style="color:#8A9592">${ko ? "비용은 2026년 12월 공개 가격 기준 추정치이며 지역·사용량에 따라 달라집니다." : "Costs are estimates from public prices (December 2026) and vary by region and usage."}</p>`;
+  document.head.querySelectorAll("style").forEach(s => s.remove());
+  document.body.className = ""; document.body.innerHTML = `<div id="doc">${h}</div>`;
+}
+if (new URLSearchParams(location.search).get("doc")) { renderDoc(); } else {
 render();
-TopNav.render(document.getElementById("nav"), "learn", LANG, l => { LANG = l; history.replaceState(null, "", `?lang=${l}${location.hash}`); render(); });
+TopNav.render(document.getElementById("nav"), "learn", LANG, l => { LANG = l; history.replaceState(null, "", `?lang=${l}${location.hash}`); render(); }); }
 </script>
 </body>
 </html>

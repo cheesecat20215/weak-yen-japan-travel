@@ -33,6 +33,11 @@
   .card h2 { margin:0 0 3px; font-size:14.5px; font-weight:800; }
   .card .note { font-size:11.5px; color:#8A9592; margin-bottom:4px; }
   .chart { flex:1; min-height:0; }
+  .c1h { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .seg { display:flex; gap:4px; background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:3px; flex-shrink:0; }
+  .seg button { border:0; background:transparent; font:inherit; font-size:12px; font-weight:800; color:var(--muted); padding:5px 11px; border-radius:7px; cursor:pointer; white-space:nowrap; }
+  .seg button.on { background:#fff; color:var(--teal); box-shadow:0 1px 3px rgba(31,42,42,.12); }
+  .seg button .new { font-size:9.5px; color:#fff; background:var(--mustard); border-radius:5px; padding:0 4px; margin-left:4px; vertical-align:1px; }
   .row2 { display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:14px; min-height:0; }
   .side { display:flex; flex-direction:column; gap:14px; min-height:0; }
   .sim { background:#fff; }
@@ -60,8 +65,8 @@
   <section class="kpis" id="kpis"></section>
 
   <section class="card">
-    <h2 id="c1t"></h2>
-    <div class="note" id="c1n"></div>
+    <div class="c1h"><div><h2 id="c1t"></h2>
+    <div class="note" id="c1n"></div></div><div class="seg" id="seg"></div></div>
     <div class="chart" id="c1"></div>
   </section>
 
@@ -120,6 +125,10 @@ const T = {
     ],
     c1t: "환율보다 큰 충격이 두 번 있었고, 2023년 이후 일본행은 사상 최대",
     c1n: "막대 = 방일 한국인 (진한 색 = 분석 구간 2024.04~) · 선 = 100엔당 원화 · 음영 = 환율 외 충격·재개",
+    seg: ["📈 전체 추이", "🔗 엔저 ↔ 여행객"], segNew: "상관",
+    c1t2: `엔화가 작년보다 싸진 달엔 일본행도 더 늘었다 · 상관계수 r = ${R.corr.post.r.toFixed(2).replace("-", "−")} (p < 0.001)`,
+    c1n2: `💡 쉽게 말해: 노란 선이 위로 갈수록 엔화가 작년보다 싸진 달, 막대가 높을수록 일본 간 사람이 작년보다 많이 늘어난 달. 둘이 함께 오르내리면 관계가 있다는 뜻 · 2024.04~ (${R.corr.post.n}개월)`,
+    nameY: "방일 한국인 변화 (전년 같은 달 대비)", nameC: "엔화가 작년보다 싼 정도", yY: "방문객 변화", yC: "엔화 저렴도",
     shocks: { boycott: "노재팬", covid: "코로나 입국 제한", reopen: "무비자 재개" },
     yV: "방일 한국인 (명)", yF: "100엔당 원화",
     nameV: "방일 한국인", nameF: "100엔당 원화",
@@ -155,6 +164,10 @@ const T = {
     ],
     c1t: "Two shocks bigger than FX — and record Japan travel since 2023",
     c1n: "Bars = Korean visitors (dark = analysis window from 2024-04) · line = KRW per 100 JPY · shading = non-FX shocks & reopening",
+    seg: ["📈 Full trend", "🔗 Cheap yen ↔ trips"], segNew: "corr.",
+    c1t2: `In months the yen was cheaper than a year earlier, Japan trips grew faster · correlation r = ${R.corr.post.r.toFixed(2).replace("-", "−")} (p < 0.001)`,
+    c1n2: `💡 In plain words: the higher the yellow line, the cheaper the yen vs a year earlier; the taller the bar, the more visitors grew vs a year earlier. When they rise and fall together, they are related · since 2024-04 (${R.corr.post.n} months)`,
+    nameY: "Visitor change vs same month last year", nameC: "How much cheaper the yen was", yY: "Visitor change", yC: "Yen discount",
     shocks: { boycott: "Boycott", covid: "COVID entry limits", reopen: "Visa-free reopening" },
     yV: "Korean visitors", yF: "KRW per 100 JPY",
     nameV: "Korean visitors", nameF: "KRW per 100 JPY",
@@ -185,7 +198,7 @@ const T = {
 const $ = id => document.getElementById(id);
 $("title").innerHTML = T.title; $("subtitle").textContent = T.subtitle; TopNav.render($("nav"), "dash", LANG);
 $("kpis").innerHTML = T.k.map(k => `<div class="kpi ${k[3] ? "" : ""}${k[0].includes("탄력성") || k[0].includes("elasticity") ? " main" : ""}"><div class="label">${k[0]}</div><div class="value">${k[1]}</div><div class="delta">${k[2]}</div>${k[4] ? `<div class="spark" id="spark"></div>` : ""}</div>`).join("");
-["c1t","c1n","c2t","c2n","c3t","c3n","simt","simn","nt"].forEach(id => $(id).textContent = T[id]);
+["c2t","c2n","c3t","c3n","simt","simn","nt"].forEach(id => $(id).textContent = T[id]);
 $("notes").innerHTML = T.notes.map(([k, n]) => `<li><span class="k">${k}</span><span>${n}</span></li>`).join("");
 $("foot").innerHTML = `<details><summary>ⓘ <b>${LANG === "ko" ? "출처 · 방법 · 주의" : "Sources · method · caveats"}</b> — ${LANG === "ko" ? "연관이지 인과 증명은 아님 · 환율 마지막 갱신 " : "association, not causation · FX last updated "}${UPDATED} KST</summary><div class="src">${T.foot}</div></details>`;
 
@@ -195,21 +208,48 @@ const base = { margin:{l:52,r:52,t:6,b:34}, paper_bgcolor:"rgba(0,0,0,0)", plot_
   showlegend:true, legend:{orientation:"h", x:0, y:1.12, font:{size:11}} };
 const cfg = { displayModeBar:false, responsive:true };
 
-// ---------- chart 1: dual axis ----------
+// ---------- chart 1: dual axis (view 1) / correlation time series (view 2) ----------
 const months = PANEL.map(r => r.month + "-01");
 const shockBands = [["boycott","2019-07-01","2020-02-28"],["covid","2020-03-01","2022-09-30"],["reopen","2022-10-01","2023-03-31"]];
-Plotly.newPlot("c1", [
-  { type:"bar", x:months, y:PANEL.map(r => r.visitors), name:T.nameV, marker:{color:PANEL.map(r => r.month >= "2024-04" ? C.teal : "#B9D6D2")},
-    hovertemplate:"%{x|%Y.%m}<br>" + T.nameV + " <b>%{y:,}</b><extra></extra>" },
-  { type:"scatter", mode:"lines", x:months, y:PANEL.map(r => r.krw_per_100jpy), name:T.nameF, yaxis:"y2",
-    line:{color:C.mustard, width:2.2}, hovertemplate:"%{x|%Y.%m}<br>" + T.nameF + " <b>%{y:,.0f}</b><extra></extra>" }
-], { ...base, bargap:0.15,
-  xaxis:{type:"date", showgrid:false, tickformat:"%Y"},
-  yaxis:{gridcolor:C.grid, tickformat:"~s", tickfont:{color:"#8A9592"}},
-  yaxis2:{overlaying:"y", side:"right", showgrid:false, range:[700, 1200], tickfont:{color:"#B08414"}},
-  shapes: shockBands.map(s => ({ type:"rect", xref:"x", yref:"paper", x0:s[1], x1:s[2], y0:0, y1:1, fillcolor:"rgba(31,42,42,0.04)", line:{width:0}, layer:"below" })),
-  annotations: shockBands.map(s => ({ x:s[1], y:0.98, xref:"x", yref:"paper", text:T.shocks[s[0]], showarrow:false, xanchor:"left", font:{size:10, color:"#8A9592"} }))
-}, cfg);
+function drawTrend() {
+  $("c1t").textContent = T.c1t; $("c1n").textContent = T.c1n;
+  Plotly.react("c1", [
+    { type:"bar", x:months, y:PANEL.map(r => r.visitors), name:T.nameV, marker:{color:PANEL.map(r => r.month >= "2024-04" ? C.teal : "#B9D6D2")},
+      hovertemplate:"%{x|%Y.%m}<br>" + T.nameV + " <b>%{y:,}</b><extra></extra>" },
+    { type:"scatter", mode:"lines", x:months, y:PANEL.map(r => r.krw_per_100jpy), name:T.nameF, yaxis:"y2",
+      line:{color:C.mustard, width:2.2}, hovertemplate:"%{x|%Y.%m}<br>" + T.nameF + " <b>%{y:,.0f}</b><extra></extra>" }
+  ], { ...base, bargap:0.15,
+    xaxis:{type:"date", showgrid:false, tickformat:"%Y"},
+    yaxis:{gridcolor:C.grid, tickformat:"~s", tickfont:{color:"#8A9592"}},
+    yaxis2:{overlaying:"y", side:"right", showgrid:false, range:[700, 1200], tickfont:{color:"#B08414"}},
+    shapes: shockBands.map(s => ({ type:"rect", xref:"x", yref:"paper", x0:s[1], x1:s[2], y0:0, y1:1, fillcolor:"rgba(31,42,42,0.04)", line:{width:0}, layer:"below" })),
+    annotations: shockBands.map(s => ({ x:s[1], y:0.98, xref:"x", yref:"paper", text:T.shocks[s[0]], showarrow:false, xanchor:"left", font:{size:10, color:"#8A9592"} }))
+  }, cfg);
+}
+function drawCorr() {
+  // 막대 = 방문객 변화, 선 = 엔화 저렴도(작년 같은 달보다 몇 % 싼가). 두 축의 0을 같은 높이에 맞춰 왜곡을 줄인다.
+  $("c1t").textContent = T.c1t2; $("c1n").textContent = T.c1n2;
+  const S = R.corr.post.series, xm = S.map(p => p.m + "-01"), cheap = S.map(p => 1 / (1 + p.fx) - 1);
+  const yr = [-0.2, 0.5], k = Math.max(...cheap.map(Math.abs)) / 0.2 * 1.05;   // 왼축 아래쪽 −20%에 엔화 저렴도 최솟값이 오도록
+  Plotly.react("c1", [
+    { type:"bar", x:xm, y:S.map(p => p.v), name:T.nameY, marker:{color:cheap.map(c => c > 0 ? C.teal : "#B9D6D2")},
+      hovertemplate:"%{x|%Y.%m}<br>" + T.nameY + " <b>%{y:+.1%}</b><extra></extra>" },
+    { type:"scatter", mode:"lines+markers", x:xm, y:cheap, name:T.nameC, yaxis:"y2", line:{color:C.mustard, width:2.6}, marker:{size:5},
+      hovertemplate:"%{x|%Y.%m}<br>" + T.nameC + " <b>%{y:+.1%}</b><extra></extra>" }
+  ], { ...base, bargap:0.2,
+    xaxis:{type:"date", showgrid:false, tickformat:"%Y.%m", dtick:"M3"},
+    yaxis:{gridcolor:C.grid, tickformat:"+.0%", range:yr, zeroline:true, zerolinecolor:"#B9C4C0"},
+    yaxis2:{overlaying:"y", side:"right", showgrid:false, tickformat:"+.0%", range:[yr[0] * k, yr[1] * k], zeroline:false, tickfont:{color:"#B08414"}},
+    shapes:[], annotations:[{ xref:"paper", yref:"paper", x:0.995, y:0.97, xanchor:"right", showarrow:false, align:"right", bgcolor:"rgba(255,255,255,.9)", bordercolor:"#E4E9E6", borderpad:6,
+      font:{size:11.5, color:C.ink}, text: LANG === "ko"
+        ? `<b>r = ${R.corr.post.r.toFixed(2).replace("-", "−")}</b> · 엔화 싸진 달 평균 <b>${pct(R.corr.post.cheaper_avg_visitors_yoy)}</b> vs 비싸진 달 <b>${pct(R.corr.post.pricier_avg_visitors_yoy)}</b>`
+        : `<b>r = ${R.corr.post.r.toFixed(2).replace("-", "−")}</b> · cheaper-yen months avg <b>${pct(R.corr.post.cheaper_avg_visitors_yoy)}</b> vs pricier <b>${pct(R.corr.post.pricier_avg_visitors_yoy)}</b>` }]
+  }, cfg);
+}
+let VIEW = new URLSearchParams(location.search).get("view") === "corr" ? "corr" : "trend";
+const drawC1 = () => { (VIEW === "corr" ? drawCorr : drawTrend)(); $("seg").innerHTML = ["trend", "corr"].map((v, i) => `<button class="${v === VIEW ? "on" : ""}" data-v="${v}">${T.seg[i]}${i ? `<span class="new">${T.segNew}</span>` : ""}</button>`).join(""); };
+$("seg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { VIEW = b.dataset.v; drawC1(); } });
+drawC1();
 
 // ---------- chart 2: scatter ----------
 const inWin = (m, a, b) => m >= a && m <= b;

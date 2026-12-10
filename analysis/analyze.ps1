@@ -183,6 +183,30 @@ $yoy = [ordered]@{
   post_share       = Get-YoyModel '2024-04' $panel[-1].month 0 'share'
   post_2025_only   = Get-YoyModel '2025-01' $panel[-1].month 0 'visitors'
 }
+# ---------- 5. 상관관계 검증 — "엔화가 싸지면 여행객이 진짜 늘었나?" ----------
+# 💡 쉽게 말해: 상관계수 r은 두 숫자가 같이 움직이는 정도(−1~+1). 환율(원/100엔)이 내려갈 때 방문객이 오르면 r은 음수.
+#    p값은 "사실 아무 관계도 없는데 우연히 이만큼 나올 확률". 0.05보다 작으면 우연으로 보기 어렵다.
+function Get-TwoSidedP([double]$tv, [int]$df) {   # t분포 양측 p값 = |t| 바깥 넓이 ÷ 전체 넓이 (심프슨 수치 적분, 0~400)
+  $area = New-Object double[] 2; $lims = @([math]::Abs($tv), 0.0)
+  for ($k = 0; $k -lt 2; $k++) { $lo = $lims[$k]; $hi = 400.0; $m = 4000; $h = ($hi - $lo) / $m; $s = 0.0
+    for ($i = 0; $i -le $m; $i++) { $xv = $lo + $i * $h; $w = if ($i -eq 0 -or $i -eq $m) { 1 } elseif ($i % 2 -eq 1) { 4 } else { 2 }; $s += $w * [math]::Pow(1 + $xv * $xv / $df, - ($df + 1) / 2.0) }
+    $area[$k] = $s * $h / 3 }
+  $area[0] / $area[1]
+}
+function Get-Corr($from, $to) {
+  $ms = @($panel | Where-Object { $_.month -ge $from -and $_.month -le $to } | ForEach-Object month)
+  $x = [double[]]($ms | ForEach-Object { [math]::Log($fx[$_] / $fx[(Add-Months $_ -12)]) }); $y = [double[]]($ms | ForEach-Object { [math]::Log($vm[$_] / $vm[(Add-Months $_ -12)]) })
+  $n = $x.Length; $mx = ($x | Measure-Object -Average).Average; $my = ($y | Measure-Object -Average).Average; $sxy = 0.0; $sxx = 0.0; $syy = 0.0
+  for ($i = 0; $i -lt $n; $i++) { $sxy += ($x[$i] - $mx) * ($y[$i] - $my); $sxx += [math]::Pow($x[$i] - $mx, 2); $syy += [math]::Pow($y[$i] - $my, 2) }
+  $r = $sxy / [math]::Sqrt($sxx * $syy); $tv = $r * [math]::Sqrt(($n - 2) / (1 - $r * $r))
+  # 엔화가 작년보다 싸진 달 vs 비싸진 달의 방문객 변화 평균 (단순 비교)
+  $cheap = @(); $dear = @(); for ($i = 0; $i -lt $n; $i++) { if ($x[$i] -lt 0) { $cheap += [math]::Exp($y[$i]) - 1 } else { $dear += [math]::Exp($y[$i]) - 1 } }
+  [ordered]@{ window = "$from~$to"; r = [math]::Round($r, 3); t = [math]::Round($tv, 2); p = [math]::Round((Get-TwoSidedP $tv ($n - 2)), 8); n = $n
+    cheaper_months = $cheap.Count; cheaper_avg_visitors_yoy = $(if ($cheap.Count) { [math]::Round(($cheap | Measure-Object -Average).Average, 4) } else { $null })
+    pricier_months = $dear.Count; pricier_avg_visitors_yoy = $(if ($dear.Count) { [math]::Round(($dear | Measure-Object -Average).Average, 4) } else { $null })
+    series = @(for ($i = 0; $i -lt $n; $i++) { [ordered]@{ m = $ms[$i]; fx = [math]::Round([math]::Exp($x[$i]) - 1, 4); v = [math]::Round([math]::Exp($y[$i]) - 1, 4) } }) }   # 화면용: 월, 환율 변화, 방문객 변화 (전년 같은 달 대비)
+}
+$corr = [ordered]@{ post = Get-Corr '2024-04' $panel[-1].month; pre = Get-Corr '2016-01' '2019-06' }
 $e = $yoy.post.lags[0].elasticity
 $kpi.headline_elasticity = $e
 $kpi.visitors_change_per_10pct_cheaper = [math]::Round([math]::Pow(0.9, $e) - 1, 4)
@@ -191,6 +215,6 @@ $pre = $annual | Where-Object { $_.year -le '2018' }; $now = $annual | Where-Obj
 $kpi.japan_share_2015_2018 = [math]::Round(($pre | ForEach-Object { $_.visitors } | Measure-Object -Sum).Sum / ($pre | ForEach-Object { $_.outbound } | Measure-Object -Sum).Sum, 4)
 $kpi.japan_share_2023_latest = [math]::Round(($now | ForEach-Object { $_.visitors } | Measure-Object -Sum).Sum / ($now | ForEach-Object { $_.outbound } | Measure-Object -Sum).Sum, 4)
 
-$result = [ordered]@{ generated = (Get-Date -Format 'yyyy-MM-dd'); kpi = $kpi; yoy = $yoy; level_models_reference = $models; level_lags_reference = $lags; bands = $bands; shocks = $shocks; annual = $annual }
+$result = [ordered]@{ generated = (Get-Date -Format 'yyyy-MM-dd'); kpi = $kpi; yoy = $yoy; corr = $corr; level_models_reference = $models; level_lags_reference = $lags; bands = $bands; shocks = $shocks; annual = $annual }
 $result | ConvertTo-Json -Depth 6 | Out-File (Join-Path $root 'data\results.json') -Encoding utf8
 $result | ConvertTo-Json -Depth 6

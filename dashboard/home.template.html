@@ -59,6 +59,19 @@
   .secsub { font-size:12.5px; color:var(--muted); margin-bottom:12px; }
   .secsub b { color:var(--ink); }
 
+  /* correlation proof */
+  .corr { display:grid; grid-template-columns:1.45fr 1fr; gap:16px; margin-bottom:22px; }
+  #sc { width:100%; height:330px; display:block; }
+  #sc text { font-family:inherit; }
+  .proof { display:flex; flex-direction:column; gap:10px; }
+  .rbig { display:flex; align-items:baseline; gap:10px; } .rbig .r { font-size:46px; font-weight:900; color:var(--teal); letter-spacing:-1.5px; line-height:1; } .rbig .lab { font-size:13px; font-weight:800; color:var(--muted); }
+  .rsub { font-size:12.5px; color:var(--muted); line-height:1.5; } .rsub b { color:var(--ink); }
+  .cmp { display:flex; flex-direction:column; gap:7px; background:var(--soft); border-radius:12px; padding:11px 13px; }
+  .cmp .row { white-space:nowrap; display:grid; grid-template-columns:150px 1fr 56px; align-items:center; gap:8px; font-size:12.3px; font-weight:700; color:#33413F; }
+  .cmp .bar { height:14px; border-radius:7px; background:#E1E6E3; overflow:hidden; } .cmp .bar i { display:block; height:100%; border-radius:7px; }
+  .cmp .val { text-align:right; font-weight:900; font-size:14px; }
+  .easy { font-size:12.5px; line-height:1.55; background:#EEF6F5; border-radius:10px; padding:8px 11px; color:#24504C; }
+  .then { font-size:12px; color:var(--dim); line-height:1.5; } .then b { color:var(--muted); }
   /* data status */
   .data { display:grid; grid-template-columns:1.25fr 1fr; gap:16px; margin-bottom:22px; }
   .panel { background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px 18px; }
@@ -118,6 +131,12 @@
 
   <section class="ribbon" id="ribbon"></section>
 
+  <h2 class="sec">📈 <span class="ko">진짜 그런가? 엔화가 싸진 달엔 일본행도 더 늘었다</span><span class="en">Is it real? In months the yen got cheaper, Japan trips grew faster</span></h2>
+  <div class="secsub"><span class="ko">💡 쉽게 말해: 2024년 4월 이후 30개월을 한 달씩 점으로 찍었다. <b>오른쪽일수록 엔화가 작년보다 쌌던 달</b>, <b>위로 갈수록 일본 간 사람이 작년보다 많이 늘어난 달</b>. 점들이 오른쪽 위로 몰리면 "엔화가 싸지면 여행객이 는다"가 데이터로 맞다는 뜻이다.</span><span class="en">💡 In plain words: each dot is one of 30 months since April 2024. <b>Further right = the yen was cheaper than a year earlier</b>; <b>higher = visitors grew more than a year earlier</b>. Dots rising to the right mean "cheaper yen, more travellers" holds in the data.</span></div>
+  <section class="corr">
+    <div class="panel"><svg id="sc" viewBox="0 0 720 330"></svg></div>
+    <div class="panel proof" id="proof"></div>
+  </section>
   <h2 class="sec">🔌 <span class="ko">데이터는 진짜 들어오나요?</span><span class="en">Is the data actually flowing?</span></h2>
   <div class="secsub"><span class="ko">💡 쉽게 말해: <b>일별 환율은 자동</b>으로 들어오고, <b>월별 방문객 통계는 직접(수동) 갱신</b>한다. 실시간·사용자 데이터는 아직 계획 단계.</span><span class="en">💡 In plain words: <b>daily FX flows in automatically</b>; <b>monthly visitor stats are updated by hand</b>. Real-time and user data are still planned.</span></div>
   <section class="data">
@@ -163,6 +182,7 @@ const PANEL_LAST = "__PANELLAST__";
 const K = R.kpi, E = R.yoy.post.lags[0].elasticity;
 let LANG = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko";
 const HREF = { dash: l => l === "ko" ? "dashboard.ko.html" : "dashboard.html", arch: l => `architecture.html?lang=${l}`, road: l => `roadmap.html?lang=${l}`, comp: l => `competition.html?lang=${l}` };
+const STATIC = new URLSearchParams(location.search).has("static");
 const pct = (x, d = 1) => (x >= 0 ? "+" : "") + (x * 100).toFixed(d) + "%";
 
 function render() {
@@ -191,7 +211,34 @@ function render() {
       ${avgY >= 0 && avgY <= H ? `<line x1="0" x2="${W}" y1="${avgY}" y2="${avgY}" stroke="#8A9592" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>` : ""}
       <circle cx="${lp[0]}" cy="${lp[1]}" r="5" fill="#1F7A74" stroke="#fff" stroke-width="2"/>`;
   }
-  // kpi ribbon
+  // correlation scatter (x = 엔화가 작년보다 싸진 정도, y = 방문객 변화)
+  const CP = R.corr.post, CQ = R.corr.pre, S = CP.series;
+  const W = 720, H = 330, L = 66, Rr = 16, T0 = 14, B = 46, x0 = -0.14, x1 = 0.14, y0 = -0.17, y1 = 0.53;
+  const X = v => L + (v - x0) / (x1 - x0) * (W - L - Rr), Y = v => T0 + (1 - (v - y0) / (y1 - y0)) * (H - T0 - B);
+  const lx = S.map(p => Math.log(1 + p.fx)), ly = S.map(p => Math.log(1 + p.v)), mxl = lx.reduce((a, b) => a + b, 0) / lx.length, myl = ly.reduce((a, b) => a + b, 0) / ly.length;
+  const fitPts = []; for (let i = 0; i <= 24; i++) { const c = -0.12 + 0.24 * i / 24, fx = 1 / (1 + c) - 1; fitPts.push([X(c), Y(Math.exp(myl + E * (Math.log(1 + fx) - mxl)) - 1)]); }
+  let g = "";
+  for (let v = -0.1; v <= 0.41; v += 0.1) g += `<line x1="${L}" x2="${W - Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${Math.abs(v) < 1e-9 ? "#B9C4C0" : "#EEF1EF"}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#8A9592">${Math.abs(v) < 1e-9 ? "0%" : pct(v, 0)}</text>`;
+  for (let v = -0.1; v <= 0.11; v += 0.05) g += `<line x1="${X(v)}" x2="${X(v)}" y1="${T0}" y2="${H - B}" stroke="${Math.abs(v) < 1e-9 ? "#B9C4C0" : "transparent"}"/><text x="${X(v)}" y="${H - B + 17}" text-anchor="middle" font-size="11" fill="#8A9592">${Math.abs(v) < 1e-9 ? "0%" : pct(v, 0)}</text>`;
+  g += `<rect x="${X(0)}" y="${T0}" width="${X(x1) - X(0)}" height="${Y(0.25) - T0}" fill="#1F7A74" opacity=".05" rx="8"/>`;
+  g += `<text x="${X(x1) - 8}" y="${T0 + 16}" text-anchor="end" font-size="12" font-weight="800" fill="#1F7A74">${ko ? "엔화가 쌌던 달 → 일본행 크게 증가 ↗" : "Cheaper yen → much stronger growth ↗"}</text>`;
+  g += `<text x="${X(x0) + 8}" y="${H - B - 8}" font-size="12" font-weight="800" fill="#A67C0F">${ko ? "↙ 엔화 비쌌던 달 → 둔화" : "↙ Pricier yen → slower"}</text>`;
+  g += `<path d="${fitPts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}" fill="none" stroke="#D9A520" stroke-width="3" stroke-dasharray="7 5"/>`;
+  g += S.map(p => { const c = 1 / (1 + p.fx) - 1; return `<circle cx="${X(c).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="7" fill="${c > 0 ? "#1F7A74" : "#9DB89A"}" stroke="#fff" stroke-width="1.5"><title>${p.m.replace("-", ".")} · ${ko ? "엔화" : "yen"} ${pct(c)} ${ko ? (c > 0 ? "저렴" : "비쌈") : (c > 0 ? "cheaper" : "pricier")} → ${ko ? "방문객" : "visitors"} ${pct(p.v)}</title></circle>`; }).join("");
+  g += `<text x="${(L + W - Rr) / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#5B6866">${ko ? "엔화가 작년 같은 달보다 얼마나 쌌나 →" : "How much cheaper the yen was than a year earlier →"}</text>`;
+  g += `<text transform="translate(16 ${(T0 + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="#5B6866">${ko ? "방문객 변화 (전년 같은 달 대비)" : "Visitor change vs same month last year"}</text>`;
+  document.getElementById("sc").innerHTML = g;
+  const pTxt = CP.p < 0.001 ? "p < 0.001" : "p = " + CP.p.toFixed(3), mx2 = Math.max(CP.cheaper_avg_visitors_yoy, CP.pricier_avg_visitors_yoy);
+  document.getElementById("proof").innerHTML = `
+    <div class="rbig"><span class="r">r = ${CP.r.toFixed(2).replace("-", "−")}</span><span class="lab">${ko ? "상관계수 · 강한 관계" : "correlation · strong"}</span></div>
+    <div class="rsub">${ko ? `원/100엔이 <b>내려갈수록(엔화가 쌀수록)</b> 방문객 증가율이 <b>올라갔다</b>. ${pTxt} · ${CP.n}개월 → 우연으로 이만큼 나올 확률은 <b>0.1% 미만</b>.` : `The <b>lower KRW per 100 JPY (the cheaper the yen)</b>, the <b>higher</b> visitor growth. ${pTxt} · ${CP.n} months → less than a <b>0.1%</b> chance of this by luck.`}</div>
+    <div class="cmp">
+      <div class="row"><span>${ko ? `엔화 싸진 달 (${CP.cheaper_months}개월)` : `Cheaper-yen months (${CP.cheaper_months})`}</span><span class="bar"><i style="width:${CP.cheaper_avg_visitors_yoy / mx2 * 100}%;background:#1F7A74"></i></span><span class="val" style="color:#1F7A74">${pct(CP.cheaper_avg_visitors_yoy)}</span></div>
+      <div class="row"><span>${ko ? `엔화 비싸진 달 (${CP.pricier_months}개월)` : `Pricier-yen months (${CP.pricier_months})`}</span><span class="bar"><i style="width:${CP.pricier_avg_visitors_yoy / mx2 * 100}%;background:#9DB89A"></i></span><span class="val" style="color:#5B7F5E">${pct(CP.pricier_avg_visitors_yoy)}</span></div>
+      <div style="font-size:11.5px;color:#8A9592">${ko ? "방일 한국인 평균 변화 (전년 같은 달 대비) → 약 " : "Average visitor change vs last year → about "}<b style="color:#1F2A2A">${(CP.cheaper_avg_visitors_yoy / CP.pricier_avg_visitors_yoy).toFixed(1)}${ko ? "배" : "×"}</b></div>
+    </div>
+    <div class="easy">💡 ${ko ? `쉽게 말해: 엔화가 싸진 달엔 일본 가는 사람이 <b>약 ${(CP.cheaper_avg_visitors_yoy / CP.pricier_avg_visitors_yoy).toFixed(0)}배 빠르게</b> 늘었다. 상관계수는 −1~+1 사이로, 0에서 멀수록 함께 움직인다는 뜻.` : `In plain words: in cheaper-yen months, Japan trips grew <b>about ${(CP.cheaper_avg_visitors_yoy / CP.pricier_avg_visitors_yoy).toFixed(0)}× faster</b>. Correlation runs from −1 to +1; the further from 0, the more two things move together.`}</div>
+    <div class="then">${ko ? `비교: 2016~2019년엔 <b>r = ${CQ.r.toFixed(2).replace("-", "−")}, p = ${CQ.p.toFixed(2)}</b> → 우연과 구분되지 않음. 그때는 환율보다 저가항공 성장이 더 컸다. ⚠️ 함께 움직인 관계이지 인과 증명은 아님.` : `For contrast: in 2016–2019 <b>r = ${CQ.r.toFixed(2).replace("-", "−")}, p = ${CQ.p.toFixed(2)}</b> → indistinguishable from chance; low-cost carrier growth mattered more. ⚠️ Association, not proof of causation.`}</div>`;  // kpi ribbon
   const ytd = K.ytd_visitors_2026 / K.ytd_visitors_2025_same - 1, lm = +K.latest_month.slice(5);
   const items = [
     [ko ? `2026년 1~${lm}월 방일 한국인` : `Korean visitors, Jan–${new Date(2026, lm - 1, 1).toLocaleString("en-US", { month:"short" })} 2026`, K.ytd_visitors_2026 / (ko ? 1e4 : 1e6), ko ? "만 명" : "M", ko ? 0 : 2, ko ? `전년 같은 기간 대비 <b>${pct(ytd)}</b>` : `<b>${pct(ytd)}</b> vs same period 2025`],
@@ -202,7 +249,7 @@ function render() {
   document.getElementById("ribbon").innerHTML = items.map((it, i) => `<div class="k ${it[5] ? "main" : ""}"><div class="l">${it[0]}</div><div class="v">${it[6] ? `<span class="money" style="font-size:28px">$<span data-to="0" data-dec="0">0</span><span style="font-size:14px">${ko ? " / 월" : " / mo"}</span></span>` : `<span data-to="${it[1]}" data-dec="${it[3]}">0</span>${it[2]}`}</div><div class="d">${it[4]}</div></div>`).join("");
   document.querySelectorAll("[data-to]").forEach(el => {
     const to = +el.dataset.to, dec = +el.dataset.dec, t0 = performance.now();
-    const step = now => { const p = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - p, 3); el.textContent = (to * e).toLocaleString(ko ? "ko-KR" : "en-US", { minimumFractionDigits:dec, maximumFractionDigits:dec }).replace("-", "−"); if (p < 1) requestAnimationFrame(step); };
+    const step = now => { const p = STATIC ? 1 : Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - p, 3); el.textContent = (to * e).toLocaleString(ko ? "ko-KR" : "en-US", { minimumFractionDigits:dec, maximumFractionDigits:dec }).replace("-", "−"); if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   });
   document.getElementById("bigNum").textContent = "+" + Math.round(K.visitors_change_per_10pct_cheaper * 100) + "%";
