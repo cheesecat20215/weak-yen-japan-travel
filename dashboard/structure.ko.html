@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대시보드는 어떻게 작동하나 — 구조도</title>
+<style>
+  :root { --teal:#1F7A74; --mustard:#D9A520; --sage:#9DB89A; --ink:#1F2A2A; --muted:#5B6866; --line:#E4E9E6; --soft:#F6F8F5; --tealbg:#EEF6F5; --mbg:#FBF4E0; --sbg:#EFF4EE; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; color:var(--ink); background:#fff; font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
+  .page { height:100vh; display:grid; grid-template-rows:auto 1fr auto; gap:12px; padding:14px 20px 10px; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; }
+  h1 { margin:0; font-size:22px; font-weight:800; } h1 .hl { color:var(--teal); }
+  .sub { font-size:12px; color:var(--muted); margin-top:3px; }
+  .nav { font-size:12px; color:var(--muted); } .nav a { color:var(--teal); font-weight:700; text-decoration:none; }
+  .flow { display:grid; grid-template-columns:1fr 30px 1fr 30px 1.05fr 30px 0.95fr 30px 1.35fr; min-height:0; }
+  .arrow { display:flex; align-items:center; justify-content:center; color:var(--mustard); font-size:28px; font-weight:800; }
+  .stage { border:1px solid var(--line); border-radius:12px; padding:14px 13px 12px; display:flex; flex-direction:column; gap:12px; min-height:0; background:#fff; }
+  .stage .no { font-size:12.5px; font-weight:800; color:#fff; background:var(--teal); border-radius:20px; padding:2px 9px; align-self:flex-start; }
+  .stage h2 { margin:0; font-size:18px; font-weight:800; }
+  .easy { font-size:13px; color:var(--muted); line-height:1.45; background:var(--soft); border-radius:8px; padding:9px 10px; }
+  .easy b { color:var(--ink); }
+  .box { border-radius:10px; padding:12px 12px; font-size:13.5px; line-height:1.45; border:1px solid transparent; cursor:help; transition:transform .12s, box-shadow .12s; }
+  .box:hover { transform:translateY(-1px); box-shadow:0 3px 10px rgba(31,42,42,.12); }
+  .box b { display:block; font-size:15px; margin-bottom:2px; }
+  .box small { color:var(--muted); font-size:12.5px; }
+  .t { background:var(--tealbg); border-color:#CFE5E2; } .m { background:var(--mbg); border-color:#F0DFA8; } .s { background:var(--sbg); border-color:#D6E3D4; }
+  .file { font-family:Consolas,monospace; font-size:12px; background:#fff; border:1px dashed var(--sage); border-radius:6px; padding:2px 6px; display:inline-block; margin-top:3px; }
+  .grow { flex:1; }
+  /* mini dashboard map */
+  .mock { display:grid; grid-template-rows:auto auto 1.1fr 1fr; gap:8px; flex:1; min-height:0; }
+  .mock div { border-radius:7px; font-size:13px; padding:8px 8px; line-height:1.3; cursor:help; }
+  .mock .hd { background:#fff; border:1px solid var(--line); font-weight:800; }
+  .kp { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:0 !important; }
+  .kp div { background:var(--tealbg); border:1px solid #CFE5E2; text-align:center; font-weight:700; }
+  .mock .c1 { background:var(--sbg); border:1px solid #D6E3D4; }
+  .r2 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px; padding:0 !important; }
+  .r2 > div { border:1px solid var(--line); background:#fff; }
+  .r2 .sim { background:var(--mbg); border-color:#F0DFA8; }
+  .mock b { color:var(--teal); }
+  .legend { display:flex; gap:14px; font-size:12.5px; color:var(--muted); align-items:center; flex-wrap:wrap; }
+  .dot { width:11px; height:11px; border-radius:3px; display:inline-block; vertical-align:-1px; margin-right:4px; }
+  footer { display:flex; justify-content:space-between; gap:16px; align-items:center; }
+  .notes { font-size:13px; line-height:1.6; } .notes b { color:var(--teal); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>이 대시보드는 <span class="hl">어떻게 작동하나</span> — 데이터가 화면이 되기까지 5단계</h1>
+      <div class="sub">원본 데이터 3종 → PowerShell 가공·분석 → JSON 결과 → HTML 빌드 → 한/영 대시보드 · 상자에 마우스를 올리면 설명이 나와요</div>
+    </div>
+    <div class="nav"><a href="dashboard.ko.html">← 대시보드로</a> · <b>한국어</b> · <a href="structure.html">English</a></div>
+  </header>
+
+  <section class="flow">
+    <!-- 1 -->
+    <div class="stage">
+      <span class="no">① 수집</span>
+      <h2>원본 데이터 3종</h2>
+      <div class="easy">💡 <b>쉽게 말해:</b> 공공 통계 사이트에서 월별 숫자를 내려받는다.</div>
+      <div class="box t" title="일본 법무성 출입국관리통계를 e-Stat(일본 정부 통계 포털)에서 월별 xlsx로 받아 한국 국적 행만 뽑음. JNTO는 이 환경에서 403 차단이라 대체 출처로 사용.">
+        <b>🇯🇵 방일 한국인</b><small>일본 법무성 출입국통계 (e-Stat)</small><br>
+        <span class="file">Crawl-Estat.ps1</span> <span class="file">Parse-Korea.ps1</span></div>
+      <div class="box m" title="FRED의 EXKOUS(원/달러)와 EXJPUS(엔/달러) 월평균. 둘을 나누면 원/엔 교차환율이 나온다.">
+        <b>💴 환율</b><small>미국 연준 FRED · 원/달러, 엔/달러</small><br>
+        <span class="file">EXKOUS.csv</span> <span class="file">EXJPUS.csv</span></div>
+      <div class="box s" title="관광지식정보시스템의 국민 해외관광객(출국자) 월별 수. 일본 비중의 분모로 쓴다.">
+        <b>✈️ 전체 해외 출국자</b><small>관광지식정보시스템</small><br>
+        <span class="file">korea_outbound_*.csv</span></div>
+      <div class="grow"></div>
+    </div>
+    <div class="arrow">➜</div>
+    <!-- 2 -->
+    <div class="stage">
+      <span class="no">② 가공</span>
+      <h2>월별 패널 한 장</h2>
+      <div class="easy">💡 <b>쉽게 말해:</b> 흩어진 표 3개를 <b>"한 달 = 한 줄"</b> 표 하나로 합친다.</div>
+      <div class="box t" title="방문객 = 입국자 − 재입국자(이미 일본에 사는 사람이 다시 들어온 경우 제외). JNTO 수치보다 2~4% 낮음.">
+        <b>신규 입국자 계산</b><small>입국자 − 재입국자</small></div>
+      <div class="box m" title="원/달러 ÷ 엔/달러 × 100 = 100엔당 원화">
+        <b>100엔당 원화</b><small>원/달러 ÷ 엔/달러 × 100</small></div>
+      <div class="box s" title="방일 한국인 ÷ 전체 해외 출국자. 해외여행 전체가 늘어난 효과를 걷어내기 위한 지표.">
+        <b>일본 비중</b><small>방일 ÷ 전체 출국</small></div>
+      <div class="box t" title="정상기(~2019.06) · 노재팬(2019.07~2020.02) · 코로나(2020.03~2022.09) · 재개(2022.10~2023.03) · 정상기(2023.04~)">
+        <b>기간 라벨 붙이기</b><small>정상 / 노재팬 / 코로나 / 재개</small></div>
+      <div class="grow"></div>
+      <span class="file">→ data/monthly_panel.csv</span>
+    </div>
+    <div class="arrow">➜</div>
+    <!-- 3 -->
+    <div class="stage">
+      <span class="no">③ 분석</span>
+      <h2>탄력성 모델</h2>
+      <div class="easy">💡 <b>쉽게 말해:</b> "작년 같은 달보다 환율이 1% 변하면 방문객은 몇 % 변하나"를 계산한다.</div>
+      <div class="box t" title="ln(올해/작년 방문객) ~ ln(올해/작년 환율)의 기울기. 2024.04~2026.09, n=30, R² 0.61.">
+        <b>⭐ YoY 탄력성 −1.40</b><small>메인 결과 · 2024.04 이후</small></div>
+      <div class="box s" title="환율을 0~6개월 앞당겨 같은 회귀를 반복. 같은 달이 가장 강함.">
+        <b>시차 0~6개월</b><small>1.40 → 0.60으로 약해짐</small></div>
+      <div class="box s" title="방문객 대신 일본 비중으로 같은 회귀. −0.68 → 효과의 약 절반은 목적지 이동.">
+        <b>점유율 탄력성 −0.68</b><small>다른 나라 → 일본 이동분</small></div>
+      <div class="box m" title="처음 쓴 '수준' 회귀는 +1.5로 부호가 거꾸로 나옴 → 저가항공 추세가 섞인 탓. 참고용으로만 보관.">
+        <b>⚠️ 수준 회귀 (참고)</b><small>+1.5 → 추세 혼동으로 폐기</small></div>
+      <div class="grow"></div>
+      <span class="file">analyze.ps1 → results.json</span>
+    </div>
+    <div class="arrow">➜</div>
+    <!-- 4 -->
+    <div class="stage">
+      <span class="no">④ 빌드</span>
+      <h2>HTML 만들기</h2>
+      <div class="easy">💡 <b>쉽게 말해:</b> 빈 틀(template)에 데이터를 끼워 넣어 파일 2개를 찍어낸다.</div>
+      <div class="box s" title="화면 레이아웃·차트 코드·한/영 문구를 모두 담은 틀. 데이터 자리는 __PANEL__, __RESULTS__로 비워 둠.">
+        <b>template.html</b><small>레이아웃 + 차트 코드 + 한/영 문구</small></div>
+      <div class="box t" title="monthly_panel.csv와 results.json을 JSON으로 바꿔 template의 빈자리에 넣고, 언어별로 저장.">
+        <b>build_dashboard.ps1</b><small>데이터 끼워 넣기 × 2개 언어</small></div>
+      <div class="box m" title="차트 라이브러리 Plotly는 인터넷(CDN)에서 불러옴. 나머지는 파일 하나에 모두 들어 있음.">
+        <b>📦 결과</b><small>dashboard.ko.html<br>dashboard.html</small></div>
+      <div class="grow"></div>
+    </div>
+    <div class="arrow">➜</div>
+    <!-- 5 -->
+    <div class="stage">
+      <span class="no">⑤ 화면</span>
+      <h2>위젯 ↔ 데이터 연결</h2>
+      <div class="easy">💡 <b>쉽게 말해:</b> 화면의 각 칸이 <b>어떤 숫자</b>를 보여주는지 지도처럼 표시했다.</div>
+      <div class="mock">
+        <div class="hd" title="제목도 인사이트: kpi.visitors_change_per_10pct_cheaper 값으로 자동 생성">제목 = 핵심 결론 <b>(+16%)</b></div>
+        <div class="kp">
+          <div title="kpi.ytd_visitors_2026 vs 2025 같은 기간">누적<br>방문객</div>
+          <div title="kpi.fx_now vs fx_5y_avg">현재<br>환율</div>
+          <div title="yoy.post.lags[0] (탄력성, R²)">⭐<br>탄력성</div>
+          <div title="kpi.japan_share_2015_2018 → 2023_latest">일본<br>비중</div>
+        </div>
+        <div class="c1" title="monthly_panel: visitors(막대) + krw_per_100jpy(선) + 기간 라벨(음영)">📈 추이 차트 · 막대=방문객, 선=환율, 음영=충격 구간<br><small>← monthly_panel.csv</small></div>
+        <div class="r2">
+          <div title="monthly_panel의 fx_yoy, visitors_yoy + 추세선(탄력성)">⚫ 산점도<br><small>YoY 점 + 추세선</small></div>
+          <div title="results.json의 yoy.post.lags 0~6">📊 시차 막대<br><small>lags 0~6</small></div>
+          <div class="sim" title="슬라이더 환율 ÷ 5년 평균 → (비율)^탄력성 − 1 = 예상 변화. 화면 안에서 바로 계산(예측 아님).">💴 가성비 지수<br><small>브라우저에서 즉시 계산</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="notes">
+      ① <b>재현 가능</b> · <code>analyze.ps1</code> → <code>build_dashboard.ps1</code> 두 번만 실행하면 새 데이터로 다시 만들어진다<br>
+      ② <b>Python 없이</b> · PC에 Python이 없어 회귀분석(최소제곱법)을 PowerShell로 직접 구현했다<br>
+      ③ <b>다음 단계</b> · 수집 단계를 GitHub Actions로 매월 자동 실행하면 "늘 최신인 대시보드"가 된다
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--tealbg);border:1px solid #CFE5E2"></span>방문객·핵심</span>
+      <span><span class="dot" style="background:var(--mbg);border:1px solid #F0DFA8"></span>환율·주의</span>
+      <span><span class="dot" style="background:var(--sbg);border:1px solid #D6E3D4"></span>보조</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

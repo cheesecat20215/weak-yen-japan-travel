@@ -72,4 +72,5 @@ dashboard/            HTML dashboards (EN/KO) + template.html
 ## 🖥️ Dashboard
 
 - [dashboard/dashboard.html](dashboard/dashboard.html) (English) · [dashboard/dashboard.ko.html](dashboard/dashboard.ko.html) (Korean)
+- 🧭 How it works: [dashboard/structure.html](dashboard/structure.html) · [한국어](dashboard/structure.ko.html). One page showing the 5 steps (collect → process → analyze → build → screen) and which data each widget uses
 - Rebuild: `analysis/analyze.ps1` → `analysis/build_dashboard.ps1` (PowerShell only)

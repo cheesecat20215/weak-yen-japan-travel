@@ -105,7 +105,7 @@ const T = {
   ko: {
     title: `엔화가 10% 싸지면, 일본 여행은 <span class="hl">약 ${Math.round(K.visitors_change_per_10pct_cheaper*100)}%</span> 늘었다`,
     subtitle: `2015.01~${K.latest_month.replace("-", ".")} 월별 · 방일 한국인(신규 입국자) × 100엔당 원화 · 탄력성은 2024.04 이후 전년 동월 대비 기준`,
-    lang: `<b>한국어</b> · <a href="dashboard.html">English</a>`,
+    lang: `<a href="structure.ko.html">🧭 작동 구조 보기</a> &nbsp;|&nbsp; <b>한국어</b> · <a href="dashboard.html">English</a>`,
     k: [
       ["2026년 1~" + lastMonthNum + "월 방일 한국인", man(K.ytd_visitors_2026), `전년 같은 기간 대비 <b>${pct(ytdGrowth)}</b>`, true],
       ["100엔당 원화 (" + K.fx_month.replace("-", ".") + ")", fmt(K.fx_now) + "원", `5년 평균 ${fmt(K.fx_5y_avg)}원 대비 <b>${pct(K.fx_vs_5y)}</b>`],
@@ -141,7 +141,7 @@ const T = {
   en: {
     title: `When the yen got 10% cheaper, Japan trips rose <span class="hl">about ${Math.round(K.visitors_change_per_10pct_cheaper*100)}%</span>`,
     subtitle: `Monthly 2015-01 to ${K.latest_month} · Korean visitors to Japan (new entrants) × KRW per 100 JPY · elasticity on year-over-year changes since 2024-04`,
-    lang: `<a href="dashboard.ko.html">한국어</a> · <b>English</b>`,
+    lang: `<a href="structure.html">🧭 How it works</a> &nbsp;|&nbsp; <a href="dashboard.ko.html">한국어</a> · <b>English</b>`,
     k: [
       ["Korean visitors, Jan–" + new Date(2026, lastMonthNum-1, 1).toLocaleString("en-US",{month:"short"}) + " 2026", man(K.ytd_visitors_2026), `<b>${pct(ytdGrowth)}</b> vs same period 2025`, true],
       ["KRW per 100 JPY (" + K.fx_month + ")", fmt(K.fx_now), `<b>${pct(K.fx_vs_5y)}</b> vs 5-yr avg ${fmt(K.fx_5y_avg)}`],

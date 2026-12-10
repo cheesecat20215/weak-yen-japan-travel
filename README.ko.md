@@ -72,4 +72,5 @@ dashboard/            HTML 대시보드 (한/영) + template.html
 ## 🖥️ 대시보드
 
 - [dashboard/dashboard.ko.html](dashboard/dashboard.ko.html) (한국어) · [dashboard/dashboard.html](dashboard/dashboard.html) (English)
+- 🧭 작동 구조도: [dashboard/structure.ko.html](dashboard/structure.ko.html) · [English](dashboard/structure.html). 수집 → 가공 → 분석 → 빌드 → 화면 5단계와, 화면의 위젯이 어떤 데이터를 쓰는지 한 장에 보여줘요
 - 다시 만들기: `analysis/analyze.ps1` → `analysis/build_dashboard.ps1` (PowerShell만 있으면 됨)
