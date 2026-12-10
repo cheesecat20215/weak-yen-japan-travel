@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service architecture — ingest · write · read · backup</title>
+<style>
+  :root { --teal:#1F7A74; --mustard:#C8941A; --sage:#7FA07B; --ink:#1F2A2A; --muted:#5B6866; --line:#E4E9E6; --soft:#F6F8F5; --tbg:#EEF6F5; --mbg:#FBF4E0; --sbg:#EFF4EE; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; color:var(--ink); background:#fff; font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
+  .page { height:100vh; display:grid; grid-template-rows:auto minmax(0,1.15fr) minmax(0,1fr) auto; gap:10px; padding:12px 18px 8px; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; }
+  h1 { margin:0; font-size:21px; font-weight:800; } h1 .hl { color:var(--teal); }
+  .sub { font-size:12px; color:var(--muted); margin-top:3px; }
+  .nav { font-size:12px; color:var(--muted); white-space:nowrap; } .nav a { color:var(--teal); font-weight:700; text-decoration:none; }
+  .diagram { border:1px solid var(--line); border-radius:12px; padding:4px 6px; min-height:0; display:flex; }
+  .diagram svg { width:100%; height:100%; }
+  svg text { font-family:"Pretendard","Malgun Gothic","Segoe UI",sans-serif; fill:var(--ink); }
+  .node { cursor:help; } .node:hover rect { filter:drop-shadow(0 2px 4px rgba(31,42,42,.25)); }
+  .cards { display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:10px; min-height:0; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:9px 12px; min-height:0; overflow:hidden; }
+  .card h2 { margin:0 0 3px; font-size:14.5px; font-weight:800; }
+  .easy { font-size:11.5px; color:var(--muted); margin-bottom:5px; } .easy b { color:var(--ink); }
+  table { width:100%; border-collapse:collapse; font-size:11.8px; }
+  th { text-align:left; font-size:11px; color:var(--muted); font-weight:700; border-bottom:1px solid var(--line); padding:3px 4px; }
+  td { padding:4px 4px; border-bottom:1px solid #F0F3F1; vertical-align:top; line-height:1.35; }
+  td b { color:var(--teal); } .m { color:#9A6F0C; font-weight:700; }
+  .pill { display:inline-block; font-size:10.5px; font-weight:700; border-radius:8px; padding:0 6px; }
+  .ok { background:var(--tbg); color:var(--teal); } .warn { background:var(--mbg); color:#9A6F0C; } .slow { background:var(--sbg); color:#4F6B4C; }
+  .verdict { margin-top:6px; font-size:12px; background:var(--tbg); border-radius:8px; padding:6px 8px; line-height:1.45; }
+  footer { font-size:10.5px; color:var(--muted); line-height:1.4; display:flex; justify-content:space-between; gap:12px; }
+  .legend span { margin-left:12px; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>If it becomes a service: <span class="hl">ingest → write → read → backup</span></h1>
+      <div class="sub">Target design on AWS Seoul + MariaDB (today we are at the GitHub Actions stage) · hover any box for details</div>
+    </div>
+    <div class="nav"><a href="structure.html">← Current structure</a> · <a href="dashboard.html">Dashboard</a> · <a href="architecture.ko.html">한국어</a> · <b>English</b></div>
+  </header>
+
+  <section class="diagram">
+    <svg viewBox="0 0 1400 450" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C8941A"/></marker>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F7A74"/></marker>
+        <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7FA07B"/></marker>
+      </defs>
+
+      <!-- lane titles -->
+      <g font-size="15" font-weight="800">
+        <text x="20" y="24">① Sources</text>
+        <text x="290" y="24">② Ingest (write path)</text>
+        <text x="585" y="24">③ Store — MariaDB</text>
+        <text x="1040" y="24">④ Serve (read path)</text>
+      </g>
+
+      <!-- ① sources -->
+      <g class="node"><title>Bank of Korea ECOS Open API. KRW per 100 JPY reference rate, once per business day. Free (API key). The source in use today.</title>
+        <rect x="20" y="40" width="215" height="58" rx="10" fill="#FBF4E0" stroke="#E8CF86"/><text x="34" y="64" font-size="14" font-weight="800">🏦 Bank of Korea ECOS</text><text x="34" y="85" font-size="12" fill="#5B6866">Daily · free · primary</text></g>
+      <g class="node"><title>Korea Eximbank FX Open API. Once per business day, free. Fallback when ECOS is down.</title>
+        <rect x="20" y="110" width="215" height="58" rx="10" fill="#FBF4E0" stroke="#E8CF86"/><text x="34" y="134" font-size="14" font-weight="800">🏦 Korea Eximbank</text><text x="34" y="155" font-size="12" fill="#5B6866">Daily · free · fallback</text></g>
+      <g class="node"><title>Paid API added when near-real-time rates are needed (e.g. ExchangeRate-API, fastFOREX, Open Exchange Rates). Hourly to per-second, about $10–$54/month. Per-second streaming $199+.</title>
+        <rect x="20" y="180" width="215" height="58" rx="10" fill="#fff" stroke="#C8941A" stroke-dasharray="6 4"/><text x="34" y="204" font-size="14" font-weight="800">⚡ Commercial FX API</text><text x="34" y="225" font-size="12" fill="#5B6866">Hourly–1s · paid · optional</text></g>
+      <g class="node"><title>Japan MOJ immigration stats (e-Stat), Korean departure stats. Published monthly.</title>
+        <rect x="20" y="250" width="215" height="58" rx="10" fill="#EFF4EE" stroke="#C9D9C6"/><text x="34" y="274" font-size="14" font-weight="800">✈️ Travel statistics</text><text x="34" y="295" font-size="12" fill="#5B6866">Monthly · free (e-Stat etc.)</text></g>
+
+      <!-- ② collect -->
+      <g class="node"><title>Amazon EventBridge Scheduler: an alarm clock that wakes the collector. Daily → every minute for near-real-time.</title>
+        <rect x="290" y="45" width="220" height="58" rx="10" fill="#fff" stroke="#E4E9E6"/><text x="304" y="69" font-size="14" font-weight="800">⏰ Scheduler</text><text x="304" y="90" font-size="12" fill="#5B6866">EventBridge · daily / every min</text></g>
+      <g class="node"><title>AWS Lambda: a function that runs only when needed, no server to keep on. Call API → validate (missing values, outliers) → raw to S3, clean rows to the DB. On failure: retry, then the fallback source.</title>
+        <rect x="290" y="150" width="220" height="70" rx="10" fill="#FBF4E0" stroke="#C8941A" stroke-width="2"/><text x="304" y="176" font-size="14" font-weight="800">🐍 Collector (Lambda)</text><text x="304" y="196" font-size="12" fill="#5B6866">fetch → validate → write</text><text x="304" y="212" font-size="12" fill="#5B6866">retry · fallback on failure</text></g>
+      <g class="node"><title>Amazon S3: raw JSON kept as-is in dated files. With versioning, overwritten files keep old versions. If the DB is lost entirely, it can be refilled from here.</title>
+        <rect x="290" y="265" width="220" height="58" rx="10" fill="#EFF4EE" stroke="#7FA07B"/><text x="304" y="289" font-size="14" font-weight="800">🪣 Raw archive (S3)</text><text x="304" y="310" font-size="12" fill="#5B6866">dated JSON · versioned</text></g>
+
+      <!-- ③ store: region + AZs -->
+      <rect x="570" y="36" width="440" height="300" rx="14" fill="none" stroke="#1F7A74" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text x="584" y="56" font-size="12" font-weight="700" fill="#1F7A74">AWS Seoul region (ap-northeast-2) · RDS for MariaDB</text>
+      <rect x="582" y="66" width="200" height="260" rx="10" fill="#F6F8F5"/><text x="594" y="84" font-size="11.5" fill="#5B6866">Availability Zone A (data center 1)</text>
+      <rect x="798" y="66" width="200" height="260" rx="10" fill="#F6F8F5"/><text x="810" y="84" font-size="11.5" fill="#5B6866">Availability Zone C (data center 2)</text>
+      <g class="node"><title>Primary (formerly "master"): the only DB that takes writes (INSERT/UPDATE). Every change starts here.</title>
+        <rect x="594" y="96" width="176" height="70" rx="10" fill="#FBF4E0" stroke="#C8941A" stroke-width="2"/><text x="606" y="122" font-size="14" font-weight="800">🗄️ Primary</text><text x="606" y="142" font-size="12" fill="#5B6866">writes (formerly master)</text><text x="606" y="158" font-size="12" fill="#5B6866">INSERT · UPDATE</text></g>
+      <g class="node"><title>Multi-AZ standby: synchronously replicated (a write completes only once both copies have it). Idle normally; if the primary dies it becomes the new primary automatically in 1–2 minutes. Zero data loss.</title>
+        <rect x="810" y="96" width="176" height="70" rx="10" fill="#fff" stroke="#C8941A" stroke-dasharray="6 4"/><text x="822" y="122" font-size="14" font-weight="800">🛟 Standby</text><text x="822" y="142" font-size="12" fill="#5B6866">Multi-AZ auto failover</text><text x="822" y="158" font-size="12" fill="#5B6866">idle until needed</text></g>
+      <g class="node"><title>Read replica (formerly "slave"): receives the primary's changes a few seconds late (async). Serves app and dashboard reads (SELECT) to offload the primary. Can scale to several.</title>
+        <rect x="810" y="216" width="176" height="70" rx="10" fill="#EEF6F5" stroke="#1F7A74" stroke-width="2"/><text x="822" y="242" font-size="14" font-weight="800">📖 Read replica</text><text x="822" y="262" font-size="12" fill="#5B6866">reads (formerly slave)</text><text x="822" y="278" font-size="12" fill="#5B6866">SELECT · scale out</text></g>
+      <g class="node"><title>Automated backups: daily snapshot + change logs every 5 minutes → restore to any point within the retention window (7–35 days), i.e. PITR. For recovering accidental deletes.</title>
+        <rect x="594" y="216" width="176" height="70" rx="10" fill="#EFF4EE" stroke="#7FA07B"/><text x="606" y="242" font-size="14" font-weight="800">💾 Automated backup</text><text x="606" y="262" font-size="12" fill="#5B6866">daily snapshot + PITR</text><text x="606" y="278" font-size="12" fill="#5B6866">any point in 7–35 days</text></g>
+
+      <!-- ④ serve -->
+      <g class="node"><title>Read API (API Gateway + Lambda): apps read through this window, never the DB directly. Frequent values (today's rate) are cached to cut DB queries.</title>
+        <rect x="1060" y="96" width="210" height="70" rx="10" fill="#EEF6F5" stroke="#1F7A74"/><text x="1074" y="122" font-size="14" font-weight="800">🔌 Read API</text><text x="1074" y="142" font-size="12" fill="#5B6866">API Gateway + Lambda</text><text x="1074" y="158" font-size="12" fill="#5B6866">cache lowers DB load</text></g>
+      <g class="node"><title>CloudFront (CDN) + S3: serves static files like the dashboard HTML fast from nearby edge servers.</title>
+        <rect x="1060" y="216" width="210" height="70" rx="10" fill="#EEF6F5" stroke="#1F7A74"/><text x="1074" y="242" font-size="14" font-weight="800">🌐 Web (CDN)</text><text x="1074" y="262" font-size="12" fill="#5B6866">CloudFront + S3</text><text x="1074" y="278" font-size="12" fill="#5B6866">dashboard HTML</text></g>
+      <g class="node"><title>End users: travel-app users (B2C), travel-agency staff (B2B).</title>
+        <rect x="1300" y="150" width="88" height="80" rx="10" fill="#fff" stroke="#1F7A74"/><text x="1344" y="182" font-size="22" text-anchor="middle">📱🖥️</text><text x="1344" y="208" font-size="12" text-anchor="middle" font-weight="700">Users</text></g>
+
+      <!-- ⑤ DR region -->
+      <rect x="290" y="355" width="720" height="86" rx="14" fill="#EFF4EE" stroke="#7FA07B" stroke-dasharray="3 3"/>
+      <text x="304" y="376" font-size="12" font-weight="700" fill="#4F6B4C">⑤ Disaster recovery — AWS Tokyo region (ap-northeast-1): copies that survive a full Seoul outage</text>
+      <g class="node"><title>S3 cross-region replication: raw JSON copied to Tokyo automatically.</title>
+        <rect x="304" y="385" width="206" height="46" rx="9" fill="#fff" stroke="#7FA07B"/><text x="318" y="413" font-size="13" font-weight="700">🪣 Raw copy (S3 replication)</text></g>
+      <g class="node"><title>DB snapshots copied to Tokyo daily. If Seoul goes down entirely, build a new DB in Tokyo from them (hours; up to a day of data lost).</title>
+        <rect x="594" y="385" width="392" height="46" rx="9" fill="#fff" stroke="#7FA07B"/><text x="608" y="413" font-size="13" font-weight="700">💾 DB snapshot copy → restore a DB in Tokyo in an emergency</text></g>
+
+      <!-- arrows: write (mustard) -->
+      <g stroke="#C8941A" stroke-width="2.2" fill="none" marker-end="url(#aw)">
+        <path d="M235 69 C265 69 262 175 288 178"/>
+        <path d="M235 139 C262 139 262 182 288 184"/>
+        <path d="M235 209 C262 209 262 192 288 192"/>
+        <path d="M235 279 C262 279 262 200 288 200"/>
+        <path d="M400 103 L400 148"/>
+        <path d="M510 175 C550 175 555 131 592 131"/>
+      </g>
+      <g stroke="#C8941A" stroke-width="2.2" fill="none" marker-end="url(#aw)" marker-start="url(#aw)"><path d="M772 131 L808 131"/></g>
+      <text x="514" y="122" font-size="11.5" font-weight="700" fill="#9A6F0C">write INSERT</text>
+      <text x="773" y="124" font-size="10.5" font-weight="700" fill="#9A6F0C">sync</text>
+      <!-- read (teal) -->
+      <g stroke="#1F7A74" stroke-width="2.2" fill="none" marker-end="url(#ar)">
+        <path d="M770 150 C800 180 790 230 808 240" stroke-dasharray="5 4"/>
+        <path d="M986 245 C1025 245 1020 140 1058 135"/>
+        <path d="M1270 131 C1290 131 1285 170 1298 178"/>
+        <path d="M1270 251 C1290 251 1285 212 1298 205"/>
+      </g>
+      <text x="726" y="200" font-size="10.5" font-weight="700" fill="#1F7A74">async</text>
+      <text x="992" y="196" font-size="11.5" font-weight="700" fill="#1F7A74">read SELECT</text>
+      <!-- backup (sage) -->
+      <g stroke="#7FA07B" stroke-width="2" fill="none" marker-end="url(#ab)" stroke-dasharray="5 4">
+        <path d="M400 223 L400 263"/>
+        <path d="M682 166 L682 214"/>
+        <path d="M400 323 L400 383"/>
+        <path d="M682 286 L682 383"/>
+      </g>
+      <text x="406" y="247" font-size="10.5" font-weight="700" fill="#4F6B4C">store raw</text>
+      <text x="688" y="342" font-size="10.5" font-weight="700" fill="#4F6B4C">daily copy</text>
+      <text x="406" y="342" font-size="10.5" font-weight="700" fill="#4F6B4C">auto replicate</text>
+    </svg>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <h2>🚨 What if a server goes down?</h2>
+      <div class="easy">💡 <b>In plain words:</b> <b>RTO</b> = time until service is back, <b>RPO</b> = how much data is lost</div>
+      <table>
+        <tr><th>Failure</th><th>Response</th><th>RTO</th><th>RPO</th></tr>
+        <tr><td>Primary DB fails</td><td>Standby promoted <b>automatically</b></td><td><span class="pill ok">1–2 min</span></td><td><span class="pill ok">0</span></td></tr>
+        <tr><td>Data center (AZ) outage</td><td>Same (standby in another building)</td><td><span class="pill ok">1–2 min</span></td><td><span class="pill ok">0</span></td></tr>
+        <tr><td>Read replica fails</td><td>API falls back to primary; new replica</td><td><span class="pill ok">minutes</span></td><td><span class="pill ok">0</span></td></tr>
+        <tr><td>Data deleted by mistake</td><td>PITR: restore to <b>just before</b> the delete</td><td><span class="pill warn">tens of min</span></td><td><span class="pill warn">≤5 min</span></td></tr>
+        <tr><td>Whole Seoul region down</td><td>New DB from Tokyo snapshot (manual)</td><td><span class="pill slow">hours</span></td><td><span class="pill slow">≤1 day</span></td></tr>
+        <tr><td>FX source (API) down</td><td>Retry → fallback (Eximbank)</td><td><span class="pill ok">auto</span></td><td><span class="pill ok">0</span></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>💰 Monthly cost by stage (rough)</h2>
+      <div class="easy">💡 <b>In plain words:</b> each safeguard (standby, replica, overseas copy) multiplies the DB cost</div>
+      <table>
+        <tr><th>Stage</th><th>Setup</th><th>Per month</th></tr>
+        <tr><td><b>v1 now</b></td><td>GitHub Actions + ECOS + static HTML</td><td><b>$0</b></td></tr>
+        <tr><td><b>v2 small service</b></td><td>1 small MariaDB (single AZ, 20 GB) + backups + Lambda/S3</td><td class="m">~$20–30</td></tr>
+        <tr><td><b>v3 resilient</b></td><td>+ standby (Multi-AZ, ×2) + read replica + Tokyo copy</td><td class="m">~$60–100</td></tr>
+        <tr><td>+ near-real-time FX</td><td>hourly ~$10 · 5 min ~$30 · 1 min $18–35</td><td class="m">+$10~35</td></tr>
+        <tr><td>+ per-second streaming</td><td>trading grade</td><td class="m">+$54~199↑</td></tr>
+      </table>
+      <div class="easy" style="margin-top:5px">Lambda, scheduler and API calls stay near the free tier at this scale. Prices are estimates from public sources; confirm with the AWS Pricing Calculator.</div>
+    </div>
+
+    <div class="card">
+      <h2>⚡ Do we really need real-time?</h2>
+      <div class="easy">💡 <b>In plain words:</b> match how fast the data changes and <b>how fast decisions are made</b></div>
+      <table>
+        <tr><th>Source</th><th>Refresh</th><th>Cost</th></tr>
+        <tr><td>Bank of Korea ECOS</td><td>daily</td><td>free ✅ in use</td></tr>
+        <tr><td>Korea Eximbank</td><td>daily</td><td>free (fallback)</td></tr>
+        <tr><td>Commercial FX API</td><td>hourly–1s</td><td>$10–199/mo</td></tr>
+        <tr><td>Google (Finance/Sheets)</td><td>up to ~20 min delay</td><td>no official API ⚠️ no redistribution</td></tr>
+      </table>
+      <div class="verdict">✅ <b>Recommendation:</b> travel is <b>decided over weeks</b> → <b>hourly refresh (~$10/mo)</b> is enough. Per-second data only matters for FX exchange or trading.<br>🔁 At 1-minute refresh that is 1,440 writes a day → that is when read/write separation starts to pay off.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div>⚠️ <b>For MariaDB, AWS RDS</b> is the natural fit. Google Cloud SQL supports MySQL, PostgreSQL and SQL Server only, so on Google pick <b>MySQL</b>, MariaDB's close sibling. Costs are estimates from public prices and comparison sites as of 2026-12.</div>
+    <div class="legend"><span><b style="color:#C8941A">━ write</b></span><span><b style="color:#1F7A74">━ read</b></span><span><b style="color:#7FA07B">┅ backup/replication</b></span></div>
+  </footer>
+</div>
+</body>
+</html>

@@ -51,7 +51,7 @@
       <h1>How this dashboard <span class="hl">works</span> — 5 steps from raw data to screen</h1>
       <div class="sub">3 raw sources → PowerShell processing & analysis → JSON results → HTML build → EN/KO dashboards · hover any box for details</div>
     </div>
-    <div class="nav"><a href="dashboard.html">← Back to dashboard</a> · <a href="structure.ko.html">한국어</a> · <b>English</b></div>
+    <div class="nav"><a href="dashboard.html">← Back to dashboard</a> · <a href="architecture.html">🏗️ Service architecture →</a> · <a href="structure.ko.html">한국어</a> · <b>English</b></div>
   </header>
 
   <section class="flow">
@@ -147,7 +147,7 @@
     <div class="notes">
       ① <b>Reproducible</b> · run <code>analyze.ps1</code> → <code>build_dashboard.ps1</code> and it rebuilds from new data<br>
       ② <b>No Python</b> · this PC has no Python, so the least-squares regression is implemented directly in PowerShell<br>
-      ③ <b>Next step</b> · run the collection step monthly with GitHub Actions for an "always up to date" dashboard
+      ③ <b>Next step</b> · run the collection step monthly with GitHub Actions for an "always up to date" dashboard (✅ done) · service-scale design on the <a href="architecture.html" style="color:var(--teal);font-weight:700">architecture page</a>
     </div>
     <div class="legend">
       <span><span class="dot" style="background:var(--tealbg);border:1px solid #CFE5E2"></span>Visitors · key</span>

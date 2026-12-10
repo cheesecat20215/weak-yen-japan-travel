@@ -51,7 +51,7 @@
       <h1>이 대시보드는 <span class="hl">어떻게 작동하나</span> — 데이터가 화면이 되기까지 5단계</h1>
       <div class="sub">원본 데이터 3종 → PowerShell 가공·분석 → JSON 결과 → HTML 빌드 → 한/영 대시보드 · 상자에 마우스를 올리면 설명이 나와요</div>
     </div>
-    <div class="nav"><a href="dashboard.ko.html">← 대시보드로</a> · <b>한국어</b> · <a href="structure.html">English</a></div>
+    <div class="nav"><a href="dashboard.ko.html">← 대시보드로</a> · <a href="architecture.ko.html">🏗️ 서비스 아키텍처 →</a> · <b>한국어</b> · <a href="structure.html">English</a></div>
   </header>
 
   <section class="flow">
@@ -147,7 +147,7 @@
     <div class="notes">
       ① <b>재현 가능</b> · <code>analyze.ps1</code> → <code>build_dashboard.ps1</code> 두 번만 실행하면 새 데이터로 다시 만들어진다<br>
       ② <b>Python 없이</b> · PC에 Python이 없어 회귀분석(최소제곱법)을 PowerShell로 직접 구현했다<br>
-      ③ <b>다음 단계</b> · 수집 단계를 GitHub Actions로 매월 자동 실행하면 "늘 최신인 대시보드"가 된다
+      ③ <b>다음 단계</b> · 수집 단계를 GitHub Actions로 매월 자동 실행하면 "늘 최신인 대시보드"가 된다 (✅ 적용됨) · 서비스 규모 설계는 <a href="architecture.ko.html" style="color:var(--teal);font-weight:700">아키텍처 페이지</a>
     </div>
     <div class="legend">
       <span><span class="dot" style="background:var(--tealbg);border:1px solid #CFE5E2"></span>방문객·핵심</span>

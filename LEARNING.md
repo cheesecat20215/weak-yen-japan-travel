@@ -86,3 +86,16 @@
 - The API key lives in **GitHub Secrets** (`ECOS_API_KEY`), never in the code.
 
 🎤 **Interview line:** "I made collection incremental and idempotent, then scheduled it with GitHub Actions, so the dashboard stays current at zero cost."
+## 11. Resilience: Multi-AZ · read replicas · PITR · disaster recovery (RTO/RPO)
+
+💡 **In plain words:** decide in advance, per failure type, **how fast** service comes back (RTO) and **how much data** is lost (RPO).
+
+| Safeguard | What it protects against | Common confusion |
+|---|---|---|
+| 🛟 Multi-AZ standby | DB server or data-center failure → auto failover in 1–2 min, zero loss | **Can't serve reads** (standby only) |
+| 📖 Read replica | Spreading read load | Async, a few seconds behind → **not a backup** |
+| 💾 PITR (point-in-time restore) | Accidental deletes | Replicas copy the delete too, so you need this |
+| 🗾 Cross-region snapshot | Whole-region outage | Recovery takes hours, up to a day of data lost |
+| 🪣 Raw archive in S3 | The DB is corrupted entirely | With raw data, the DB can always be rebuilt |
+
+🎤 **Interview line:** "Replication buys availability and backups buy recovery, so you need both; I set RTO/RPO per failure type and placed Multi-AZ, PITR and cross-region snapshots accordingly."
