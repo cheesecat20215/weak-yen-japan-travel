@@ -36,6 +36,6 @@ jobs:
           ./analysis/build_dashboard.ps1
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/fx_daily_ecos.csv dashboard/dashboard.html dashboard/dashboard.ko.html
+          git add data/fx_daily_ecos.csv dashboard/dashboard.html dashboard/dashboard.ko.html dashboard/index.html
           git commit -m "환율 자동 갱신: $(Import-Csv data/fx_daily_ecos.csv | Select-Object -Last 1 | ForEach-Object { "$($_.date) 100엔 = $($_.krw_per_100jpy)원" })"
           git push

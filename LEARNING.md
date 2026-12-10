@@ -128,3 +128,13 @@
 - The **Tech stack tab** on the architecture page covers 21 tools by purpose, reason, alternatives and cost.
 
 🎤 **Interview line:** "I chose tools to fit the scale and budget, not the trend: $0 today with GitHub Actions and CSV, plus a clear trigger for moving to Lambda and MariaDB once users arrive."
+## 15. Competitive analysis and positioning: "Does someone already do this for free?"
+
+💡 **In plain words:** before building, find **services that already solve the same problem**, and check **what they give away free and how big they are**. The **open space** left over is where you can stand.
+
+- **Include substitutes:** a yen alert app competes not only with other alert apps but with **exchange apps like Toss and Travel Wallet**, which bundle alerts and exchange for free.
+- **Positioning map:** plot competitors on two axes (covers FX / covers flight and hotel prices) and the **empty quadrant** appears → a "total trip cost index".
+- **Unit economics:** work backwards from commission per booking (~₩7,500) × conversion rate to the **user scale** you'd need.
+- **A sober verdict is a deliverable too:** deciding **not** to do something, with evidence ("weak business, strong portfolio"), is part of the analyst's job.
+
+🎤 **Interview line:** "Once I counted substitutes, I found yen alerts were already free. So I narrowed to the empty spot on the positioning map, a total trip cost index, and chose to validate demand with a landing page before building an app."

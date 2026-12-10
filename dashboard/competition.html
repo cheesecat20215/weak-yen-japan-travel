@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엔저 여행 — 경쟁·실현 가능성 / Competition & viability</title>
+<script src="nav.js"></script>
+<style>
+  :root { --teal:#1F7A74; --mustard:#D9A520; --sage:#7FA882; --red:#C2553D; --ink:#1F2A2A; --muted:#5B6866; --dim:#8A9592; --line:#E1E6E3; --soft:#F3F6F3; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:#FAFBFA; color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
+  .wrap { max-width:1360px; margin:0 auto; padding:16px 28px 26px; }
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .logo { width:38px; height:38px; border-radius:11px; display:grid; place-items:center; font-size:20px; background:#FBEDE9; border:1px solid var(--line); }
+  h1 { margin:0; font-size:20px; font-weight:800; } h1 .hl { color:var(--red); }
+  .sub { font-size:12px; color:var(--muted); margin-top:2px; }
+  h2 { font-size:16px; font-weight:800; margin:0 0 4px; display:flex; align-items:center; gap:8px; }
+  .hint { font-size:12.3px; color:var(--muted); margin-bottom:10px; } .hint b { color:var(--ink); }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 18px; }
+
+  /* verdict */
+  .bottom-line { display:grid; grid-template-columns:1fr 2.3fr; gap:14px; margin-bottom:14px; }
+  .bl { background:linear-gradient(135deg, #2B3A3A, #1F2A2A); color:#fff; border-radius:18px; padding:18px 22px; }
+  .bl .e { font-size:11.5px; font-weight:800; opacity:.7; letter-spacing:.4px; }
+  .bl h3 { margin:8px 0 8px; font-size:21px; line-height:1.4; }
+  .bl h3 .y { color:#F5C95B; } .bl h3 .g { color:#7FD6C9; }
+  .bl p { margin:0; font-size:13px; line-height:1.6; opacity:.9; }
+  .verdicts { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  .vd { background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 16px; display:flex; flex-direction:column; gap:8px; }
+  .vd .t { font-size:13px; font-weight:800; color:var(--muted); }
+  .meter { display:flex; gap:4px; } .meter i { flex:1; height:8px; border-radius:4px; background:#EEF1EE; }
+  .lvl { font-size:19px; font-weight:900; line-height:1.25; }
+  .lvl.low { color:var(--red); } .lvl.mid { color:#B98400; } .lvl.high { color:var(--teal); }
+  .vd p { margin:0; font-size:12.3px; color:var(--muted); line-height:1.5; } .vd p b { color:var(--ink); }
+
+  /* competitors */
+  .mid { display:grid; grid-template-columns:1.6fr 1fr; gap:14px; margin-bottom:14px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { text-align:left; font-size:11px; color:var(--dim); font-weight:800; padding:6px 6px; border-bottom:1px solid var(--line); }
+  td { padding:8px 6px; border-bottom:1px solid #EEF1EE; color:#33413F; vertical-align:top; line-height:1.45; }
+  td b { color:var(--ink); }
+  tr.grp td { background:var(--soft); font-weight:800; font-size:12px; color:var(--muted); padding:6px 8px; }
+  tr.us td { background:#FFF8E6; }
+  .tag { display:inline-block; font-size:10.5px; font-weight:800; border-radius:7px; padding:1px 7px; white-space:nowrap; }
+  .tag.r { background:#FBEDE9; color:var(--red); } .tag.y { background:#FFF3D1; color:#7A5200; } .tag.g { background:#E5F4EE; color:#1F7A55; }
+  .money { display:inline-block; font-weight:800; color:#7A5200; background:#FFF3D1; border:1px solid #F1D48A; border-radius:8px; padding:0 7px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  svg text { font-family:inherit; }
+
+  /* bottom */
+  .low3 { display:grid; grid-template-columns:1fr 1fr 1.15fr; gap:14px; }
+  .chk { display:flex; flex-direction:column; gap:7px; }
+  .ck { display:grid; grid-template-columns:26px 1fr; gap:8px; font-size:12.8px; line-height:1.45; color:#33413F; } .ck b { color:var(--ink); }
+  .ck .i { font-size:15px; }
+  .calc { display:flex; flex-direction:column; gap:8px; font-size:12.8px; color:#33413F; }
+  .eq { display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:13.5px; font-weight:700; }
+  .eq .op { color:var(--dim); }
+  .bigm { font-size:22px; padding:2px 10px; }
+  .fix { counter-reset:f; display:flex; flex-direction:column; gap:7px; }
+  .fx { display:grid; grid-template-columns:24px 1fr; gap:8px; font-size:12.8px; line-height:1.45; color:#33413F; }
+  .fx .n { width:24px; height:24px; border-radius:50%; background:var(--teal); color:#fff; display:grid; place-items:center; font-size:12px; font-weight:800; }
+  .fx b { color:var(--ink); }
+  .src { font-size:11px; color:var(--dim); line-height:1.6; margin-top:14px; }
+  .src a { color:var(--muted); }
+  body.ko .en, body.en .ko { display:none !important; }
+</style>
+</head>
+<body class="ko">
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">⚔️</div><div>
+      <h1><span class="ko">시장에서 통할까? — <span class="hl">경쟁·실현 가능성</span></span><span class="en">Would it survive the market? — <span class="hl">competition & viability</span></span></h1>
+      <div class="sub"><span class="ko">실제 경쟁 서비스와 비교한 냉정한 평가 · 2026년 12월 공개 자료 기준</span><span class="en">A sober comparison with real competitors · based on public sources, December 2026</span></div></div></div>
+    <div id="nav"></div>
+  </header>
+
+  <section class="bottom-line">
+    <div class="bl">
+      <div class="e"><span class="ko">한 줄 결론</span><span class="en">BOTTOM LINE</span></div>
+      <h3><span class="ko">사업으로는 <span class="y">아직 약하고</span>,<br>포트폴리오로는 <span class="g">강하다</span></span><span class="en">As a business it's <span class="y">still weak</span>;<br>as a portfolio it's <span class="g">strong</span></span></h3>
+      <p><span class="ko">"엔화 알림"은 토스·트래블월렛 같은 앱이 <b>무료로, 환전까지 한 번에</b> 해 준다. 살아남을 길은 하나: 환율 + 항공권 + 숙소를 합친 <b>"지금 일본 가기 좋은가?" 총 여행비 지수</b>.</span><span class="en">"Yen alerts" already come <b>free, with one-tap exchange</b>, from apps like Toss and Travel Wallet. The one way through: a <b>"Is now a good time for Japan?" total trip cost index</b> that combines FX, flights and hotels.</span></p>
+    </div>
+    <div class="verdicts" id="verdicts"></div>
+  </section>
+
+  <section class="mid">
+    <div class="card">
+      <h2>🗺️ <span class="ko">실제 경쟁 서비스</span><span class="en">Real competitors</span></h2>
+      <div class="hint"><span class="ko">💡 쉽게 말해: 우리가 하려는 일의 <b>각 조각은 이미 누군가 무료로</b> 하고 있다. 아직 아무도 안 한 건 "조각을 합친 것"뿐.</span><span class="en">💡 In plain words: <b>every piece</b> of this idea <b>already exists for free</b> somewhere. Only the combination is untaken.</span></div>
+      <table id="comp"></table>
+    </div>
+    <div class="card">
+      <h2>🎯 <span class="ko">포지셔닝: 빈자리는 어디?</span><span class="en">Positioning: where's the gap?</span></h2>
+      <div class="hint"><span class="ko">가로 = 항공·숙소 가격을 보나, 세로 = 환율을 보나</span><span class="en">X = covers flight/hotel prices, Y = covers FX</span></div>
+      <svg id="map" viewBox="0 0 420 330" style="width:100%;height:auto"></svg>
+    </div>
+  </section>
+
+  <section class="low3">
+    <div class="card">
+      <h2>🛠️ <span class="ko">혼자서 실행 가능한가?</span><span class="en">Can a solo builder ship it?</span></h2>
+      <div class="hint"><span class="ko">기술보다 <b>법·사업자 요건</b>이 먼저 막힌다</span><span class="en"><b>Legal and business requirements</b> block you before the tech does</span></div>
+      <div class="chk" id="chk"></div>
+    </div>
+    <div class="card">
+      <h2>💰 <span class="ko">돈 계산: 제휴 수익</span><span class="en">The math: affiliate revenue</span></h2>
+      <div class="hint"><span class="ko">숙소 예약 1건 수수료로 계산해 보면</span><span class="en">Working from the commission on one hotel booking</span></div>
+      <div class="calc" id="calc"></div>
+    </div>
+    <div class="card">
+      <h2>🔧 <span class="ko">통하려면 보완할 5가지</span><span class="en">Five fixes to have a chance</span></h2>
+      <div class="hint"><span class="ko">로드맵에 반영할 우선순위 순</span><span class="en">In priority order, to feed the roadmap</span></div>
+      <div class="fix" id="fix"></div>
+    </div>
+  </section>
+
+  <div class="src" id="src"></div>
+</div>
+<script>
+let LANG = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko";
+const T = (ko, en) => ({ ko, en }); const L = o => (o && typeof o === "object" && "ko" in o) ? o[LANG] : o;
+const M = s => `<span class="money">${s}</span>`;
+const VERD = [
+  { t:T("B2C 환율 알림","B2C FX alerts"), lv:1, l:T("낮음","Low"), c:"low", p:T("수천만 명이 쓰는 은행·핀테크 앱이 <b>무료</b>로, <b>환전까지</b> 해 준다","Banks and fintechs with tens of millions of users do it <b>free</b>, <b>with exchange</b>") },
+  { t:T("제휴 예약 수익","Affiliate revenue"), lv:1, l:T("낮음","Low"), c:"low", p:T("예약 1건에 몇천 원 → 혼자서 닿기 어려운 <b>규모</b>가 필요","A few thousand won per booking → needs <b>scale</b> a solo builder rarely reaches") },
+  { t:T("B2B 리포트","B2B reports"), lv:2, l:T("유료 낮음 · 무료 중간","Paid low · free medium"), c:"mid", p:T("항공사·대형 여행사는 <b>자체 예약 데이터</b>가 더 좋다. 무료 리포트로 <b>고객 확보용</b>은 가능","Airlines and big agencies have <b>better booking data</b>. Works as a <b>free lead magnet</b>") },
+  { t:T("포트폴리오 가치","Portfolio value"), lv:5, l:T("높음","High"), c:"high", p:T("수집 자동화 → 탄력성 분석 → KPI → 경쟁 분석 → <b>냉정한 판단</b>까지 그로스 분석 전 과정","Pipeline → elasticity → KPIs → competition → an <b>honest go/no-go</b>: the full growth-analyst loop") }
+];
+const COMP = [
+  { g:T("💱 환율 알림·환전 (가장 강한 경쟁)","💱 FX alerts & exchange (strongest competition)") },
+  { n:T("토스뱅크 외화통장","Toss Bank FX account"), o:T("목표 환율 알림 + <b>자동 환전</b>, 17개 통화","Target-rate alerts + <b>auto-exchange</b>, 17 currencies"), p:T(`환전 수수료 ${M("0원")} (공식 안내)`,`${M("₩0")} exchange fee (official)`), s:T("대형","Large"), v:["r", T("우리보다 강함","Stronger")] },
+  { n:T("트래블월렛","Travel Wallet"), o:T("목표 환율 도달 시 <b>자동 충전</b>","<b>Auto top-up</b> at a target rate"), p:T("무료 환전","Free exchange"), s:T("MAU 160만 · 카드 800만 장 (2025.07 보도)","1.6M MAU · 8M cards (Jul 2025 press)"), v:["r", T("우리보다 강함","Stronger")] },
+  { n:T("하나 트래블로그","Hana Travelog"), o:T("여행 카드 + 무료 환전","Travel card + free exchange"), p:T("무료 환전","Free exchange"), s:T("가입자 1,000만+ (2025.12 보도)","10M+ subscribers (Dec 2025 press)"), v:["r", T("우리보다 강함","Stronger")] },
+  { n:T("카카오뱅크 · 신한 SOL트래블","KakaoBank · Shinhan SOL Travel"), o:T("목표 환율 알림(카카오뱅크) · 여행 카드","Target-rate alerts (KakaoBank) · travel card"), p:T("무료 · 우대 환율","Free · preferential rates"), s:T("대형 · SOL트래블 카드 200만+ (보도)","Large · SOL Travel 2M+ cards (press)"), v:["r", T("우리보다 강함","Stronger")] },
+  { g:T("✈️ 항공·숙소 가격 알림","✈️ Flight & hotel price alerts") },
+  { n:T("구글 항공권 · 스카이스캐너","Google Flights · Skyscanner"), o:T("노선·날짜별 <b>가격 하락 알림</b>","<b>Price-drop alerts</b> by route and date"), p:T("무료","Free"), s:T("글로벌","Global"), v:["r", T("가격 데이터 압도적","Far better price data")] },
+  { n:T("마이리얼트립 · 여기어때 · NOL","MyRealTrip · Yeogi · NOL"), o:T("자체 특가·푸시","Own deals and push"), p:T("무료","Free"), s:T("대형","Large"), v:["y", T("환율은 안 봄","Ignore FX")] },
+  { g:T("📊 B2B 수요 데이터","📊 B2B demand data") },
+  { n:"ForwardKeys · OAG", o:T("예약·발권·좌석 기반 수요 데이터","Booking, ticketing and seat-based demand data"), p:T("견적 문의 (비공개)","Quote only"), s:T("글로벌 기업용","Global enterprise"), v:["r", T("데이터 질 압도적","Far better data")] },
+  { n:T("JNTO · 한국관광 데이터랩","JNTO · Korea Tourism Data Lab"), o:T("월별 방문객 공식 통계","Official monthly visitor stats"), p:T("무료","Free"), s:T("공공","Public"), v:["y", T("우리 원천 데이터","Our own source")] },
+  { us:true, n:T("⭐ 우리 (엔저 여행)","⭐ Us (weak-yen travel)"), o:T("환율 + 방문객 탄력성 → <b>가성비 지수</b>, 평일 자동 갱신","FX + visitor elasticity → <b>value index</b>, weekday auto-refresh"), p:T(`운영비 ${M("$0")}`,`Running cost ${M("$0")}`), s:T("사용자 0명","0 users"), v:["g", T("조합은 빈자리","The combo is open")] }
+];
+const CHK = [
+  ["✅", T("<b>웹 대시보드 + 이메일·웹 푸시 알림</b>: 지금 기술로 바로 가능","<b>Web dashboard + email/web-push alerts</b>: doable now")],
+  ["⚠️", T("<b>카카오 알림톡</b>: 사업자 등록 + 인증된 비즈니스 채널 필요. 광고성 문구 불가","<b>KakaoTalk AlimTalk</b>: needs a business registration and verified channel; no ad copy")],
+  ["⚠️", T("<b>앱 출시·연락처 수집</b>: 개인정보 처리방침 + 동의, 마케팅 푸시는 별도 수신 동의","<b>App launch / contact data</b>: privacy policy + consent; marketing pushes need separate opt-in")],
+  ["⚠️", T("<b>제휴 링크</b>: 광고임을 표시해야 함 (공정위 지침)","<b>Affiliate links</b>: must be disclosed as ads (KFTC guidelines)")],
+  ["⚠️", T("<b>환율 정보</b>: '투자 조언 아님' 고지, \"지금 사세요\" 같은 표현 금지","<b>FX content</b>: 'not investment advice' notice; no \"buy now\" wording")],
+  ["❌", T("<b>B2B 유료 판매</b>: 실적 없는 1인에게 항공사가 돈을 낼 가능성은 매우 낮음","<b>Paid B2B sales</b>: airlines are very unlikely to pay a solo builder with no track record")]
+];
+const FIX = [
+  T("<b>총 여행비 지수</b>: 환율만이 아니라 항공권·숙소·유류할증료를 합친 원화 금액으로 \"지금이 싼가\"를 보여 준다 → 유일한 차별점","<b>Total trip cost index</b>: FX + flights + hotels + fuel surcharge as one KRW figure → the only real differentiator"),
+  T("<b>알림 기준을 백분위로</b>: \"800원\" 같은 고정값 대신 \"최근 5년 중 가장 싼 20%\", 과거에 몇 번 울렸을지 <b>백테스트</b>","<b>Percentile thresholds</b>: \"cheapest 20% of the last 5 years\" instead of a fixed 800, with a <b>backtest</b> of how often it fires"),
+  T("<b>모델을 튼튼하게</b>: 계절·연휴·유류할증료·저가항공 좌석 수 통제, 신뢰구간, 기간 밖 검증. \"연관\"으로 표현","<b>Sturdier model</b>: control for season, holidays, surcharge, LCC seats; confidence intervals; out-of-sample checks; say \"associated with\""),
+  T("<b>사업자 없이 되는 채널부터</b>: 웹 푸시·이메일·텔레그램 → 알림톡은 사업자 등록 후. 개인정보·광고·투자 고지는 첫날부터","<b>Start with channels that need no business</b>: web push, email, Telegram → AlimTalk after registering. Privacy, ad and investment notices from day one"),
+  T("<b>앱보다 수요 검증 먼저</b>: 랜딩 페이지 + 뉴스레터로 <b>100명</b> 모으기, 알림 클릭률·제휴 전환율을 퍼널 KPI로 측정","<b>Validate demand before the app</b>: landing page + newsletter to <b>100 sign-ups</b>; track alert CTR and affiliate conversion as funnel KPIs")
+];
+function render() {
+  const ko = LANG === "ko";
+  document.body.className = LANG; document.documentElement.lang = LANG;
+  document.getElementById("verdicts").innerHTML = VERD.map(v => `<div class="vd"><div class="t">${L(v.t)}</div><div class="lvl ${v.c}">${L(v.l)}</div>
+    <div class="meter">${[1,2,3,4,5].map(i => `<i style="background:${i <= v.lv ? (v.c === "low" ? "#C2553D" : v.c === "mid" ? "#D9A520" : "#1F7A74") : "#EEF1EE"}"></i>`).join("")}</div><p>${L(v.p)}</p></div>`).join("");
+  document.getElementById("comp").innerHTML = `<tr><th>${ko ? "서비스" : "Service"}</th><th>${ko ? "하는 일" : "What it does"}</th><th>${ko ? "가격" : "Price"}</th><th>${ko ? "규모" : "Scale"}</th><th>${ko ? "우리와 비교" : "Vs. us"}</th></tr>` +
+    COMP.map(r => r.g ? `<tr class="grp"><td colspan="5">${L(r.g)}</td></tr>` : `<tr class="${r.us ? "us" : ""}"><td><b>${L(r.n)}</b></td><td>${L(r.o)}</td><td>${L(r.p)}</td><td>${L(r.s)}</td><td><span class="tag ${r.v[0]}">${L(r.v[1])}</span></td></tr>`).join("");
+  // positioning map
+  const pts = [
+    [60, 48, ko ? "토스·카카오뱅크" : "Toss · KakaoBank", "#C2553D"], [60, 92, ko ? "트래블월렛·트래블로그" : "Travel Wallet · Travelog", "#C2553D"],
+    [390, 262, ko ? "구글 항공권·스카이스캐너" : "Google Flights · Skyscanner", "#C2553D"], [330, 214, ko ? "OTA (마이리얼트립 등)" : "OTAs (MyRealTrip…)", "#B98400"],
+    [150, 140, ko ? "우리 (지금)" : "Us (today)", "#1F7A74"]
+  ];
+  document.getElementById("map").innerHTML = `
+    <rect x="40" y="10" width="370" height="280" rx="12" fill="#FAFBFA" stroke="#E1E6E3"/>
+    <line x1="225" y1="10" x2="225" y2="290" stroke="#E1E6E3" stroke-dasharray="4 4"/><line x1="40" y1="150" x2="410" y2="150" stroke="#E1E6E3" stroke-dasharray="4 4"/>
+    <rect x="228" y="13" width="179" height="134" rx="10" fill="rgba(31,122,116,.07)" stroke="#1F7A74" stroke-dasharray="5 4"/>
+    <text x="318" y="62" text-anchor="middle" font-size="13" font-weight="800" fill="#1F7A74">${ko ? "🎯 빈자리" : "🎯 Open space"}</text>
+    <text x="318" y="82" text-anchor="middle" font-size="11" fill="#1F7A74">${ko ? "총 여행비 지수" : "Total trip cost index"}</text>
+    <text x="318" y="98" text-anchor="middle" font-size="11" fill="#1F7A74">${ko ? "(환율 + 항공 + 숙소)" : "(FX + flights + hotels)"}</text>
+    <path d="M168,128 C220,110 250,96 290,104" fill="none" stroke="#1F7A74" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F7A74"/></marker></defs>
+    ${pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${p[4] === "#1F7A74" ? 9 : 8}" fill="${p[3]}" stroke="#fff" stroke-width="2"/><text x="${p[0] > 225 ? p[0] - 13 : p[0] + 13}" text-anchor="${p[0] > 225 ? "end" : "start"}" y="${p[1] + 4}" font-size="11" font-weight="700" fill="#33413F">${p[2]}</text>`).join("")}
+    <text x="225" y="312" text-anchor="middle" font-size="11" font-weight="800" fill="#8A9592">${ko ? "항공·숙소 가격 반영 →" : "Covers flight/hotel prices →"}</text>
+    <text x="18" y="150" text-anchor="middle" font-size="11" font-weight="800" fill="#8A9592" transform="rotate(-90 18 150)">${ko ? "환율 반영 →" : "Covers FX →"}</text>`;
+  document.getElementById("chk").innerHTML = CHK.map(c => `<div class="ck"><span class="i">${c[0]}</span><span>${L(c[1])}</span></div>`).join("");
+  document.getElementById("calc").innerHTML = ko ? `
+    <div class="eq">${M("150,000원")} <span class="op">숙소 ×</span> 수수료 5% <span class="op">=</span> ${M("약 7,500원")} <span class="op">/ 예약</span></div>
+    <div class="eq">월 ${M("100만 원")} 벌려면 <span class="op">→</span> 예약 <b>약 133건</b></div>
+    <div class="eq">클릭 → 예약 1~2%라면 <span class="op">→</span> 클릭 <b>월 6,700~13,300회</b></div>
+    <div style="margin-top:4px">알림톡 비용은 건당 ${M("약 6.5~13원")} (중계사 기준, 부가세 별도). 10,000명에게 주 1회 보내면 월 ${M("약 26만~52만 원")}.</div>
+    <div style="font-size:11.5px;color:var(--dim)">수수료율은 아고다 약 4~7% 등 업체·조건마다 다름 (제3자 자료). 항공권은 보통 훨씬 낮다.</div>`
+    : `
+    <div class="eq">${M("₩150,000")} <span class="op">hotel ×</span> 5% commission <span class="op">=</span> ${M("~₩7,500")} <span class="op">/ booking</span></div>
+    <div class="eq">To earn ${M("₩1M")} a month <span class="op">→</span> <b>~133 bookings</b></div>
+    <div class="eq">At 1–2% click-to-booking <span class="op">→</span> <b>6,700–13,300 clicks/month</b></div>
+    <div style="margin-top:4px">KakaoTalk AlimTalk costs ${M("~₩6.5–13")} per message (reseller rates, excl. VAT). Weekly to 10,000 users ≈ ${M("₩260k–520k")} a month.</div>
+    <div style="font-size:11.5px;color:var(--dim)">Commission varies by partner and terms (e.g. Agoda ~4–7%, third-party sources). Flights usually pay far less.</div>`;
+  document.getElementById("fix").innerHTML = FIX.map((f, i) => `<div class="fx"><span class="n">${i + 1}</span><span>${L(f)}</span></div>`).join("");
+  document.getElementById("src").innerHTML = (ko ? "출처 (보도·공식 안내, 2025~2026): " : "Sources (press and official pages, 2025–2026): ") + [
+    ["토스뱅크 / Toss Bank", "https://www.tossbank.com/articles/auto-exchange-wallet"], ["트래블월렛 / Travel Wallet", "https://www.unicornfactory.co.kr/article/2025070315032625830"],
+    ["트래블로그 / Travelog", "https://news.tf.co.kr/read/economy/2269573.htm"], ["카카오뱅크 / KakaoBank", "https://brunch.co.kr/@kakaobank/804"],
+    ["신한 SOL트래블 / Shinhan", "https://shinhangroup.com/kr/archive/business/detail/291"], ["Google Flights", "https://support.google.com/travel/answer/6235879"],
+    ["ForwardKeys", "https://forwardkeys.com/licensed-datasets"], ["JNTO", "https://asset.japan.travel/image/upload/v1769050010/pdf/Number_of_visitor_arrivals_to_Japan_in_December_2025.pdf"],
+    [ko ? "알림톡 요금 (솔라피)" : "AlimTalk pricing (Solapi)", "https://solapi.com/pricing"], [ko ? "알림톡 채널 요건" : "AlimTalk channel rules", "https://blog.bizgo.io/howto/kakaotalk-business-channel-vs-general-channel/"],
+    [ko ? "아고다 제휴율" : "Agoda affiliate rate", "https://track360.io/blog/agoda-affiliate-program-operator-teardown-2026"]
+  ].map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(" · ") +
+  (ko ? "<br>⚠️ 일부 수치(규모·수수료율)는 보도·제3자 자료 기준이라 달라질 수 있음. 네이버 환율 알림, 트래블로그·신한의 목표 환율 알림 여부는 확인하지 못함." : "<br>⚠️ Some figures (scale, commission rates) come from press or third-party sources and may change. Naver FX alerts and target-rate alerts at Travelog/Shinhan were not verified.");
+}
+render();
+TopNav.render(document.getElementById("nav"), "comp", LANG, l => { LANG = l; history.replaceState(null, "", `?lang=${l}`); render(); });
+</script>
+</body>
+</html>

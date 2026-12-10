@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엔저 일본여행 분석 / Weak-yen Japan travel</title>
+<script src="nav.js"></script>
+<style>
+  :root { --teal:#1F7A74; --teal2:#2E9C93; --mustard:#D9A520; --sage:#7FA882; --ink:#1F2A2A; --muted:#5B6866; --dim:#8A9592; --line:#E1E6E3; --soft:#F3F6F3; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:#FAFBFA; color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
+  .wrap { max-width:1320px; margin:0 auto; padding:16px 28px 26px; }
+  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:15px; }
+  .logo { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:#EEF6F5; border:1px solid var(--line); font-size:18px; }
+  /* money token — used on every page */
+  .money { display:inline-block; font-weight:800; color:#7A5200; background:#FFF3D1; border:1px solid #F1D48A; border-radius:8px; padding:0 7px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+
+  /* hero */
+  .hero { display:grid; grid-template-columns:1.15fr 1fr; gap:22px; align-items:stretch; }
+  .pitch { background:linear-gradient(135deg, #1F7A74 0%, #2E9C93 60%, #3FB0A4 100%); color:#fff; border-radius:22px; padding:30px 34px; position:relative; overflow:hidden; }
+  .pitch::after { content:"¥"; position:absolute; right:-10px; bottom:-70px; font-size:300px; font-weight:900; color:rgba(255,255,255,.07); line-height:1; }
+  .eyebrow { font-size:12px; font-weight:800; letter-spacing:.6px; opacity:.85; }
+  .pitch h1 { margin:12px 0 6px; font-size:27px; font-weight:800; line-height:1.35; letter-spacing:-.4px; }
+  .big { display:flex; align-items:baseline; gap:12px; margin:4px 0 8px; }
+  .big .num { font-size:96px; font-weight:900; letter-spacing:-3px; line-height:1; }
+  .big .unit { font-size:20px; font-weight:800; opacity:.95; }
+  .pitch p { margin:0; font-size:14px; line-height:1.6; opacity:.92; max-width:560px; }
+  .ctas { display:flex; gap:10px; margin-top:20px; position:relative; z-index:1; }
+  .btn { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:11px; font-size:13.5px; font-weight:800; text-decoration:none; }
+  .btn.p { background:#fff; color:var(--teal); } .btn.s { background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.35); }
+  .btn:hover { filter:brightness(1.05); transform:translateY(-1px); }
+
+  .live { background:#fff; border:1px solid var(--line); border-radius:22px; padding:22px 24px; display:flex; flex-direction:column; gap:10px; box-shadow:0 8px 28px rgba(31,42,42,.06); }
+  .live .top { display:flex; justify-content:space-between; align-items:center; font-size:12.5px; font-weight:800; color:var(--muted); }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#2FBF71; margin-right:6px; box-shadow:0 0 0 0 rgba(47,191,113,.5); animation:pulse 1.8s infinite; }
+  @keyframes pulse { 70% { box-shadow:0 0 0 8px rgba(47,191,113,0); } 100% { box-shadow:0 0 0 0 rgba(47,191,113,0); } }
+  .rate { display:flex; align-items:baseline; gap:10px; }
+  .rate .l { font-size:16px; font-weight:800; color:var(--muted); }
+  .rate .money { font-size:42px; padding:2px 14px; border-radius:14px; letter-spacing:-1px; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; }
+  .chip { font-size:12.5px; font-weight:700; padding:4px 10px; border-radius:9px; background:var(--soft); color:var(--muted); }
+  .chip.good { background:#E5F4EE; color:#1F7A55; }
+  .chip b { color:var(--ink); }
+  #spark { width:100%; height:110px; }
+  .live .foot { font-size:11.5px; color:var(--dim); }
+  .vi { display:flex; align-items:center; justify-content:space-between; background:#F6FAF9; border:1px dashed #C9DDD9; border-radius:12px; padding:9px 12px; font-size:13px; }
+  .vi b.t { color:var(--teal); font-size:18px; }
+
+  /* kpi ribbon */
+  .ribbon { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:18px 0; }
+  .k { background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 18px; }
+  .k .l { font-size:12px; color:var(--muted); font-weight:700; }
+  .k .v { font-size:30px; font-weight:900; margin-top:4px; letter-spacing:-.6px; }
+  .k .d { font-size:12px; color:var(--dim); margin-top:2px; } .k .d b { color:var(--ink); }
+  .k.main { border-color:var(--teal); box-shadow:inset 0 4px 0 var(--teal); } .k.main .v { color:var(--teal); }
+
+  h2.sec { font-size:18px; font-weight:800; margin:6px 0 4px; display:flex; align-items:center; gap:8px; }
+  .secsub { font-size:12.5px; color:var(--muted); margin-bottom:12px; }
+  .secsub b { color:var(--ink); }
+
+  /* data status */
+  .data { display:grid; grid-template-columns:1.25fr 1fr; gap:16px; margin-bottom:22px; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px 18px; }
+  table { width:100%; border-collapse:collapse; font-size:12.8px; }
+  th { text-align:left; font-size:11px; color:var(--dim); font-weight:800; padding:6px 6px; border-bottom:1px solid var(--line); }
+  td { padding:9px 6px; border-bottom:1px solid #EEF1EE; vertical-align:top; color:#33413F; line-height:1.45; }
+  td b { color:var(--ink); } td small { display:block; color:var(--dim); font-size:11.3px; }
+  .st { display:inline-block; font-size:11px; font-weight:800; padding:2px 8px; border-radius:8px; white-space:nowrap; }
+  .st.auto { background:#E5F4EE; color:#1F7A55; } .st.man { background:#FFF3D1; color:#7A5200; } .st.plan { background:#EEF1EE; color:var(--dim); }
+  .warn { margin-top:10px; font-size:12px; color:#7A5200; background:#FFF8E6; border-radius:10px; padding:8px 11px; line-height:1.5; }
+  .pipe { display:flex; flex-direction:column; gap:8px; }
+  .ps { display:grid; grid-template-columns:30px 1fr; gap:10px; align-items:start; }
+  .ps .n { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-weight:900; color:#fff; background:var(--teal); font-size:13px; }
+  .ps > div > b { display:block; font-size:13.5px; } .ps > div > span { font-size:12.3px; color:var(--muted); line-height:1.45; }
+  .ps code { font-family:Consolas,monospace; font-size:11.3px; background:var(--soft); padding:0 5px; border-radius:5px; color:#33413F; }
+
+  /* page cards */
+  .path { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .go { display:flex; flex-direction:column; gap:8px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 18px; text-decoration:none; color:inherit; transition:transform .15s, box-shadow .15s; position:relative; overflow:hidden; }
+  .go::before { content:""; position:absolute; inset:0 0 auto 0; height:4px; background:var(--c); }
+  .go:hover { transform:translateY(-3px); box-shadow:0 12px 26px rgba(31,42,42,.08); }
+  .go .q { font-size:11.5px; font-weight:800; color:var(--c); }
+  .go h3 { margin:0; font-size:17px; } .go p { margin:0; font-size:12.8px; color:var(--muted); line-height:1.55; } .go p b { color:var(--ink); }
+  .go .cta { margin-top:auto; font-size:12.5px; font-weight:800; color:var(--c); }
+  footer { text-align:center; font-size:11.5px; color:var(--dim); margin-top:20px; }
+  body.ko .en, body.en .ko { display:none !important; }
+</style>
+</head>
+<body class="ko">
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">💴</div><span class="ko">엔저 일본여행 분석</span><span class="en">Weak-yen Japan travel</span></div>
+    <div id="nav"></div>
+  </header>
+
+  <section class="hero">
+    <div class="pitch">
+      <div class="eyebrow"><span class="ko">그로스 데이터 분석 포트폴리오 · 2015~2026 월별 데이터</span><span class="en">GROWTH DATA ANALYSIS PORTFOLIO · MONTHLY DATA 2015–2026</span></div>
+      <h1><span class="ko">엔화가 10% 싸졌을 때, 일본 여행은</span><span class="en">When the yen got 10% cheaper, Japan trips rose</span></h1>
+      <div class="big"><span class="num" id="bigNum">+16%</span><span class="unit"><span class="ko">늘었다</span><span class="en">more</span></span></div>
+      <p><span class="ko">방일 한국인과 원/엔 환율의 관계를 숫자로 재고(탄력성 <b>−1.40</b>), 환율을 평일마다 자동으로 받아 오는 대시보드와 서비스 설계까지 만들었습니다.</span><span class="en">I measured how Korean trips to Japan move with the KRW/JPY rate (elasticity <b>−1.40</b>), then built a dashboard that pulls FX every weekday and a service design around it.</span></p>
+      <div class="ctas">
+        <a class="btn p" id="ctaDash" href="dashboard.ko.html">📊 <span class="ko">분석 결과 보기</span><span class="en">See the analysis</span></a>
+        <a class="btn s" id="ctaArch" href="architecture.html?lang=ko">🏗️ <span class="ko">어떻게 만들었나</span><span class="en">How it's built</span></a>
+      </div>
+    </div>
+
+    <div class="live">
+      <div class="top"><span><span class="dot"></span><span class="ko">오늘의 엔화 · 한국은행 기준</span><span class="en">Today's yen · Bank of Korea</span></span><span id="fxDate"></span></div>
+      <div class="rate"><span class="l">100<span class="ko">엔 =</span><span class="en"> JPY =</span></span><span class="money" id="fxNow"></span></div>
+      <div class="chips" id="fxChips"></div>
+      <svg id="spark" viewBox="0 0 500 110" preserveAspectRatio="none"></svg>
+      <div class="vi" id="vi"></div>
+      <div class="foot" id="fxFoot"></div>
+    </div>
+  </section>
+
+  <section class="ribbon" id="ribbon"></section>
+
+  <h2 class="sec">🔌 <span class="ko">데이터는 진짜 들어오나요?</span><span class="en">Is the data actually flowing?</span></h2>
+  <div class="secsub"><span class="ko">💡 쉽게 말해: <b>일별 환율은 자동</b>으로 들어오고, <b>월별 방문객 통계는 직접(수동) 갱신</b>한다. 실시간·사용자 데이터는 아직 계획 단계.</span><span class="en">💡 In plain words: <b>daily FX flows in automatically</b>; <b>monthly visitor stats are updated by hand</b>. Real-time and user data are still planned.</span></div>
+  <section class="data">
+    <div class="panel">
+      <table>
+        <tr><th><span class="ko">데이터</span><span class="en">Data</span></th><th><span class="ko">어디서 · 어떻게</span><span class="en">Source · method</span></th><th><span class="ko">상태</span><span class="en">Status</span></th><th><span class="ko">최신</span><span class="en">Latest</span></th></tr>
+        <tr><td><b><span class="ko">일별 환율</span><span class="en">Daily FX</span></b><small><span class="ko">원/100엔 매매기준율</span><span class="en">KRW per 100 JPY</span></small></td><td><span class="ko">한국은행 ECOS Open API → GitHub Actions가 평일 18시 호출</span><span class="en">Bank of Korea ECOS Open API, called by GitHub Actions at 18:00 on weekdays</span></td><td><span class="st auto">🟢 <span class="ko">자동</span><span class="en">auto</span></span></td><td id="fxLatest"></td></tr>
+        <tr><td><b><span class="ko">방일 한국인 (월)</span><span class="en">Korean visitors to Japan (monthly)</span></b><small><span class="ko">신규 입국자</span><span class="en">new entrants</span></small></td><td><span class="ko">일본 법무성 e-Stat 엑셀 → 스크립트로 내려받아 '한국' 행만 추출</span><span class="en">Japan MOJ e-Stat Excel files → script downloads them and extracts the Korea row</span><small>Crawl-Estat.ps1 → Parse-Korea.ps1</small></td><td><span class="st man">🟡 <span class="ko">수동 · 월 1회</span><span class="en">manual · monthly</span></span></td><td id="mLatest1"></td></tr>
+        <tr><td><b><span class="ko">한국인 출국자 (월)</span><span class="en">Korean departures (monthly)</span></b></td><td><span class="ko">관광지식정보시스템 통계 내려받기</span><span class="en">Downloaded from the Tourism Knowledge Information System</span></td><td><span class="st man">🟡 <span class="ko">수동 · 월 1회</span><span class="en">manual · monthly</span></span></td><td id="mLatest2"></td></tr>
+        <tr><td><b><span class="ko">월평균 환율 (장기)</span><span class="en">Monthly FX (long run)</span></b></td><td><span class="ko">미국 연준 FRED 원/달러 ÷ 엔/달러</span><span class="en">FRED KRW/USD ÷ JPY/USD</span></td><td><span class="st man">🟡 <span class="ko">수동</span><span class="en">manual</span></span></td><td id="mLatest3"></td></tr>
+        <tr><td><b><span class="ko">실시간 환율 · 항공권 가격</span><span class="en">Real-time FX · airfares</span></b></td><td><span class="ko">상용 API (1시간 갱신 <span class="money">월 ~$10</span>)</span><span class="en">Commercial APIs (hourly refresh <span class="money">~$10/mo</span>)</span></td><td><span class="st plan">⚪ <span class="ko">계획 (v2)</span><span class="en">planned (v2)</span></span></td><td>—</td></tr>
+        <tr><td><b><span class="ko">사용자 · 알림 데이터</span><span class="en">User · alert data</span></b></td><td><span class="ko">앱 출시 후 MariaDB에 저장</span><span class="en">Stored in MariaDB after app launch</span></td><td><span class="st plan">⚪ <span class="ko">계획 (v2)</span><span class="en">planned (v2)</span></span></td><td>—</td></tr>
+      </table>
+      <div class="warn"><span class="ko">⚠️ 솔직하게: 지금은 ECOS <b>테스트용 공개 키</b>로 받고 있다(요청당 10건 제한, 하루 몇 건이면 충분). 정식 인증키를 받아 저장소 Secrets에 등록하는 게 다음 할 일. 월별 통계는 발표가 2~3개월 늦어 자동화 효과가 작아 수동으로 둔다.</span><span class="en">⚠️ To be honest: collection currently uses ECOS's <b>public test key</b> (10 rows per request — enough for a few days at a time). Registering a real key in the repo's Secrets is next. Monthly stats are published 2–3 months late, so automating them adds little; they stay manual.</span></div>
+    </div>
+    <div class="panel">
+      <div style="font-size:13.5px;font-weight:800;margin-bottom:10px">⚙️ <span class="ko">어떻게 받고 가공하나 (일별 환율)</span><span class="en">How it's fetched and processed (daily FX)</span></div>
+      <div class="pipe">
+        <div class="ps"><div class="n">1</div><div><b><span class="ko">받기</span><span class="en">Fetch</span></b><span><span class="ko">ECOS API에 날짜 범위로 요청. 마지막 날짜 <b>3일 전부터</b> 다시 받아 늦은 정정도 반영</span><span class="en">Request a date range from ECOS, starting <b>3 days before</b> the last date to pick up late corrections</span> · <code>fetch_ecos_fx.ps1</code></span></div></div>
+        <div class="ps"><div class="n">2</div><div><b><span class="ko">검증</span><span class="en">Validate</span></b><span><span class="ko">빈 값·숫자가 아닌 값은 버리고, 같은 날짜는 덮어쓴다 → 몇 번 돌려도 결과가 같다(멱등)</span><span class="en">Drop blanks and non-numbers; same dates overwrite → same result however often it runs (idempotent)</span></span></div></div>
+        <div class="ps"><div class="n">3</div><div><b><span class="ko">저장</span><span class="en">Store</span></b><span><span class="ko">CSV에 합쳐 커밋 → 커밋 기록이 곧 백업</span><span class="en">Merge into a CSV and commit → the history is the backup</span> · <code>data/fx_daily_ecos.csv</code></span></div></div>
+        <div class="ps"><div class="n">4</div><div><b><span class="ko">가공</span><span class="en">Process</span></b><span><span class="ko">월별 패널과 합쳐 전년 같은 달 대비 로그 변화 → 회귀로 탄력성 계산 (월별 데이터 갱신 시)</span><span class="en">Join with the monthly panel → year-over-year log changes → regression for elasticity (when monthly data is refreshed)</span> · <code>analyze.ps1</code></span></div></div>
+        <div class="ps"><div class="n">5</div><div><b><span class="ko">화면</span><span class="en">Publish</span></b><span><span class="ko">최근 90일 환율과 결과를 HTML에 넣어 대시보드·홈을 다시 만든다</span><span class="en">Embed the last 90 days and results into HTML and rebuild the dashboard and this home page</span> · <code>build_dashboard.ps1</code></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="sec">🧭 <span class="ko">어디부터 볼까요?</span><span class="en">Where to start</span></h2>
+  <div class="secsub"><span class="ko">왼쪽부터 순서대로: 무슨 일이 → 어떻게 → 다음엔 → 시장에서 통할까?</span><span class="en">Left to right: what happened → how → what next → would it survive the market?</span></div>
+  <section class="path">
+    <a class="go" style="--c:#1F7A74" data-href="dash"><div class="q">1 · <span class="ko">무슨 일이 일어났나?</span><span class="en">What happened?</span></div><h3>📊 <span class="ko">대시보드</span><span class="en">Dashboard</span></h3><p><span class="ko">환율·방문객 추이, <b>탄력성 −1.40</b>, 시차별 반응, 가성비 슬라이더</span><span class="en">FX vs visitors, <b>elasticity −1.40</b>, lagged response, value slider</span></p><div class="cta"><span class="ko">보기 →</span><span class="en">Open →</span></div></a>
+    <a class="go" style="--c:#D9A520" data-href="arch"><div class="q">2 · <span class="ko">어떻게 돌아가나?</span><span class="en">How does it run?</span></div><h3>🏗️ <span class="ko">아키텍처</span><span class="en">Architecture</span></h3><p><span class="ko">지금 <span class="money">$0</span> 구조 → AWS 서비스, 기술 스택 21개, 보안 5겹</span><span class="en">Today's <span class="money">$0</span> setup → AWS service, 21 tools, five security layers</span></p><div class="cta"><span class="ko">보기 →</span><span class="en">Open →</span></div></a>
+    <a class="go" style="--c:#7FA882" data-href="road"><div class="q">3 · <span class="ko">다음엔 뭘 하나?</span><span class="en">What's next?</span></div><h3>🚀 <span class="ko">로드맵</span><span class="en">Roadmap</span></h3><p><span class="ko">보완점 12개를 <b>효과 × 노력</b>으로 정렬, 단계별 일정과 성공 지표</span><span class="en">12 improvements by <b>impact × effort</b>, timeline and success metrics</span></p><div class="cta"><span class="ko">보기 →</span><span class="en">Open →</span></div></a>
+    <a class="go" style="--c:#C2553D" data-href="comp"><div class="q">4 · <span class="ko">시장에서 통할까?</span><span class="en">Would it survive the market?</span></div><h3>⚔️ <span class="ko">경쟁·실현 가능성</span><span class="en">Competition & viability</span></h3><p><span class="ko">실제 경쟁 서비스와 비교한 <b>냉정한 평가</b>, 보완해야 할 것</span><span class="en">A <b>sober comparison</b> with real competitors, and what must improve</span></p><div class="cta"><span class="ko">보기 →</span><span class="en">Open →</span></div></a>
+  </section>
+
+  <footer><span class="ko">⚠️ 함께 움직인 관계(연관)이며 인과를 증명하지 않습니다 · 환율 예측이나 투자 조언이 아닙니다</span><span class="en">⚠️ Association, not proof of causation · not an FX forecast or investment advice</span></footer>
+</div>
+<script>
+const R = __RESULTS__;
+const FXD = __FXDAILY__, UPDATED = "__UPDATED__";
+const PANEL_LAST = "__PANELLAST__";
+const K = R.kpi, E = R.yoy.post.lags[0].elasticity;
+let LANG = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko";
+const HREF = { dash: l => l === "ko" ? "dashboard.ko.html" : "dashboard.html", arch: l => `architecture.html?lang=${l}`, road: l => `roadmap.html?lang=${l}`, comp: l => `competition.html?lang=${l}` };
+const pct = (x, d = 1) => (x >= 0 ? "+" : "") + (x * 100).toFixed(d) + "%";
+
+function render() {
+  const ko = LANG === "ko", last = FXD[FXD.length - 1], first = FXD[0];
+  const fxNow = last ? last.v : K.fx_now, vs = fxNow / K.fx_5y_avg - 1, chg = Math.pow(fxNow / K.fx_5y_avg, E) - 1;
+  const fmt = (n, d = 2) => n.toLocaleString(ko ? "ko-KR" : "en-US", { minimumFractionDigits:d, maximumFractionDigits:d });
+  document.getElementById("fxNow").textContent = ko ? `${fmt(fxNow)}원` : `${fmt(fxNow)} KRW`;
+  document.getElementById("fxDate").textContent = last ? last.d.replace(/-/g, ".") : "";
+  const d90 = first ? fxNow / first.v - 1 : 0;
+  document.getElementById("fxChips").innerHTML =
+    `<span class="chip good">${ko ? "5년 평균" : "5-yr avg"} <span class="money">${fmt(K.fx_5y_avg, 0)}${ko ? "원" : " KRW"}</span> ${ko ? "대비" : "·"} <b>${pct(vs)}</b> ${ko ? (vs < 0 ? "저렴" : "비쌈") : (vs < 0 ? "cheaper" : "pricier")}</span>` +
+    `<span class="chip">${ko ? `최근 ${FXD.length}영업일` : `Last ${FXD.length} business days`} <b>${pct(d90)}</b></span>`;
+  document.getElementById("vi").innerHTML = `<span>${ko ? "🧳 여행 가성비 지수 · 과거 패턴이라면 방문객" : "🧳 Travel value index · past pattern suggests visitors"}</span><b class="t">${pct(chg, 0)}</b>`;
+  document.getElementById("fxFoot").innerHTML = ko ? `🟢 평일 18:00 자동 갱신 · 마지막 빌드 ${UPDATED} KST · 예측이 아니라 과거 관계 기반 참고치` : `🟢 Auto-refreshed weekdays 18:00 KST · last build ${UPDATED} KST · a past-pattern reference, not a forecast`;
+  document.getElementById("fxLatest").innerHTML = last ? `<b>${last.d}</b><small>${ko ? `${FXD.length}영업일 표시` : `${FXD.length} days shown`}</small>` : "—";
+  ["mLatest1", "mLatest2", "mLatest3"].forEach(id => document.getElementById(id).innerHTML = `<b>${PANEL_LAST}</b><small>${ko ? "발표 2~3개월 지연" : "published 2–3 months late"}</small>`);
+  // sparkline
+  if (FXD.length > 1) {
+    const vals = FXD.map(p => p.v), mn = Math.min(...vals), mx = Math.max(...vals), W = 500, H = 110, pad = 8;
+    const pts = vals.map((v, i) => [i / (vals.length - 1) * W, pad + (1 - (v - mn) / (mx - mn || 1)) * (H - 2 * pad)]);
+    const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+    const avgY = pad + (1 - (K.fx_5y_avg - mn) / (mx - mn || 1)) * (H - 2 * pad);
+    const lp = pts[pts.length - 1];
+    document.getElementById("spark").innerHTML = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A520" stop-opacity=".28"/><stop offset="1" stop-color="#D9A520" stop-opacity="0"/></linearGradient></defs>
+      <path d="${line} L${W},${H} L0,${H} Z" fill="url(#g)"/><path d="${line}" fill="none" stroke="#D9A520" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+      ${avgY >= 0 && avgY <= H ? `<line x1="0" x2="${W}" y1="${avgY}" y2="${avgY}" stroke="#8A9592" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>` : ""}
+      <circle cx="${lp[0]}" cy="${lp[1]}" r="5" fill="#1F7A74" stroke="#fff" stroke-width="2"/>`;
+  }
+  // kpi ribbon
+  const ytd = K.ytd_visitors_2026 / K.ytd_visitors_2025_same - 1, lm = +K.latest_month.slice(5);
+  const items = [
+    [ko ? `2026년 1~${lm}월 방일 한국인` : `Korean visitors, Jan–${new Date(2026, lm - 1, 1).toLocaleString("en-US", { month:"short" })} 2026`, K.ytd_visitors_2026 / (ko ? 1e4 : 1e6), ko ? "만 명" : "M", ko ? 0 : 2, ko ? `전년 같은 기간 대비 <b>${pct(ytd)}</b>` : `<b>${pct(ytd)}</b> vs same period 2025`],
+    [ko ? "환율 탄력성 (2024.04~)" : "FX elasticity (since 2024-04)", E, "", 2, ko ? `엔화 10%↓ → 방문객 <b>${pct(K.visitors_change_per_10pct_cheaper, 0)}</b>` : `yen −10% → visitors <b>${pct(K.visitors_change_per_10pct_cheaper, 0)}</b>`, true],
+    [ko ? "해외여행 중 일본 비중" : "Japan's share of trips abroad", K.japan_share_2023_latest * 100, "%", 1, ko ? `2015~2018년 <b>${(K.japan_share_2015_2018 * 100).toFixed(1)}%</b>에서 상승` : `up from <b>${(K.japan_share_2015_2018 * 100).toFixed(1)}%</b> in 2015–2018`],
+    [ko ? "지금 운영 비용" : "Running cost today", 0, "", 0, ko ? "GitHub Actions 무료 한도 안" : "Within GitHub Actions' free tier", false, true]
+  ];
+  document.getElementById("ribbon").innerHTML = items.map((it, i) => `<div class="k ${it[5] ? "main" : ""}"><div class="l">${it[0]}</div><div class="v">${it[6] ? `<span class="money" style="font-size:28px">$<span data-to="0" data-dec="0">0</span><span style="font-size:14px">${ko ? " / 월" : " / mo"}</span></span>` : `<span data-to="${it[1]}" data-dec="${it[3]}">0</span>${it[2]}`}</div><div class="d">${it[4]}</div></div>`).join("");
+  document.querySelectorAll("[data-to]").forEach(el => {
+    const to = +el.dataset.to, dec = +el.dataset.dec, t0 = performance.now();
+    const step = now => { const p = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - p, 3); el.textContent = (to * e).toLocaleString(ko ? "ko-KR" : "en-US", { minimumFractionDigits:dec, maximumFractionDigits:dec }).replace("-", "−"); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+  document.getElementById("bigNum").textContent = "+" + Math.round(K.visitors_change_per_10pct_cheaper * 100) + "%";
+  document.getElementById("ctaDash").href = HREF.dash(LANG); document.getElementById("ctaArch").href = HREF.arch(LANG);
+  document.querySelectorAll(".go[data-href]").forEach(a => a.href = HREF[a.dataset.href](LANG));
+}
+function apply(l) { LANG = l; document.body.className = l; document.documentElement.lang = l; history.replaceState(null, "", `?lang=${l}`); render(); }
+apply(LANG);
+TopNav.render(document.getElementById("nav"), "home", LANG, apply);
+</script>
+</body>
+</html>

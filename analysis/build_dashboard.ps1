@@ -1,4 +1,4 @@
-﻿# 대시보드 빌드: template.html에 월별 데이터와 분석 결과를 넣어 한/영 HTML 두 개를 만든다.
+﻿# 대시보드 빌드: template.html에 월별 데이터와 분석 결과를 넣어 한/영 HTML 두 개를 만들고, 홈(index.html)도 최신 환율로 다시 만든다.
 # 💡 쉽게 말해: 분석 결과(JSON)를 HTML 한 파일 안에 넣어서, 인터넷 없이도(Plotly 제외) 열리게 만든다.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -26,3 +26,9 @@ foreach ($l in @(@{ lang = 'ko'; file = 'dashboard.ko.html'; title = '엔화가 
   [IO.File]::WriteAllText((Join-Path $root "dashboard/$($l.file)"), $html, $utf8)
   "built $($l.file) ($([math]::Round($html.Length / 1KB)) KB)"
 }
+# 홈 페이지: 최신 환율·KPI를 넣어 index.html 생성 (한/영 전환은 페이지 안에서)
+$panelLast = ($panel | Select-Object -Last 1).month
+$homeHtml = [IO.File]::ReadAllText((Join-Path $root 'dashboard/home.template.html'), [Text.Encoding]::UTF8)
+$homeHtml = $homeHtml.Replace('__RESULTS__', $results).Replace('__FXDAILY__', $fxJson).Replace('__UPDATED__', $updated).Replace('__PANELLAST__', $panelLast)
+[IO.File]::WriteAllText((Join-Path $root 'dashboard/index.html'), $homeHtml, $utf8)
+"built index.html ($([math]::Round($homeHtml.Length / 1KB)) KB)"
