@@ -150,3 +150,26 @@
 - **Caveat:** correlation ≠ causation. Seasonality is removed (same-month comparisons), but other factors such as fuel surcharges and low-cost seats remain.
 
 🎤 **Interview line:** "I didn't stop at the slope: a correlation of −0.78 and its p-value showed it wasn't chance, and I translated it into a comparison anyone can grasp: cheaper-yen months +28% vs pricier months +9%."
+## 17. Reproducing it in SQL + Python (DuckDB · statsmodels)
+
+💡 **In plain words:** **recompute the numbers from scratch with different tools** and check they come out the same. It catches calculation mistakes and shows you can work in the tools the job uses.
+
+- **SQL (DuckDB):** an analytics database that reads raw CSVs with SQL, no server needed. `JOIN`s line up FX, visitors and departures by month, and a **self-join to the same month a year earlier** builds the year-over-year changes. Source: [`analysis/sql/`](analysis/sql/)
+- **Python (statsmodels):** computes the regressions (OLS) and correlations (scipy). [`analysis/reproduce.py`](analysis/reproduce.py), with results in the [`analysis/reproduce.ipynb`](analysis/reproduce.ipynb) notebook.
+- **Result:** **all 18 metrics** used on the home page and in the talk **match the PowerShell results**. GitHub Actions reruns this check on every push.
+
+🎤 **Interview line:** "I reproduced the original calculation independently in SQL and Python, confirmed all 18 metrics matched, and put that check in CI so I'd know right away if a number broke."
+
+## 18. Robustness: "Does the conclusion survive other windows and a trend?"
+
+💡 **In plain words:** **deliberately change the conditions** and recompute, to make sure the result doesn't depend on one choice you made. It's the answer to "Did you cherry-pick?"
+
+- **Other start months:** for any start from 2023-10 to 2025-03 the elasticity is **always negative**, and **no** 95% interval crosses zero. Starting from July 2024 onward it settles near **−1.16** → a conservative reading is "10% cheaper yen → about **+13%** visitors". The +16% (−1.40) in the talk sits at the upper end.
+- **Why starting in late 2023 inflates it to −1.7 to −2.7:** the comparison months fall in the reopening period (2022-10 to 2023-03), which inflates growth rates. That's why the analysis starts in April 2024.
+- **Rolling 18-month windows:** they move between −0.8 and −1.5, but all stay clearly below zero.
+- **Controlling for the recovery trend:** adding a time trend leaves it at **−1.42**, and the trend isn't significant (p 0.36) → an answer to "isn't this just the COVID recovery?"
+- **HAC (Newey-West) standard errors:** neighbouring YoY months share 11 months, so they aren't independent (**autocorrelation**). HAC is a standard error that allows for that overlap. With 30 months and 12 lags it can itself be unstable, so to be conservative I use **the wider** of the OLS and HAC intervals (−1.83 to −0.97).
+
+![Robustness checks](docs/img/robustness-en.png)
+
+🎤 **Interview line:** "Across 18 different start months and every 18-month window the elasticity stayed negative, and with a recovery trend it held at −1.42. So rather than '+16%', I say '**+13–16%**, and the direction is solid'."

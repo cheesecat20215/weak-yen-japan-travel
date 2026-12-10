@@ -1,0 +1,32 @@
+# 💡 쉽게 말해: 분석 코드나 데이터가 바뀌어 푸시되면, SQL + Python으로 다시 계산해 PowerShell 결과와 18개 지표가 같은지 검사한다.
+# 💡 In plain words: when analysis code or data change, recompute in SQL + Python and check 18 metrics still match the PowerShell results.
+name: SQL·Python 재현 검사 (Reproduction check)
+
+on:
+  push:
+    paths:
+      - 'analysis/**'
+      - 'data/raw/**'
+      - 'data/results.json'
+      - 'requirements.txt'
+      - '.github/workflows/reproduce.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 18개 지표 대조 (match 18 metrics)
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python analysis/reproduce.py --check-only

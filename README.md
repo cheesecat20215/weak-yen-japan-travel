@@ -34,7 +34,7 @@ Definitions are in the [PRD](docs/PRD.md).
 
 ## 🛠️ Tech
 
-PowerShell (collection, log-difference regression, Pearson correlation and t-test) · Plotly · HTML dashboard · GitHub Actions · GitHub Pages · PowerPoint/Word automation (COM)
+PowerShell (collection, log-difference regression, Pearson correlation and t-test) · independent reproduction in **SQL (DuckDB)** and **Python (pandas, statsmodels, Jupyter)** · Plotly · HTML dashboard · GitHub Actions · GitHub Pages · PowerPoint/Word automation (COM)
 
 ## 📁 Structure
 
@@ -46,7 +46,9 @@ docs/*.pptx · *.docx   Slides (script in speaker notes) · presentation script 
 docs/img/             Page screenshots (EN/KO)
 data/raw/             Raw data (FX, visitors, departures)
 data/                 Processed data (monthly KRW per 100 JPY)
-analysis/             Collection scripts, analysis code
+analysis/             Collection scripts, analysis code (PowerShell)
+analysis/sql/         SQL for the monthly panel, YoY changes and KPIs (DuckDB)
+analysis/reproduce.*  SQL + Python reproduction and robustness checks (.py script, .ipynb notebook)
 dashboard/            HTML dashboards (EN/KO) + template.html
 ```
 
@@ -66,6 +68,7 @@ dashboard/            HTML dashboards (EN/KO) + template.html
 | Korean visitors to Japan, Jan–Sep 2026 | **8.07M** (**+22.1%** vs same period 2025) |
 | KRW per 100 JPY (2026-11) | **845** (**−9.9%** vs 5-yr avg 937) |
 | FX elasticity (2024-04 to 2026-09) | **−1.40** (R² 0.61) → yen −10% ↔ visitors **about +16%** |
+| Robustness (18 start months · 18-month windows) | always negative, no interval crosses zero → conservatively **+13–16%** |
 | Japan's share of Korean trips abroad | **23.8%** in 2015–2018 → **31.8%** since 2023 |
 | Correlation (2024-04 to 2026-09) | **r = −0.78**, p < 0.001 → cheaper-yen months: visitors **+27.7%** vs pricier months **+9.3%** |
 
@@ -78,6 +81,23 @@ dashboard/            HTML dashboards (EN/KO) + template.html
 
 ⚠️ Association, not proof of causation. Methods and limits are in the [learning notes](LEARNING.md).
 
+## 🔁 SQL + Python reproduction and robustness checks
+
+💡 **In plain words:** I recomputed the PowerShell numbers from scratch in **SQL (DuckDB) + Python (statsmodels)** to check they match, then changed the conditions on purpose to see if the conclusion holds.
+
+| Check | Result |
+|---|---|
+| Reproduction (18 metrics) | **18/18 match** the PowerShell results |
+| Other start months (2023-10 to 2025-03) | Elasticity always negative; settles near **−1.16** when starting from July 2024 onward |
+| Rolling 18-month windows | −0.8 to −1.5, all clearly below zero |
+| Controlling for the recovery trend | **−1.42** (trend not significant, p 0.36) |
+| Allowing for autocorrelation (HAC) | Interval −1.73 to −1.06; to be conservative I use the OLS interval, −1.83 to −0.97 |
+
+![Robustness checks](docs/img/robustness-en.png)
+
+- Notebook: [analysis/reproduce.ipynb](analysis/reproduce.ipynb) · script: [analysis/reproduce.py](analysis/reproduce.py) · SQL: [analysis/sql/](analysis/sql/)
+- Run: `pip install -r requirements.txt` → `python analysis/reproduce.py`. GitHub Actions (`reproduce.yml`) reruns the check whenever the analysis code or data change.
+- Reading: the direction (cheaper yen, more visitors) holds in every window. The size depends on the window, so the +16% in the talk is at the upper end; a conservative figure is **about +13%**. Details are in [learning notes 17–18](LEARNING.md).
 ## 🖥️ Dashboard
 
 - [dashboard/dashboard.html](dashboard/dashboard.html) (English) · [dashboard/dashboard.ko.html](dashboard/dashboard.ko.html) (Korean)

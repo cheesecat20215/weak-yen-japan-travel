@@ -34,7 +34,7 @@
 
 ## 🛠️ 사용 기술
 
-PowerShell(수집·로그 차분 회귀·피어슨 상관과 t검정) · Plotly · HTML 대시보드 · GitHub Actions · GitHub Pages · PowerPoint·Word 자동화(COM)
+PowerShell(수집·로그 차분 회귀·피어슨 상관과 t검정) · **SQL(DuckDB)** · **Python(pandas·statsmodels·Jupyter)**로 독립 재현 · Plotly · HTML 대시보드 · GitHub Actions · GitHub Pages · PowerPoint·Word 자동화(COM)
 
 ## 📁 폴더 구조
 
@@ -46,7 +46,9 @@ docs/*.pptx · *.docx   발표 슬라이드(대본은 발표자 노트) · 발�
 docs/img/             페이지 화면 캡처 (한/영)
 data/raw/             원본 데이터 (환율·방일 한국인·출국자)
 data/                 가공 데이터 (100엔당 원화 월별)
-analysis/             데이터 수집 스크립트, 분석 코드
+analysis/             데이터 수집 스크립트, 분석 코드 (PowerShell)
+analysis/sql/         월별 패널·전년 대비 변화·KPI를 만드는 SQL (DuckDB)
+analysis/reproduce.*  SQL + Python 재현·견고성 점검 (.py 스크립트, .ipynb 노트북)
 dashboard/            HTML 대시보드 (한/영) + template.html
 ```
 
@@ -66,6 +68,7 @@ dashboard/            HTML 대시보드 (한/영) + template.html
 | 2026년 1~9월 방일 한국인 | **807만 명** (전년 같은 기간 대비 **+22.1%**) |
 | 100엔당 원화 (2026.11) | **845원** (5년 평균 937원 대비 **−9.9%**) |
 | 환율 탄력성 (2024.04~2026.09) | **−1.40** (R² 0.61) → 엔화 10% 하락 ↔ 방문객 **약 +16%** |
+| 견고성 (시작 달 18가지 · 18개월 창) | 항상 음수, 신뢰구간이 0을 넘은 경우 0번 → 보수적으로 **+13~16%** |
 | 해외여행 중 일본 비중 | 2015~2018년 **23.8%** → 2023년 이후 **31.8%** |
 | 상관계수 (2024.04~2026.09) | **r = −0.78**, p < 0.001 → 엔화 싸진 달 방문객 **+27.7%** vs 비싸진 달 **+9.3%** |
 
@@ -78,6 +81,23 @@ dashboard/            HTML 대시보드 (한/영) + template.html
 
 ⚠️ 연관이지 인과를 증명하지는 않는다. 자세한 방법과 한계는 [학습 노트](LEARNING.ko.md)에 있다.
 
+## 🔁 SQL + Python 재현과 견고성 점검
+
+💡 **쉽게 말해:** PowerShell로 계산한 숫자를 **SQL(DuckDB) + Python(statsmodels)**으로 처음부터 다시 계산해 같은지 확인하고, 일부러 조건을 바꿔 결론이 버티는지 봤다.
+
+| 점검 | 결과 |
+|---|---|
+| 재현 (지표 18개) | PowerShell 결과와 **18/18 일치** |
+| 시작 달 바꾸기 (2023-10~2025-03) | 탄력성 항상 음수, 2024년 7월 이후 시작하면 **−1.16**에서 안정 |
+| 18개월 이동 창 | −0.8~−1.5, 모두 0보다 확실히 작음 |
+| 회복 추세 통제 | **−1.42** (추세는 유의하지 않음, p 0.36) |
+| 자기상관 고려 (HAC) | 신뢰구간 −1.73~−1.06, 보수적으로 OLS 구간 −1.83~−0.97 사용 |
+
+![견고성 점검](docs/img/robustness-ko.png)
+
+- 노트북: [analysis/reproduce.ipynb](analysis/reproduce.ipynb) · 스크립트: [analysis/reproduce.py](analysis/reproduce.py) · SQL: [analysis/sql/](analysis/sql/)
+- 실행: `pip install -r requirements.txt` → `python analysis/reproduce.py`. GitHub Actions(`reproduce.yml`)가 분석 코드나 데이터가 바뀔 때마다 대조를 다시 돌린다.
+- 해석: 방향(엔화가 싸지면 방문객 증가)은 어느 구간에서도 같다. 크기는 구간에 따라 달라서 발표의 +16%는 범위의 위쪽이고, 보수적으로는 **약 +13%**다. 자세한 설명은 [학습 노트 17~18](LEARNING.ko.md)에 있다.
 ## 🖥️ 대시보드
 
 - [dashboard/dashboard.ko.html](dashboard/dashboard.ko.html) (한국어) · [dashboard/dashboard.html](dashboard/dashboard.html) (English)
