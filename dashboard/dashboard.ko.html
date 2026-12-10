@@ -24,6 +24,9 @@
   .kpi .delta { font-size:12px; margin-top:1px; color:var(--muted); }
   .kpi .delta b { color:var(--ink); }
   .kpi.main { border-color:var(--teal); background:#EEF6F5; }
+  .kpi { position:relative; }
+  .spark { position:absolute; right:10px; top:27px; width:44%; height:40px; }
+  .live { display:inline-block; font-size:10px; font-weight:800; color:#fff; background:var(--mustard); border-radius:8px; padding:0 6px; margin-left:4px; vertical-align:1px; }
   .kpi.main .value { color:var(--teal); }
   .card { border:1px solid var(--line); border-radius:10px; padding:8px 12px 4px; min-height:0; display:flex; flex-direction:column; }
   .card h2 { margin:0 0 2px; font-size:14px; font-weight:800; }
@@ -430,6 +433,9 @@ const R = {
                ]
 }
 ;
+const FXD = [{"d":"2026-08-12","v":888.4},{"d":"2026-08-13","v":887.84},{"d":"2026-08-14","v":887.33},{"d":"2026-08-18","v":888.02},{"d":"2026-08-19","v":884.31},{"d":"2026-08-20","v":886.45},{"d":"2026-08-21","v":876.43},{"d":"2026-08-24","v":870.44},{"d":"2026-08-25","v":867.95},{"d":"2026-08-26","v":868.64},{"d":"2026-08-27","v":869.42},{"d":"2026-08-28","v":866.12},{"d":"2026-08-31","v":859.27},{"d":"2026-09-01","v":859.49},{"d":"2026-09-02","v":855.21},{"d":"2026-09-03","v":862.15},{"d":"2026-09-04","v":871.2},{"d":"2026-09-07","v":867.66},{"d":"2026-09-08","v":871.54},{"d":"2026-09-09","v":873.23},{"d":"2026-09-10","v":872.42},{"d":"2026-09-11","v":866.49},{"d":"2026-09-14","v":876.25},{"d":"2026-09-15","v":872.07},{"d":"2026-09-16","v":871.97},{"d":"2026-09-17","v":875.96},{"d":"2026-09-18","v":885.29},{"d":"2026-09-21","v":881.01},{"d":"2026-09-22","v":879.84},{"d":"2026-09-23","v":863.68},{"d":"2026-09-28","v":857.9},{"d":"2026-09-29","v":863.9},{"d":"2026-09-30","v":863.16},{"d":"2026-10-01","v":861.28},{"d":"2026-10-02","v":860.32},{"d":"2026-10-06","v":860.16},{"d":"2026-10-07","v":849.1},{"d":"2026-10-08","v":847.46},{"d":"2026-10-12","v":845.42},{"d":"2026-10-13","v":842.3},{"d":"2026-10-14","v":846.57},{"d":"2026-10-15","v":846.65},{"d":"2026-10-16","v":853.02},{"d":"2026-10-19","v":850.24},{"d":"2026-10-20","v":840.18},{"d":"2026-10-21","v":839.07},{"d":"2026-10-22","v":838.26},{"d":"2026-10-23","v":846.12},{"d":"2026-10-26","v":843.83},{"d":"2026-10-27","v":839.83},{"d":"2026-10-28","v":838.3},{"d":"2026-10-29","v":846.89},{"d":"2026-10-30","v":846.41},{"d":"2026-11-02","v":848.21},{"d":"2026-11-03","v":849.03},{"d":"2026-11-04","v":845.17},{"d":"2026-11-05","v":846.35},{"d":"2026-11-06","v":852.31},{"d":"2026-11-09","v":856.72},{"d":"2026-11-10","v":858.42},{"d":"2026-11-11","v":846.44},{"d":"2026-11-12","v":837.45},{"d":"2026-11-13","v":833.45},{"d":"2026-11-16","v":834.37},{"d":"2026-11-17","v":837.17},{"d":"2026-11-18","v":839.45},{"d":"2026-11-19","v":835.23},{"d":"2026-11-20","v":833.73},{"d":"2026-11-23","v":842.95},{"d":"2026-11-24","v":846.76},{"d":"2026-11-25","v":843.41},{"d":"2026-11-26","v":844.37},{"d":"2026-11-27","v":842.95},{"d":"2026-11-30","v":840.92},{"d":"2026-12-01","v":835.39},{"d":"2026-12-02","v":823.82},{"d":"2026-12-03","v":824.84},{"d":"2026-12-04","v":820.9},{"d":"2026-12-07","v":819.7},{"d":"2026-12-08","v":820.1},{"d":"2026-12-09","v":819.13},{"d":"2026-12-10","v":819.44}], UPDATED = "2026-12-10 14:28";
+const FXL = FXD.length ? FXD[FXD.length - 1] : null;
+const fxNow = FXL ? FXL.v : R.kpi.fx_now, fxVs = fxNow / R.kpi.fx_5y_avg - 1, fxDate = FXL ? FXL.d : R.kpi.fx_month;
 
 const K = R.kpi, E = R.yoy.post.lags[0].elasticity;
 const pct = (x, d=1) => (x >= 0 ? "+" : "") + (x*100).toFixed(d) + "%";
@@ -445,7 +451,7 @@ const T = {
     lang: `<a href="structure.ko.html">🧭 작동 구조 보기</a> &nbsp;|&nbsp; <b>한국어</b> · <a href="dashboard.html">English</a>`,
     k: [
       ["2026년 1~" + lastMonthNum + "월 방일 한국인", man(K.ytd_visitors_2026), `전년 같은 기간 대비 <b>${pct(ytdGrowth)}</b>`, true],
-      ["100엔당 원화 (" + K.fx_month.replace("-", ".") + ")", fmt(K.fx_now) + "원", `5년 평균 ${fmt(K.fx_5y_avg)}원 대비 <b>${pct(K.fx_vs_5y)}</b>`],
+      ["100엔당 원화 · " + fxDate.slice(5).replace("-", ".") + `<span class="live">매일 갱신</span>`, fmt(fxNow) + "원", `5년 평균 ${fmt(K.fx_5y_avg)}원 대비 <b>${pct(fxVs)}</b>`, false, true],
       ["환율 탄력성 (2024.04~)", E.toFixed(2), `엔화 10%↓ → 방문객 <b>${pct(K.visitors_change_per_10pct_cheaper,0)}</b> (R² ${R.yoy.post.lags[0].r2})`],
       ["해외여행 중 일본 비중", (K.japan_share_2023_latest*100).toFixed(1) + "%", `2015~2018년 <b>${(K.japan_share_2015_2018*100).toFixed(1)}%</b>에서 상승`]
     ],
@@ -471,7 +477,7 @@ const T = {
       `<b>So what</b> · 효과의 약 절반은 다른 여행지에서 일본으로의 이동 (점유율 탄력성 ${R.yoy.post_share.elasticity})`,
       `<b>Now what</b> · 반응이 같은 달에 가장 크므로, 엔저 구간엔 일본 프로모션을 <b>지체 없이</b> 집행`
     ],
-    foot: `출처: 일본 법무성 출입국관리통계(e-Stat 00250011, 신규 입국자 = 입국자 − 재입국자), 미국 연준 FRED(EXKOUS·EXJPUS 월평균), 관광지식정보시스템(국민 해외관광객).
+    foot: `출처: 일본 법무성 출입국관리통계(e-Stat 00250011, 신규 입국자 = 입국자 − 재입국자), 미국 연준 FRED(EXKOUS·EXJPUS 월평균), 관광지식정보시스템(국민 해외관광객). 일별 환율: 한국은행 ECOS 원/100엔 매매기준율, 매일 자동 갱신(마지막 ${UPDATED} KST).
       일본 비중 = 방일 한국인 ÷ 한국인 해외관광객. 탄력성 = 전년 동월 대비 로그 변화의 회귀 기울기(2024.04~${K.latest_month.replace("-", ".")}, n=${R.yoy.post.lags[0].n}, 표준오차 ${R.yoy.post.lags[0].se}; 2025년 이후만 ${R.yoy.post_2025_only.elasticity}).
       ⚠️ 함께 움직임(연관)이지 원인을 증명하지는 않습니다. 노재팬 6개월 평균 ${pct(R.shocks.boycott_avg_yoy,0)}(전년 대비), 2018년 수준 회복은 ${R.shocks.recovered_to_2018.replace("-", ".")}.`
   },
@@ -481,7 +487,7 @@ const T = {
     lang: `<a href="structure.html">🧭 How it works</a> &nbsp;|&nbsp; <a href="dashboard.ko.html">한국어</a> · <b>English</b>`,
     k: [
       ["Korean visitors, Jan–" + new Date(2026, lastMonthNum-1, 1).toLocaleString("en-US",{month:"short"}) + " 2026", man(K.ytd_visitors_2026), `<b>${pct(ytdGrowth)}</b> vs same period 2025`, true],
-      ["KRW per 100 JPY (" + K.fx_month + ")", fmt(K.fx_now), `<b>${pct(K.fx_vs_5y)}</b> vs 5-yr avg ${fmt(K.fx_5y_avg)}`],
+      ["KRW per 100 JPY · " + fxDate.slice(5) + `<span class="live">daily</span>`, fmt(fxNow), `<b>${pct(fxVs)}</b> vs 5-yr avg ${fmt(K.fx_5y_avg)}`, false, true],
       ["FX elasticity (since 2024-04)", E.toFixed(2), `yen −10% → visitors <b>${pct(K.visitors_change_per_10pct_cheaper,0)}</b> (R² ${R.yoy.post.lags[0].r2})`],
       ["Japan's share of trips abroad", (K.japan_share_2023_latest*100).toFixed(1) + "%", `up from <b>${(K.japan_share_2015_2018*100).toFixed(1)}%</b> in 2015–2018`]
     ],
@@ -507,7 +513,7 @@ const T = {
       `<b>So what</b> · About half the effect is travelers switching from other destinations (share elasticity ${R.yoy.post_share.elasticity})`,
       `<b>Now what</b> · The response peaks in the same month, so run Japan promotions <b>right away</b> when the yen weakens`
     ],
-    foot: `Sources: Japan Ministry of Justice immigration statistics (e-Stat 00250011; new entrants = entrants − re-entrants), FRED (EXKOUS, EXJPUS monthly averages), Korea Tourism Knowledge Information System (Korean departures).
+    foot: `Sources: Japan Ministry of Justice immigration statistics (e-Stat 00250011; new entrants = entrants − re-entrants), FRED (EXKOUS, EXJPUS monthly averages), Korea Tourism Knowledge Information System (Korean departures). Daily FX: Bank of Korea ECOS KRW per 100 JPY, auto-refreshed daily (last ${UPDATED} KST).
       Japan share = Korean visitors to Japan ÷ Korean departures. Elasticity = regression slope of YoY log changes (2024-04 to ${K.latest_month}, n=${R.yoy.post.lags[0].n}, SE ${R.yoy.post.lags[0].se}; 2025+ only ${R.yoy.post_2025_only.elasticity}).
       ⚠️ Association, not proof of causation. Boycott 6-month average ${pct(R.shocks.boycott_avg_yoy,0)} YoY; back to 2018 levels in ${R.shocks.recovered_to_2018}.`
   }
@@ -516,7 +522,7 @@ const T = {
 // ---------- text ----------
 const $ = id => document.getElementById(id);
 $("title").innerHTML = T.title; $("subtitle").textContent = T.subtitle; $("lang").innerHTML = T.lang;
-$("kpis").innerHTML = T.k.map(k => `<div class="kpi ${k[3] ? "" : ""}${k[0].includes("탄력성") || k[0].includes("elasticity") ? " main" : ""}"><div class="label">${k[0]}</div><div class="value">${k[1]}</div><div class="delta">${k[2]}</div></div>`).join("");
+$("kpis").innerHTML = T.k.map(k => `<div class="kpi ${k[3] ? "" : ""}${k[0].includes("탄력성") || k[0].includes("elasticity") ? " main" : ""}"><div class="label">${k[0]}</div><div class="value">${k[1]}</div><div class="delta">${k[2]}</div>${k[4] ? `<div class="spark" id="spark"></div>` : ""}</div>`).join("");
 ["c1t","c1n","c2t","c2n","c3t","c3n","simt","simn","nt"].forEach(id => $(id).textContent = T[id]);
 $("notes").innerHTML = T.notes.map((n, i) => `<li>${"①②③④⑤"[i]} ${n}</li>`).join("");
 $("foot").innerHTML = T.foot;
@@ -571,10 +577,19 @@ Plotly.newPlot("c3", [{ type:"bar", x:lags.map(l => T.lagName(l.lag)), y:lags.ma
   { ...base, showlegend:false, margin:{l:44,r:10,t:14,b:38},
     xaxis:{title:{text:T.xL, font:{size:11}}}, yaxis:{title:{text:T.yL, font:{size:11}}, gridcolor:C.grid, range:[0, 1.75]} }, cfg);
 
-// ---------- simulator ----------
-const slider = $("slider");
+// ---------- sparkline: last 90 days of daily FX ----------
+if (FXD.length && document.getElementById("spark")) {
+  Plotly.newPlot("spark", [
+    { type:"scatter", mode:"lines", x:FXD.map(p => p.d), y:FXD.map(p => p.v), line:{color:C.mustard, width:2}, fill:"tozeroy", fillcolor:"rgba(217,165,32,0.12)",
+      hovertemplate:"%{x|%Y.%m.%d}<br><b>%{y:,.2f}</b><extra></extra>" },
+    { type:"scatter", mode:"markers", x:[FXL.d], y:[FXL.v], marker:{color:C.teal, size:6}, hoverinfo:"skip" }
+  ], { margin:{l:0,r:0,t:0,b:0}, paper_bgcolor:"rgba(0,0,0,0)", plot_bgcolor:"rgba(0,0,0,0)", showlegend:false,
+       xaxis:{visible:false}, yaxis:{visible:false, range:[Math.min(...FXD.map(p => p.v)) * 0.995, Math.max(...FXD.map(p => p.v)) * 1.003]}, hoverlabel:{font:{size:11}} }, cfg);
+}
+
+// ---------- simulator ----------const slider = $("slider");
 const draw = () => { const x = +slider.value; const ratio = x / K.fx_5y_avg; $("simout").innerHTML = T.sim(x, 1 - ratio, Math.pow(ratio, E) - 1); };
-slider.value = Math.round(K.fx_now / 5) * 5; slider.addEventListener("input", draw); draw();
+slider.value = Math.round(fxNow / 5) * 5; slider.addEventListener("input", draw); draw();
 </script>
 </body>
 </html>

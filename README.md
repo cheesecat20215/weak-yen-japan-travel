@@ -76,3 +76,14 @@ dashboard/            HTML dashboards (EN/KO) + template.html
 - [dashboard/dashboard.html](dashboard/dashboard.html) (English) · [dashboard/dashboard.ko.html](dashboard/dashboard.ko.html) (Korean)
 - 🧭 How it works: [dashboard/structure.html](dashboard/structure.html) · [한국어](dashboard/structure.ko.html). One page showing the 5 steps (collect → process → analyze → build → screen) and which data each widget uses
 - Rebuild: `analysis/analyze.ps1` → `analysis/build_dashboard.ps1` (PowerShell only)
+
+## ⏰ Daily FX refresh (GitHub Actions)
+
+💡 **In plain words:** every weekday at 18:00 KST, fetch the Bank of Korea KRW-per-100-JPY rate and update the dashboard KPI and its 90-day mini chart automatically.
+
+| Item | Detail |
+|---|---|
+| Workflow | `.github/workflows/daily-fx.yml` (can also be run manually from the Actions tab) |
+| Collection | `analysis/fetch_ecos_fx.ps1` → `data/fx_daily_ecos.csv` (incremental) |
+| API key | Repository secret `ECOS_API_KEY`; without it, the Bank of Korea public test key (10 rows per request) is used |
+| Cost | ~1 min per run, ~25 min/month (free quota for private repos: 2,000 min) |

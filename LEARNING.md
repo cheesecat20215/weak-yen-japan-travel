@@ -77,3 +77,12 @@
 - Overkill at this project's scale; adopt it **when reads outgrow one database**.
 
 🎤 **Interview line:** "Reads vastly outnumber writes in this service, so I sketched a primary/replica setup to spread reads — and I can explain the threshold at which it stops being overkill."
+## 10. Incremental collection + scheduled GitHub Actions
+
+💡 **In plain words:** instead of re-downloading everything, fetch **only what's new since the last date** and append it. GitHub's free runners do this **every day at a set time**.
+
+- `fetch_ecos_fx.ps1` re-fetches from 3 days before the CSV's last date, so late corrections are picked up. Existing dates are overwritten, so **running it twice gives the same result** (idempotent).
+- `.github/workflows/daily-fx.yml` runs weekdays at 18:00 KST, and rebuilds and commits the dashboard only when there is new data.
+- The API key lives in **GitHub Secrets** (`ECOS_API_KEY`), never in the code.
+
+🎤 **Interview line:** "I made collection incremental and idempotent, then scheduled it with GitHub Actions, so the dashboard stays current at zero cost."

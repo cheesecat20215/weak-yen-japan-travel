@@ -4,7 +4,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $utf8 = New-Object Text.UTF8Encoding $false
 
-$panel = Import-Csv (Join-Path $root 'data\monthly_panel.csv') | ForEach-Object {
+$panel = Import-Csv (Join-Path $root 'data/monthly_panel.csv') | ForEach-Object {
   $o = [ordered]@{ month = $_.month; period = $_.period }
   foreach ($k in 'visitors', 'outbound', 'japan_share', 'krw_per_100jpy', 'visitors_yoy', 'fx_yoy') {
     $o[$k] = if ($_.$k -eq '' -or $null -eq $_.$k) { $null } else { [double]::Parse($_.$k, [Globalization.CultureInfo]::InvariantCulture) }
@@ -12,12 +12,17 @@ $panel = Import-Csv (Join-Path $root 'data\monthly_panel.csv') | ForEach-Object 
   [pscustomobject]$o
 }
 $panelJson = $panel | ConvertTo-Json -Depth 3 -Compress
-$results = [IO.File]::ReadAllText((Join-Path $root 'data\results.json'), [Text.Encoding]::UTF8).Trim([char]0xFEFF)
-$tpl = [IO.File]::ReadAllText((Join-Path $root 'dashboard\template.html'), [Text.Encoding]::UTF8)
+$results = [IO.File]::ReadAllText((Join-Path $root 'data/results.json'), [Text.Encoding]::UTF8).Trim([char]0xFEFF)
+# 일별 환율(한국은행 ECOS) 최근 90영업일 + 갱신 시각(한국 시간)
+$fxCsv = Join-Path $root 'data/fx_daily_ecos.csv'
+$fxDaily = if (Test-Path $fxCsv) { @(Import-Csv $fxCsv | Select-Object -Last 90 | ForEach-Object { [ordered]@{ d = $_.date; v = [double]::Parse($_.krw_per_100jpy, [Globalization.CultureInfo]::InvariantCulture) } }) } else { @() }
+$fxJson = if ($fxDaily.Count) { ConvertTo-Json -InputObject $fxDaily -Compress } else { '[]' }
+$updated = [DateTime]::UtcNow.AddHours(9).ToString('yyyy-MM-dd HH:mm')
+$tpl = [IO.File]::ReadAllText((Join-Path $root 'dashboard/template.html'), [Text.Encoding]::UTF8)
 
 foreach ($l in @(@{ lang = 'ko'; file = 'dashboard.ko.html'; title = '엔화가 싸지면 일본 여행은 얼마나 늘까?' },
                  @{ lang = 'en'; file = 'dashboard.html';    title = 'When the yen gets cheaper, how much does Japan travel grow?' })) {
-  $html = $tpl.Replace('__LANG__', $l.lang).Replace('__TITLE__', $l.title).Replace('__PANEL__', $panelJson).Replace('__RESULTS__', $results)
-  [IO.File]::WriteAllText((Join-Path $root "dashboard\$($l.file)"), $html, $utf8)
+  $html = $tpl.Replace('__LANG__', $l.lang).Replace('__TITLE__', $l.title).Replace('__PANEL__', $panelJson).Replace('__RESULTS__', $results).Replace('__FXDAILY__', $fxJson).Replace('__UPDATED__', $updated)
+  [IO.File]::WriteAllText((Join-Path $root "dashboard/$($l.file)"), $html, $utf8)
   "built $($l.file) ($([math]::Round($html.Length / 1KB)) KB)"
 }

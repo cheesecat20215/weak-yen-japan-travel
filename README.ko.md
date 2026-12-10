@@ -76,3 +76,14 @@ dashboard/            HTML 대시보드 (한/영) + template.html
 - [dashboard/dashboard.ko.html](dashboard/dashboard.ko.html) (한국어) · [dashboard/dashboard.html](dashboard/dashboard.html) (English)
 - 🧭 작동 구조도: [dashboard/structure.ko.html](dashboard/structure.ko.html) · [English](dashboard/structure.html). 수집 → 가공 → 분석 → 빌드 → 화면 5단계와, 화면의 위젯이 어떤 데이터를 쓰는지 한 장에 보여줘요
 - 다시 만들기: `analysis/analyze.ps1` → `analysis/build_dashboard.ps1` (PowerShell만 있으면 됨)
+
+## ⏰ 환율 자동 갱신 (GitHub Actions)
+
+💡 **쉽게 말해:** 평일 매일 18:00(한국 시간)에 한국은행 원/100엔 환율을 받아 대시보드 KPI와 최근 90일 미니 차트를 자동으로 고친다.
+
+| 항목 | 내용 |
+|---|---|
+| 워크플로 | `.github/workflows/daily-fx.yml` (Actions 탭에서 수동 실행도 가능) |
+| 수집 | `analysis/fetch_ecos_fx.ps1` → `data/fx_daily_ecos.csv` (증분 수집) |
+| 인증키 | 저장소 Secrets `ECOS_API_KEY`. 없으면 한국은행 공개 테스트 키(요청당 10건)로 동작 |
+| 비용 | 1회 약 1분, 월 약 25분 (비공개 저장소 무료 한도 2,000분) |

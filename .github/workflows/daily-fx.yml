@@ -1,0 +1,41 @@
+# 💡 쉽게 말해: 평일 매일 저녁 6시(한국 시간)에 한국은행 원/100엔 환율을 받아 와서,
+#    새 값이 있으면 대시보드를 다시 만들고 저장소에 자동 커밋한다. (1회 약 1분 → 월 약 25분, 무료 한도 2,000분)
+name: 엔화 환율 매일 수집 (Daily JPY FX)
+
+on:
+  schedule:
+    - cron: '0 9 * * 1-5'   # UTC 09:00 = KST 18:00, 월~금
+  workflow_dispatch:        # Actions 탭에서 수동 실행 가능
+
+permissions:
+  contents: write           # 수집 결과를 커밋하기 위해
+
+concurrency:
+  group: daily-fx
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 한국은행 ECOS 환율 수집
+        shell: pwsh
+        env:
+          ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}   # 없으면 테스트 키(sample)로 동작
+        run: ./analysis/fetch_ecos_fx.ps1
+
+      - name: 새 데이터가 있으면 대시보드 다시 만들고 커밋
+        shell: pwsh
+        run: |
+          git add data/fx_daily_ecos.csv
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { Write-Host '새 환율 데이터 없음 → 건너뜀'; exit 0 }
+          ./analysis/build_dashboard.ps1
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/fx_daily_ecos.csv dashboard/dashboard.html dashboard/dashboard.ko.html
+          git commit -m "환율 자동 갱신: $(Import-Csv data/fx_daily_ecos.csv | Select-Object -Last 1 | ForEach-Object { "$($_.date) 100엔 = $($_.krw_per_100jpy)원" })"
+          git push
