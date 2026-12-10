@@ -82,7 +82,7 @@ foreach ($lang in 'ko', 'en') {
     Txt $s $kp[$j][0] ($x + 16) 170 175 40 14 $MUTED $true | Out-Null
     if ($j -eq 3) { Money $s $kp[$j][1] ($x + 16) 225 150 56 30 | Out-Null } else { Txt $s $kp[$j][1] ($x + 16) 220 180 60 40 $(if ($j -eq 1) { $TEAL } else { $INK }) $true | Out-Null }
     Txt $s $kp[$j][2] ($x + 16) 300 175 50 13 $MUTED | Out-Null }
-  Notes $s (T "핵심 숫자 네 가지입니다. 올해 1~9월 일본에 간 한국인은 807만 명으로, 작년 같은 기간보다 22.1% 늘었습니다. 해외여행 중 일본 비중은 23.8%에서 31.8%로 올랐습니다. 그리고 이걸 돌리는 비용은 한 달 0원입니다." "Four key numbers. From January to September this year, 8.07 million Koreans visited Japan, up 22.1% on the same period last year. Japan's share of Korean trips abroad rose from 23.8% to 31.8%. And running all of this costs $0 a month.")
+  Notes $s (T "핵심 숫자 네 가지입니다. 올해 1~9월 일본에 간 한국인은 807만 명으로, 작년 같은 기간보다 22.1% 늘었습니다. 해외여행 중 일본 비중은 23.8%에서 31.8%로 올랐습니다. 그리고 이걸 돌리는 비용은 한 달 0원입니다." "Four key numbers. From January to September this year, 8.07 million Koreans visited Japan, up 22.1% on the same period last year. Japan's share of Korean trips abroad rose from 23.8% to 31.8%. And running all of this costs `$0 a month.")
 
   # 4b correlation proof
   $s = New-Slide; Head $s '1' (T '진짜 그런가? 상관계수 r = −0.78' 'Is it real? Correlation r = −0.78') (T '2024.04~2026.09 30개월 · 점 하나 = 한 달 · 전년 같은 달 대비 변화' '30 months, 2024-04 to 2026-09 · one dot = one month · changes vs the same month last year')
@@ -161,7 +161,7 @@ foreach ($lang in 'ko', 'en') {
     Txt $s $f[$j] 96 ($y + 8) 520 30 18 $INK | Out-Null }
   $cs = @(@('v1', (T '월 $0' '$0/mo')), @('v1.5', (T '월 $0' '$0/mo')), @('v2', (T '월 $20~30' '$20–30/mo')), @('v3', (T '월 $60~100' '$60–100/mo')))
   for ($j = 0; $j -lt 4; $j++) { $y = 120 + $j * 70; Txt $s $cs[$j][0] 660 ($y + 14) 60 24 16 $MUTED $true | Out-Null; Money $s $cs[$j][1] 720 ($y + 6) 200 44 18 | Out-Null }
-  Notes $s (T "그래서 다음 할 일은 다섯 가지입니다. 첫째, 총 여행비 지수 만들기. 둘째, 알림 기준을 '800원' 같은 고정값 대신 '최근 5년 중 가장 싼 20%'처럼 바꾸고 백테스트. 셋째, 계절·유류할증료 등을 통제해 모델을 더 튼튼하게. 넷째, 사업자 없이 되는 채널부터. 다섯째, 앱을 만들기 전에 랜딩 페이지로 100명 모아 수요 검증입니다. 비용은 지금 0원에서, DB 1대면 월 20~30달러, 장애 대비까지 하면 월 60~100달러입니다." "So the next steps are five: build the total trip cost index; replace fixed thresholds like '800 won' with 'the cheapest 20% of the last five years' and backtest them; strengthen the model by controlling for season and fuel surcharges; start with channels that need no business registration; and validate demand with a landing page and 100 sign-ups before building an app. Cost goes from $0 today to $20–30 a month with one database, and $60–100 with full resilience.")
+  Notes $s (T "그래서 다음 할 일은 다섯 가지입니다. 첫째, 총 여행비 지수 만들기. 둘째, 알림 기준을 '800원' 같은 고정값 대신 '최근 5년 중 가장 싼 20%'처럼 바꾸고 백테스트. 셋째, 계절·유류할증료 등을 통제해 모델을 더 튼튼하게. 넷째, 사업자 없이 되는 채널부터. 다섯째, 앱을 만들기 전에 랜딩 페이지로 100명 모아 수요 검증입니다. 비용은 지금 0원에서, DB 1대면 월 20~30달러, 장애 대비까지 하면 월 60~100달러입니다." "So the next steps are five: build the total trip cost index; replace fixed thresholds like '800 won' with 'the cheapest 20% of the last five years' and backtest them; strengthen the model by controlling for season and fuel surcharges; start with channels that need no business registration; and validate demand with a landing page and 100 sign-ups before building an app. Cost goes from `$0 today to `$20–30 a month with one database, and `$60–100 with full resilience.")
 
   # 13 closing
   $s = New-Slide; $bg = Box $s 0 0 960 540 $TEAL $false
@@ -169,12 +169,12 @@ foreach ($lang in 'ko', 'en') {
   $w = @(@('What', (T '엔화가 10% 싸지면 일본 여행은 약 16% 늘었다' 'When the yen got 10% cheaper, Japan trips rose about 16%')), @('Why', (T '같은 달에 가장 크게 반응하고, 6개월이면 절반 아래로' 'The response peaks in the same month and halves within six months')), @('So what', (T '무료 경쟁자가 강하다 → 총 여행비 지수 + 수요 검증부터' 'Strong free competitors → total trip cost index + demand validation first')))
   for ($j = 0; $j -lt 3; $j++) { $y = 120 + $j * 76; Txt $s $w[$j][0] 60 $y 160 30 20 $MUST $true | Out-Null; Txt $s $w[$j][1] 220 $y 680 60 22 $WHITE $true | Out-Null }
   Txt $s (T '이 모든 게 평일마다 자동으로, 한 달 $0으로 돌아갑니다. 감사합니다.' 'All of this runs automatically every weekday for $0 a month. Thank you.') 60 380 840 40 22 (C 'E6F2F0') | Out-Null
-  Notes $s (T "정리하겠습니다. 엔화가 10% 싸지면 일본 여행은 약 16% 늘었습니다. 같은 달에 가장 크게 반응하고, 6개월이면 효과가 절반 아래로 줄었습니다. 서비스로는 이미 강한 무료 경쟁자가 있어서, 총 여행비 지수와 수요 검증부터 하겠습니다. 이 모든 건 한 달 0원으로 평일마다 자동으로 돌아가고 있습니다. 감사합니다." "To wrap up: when the yen got 10% cheaper, Japan trips rose about 16%. The response peaks in the same month and falls below half within six months. Strong free competitors already exist, so I'll start with a total trip cost index and demand validation. And all of this runs automatically every weekday for $0 a month. Thank you.")
+  Notes $s (T "정리하겠습니다. 엔화가 10% 싸지면 일본 여행은 약 16% 늘었습니다. 같은 달에 가장 크게 반응하고, 6개월이면 효과가 절반 아래로 줄었습니다. 서비스로는 이미 강한 무료 경쟁자가 있어서, 총 여행비 지수와 수요 검증부터 하겠습니다. 이 모든 건 한 달 0원으로 평일마다 자동으로 돌아가고 있습니다. 감사합니다." "To wrap up: when the yen got 10% cheaper, Japan trips rose about 16%. The response peaks in the same month and falls below half within six months. Strong free competitors already exist, so I'll start with a total trip cost index and demand validation. And all of this runs automatically every weekday for `$0 a month. Thank you.")
 
   # 14 appendix
   $s = New-Slide; Head $s '+' (T '부록: 서비스가 되면 (아키텍처)' 'Appendix: as a service (architecture)') (T '질문용 · 받기 → 쓰기 → 읽기 → 백업, 월 $20~100' 'For Q&A · ingest → write → read → back up, $20–100/mo')
   Pic $s "arch-full-$lang.png" 40 108 880 | Out-Null
-  Notes $s (T "[질문 대비] 비용은 지금 0원, 서비스로 키우면 DB 1대 기준 월 20~30달러, 장애 대비까지 하면 월 60~100달러입니다. 앱은 DB에 직접 붙지 않고 API로만 읽고, 쓰기는 프라이머리 한 곳에만 합니다." "[For Q&A] $0 today; as a service, one database is $20–30 a month, and $60–100 with full resilience. Apps never touch the DB directly; they read through the API, and only the primary takes writes.")
+  Notes $s (T "[질문 대비] 비용은 지금 0원, 서비스로 키우면 DB 1대 기준 월 20~30달러, 장애 대비까지 하면 월 60~100달러입니다. 앱은 DB에 직접 붙지 않고 API로만 읽고, 쓰기는 프라이머리 한 곳에만 합니다." "[For Q&A] `$0 today; as a service, one database is `$20–30 a month, and `$60–100 with full resilience. Apps never touch the DB directly; they read through the API, and only the primary takes writes.")
 
   $name = if ($K) { '발표_슬라이드_엔저여행.pptx' } else { 'presentation_weak-yen_en.pptx' }
   $path = Join-Path $root "docs/$name"; if (Test-Path $path) { Remove-Item $path }
