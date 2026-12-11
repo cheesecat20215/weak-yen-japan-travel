@@ -21,7 +21,8 @@
   .topnav a.on { background:#1F7A74; color:#fff; }
   .topnav .lg { flex-shrink:0; white-space:nowrap; display:flex; background:#fff; border:1px solid #E1E6E3; border-radius:10px; padding:3px; }
   .topnav .lg button { all:unset; cursor:pointer; padding:5px 9px; border-radius:7px; font-size:11.5px; font-weight:700; color:#8A9592; }
-  .topnav .lg button.on { background:#F3F6F3; color:#1F2A2A; }`;
+  .topnav .lg button.on { background:#F3F6F3; color:#1F2A2A; }
+  @media (max-width:1180px) { header { flex-wrap:wrap; row-gap:10px; } .topnav { flex-shrink:1; flex-wrap:wrap; max-width:100%; } .topnav .pill { flex-wrap:wrap; } }`;
   function render(el, active, lang, onLang) {
     if (!document.getElementById("topnav-css")) { const s = document.createElement("style"); s.id = "topnav-css"; s.textContent = css; document.head.appendChild(s); }
     el.innerHTML = `<nav class="topnav" aria-label="${lang === "ko" ? "페이지 이동" : "Pages"}"><div class="pill">${PAGES.map(p =>
