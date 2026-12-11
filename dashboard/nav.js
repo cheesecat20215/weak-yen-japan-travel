@@ -1,4 +1,4 @@
-// Shared top-right navigation widget: Home · Dashboard · Architecture · Roadmap · Competition · Tech explained + KO/EN toggle.
+// Shared top-right navigation widget: Home · Dashboard · Architecture · Roadmap · Competition · A/B test · Tech explained + KO/EN toggle.
 // Usage: TopNav.render(containerEl, "arch", "ko", lang => { ...switch language in-page... })
 // If onLang is omitted, the toggle navigates to the same page in the other language.
 (function () {
@@ -8,6 +8,7 @@
     { k: "arch", i: "🏗️", ko: "아키텍처", en: "Architecture", href: l => `architecture.html?lang=${l}` },
     { k: "road", i: "🚀", ko: "로드맵",   en: "Roadmap",      href: l => `roadmap.html?lang=${l}` },
     { k: "comp", i: "⚔️", ko: "경쟁 분석", en: "Competition", href: l => `competition.html?lang=${l}` },
+    { k: "ab",   i: "🧪", ko: "A/B 테스트", en: "A/B test",   href: l => `abtest.html?lang=${l}` },
     { k: "learn", i: "📖", ko: "기술 해설", en: "Tech explained", href: l => `learn.html?lang=${l}` }
   ];
   const css = `

@@ -4,7 +4,7 @@
 
 > 원/엔 환율과 일본을 찾는 한국인 수(월별, 2015~2026)를 겹쳐 보고, "**엔화 10% 하락 → 일본 여행 몇 % 증가**"를 숫자로 답하는 그로스 분석 미니 프로젝트입니다. (그로스 데이터 분석가 포트폴리오, 2일 프로젝트 2026.12.10~11)
 
-🌐 **바로 보기:** [https://cheesecat20215.github.io/weak-yen-japan-travel/](https://cheesecat20215.github.io/weak-yen-japan-travel/) (홈 · 대시보드 · 아키텍처 · 로드맵 · 경쟁 분석 · 기술 해설, 한/영)
+🌐 **바로 보기:** [https://cheesecat20215.github.io/weak-yen-japan-travel/](https://cheesecat20215.github.io/weak-yen-japan-travel/) (홈 · 대시보드 · 아키텍처 · 로드맵 · 경쟁 분석 · A/B 테스트 · 기술 해설, 한/영)
 
 ## 🎯 프로젝트 목적
 
@@ -102,7 +102,7 @@ dashboard/            HTML 대시보드 (한/영) + template.html
 - 해석: 방향(엔화가 싸지면 방문객 증가)은 어느 구간에서도 같다. 크기는 구간에 따라 달라서 발표의 +16%는 범위의 위쪽이고, 보수적으로는 **약 +13%**다. 자세한 설명은 [학습 노트 17~18](LEARNING.ko.md)에 있다.
 ## 🧪 A/B 테스트 설계
 
-💡 **쉽게 말해:** 분석에서 찾은 '엔저면 같은 달에 바로 반응'을 실제 마케팅 행동으로 검증하는 실험 설계. 설계서: [docs/AB_TEST.ko.md](docs/AB_TEST.ko.md)
+💡 **쉽게 말해:** 분석에서 찾은 '엔저면 같은 달에 바로 반응'을 실제 마케팅 행동으로 검증하는 실험 설계. 설계서: [docs/AB_TEST.ko.md](docs/AB_TEST.ko.md) · 대시보드 페이지: [dashboard/abtest.html](dashboard/abtest.html) (표본 크기 계산기, 엔저 구간 차트, 결정 규칙)
 
 | 항목 | 내용 |
 |---|---|
@@ -123,7 +123,7 @@ dashboard/            HTML 대시보드 (한/영) + template.html
 - ⚔️ **경쟁·실현 가능성**: [dashboard/competition.html](dashboard/competition.html). 토스·트래블월렛·구글 항공권 등 실제 경쟁 서비스 비교, 포지셔닝 맵, 혼자 실행 가능한지(법·사업자 요건), 제휴 수익 계산, 보완할 5가지. 결론: 사업으로는 아직 약하고 포트폴리오로는 강하다
 - 📖 **기술 해설**: [dashboard/learn.html](dashboard/learn.html). 아키텍처의 실제 그림을 그대로 넣고, 그림 번호 순서대로 읽는 흐름 대본 + 도구 31개 카드(🧩 정체 · 🍳 비유 · 🔧 이 프로젝트에서 · 💰 비용 · 🎤 면접 한 줄) + 용어 사전 12개
 - 🎙️ **발표 대본**: [docs/PRESENTATION.ko.md](docs/PRESENTATION.ko.md). 홈 → 대시보드 → 경쟁 분석 순서, 약 8~9분, 화면 조작·예상 질문·체크리스트 포함
-- 💰 모든 페이지의 금액은 노란색으로 강조된다. 모든 페이지 오른쪽 위 메뉴로 홈·대시보드·아키텍처·로드맵·경쟁 분석·기술 해설을 오갈 수 있다
+- 💰 모든 페이지의 금액은 노란색으로 강조된다. 모든 페이지 오른쪽 위 메뉴로 홈·대시보드·아키텍처·로드맵·경쟁 분석·A/B 테스트·기술 해설을 오갈 수 있다
 - 🏗️ **아키텍처** (한 파일, 한/영 전환): [dashboard/architecture.html](dashboard/architecture.html). 탭 7개: 지금 구조(v1) → 서비스가 되면(AWS + MariaDB) → 앱 구조 → 기술 스택(도구 21개의 용도·선택 이유·대안) → 보안(5겹 방어) → 왜 이렇게? (설계 결정 8개) → 장애·비용. 그림마다 오른쪽 '읽는 순서'와 ▶ 따라가기로 흐름을 단계별로 볼 수 있고, 상자마다 💰 월·건당 비용과 탭마다 월 최소~최대 비용(지금 $0 → 서비스 $20~100)이 표시된다
 - 🚀 **발전 로드맵**: [dashboard/roadmap.html](dashboard/roadmap.html). 보완점 12개를 효과 × 노력으로 정렬, 단계별 일정, 그로스 퍼널 지표
 - 다시 만들기: `analysis/analyze.ps1` → `analysis/build_dashboard.ps1` (PowerShell만 있으면 됨)
