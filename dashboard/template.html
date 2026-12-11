@@ -7,90 +7,74 @@
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 <script src="nav.js?v=20261211-talk"></script>
 <style>
-  :root { --teal:#1F7A74; --mustard:#D9A520; --sage:#9DB89A; --ink:#1F2A2A; --muted:#5B6866; --line:#E4E9E6; --bg:#FFFFFF; --soft:#F6F8F5; }
-  * { box-sizing: border-box; }
-  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink);
-    font-family: "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
-  .page { height:100vh; display:grid; grid-template-rows:auto auto 1fr 1fr auto; gap:14px; padding:18px 28px 10px; background:#FAFBFA; }
+  /* 그로스 분석가용 대시보드: 결과 지표 → 성장 요인 → 민감도 → 반응 시점 → 다음 분석. 색은 청록(결과·핵심) + 머스터드(환율) 두 가지만. */
+  :root { --teal:#1F7A74; --teal2:#B9D6D2; --mustard:#D9A520; --ink:#1F2A2A; --muted:#5B6866; --faint:#8A9592; --line:#E4E9E6; --soft:#F3F6F4; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; color:var(--ink); background:#FAFBFA;
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
+  .page { height:100vh; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto 1fr auto; gap:12px; padding:16px 26px 10px; }
+  header > div:first-child { min-width:0; }
   header { display:flex; justify-content:space-between; align-items:center; gap:16px; }
-  h1 { margin:0; font-size:22px; font-weight:800; letter-spacing:-0.3px; }
+  h1 { margin:0; font-size:22px; font-weight:800; letter-spacing:-.3px; }
+  html[lang=en] h1 { font-size:20px; }
   h1 .hl { color:var(--teal); }
+  #nav { flex-shrink:0; }
   .sub { font-size:12px; color:var(--muted); margin-top:3px; }
-  .lang { font-size:12px; color:var(--muted); white-space:nowrap; }
-  .lang a { color:var(--teal); font-weight:700; text-decoration:none; }
-  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
-  .kpi { background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 16px; }
-  .kpi .label { font-size:12px; color:var(--muted); font-weight:600; }
-  .kpi .value { font-size:26px; font-weight:800; margin-top:2px; letter-spacing:-.3px; }
-  .kpi .delta { font-size:12px; margin-top:1px; color:var(--muted); }
+  .sub b { color:var(--ink); }
+  .kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+  .kpi { position:relative; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 16px 10px; }
+  .kpi .tag { display:inline-block; font-size:10.5px; font-weight:800; color:var(--teal); background:#E8F2F0; border-radius:6px; padding:1px 7px; }
+  .kpi.fx .tag { color:#8A6400; background:#FBF1D6; }
+  .kpi .label { font-size:12px; color:var(--muted); font-weight:600; margin-top:5px; }
+  .kpi .value { font-size:26px; font-weight:800; letter-spacing:-.3px; margin-top:1px; }
+  .kpi .delta { font-size:12px; color:var(--muted); margin-top:1px; }
   .kpi .delta b { color:var(--ink); }
   .kpi.main { border-color:var(--teal); box-shadow:inset 0 3px 0 var(--teal); }
-  .kpi { position:relative; }
-  .spark { position:absolute; right:14px; top:30px; width:38%; height:36px; }
-  .live { font-size:10.5px; font-weight:700; color:var(--mustard); margin-left:6px; } .live::before { content:"● "; font-size:8px; vertical-align:1px; }
   .kpi.main .value { color:var(--teal); }
+  .spark { position:absolute; right:14px; top:34px; width:40%; height:38px; }
+  .grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.86fr); grid-template-rows:minmax(0,1fr) minmax(0,1fr); gap:12px; min-height:0; }
   .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 16px 6px; min-height:0; display:flex; flex-direction:column; }
+  .card.wide { grid-column:1 / 3; }
   .card h2 { margin:0 0 3px; font-size:14.5px; font-weight:800; }
-  .card .note { font-size:11.5px; color:#8A9592; margin-bottom:4px; }
+  .card h2 .n { display:inline-grid; place-items:center; width:19px; height:19px; border-radius:50%; background:var(--teal); color:#fff; font-size:11px; margin-right:6px; vertical-align:1px; }
+  .card .note { font-size:11.5px; color:var(--faint); margin-bottom:2px; }
   .chart { flex:1; min-height:0; }
-  .c1h { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
-  .seg { display:flex; gap:4px; background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:3px; flex-shrink:0; }
-  .seg button { border:0; background:transparent; font:inherit; font-size:12px; font-weight:800; color:var(--muted); padding:5px 11px; border-radius:7px; cursor:pointer; white-space:nowrap; }
-  .seg button.on { background:#fff; color:var(--teal); box-shadow:0 1px 3px rgba(31,42,42,.12); }
-  .seg button .new { font-size:9.5px; color:#fff; background:var(--mustard); border-radius:5px; padding:0 4px; margin-left:4px; vertical-align:1px; }
-  .row2 { display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:14px; min-height:0; }
-  .side { display:flex; flex-direction:column; gap:14px; min-height:0; }
-  .sim { background:#fff; }
-  .sim input[type=range] { width:100%; accent-color:var(--mustard); margin:2px 0 0; }
-  .sim .big { font-size:13px; line-height:1.5; padding-bottom:4px; }
-  .sim .big b { font-size:18px; }
-  .sim .big .t { color:var(--teal); } .sim .big .m { color:#A67C0F; }
-  .notes ol { margin:2px 0 0; padding-left:0; list-style:none; font-size:12.3px; line-height:1.45; }
-  .notes li { margin-bottom:5px; display:grid; grid-template-columns:58px 1fr; gap:4px; } .notes li .k { font-size:11px; font-weight:800; color:var(--teal); padding-top:1px; }
-  .notes li b { color:var(--teal); }
-  footer { font-size:11px; color:#8A9592; line-height:1.5; } footer summary { cursor:pointer; list-style:none; } footer summary::-webkit-details-marker { display:none; } footer summary b { color:var(--muted); } footer details[open] summary { margin-bottom:4px; } footer .src { max-width:1200px; }
-  @media (max-height: 760px) { .kpi .value { font-size:20px; } h1 { font-size:19px; } }
+  .side { grid-column:3; grid-row:1 / 3; display:flex; flex-direction:column; gap:12px; min-height:0; }
+  .sum { flex:1; }
+  .sum dl { margin:4px 0 0; display:grid; grid-template-columns:46px 1fr; gap:13px 8px; font-size:13.2px; line-height:1.55; }
+  .sum dt { font-size:11px; font-weight:800; color:var(--teal); padding-top:2px; }
+  .sum dd { margin:0; }
+  .sum dd b { color:var(--teal); }
+  .sum ol { margin:0; padding-left:16px; } .sum ol li { margin-bottom:2px; }
+  .sum .lim b { color:#A06A00; }
+  .wi input[type=range] { width:100%; accent-color:var(--mustard); margin:4px 0 2px; }
+  .wi .out { font-size:12.4px; line-height:1.55; padding-bottom:6px; }
+  .wi .out b { font-size:17px; } .wi .out .t { color:var(--teal); } .wi .out .m { color:#A67C0F; } .wi .out .r { font-size:12px; color:var(--muted); }
+  footer { font-size:11px; color:var(--faint); line-height:1.5; }
+  footer summary { cursor:pointer; list-style:none; } footer summary::-webkit-details-marker { display:none; } footer summary b { color:var(--muted); }
+  footer .src { max-width:1200px; margin-top:4px; }
+  @media (max-height:780px) { .kpi .value { font-size:21px; } h1 { font-size:19px; } .sum dl { font-size:11.8px; gap:6px 8px; } }
 </style>
 </head>
 <body>
 <div class="page">
   <header>
-    <div>
-      <h1 id="title"></h1>
-      <div class="sub" id="subtitle"></div>
-    </div>
+    <div><h1 id="title"></h1><div class="sub" id="subtitle"></div></div>
     <div id="nav"></div>
   </header>
 
   <section class="kpis" id="kpis"></section>
 
-  <section class="card">
-    <div class="c1h"><div><h2 id="c1t"></h2>
-    <div class="note" id="c1n"></div></div><div class="seg" id="seg"></div></div>
-    <div class="chart" id="c1"></div>
-  </section>
-
-  <section class="row2">
-    <div class="card">
-      <h2 id="c2t"></h2>
-      <div class="note" id="c2n"></div>
-      <div class="chart" id="c2"></div>
-    </div>
-    <div class="card">
-      <h2 id="c3t"></h2>
-      <div class="note" id="c3n"></div>
-      <div class="chart" id="c3"></div>
-    </div>
+  <section class="grid">
+    <div class="card wide"><h2 id="c1t"></h2><div class="note" id="c1n"></div><div class="chart" id="c1"></div></div>
+    <div class="card"><h2 id="c2t"></h2><div class="note" id="c2n"></div><div class="chart" id="c2"></div></div>
+    <div class="card"><h2 id="c3t"></h2><div class="note" id="c3n"></div><div class="chart" id="c3"></div></div>
     <div class="side">
-      <div class="card sim">
-        <h2 id="simt"></h2>
-        <div class="note" id="simn"></div>
+      <div class="card sum"><h2 id="st"></h2><dl id="sum"></dl></div>
+      <div class="card wi nomoney">
+        <h2 id="wt"></h2><div class="note" id="wn"></div>
         <input type="range" id="slider" min="750" max="1150" step="5">
-        <div class="big" id="simout"></div>
-      </div>
-      <div class="card notes">
-        <h2 id="nt"></h2>
-        <ol id="notes"></ol>
+        <div class="out" id="simout"></div>
       </div>
     </div>
   </section>
@@ -112,127 +96,121 @@ const fmt = n => Math.round(n).toLocaleString(LANG === "ko" ? "ko-KR" : "en-US")
 const man = n => LANG === "ko" ? (n/10000).toFixed(0) + "만 명" : (n/1e6).toFixed(2) + "M";
 const ytdGrowth = K.ytd_visitors_2026 / K.ytd_visitors_2025_same - 1;
 const lastMonthNum = +K.latest_month.slice(5);
+// ---------- 성장 분해: 방일 = 전체 해외여행 × 일본 점유율 (같은 기간 전년 대비, 로그로 나눠 합이 맞게) ----------
+const byM = Object.fromEntries(PANEL.map(r => [r.month, r]));
+const Ylast = +K.latest_month.slice(0, 4);
+function decomp(Y, M) {
+  let v1 = 0, v0 = 0, o1 = 0, o0 = 0;
+  for (let m = 1; m <= M; m++) { const a = byM[`${Y}-${String(m).padStart(2, "0")}`], b = byM[`${Y-1}-${String(m).padStart(2, "0")}`];
+    v1 += a.visitors; v0 += b.visitors; o1 += a.outbound; o0 += b.outbound; }
+  const g = v1 / v0 - 1, lv = Math.log(v1 / v0), lo = Math.log(o1 / o0);
+  return { Y, M, g, mkt: o1 / o0 - 1, s1: v1 / o1, s0: v0 / o0, partM: g * lo / lv, partS: g * (lv - lo) / lv, shareOfGrowth: (lv - lo) / lv };
+}
+const DEC = [decomp(Ylast - 2, 12), decomp(Ylast - 1, 12), decomp(Ylast, lastMonthNum)];
+const D = DEC[2];
+const SE = R.yoy.post.lags[0].se, lo95 = E - 1.96 * SE, hi95 = E + 1.96 * SE;
+const shareHalf = R.yoy.post_share.elasticity / E;
+const pp = x => (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(1) + "%p";
+const s1 = x => (x * 100).toFixed(1) + "%";
+const neg = x => x.toFixed(2).replace("-", "−");
+const lead = D.shareOfGrowth >= 0.5;
 
 const T = {
   ko: {
-    title: `엔화가 10% 싸졌을 때, 일본 여행은 <span class="hl">약 ${Math.round(K.visitors_change_per_10pct_cheaper*100)}%</span> 늘었다`,
-    subtitle: `방일 한국인 × 100엔당 원화 · 2015.01~${K.latest_month.replace("-", ".")} 월별`,
+    title: `방일 수요 <span class="hl">${pct(D.g)}</span>, ${lead ? "시장보다 <span class=\"hl\">점유율</span>이 키웠다" : "<span class=\"hl\">시장 성장</span>이 키웠다"}`,
+    subtitle: `${Ylast}년 1~${lastMonthNum}월 · 해외여행 시장 ${pct(D.mkt)} vs 일본 점유율 ${s1(D.s0)} → ${s1(D.s1)} (${pp(D.s1 - D.s0)})`,
     k: [
-      ["2026년 1~" + lastMonthNum + "월 방일 한국인", man(K.ytd_visitors_2026), `전년 같은 기간 대비 <b>${pct(ytdGrowth)}</b>`, true],
-      ["100엔당 원화 · " + fxDate.slice(5).replace("-", ".") + `<span class="live">평일 갱신</span>`, fmt(fxNow) + "원", `5년 평균 ${fmt(K.fx_5y_avg)}원 대비 <b>${pct(fxVs)}</b>`, false, true],
-      ["환율 탄력성 (2024.04~)", E.toFixed(2), `엔화 10%↓ → 방문객 <b>${pct(K.visitors_change_per_10pct_cheaper,0)}</b> (R² ${R.yoy.post.lags[0].r2})`],
-      ["해외여행 중 일본 비중", (K.japan_share_2023_latest*100).toFixed(1) + "%", `2015~2018년 <b>${(K.japan_share_2015_2018*100).toFixed(1)}%</b>에서 상승`]
+      ["결과 지표", `방일 한국인 · ${Ylast}.1~${lastMonthNum}월`, man(K.ytd_visitors_2026), `전년 같은 기간 대비 <b>${pct(ytdGrowth)}</b>`],
+      ["성장 요인", `해외여행 중 일본 점유율 · 같은 기간`, s1(D.s1), `전년 ${s1(D.s0)} → <b>${pp(D.s1 - D.s0)}</b> · 시장 자체는 ${pct(D.mkt)}`],
+      ["민감도", `환율 탄력성 · 2024.04~ (${R.yoy.post.lags[0].n}개월)`, neg(E), `95% 구간 <b>${neg(lo95)} ~ ${neg(hi95)}</b> · R² ${R.yoy.post.lags[0].r2}`, "main"],
+      ["선행 지표 · 평일 갱신", `100엔당 원화 · ${fxDate.slice(5).replace("-", ".")}`, fmt(fxNow) + "원", `5년 평균 ${fmt(K.fx_5y_avg)}원 대비 <b>${pct(fxVs)}</b>`, "fx"]
     ],
-    c1t: "환율보다 큰 충격이 두 번 있었고, 2023년 이후 일본행은 사상 최대",
-    c1n: "막대 = 방일 한국인 (진한 색 = 분석 구간 2024.04~) · 선 = 100엔당 원화 · 음영 = 환율 외 충격·재개",
-    seg: ["📈 전체 추이", "🔗 엔저 ↔ 여행객"], segNew: "상관",
-    c1t2: `엔화가 작년보다 싸진 달엔 일본행도 더 늘었다 · 상관계수 r = ${R.corr.post.r.toFixed(2).replace("-", "−")} (p < 0.001)`,
-    c1n2: `💡 쉽게 말해: 노란 선이 위로 갈수록 엔화가 작년보다 싸진 달, 막대가 높을수록 일본 간 사람이 작년보다 많이 늘어난 달. 둘이 함께 오르내리면 관계가 있다는 뜻 · 2024.04~ (${R.corr.post.n}개월)`,
-    nameY: "방일 한국인 변화 (전년 같은 달 대비)", nameC: "엔화가 작년보다 싼 정도", yY: "방문객 변화", yC: "엔화 저렴도",
-    shocks: { boycott: "노재팬", covid: "코로나 입국 제한", reopen: "무비자 재개" },
-    yV: "방일 한국인 (명)", yF: "100엔당 원화",
-    nameV: "방일 한국인", nameF: "100엔당 원화",
-    c2t: "2024년 이후, 엔화가 싸진 달일수록 일본행이 더 늘었다",
-    c2n: "점 하나 = 한 달 · 모두 전년 같은 달 대비 변화",
-    xS: "100엔당 원화 변화", yS: "방문객 변화",
-    post: "2024.04~", pre: "2016~2019.06", fit: `추세선 (탄력성 ${E.toFixed(2)})`,
-    c3t: "반응은 같은 달이 가장 크고, 6개월 뒤엔 절반 이하",
-    c3n: "0 = 같은 달 · 막대가 낮을수록 반응이 약함",
-    xL: "환율 변화 후 몇 개월?", yL: "탄력성", lagName: m => String(m),
-    simt: "💴 여행 가성비 지수",
-    simn: "슬라이더를 움직여 보세요 · 과거 관계 기반 참고치 (예측 아님)",
-    sim: (x, cheap, chg) => `100엔 = <b class="m">${fmt(x)}원</b><br>5년 평균보다 <b class="t">${cheap >= 0 ? Math.abs(cheap*100).toFixed(1) + "% 저렴" : Math.abs(cheap*100).toFixed(1) + "% 비쌈"}</b><br>과거 패턴대로면 방문객 <b class="t">${pct(chg,0)}</b>`,
-    nt: "💬 인사이트",
-    notes: [
-      ["What", `2024년 이후 엔화 10%↓ → 일본행 <b>약 ${Math.round(K.visitors_change_per_10pct_cheaper*100)}%↑</b>`],
-      ["Why", `2019년 전엔 관계가 약했다 → 그땐 <b>저가항공</b>이 성장 주도`],
-      ["So what", `효과의 <b>약 절반</b>은 다른 여행지에서 옮겨 온 수요`],
-      ["Now what", `반응은 같은 달이 최대 → 엔저 땐 프로모션을 <b>바로</b> 집행`]
+    c1t: `엔화가 작년보다 싸진 달일수록 방일 증가율도 높았다`,
+    c1n: `💡 쉽게 말해: 노란 선(엔화가 작년보다 싼 정도)과 막대(방문객 증가율)가 함께 오르내린다 · 2024.04~ ${R.corr.post.n}개월 · 2016~2019년엔 r = ${neg(R.corr.pre.r)}로 약했다`,
+    nameY: "방문객 증가율 (전년 같은 달 대비)", nameC: "엔화가 작년보다 싼 정도",
+    ann: `<b>r = ${neg(R.corr.post.r)}</b> (p < 0.001) · 엔화 싸진 달 평균 <b>${pct(R.corr.post.cheaper_avg_visitors_yoy)}</b> vs 비싸진 달 <b>${pct(R.corr.post.pricier_avg_visitors_yoy)}</b>`,
+    c2t: `성장 분해: ${Ylast}년 증가분의 ${Math.round(D.shareOfGrowth * 100)}%는 점유율`,
+    c2n: "💡 쉽게 말해: 방일 = 전체 해외여행 × 일본 점유율. 증가율을 두 조각으로 나눠 어디서 늘었는지 본다",
+    yr: d => d.M === 12 ? String(d.Y) : `${d.Y}.1~${d.M}월`, nM: "시장 성장 (전체 해외여행)", nS: "일본 점유율 상승",
+    hov: d => `방일 ${pct(d.g)} = 시장 ${pct(d.partM)} + 점유율 ${pct(d.partS)}<br>점유율 ${s1(d.s0)} → ${s1(d.s1)}`,
+    c3t: "반응 시점: 같은 달이 최대, 6개월 뒤엔 절반 이하",
+    c3n: "💡 쉽게 말해: 효과를 잰다면 0~2개월 창을 본다 · 막대 = 시차별 탄력성 크기",
+    xL: "환율 변화 후 몇 개월?", el: "탄력성",
+    st: "📌 분석 요약",
+    sum: [
+      ["질문", `엔화가 싸지면 방일 수요는 <b>얼마나</b>, <b>언제</b> 늘까?`],
+      ["발견", `엔화 10%↓ ↔ 방일 <b>${pct(K.visitors_change_per_10pct_cheaper, 0)}</b>, 반응은 <b>같은 달</b>에 가장 크다`],
+      ["요인", `시장(${pct(D.mkt)})이 아니라 <b>점유율</b>(${pp(D.s1 - D.s0)})이 성장 견인 · 환율 효과의 <b>약 ${Math.round(shareHalf * 10) * 10}%</b>도 점유율 이동`],
+      ["한계", `<span class="lim">함께 움직임이지 <b>인과는 아님</b> · n=${R.yoy.post.lags[0].n} · 2025년 이후만 보면 <b>${neg(R.yoy.post_2025_only.elasticity)}</b>로 약해지는 중</span>`],
+      ["다음", `<ol><li>환율을 <b>선행 지표</b>로 주간 모니터링</li><li>일본 <b>점유율</b>을 별도 KPI로 추적</li><li>효과 측정은 <b>A/B · 0~2개월 창</b>으로</li></ol>`]
     ],
+    wt: "🔧 What-if: 환율이 바뀌면?",
+    wn: "슬라이더를 움직여 보세요 · 과거 탄력성 적용 참고치 (예측 아님)",
+    sim: (x, cheap, c, a, b) => `100엔 = <b class="m">${fmt(x)}원</b> · 5년 평균보다 ${Math.abs(cheap * 100).toFixed(1)}% ${cheap >= 0 ? "저렴" : "비쌈"}<br>과거 패턴대로면 방문객 <b class="t">${pct(c, 0)}</b> <span class="r">(95% 범위 ${pct(a, 0)} ~ ${pct(b, 0)})</span>`,
     foot: `출처: 일본 법무성 출입국관리통계(e-Stat 00250011, 신규 입국자 = 입국자 − 재입국자), 미국 연준 FRED(EXKOUS·EXJPUS 월평균), 관광지식정보시스템(국민 해외관광객). 일별 환율: 한국은행 ECOS 원/100엔 매매기준율, 평일 자동 갱신(마지막 ${UPDATED} KST).
-      일본 비중 = 방일 한국인 ÷ 한국인 해외관광객. 탄력성 = 전년 동월 대비 로그 변화의 회귀 기울기(2024.04~${K.latest_month.replace("-", ".")}, n=${R.yoy.post.lags[0].n}, 표준오차 ${R.yoy.post.lags[0].se}; 2025년 이후만 ${R.yoy.post_2025_only.elasticity}).
-      ⚠️ 함께 움직임(연관)이지 원인을 증명하지는 않습니다. 노재팬 6개월 평균 ${pct(R.shocks.boycott_avg_yoy,0)}(전년 대비), 2018년 수준 회복은 ${R.shocks.recovered_to_2018.replace("-", ".")}.`
+      점유율 = 방일 한국인 ÷ 한국인 해외관광객. 성장 분해 = ln(방일 변화) = ln(해외여행 변화) + ln(점유율 변화)를 증가율에 비례 배분. 탄력성 = 전년 동월 대비 로그 변화의 회귀 기울기(2024.04~${K.latest_month.replace("-", ".")}, n=${R.yoy.post.lags[0].n}, 표준오차 ${SE}), 95% 구간 = ±1.96×표준오차.
+      ⚠️ 함께 움직임(연관)이지 원인을 증명하지는 않습니다. 2024.04 이전은 노재팬(6개월 평균 ${pct(R.shocks.boycott_avg_yoy, 0)})·코로나 충격이 커서 분석 구간에서 뺐습니다.`,
+    footS: "출처 · 방법 · 주의", footL: "연관이지 인과 증명은 아님 · 환율 마지막 갱신 "
   },
   en: {
-    title: `When the yen got 10% cheaper, Japan trips rose <span class="hl">about ${Math.round(K.visitors_change_per_10pct_cheaper*100)}%</span>`,
-    subtitle: `Korean visitors to Japan × KRW per 100 JPY · monthly, 2015-01 to ${K.latest_month}`,
+    title: `Japan trips <span class="hl">${pct(D.g)}</span>, ${lead ? "led by <span class=\"hl\">share gains</span>" : "led by <span class=\"hl\">market growth</span>"}`,
+    subtitle: `Jan–${new Date(2026, lastMonthNum - 1, 1).toLocaleString("en-US", {month:"short"})} ${Ylast} · market ${pct(D.mkt)} · Japan share ${s1(D.s0)} → ${s1(D.s1)} (${pp(D.s1 - D.s0)})`,
     k: [
-      ["Korean visitors, Jan–" + new Date(2026, lastMonthNum-1, 1).toLocaleString("en-US",{month:"short"}) + " 2026", man(K.ytd_visitors_2026), `<b>${pct(ytdGrowth)}</b> vs same period 2025`, true],
-      ["KRW per 100 JPY · " + fxDate.slice(5) + `<span class="live">weekdays</span>`, fmt(fxNow), `<b>${pct(fxVs)}</b> vs 5-yr avg ${fmt(K.fx_5y_avg)}`, false, true],
-      ["FX elasticity (since 2024-04)", E.toFixed(2), `yen −10% → visitors <b>${pct(K.visitors_change_per_10pct_cheaper,0)}</b> (R² ${R.yoy.post.lags[0].r2})`],
-      ["Japan's share of trips abroad", (K.japan_share_2023_latest*100).toFixed(1) + "%", `up from <b>${(K.japan_share_2015_2018*100).toFixed(1)}%</b> in 2015–2018`]
+      ["Outcome", `Korean visitors to Japan · Jan–${new Date(2026, lastMonthNum - 1, 1).toLocaleString("en-US", {month:"short"})} ${Ylast}`, man(K.ytd_visitors_2026), `<b>${pct(ytdGrowth)}</b> vs same period last year`],
+      ["Growth driver", `Japan's share of trips abroad · same period`, s1(D.s1), `${s1(D.s0)} last year → <b>${pp(D.s1 - D.s0)}</b> · market itself ${pct(D.mkt)}`],
+      ["Sensitivity", `FX elasticity · since 2024-04 (${R.yoy.post.lags[0].n} months)`, neg(E), `95% range <b>${neg(lo95)} to ${neg(hi95)}</b> · R² ${R.yoy.post.lags[0].r2}`, "main"],
+      ["Leading indicator · weekdays", `KRW per 100 JPY · ${fxDate.slice(5)}`, fmt(fxNow), `<b>${pct(fxVs)}</b> vs 5-yr avg ${fmt(K.fx_5y_avg)}`, "fx"]
     ],
-    c1t: "Two shocks bigger than FX — and record Japan travel since 2023",
-    c1n: "Bars = Korean visitors (dark = analysis window from 2024-04) · line = KRW per 100 JPY · shading = non-FX shocks & reopening",
-    seg: ["📈 Full trend", "🔗 Cheap yen ↔ trips"], segNew: "corr.",
-    c1t2: `In months the yen was cheaper than a year earlier, Japan trips grew faster · correlation r = ${R.corr.post.r.toFixed(2).replace("-", "−")} (p < 0.001)`,
-    c1n2: `💡 In plain words: the higher the yellow line, the cheaper the yen vs a year earlier; the taller the bar, the more visitors grew vs a year earlier. When they rise and fall together, they are related · since 2024-04 (${R.corr.post.n} months)`,
-    nameY: "Visitor change vs same month last year", nameC: "How much cheaper the yen was", yY: "Visitor change", yC: "Yen discount",
-    shocks: { boycott: "Boycott", covid: "COVID entry limits", reopen: "Visa-free reopening" },
-    yV: "Korean visitors", yF: "KRW per 100 JPY",
-    nameV: "Korean visitors", nameF: "KRW per 100 JPY",
-    c2t: "Since 2024, the cheaper the yen, the faster Japan trips grew",
-    c2n: "One dot = one month · all changes vs same month last year",
-    xS: "Change in KRW per 100 JPY", yS: "Change in visitors",
-    post: "Since 2024-04", pre: "2016-01 to 2019-06", fit: `Trend line (elasticity ${E.toFixed(2)})`,
-    c3t: "Response peaks in the same month, falls below half by month 6",
-    c3n: "0 = same month · lower bar = weaker response",
-    xL: "Months after the FX change", yL: "Elasticity", lagName: m => String(m),
-    simt: "💴 Travel value index",
-    simn: "Drag the slider · based on the past pattern, not a forecast",
-    sim: (x, cheap, chg) => `100 JPY = <b class="m">${fmt(x)} KRW</b><br><b class="t">${Math.abs(cheap*100).toFixed(1)}% ${cheap >= 0 ? "cheaper" : "pricier"}</b> than the 5-yr avg<br>Past pattern: visitors <b class="t">${pct(chg,0)}</b>`,
-    nt: "💬 Insights",
-    notes: [
-      ["What", `Since 2024, yen −10% → Japan trips <b>~+${Math.round(K.visitors_change_per_10pct_cheaper*100)}%</b>`],
-      ["Why", `Weak link before 2019 → <b>low-cost carriers</b> drove growth then`],
-      ["So what", `<b>~Half</b> the effect is switching from other destinations`],
-      ["Now what", `Strongest in the same month → promote <b>right away</b>`]
+    c1t: "The cheaper the yen vs a year earlier, the faster Japan trips grew",
+    c1n: `💡 In plain words: the yellow line (how much cheaper the yen is) and the bars (visitor growth) rise and fall together · since 2024-04, ${R.corr.post.n} months · weak in 2016–2019 (r = ${neg(R.corr.pre.r)})`,
+    nameY: "Visitor growth vs same month last year", nameC: "How much cheaper the yen was",
+    ann: `<b>r = ${neg(R.corr.post.r)}</b> (p < 0.001) · cheaper-yen months avg <b>${pct(R.corr.post.cheaper_avg_visitors_yoy)}</b> vs pricier <b>${pct(R.corr.post.pricier_avg_visitors_yoy)}</b>`,
+    c2t: `Growth split: ${Math.round(D.shareOfGrowth * 100)}% of ${Ylast}'s gain came from share`,
+    c2n: "💡 In plain words: Japan trips = all trips abroad × Japan's share. Split the growth in two to see where it came from",
+    yr: d => d.M === 12 ? String(d.Y) : `${d.Y} Jan–${new Date(2026, d.M - 1, 1).toLocaleString("en-US", {month:"short"})}`, nM: "Market growth (all trips abroad)", nS: "Japan share gain",
+    hov: d => `Visitors ${pct(d.g)} = market ${pct(d.partM)} + share ${pct(d.partS)}<br>Share ${s1(d.s0)} → ${s1(d.s1)}`,
+    c3t: "Timing: peaks in month 0, below half by month 6",
+    c3n: "💡 In plain words: to measure an effect, look at a 0–2 month window · bar = elasticity at each lag",
+    xL: "Months after the FX change", el: "Elasticity",
+    st: "📌 Analysis summary",
+    sum: [
+      ["Ask", `When the yen gets cheaper, <b>how much</b> and <b>when</b> do Japan trips grow?`],
+      ["Found", `Yen −10% ↔ visitors <b>${pct(K.visitors_change_per_10pct_cheaper, 0)}</b>; the response peaks in the <b>same month</b>`],
+      ["Driver", `<b>Share</b> (${pp(D.s1 - D.s0)}), not the market (${pct(D.mkt)}), drove growth · <b>~${Math.round(shareHalf * 10) * 10}%</b> of the FX effect is also share shift`],
+      ["Limits", `<span class="lim">They move together; <b>not proof of cause</b> · n=${R.yoy.post.lags[0].n} · 2025+ only: <b>${neg(R.yoy.post_2025_only.elasticity)}</b>, weakening</span>`],
+      ["Next", `<ol><li>Track FX weekly as a <b>leading indicator</b></li><li>Make Japan <b>share</b> its own KPI</li><li>Measure effects with <b>A/B and a 0–2 month window</b></li></ol>`]
     ],
+    wt: "🔧 What-if: if the rate moves?",
+    wn: "Drag the slider · past elasticity applied, not a forecast",
+    sim: (x, cheap, c, a, b) => `100 JPY = <b class="m">${fmt(x)} KRW</b> · ${Math.abs(cheap * 100).toFixed(1)}% ${cheap >= 0 ? "cheaper" : "pricier"} than the 5-yr avg<br>Past pattern: visitors <b class="t">${pct(c, 0)}</b> <span class="r">(95% range ${pct(a, 0)} to ${pct(b, 0)})</span>`,
     foot: `Sources: Japan Ministry of Justice immigration statistics (e-Stat 00250011; new entrants = entrants − re-entrants), FRED (EXKOUS, EXJPUS monthly averages), Korea Tourism Knowledge Information System (Korean departures). Daily FX: Bank of Korea ECOS KRW per 100 JPY, auto-refreshed on weekdays (last ${UPDATED} KST).
-      Japan share = Korean visitors to Japan ÷ Korean departures. Elasticity = regression slope of YoY log changes (2024-04 to ${K.latest_month}, n=${R.yoy.post.lags[0].n}, SE ${R.yoy.post.lags[0].se}; 2025+ only ${R.yoy.post_2025_only.elasticity}).
-      ⚠️ Association, not proof of causation. Boycott 6-month average ${pct(R.shocks.boycott_avg_yoy,0)} YoY; back to 2018 levels in ${R.shocks.recovered_to_2018}.`
+      Share = Korean visitors to Japan ÷ Korean departures. Growth split = ln(visitor change) = ln(departure change) + ln(share change), allocated in proportion to growth. Elasticity = regression slope of YoY log changes (2024-04 to ${K.latest_month}, n=${R.yoy.post.lags[0].n}, SE ${SE}); 95% range = ±1.96 × SE.
+      ⚠️ Association, not proof of causation. Months before 2024-04 are left out because the boycott (6-month avg ${pct(R.shocks.boycott_avg_yoy, 0)}) and COVID shocks were far larger than FX.`,
+    footS: "Sources · method · caveats", footL: "association, not causation · FX last updated "
   }
 }[LANG];
 
 // ---------- text ----------
 const $ = id => document.getElementById(id);
 $("title").innerHTML = T.title; $("subtitle").textContent = T.subtitle; TopNav.render($("nav"), "dash", LANG);
-$("kpis").innerHTML = T.k.map(k => `<div class="kpi ${k[3] ? "" : ""}${k[0].includes("탄력성") || k[0].includes("elasticity") ? " main" : ""}"><div class="label">${k[0]}</div><div class="value">${k[1]}</div><div class="delta">${k[2]}</div>${k[4] ? `<div class="spark" id="spark"></div>` : ""}</div>`).join("");
-["c2t","c2n","c3t","c3n","simt","simn","nt"].forEach(id => $(id).textContent = T[id]);
-$("notes").innerHTML = T.notes.map(([k, n]) => `<li><span class="k">${k}</span><span>${n}</span></li>`).join("");
-$("foot").innerHTML = `<details><summary>ⓘ <b>${LANG === "ko" ? "출처 · 방법 · 주의" : "Sources · method · caveats"}</b> — ${LANG === "ko" ? "연관이지 인과 증명은 아님 · 환율 마지막 갱신 " : "association, not causation · FX last updated "}${UPDATED} KST</summary><div class="src">${T.foot}</div></details>`;
+$("kpis").innerHTML = T.k.map(([tag, label, value, delta, cls]) => `<div class="kpi ${cls || ""}"><span class="tag">${tag}</span><div class="label">${label}</div><div class="value">${value}</div><div class="delta">${delta}</div>${cls === "fx" ? `<div class="spark" id="spark"></div>` : ""}</div>`).join("");
+[["c1t", 1], ["c2t", 2], ["c3t", 3]].forEach(([id, n]) => $(id).innerHTML = `<span class="n">${n}</span>${T[id]}`);
+["c1n", "c2n", "c3n", "wt", "wn", "st"].forEach(id => $(id).textContent = T[id]);
+$("sum").innerHTML = T.sum.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+$("foot").innerHTML = `<details><summary>ⓘ <b>${T.footS}</b> — ${T.footL}${UPDATED} KST</summary><div class="src">${T.foot}</div></details>`;
 
-const C = { teal:"#1F7A74", mustard:"#D9A520", sage:"#9DB89A", ink:"#1F2A2A", grid:"#EEF1EF" };
-const base = { margin:{l:52,r:52,t:6,b:34}, paper_bgcolor:"rgba(0,0,0,0)", plot_bgcolor:"rgba(0,0,0,0)",
+const C = { teal:"#1F7A74", teal2:"#B9D6D2", mustard:"#D9A520", ink:"#1F2A2A", grid:"#EEF1EF", faint:"#8A9592" };
+const base = { margin:{l:48,r:48,t:6,b:30}, paper_bgcolor:"rgba(0,0,0,0)", plot_bgcolor:"rgba(0,0,0,0)",
   font:{family:"Pretendard, Malgun Gothic, Segoe UI, sans-serif", size:11, color:C.ink}, hoverlabel:{font:{size:12}},
-  showlegend:true, legend:{orientation:"h", x:0, y:1.12, font:{size:11}} };
+  showlegend:true, legend:{orientation:"h", x:0, y:1.13, font:{size:11}} };
 const cfg = { displayModeBar:false, responsive:true };
 
-// ---------- chart 1: dual axis (view 1) / correlation time series (view 2) ----------
-const months = PANEL.map(r => r.month + "-01");
-const shockBands = [["boycott","2019-07-01","2020-02-28"],["covid","2020-03-01","2022-09-30"],["reopen","2022-10-01","2023-03-31"]];
-function drawTrend() {
-  $("c1t").textContent = T.c1t; $("c1n").textContent = T.c1n;
-  Plotly.react("c1", [
-    { type:"bar", x:months, y:PANEL.map(r => r.visitors), name:T.nameV, marker:{color:PANEL.map(r => r.month >= "2024-04" ? C.teal : "#B9D6D2")},
-      hovertemplate:"%{x|%Y.%m}<br>" + T.nameV + " <b>%{y:,}</b><extra></extra>" },
-    { type:"scatter", mode:"lines", x:months, y:PANEL.map(r => r.krw_per_100jpy), name:T.nameF, yaxis:"y2",
-      line:{color:C.mustard, width:2.2}, hovertemplate:"%{x|%Y.%m}<br>" + T.nameF + " <b>%{y:,.0f}</b><extra></extra>" }
-  ], { ...base, bargap:0.15,
-    xaxis:{type:"date", showgrid:false, tickformat:"%Y"},
-    yaxis:{gridcolor:C.grid, tickformat:"~s", tickfont:{color:"#8A9592"}},
-    yaxis2:{overlaying:"y", side:"right", showgrid:false, range:[700, 1200], tickfont:{color:"#B08414"}},
-    shapes: shockBands.map(s => ({ type:"rect", xref:"x", yref:"paper", x0:s[1], x1:s[2], y0:0, y1:1, fillcolor:"rgba(31,42,42,0.04)", line:{width:0}, layer:"below" })),
-    annotations: shockBands.map(s => ({ x:s[1], y:0.98, xref:"x", yref:"paper", text:T.shocks[s[0]], showarrow:false, xanchor:"left", font:{size:10, color:"#8A9592"} }))
-  }, cfg);
-}
-function drawCorr() {
-  // 막대 = 방문객 변화, 선 = 엔화 저렴도(작년 같은 달보다 몇 % 싼가). 두 축의 0을 같은 높이에 맞춰 왜곡을 줄인다.
-  $("c1t").textContent = T.c1t2; $("c1n").textContent = T.c1n2;
+// ---------- ① 엔화 저렴도 ↔ 방문객 증가율 (같은 달, 전년 대비) ----------
+{
   const S = R.corr.post.series, xm = S.map(p => p.m + "-01"), cheap = S.map(p => 1 / (1 + p.fx) - 1);
-  const yr = [-0.2, 0.5], k = Math.max(...cheap.map(Math.abs)) / 0.2 * 1.05;   // 왼축 아래쪽 −20%에 엔화 저렴도 최솟값이 오도록
-  Plotly.react("c1", [
-    { type:"bar", x:xm, y:S.map(p => p.v), name:T.nameY, marker:{color:cheap.map(c => c > 0 ? C.teal : "#B9D6D2")},
+  const yr = [-0.2, 0.5], k = Math.max(...cheap.map(Math.abs)) / 0.2 * 1.05;   // 두 축의 0을 같은 높이에
+  Plotly.newPlot("c1", [
+    { type:"bar", x:xm, y:S.map(p => p.v), name:T.nameY, marker:{color:cheap.map(c => c > 0 ? C.teal : C.teal2)},
       hovertemplate:"%{x|%Y.%m}<br>" + T.nameY + " <b>%{y:+.1%}</b><extra></extra>" },
     { type:"scatter", mode:"lines+markers", x:xm, y:cheap, name:T.nameC, yaxis:"y2", line:{color:C.mustard, width:2.6}, marker:{size:5},
       hovertemplate:"%{x|%Y.%m}<br>" + T.nameC + " <b>%{y:+.1%}</b><extra></extra>" }
@@ -240,47 +218,38 @@ function drawCorr() {
     xaxis:{type:"date", showgrid:false, tickformat:"%Y.%m", dtick:"M3"},
     yaxis:{gridcolor:C.grid, tickformat:"+.0%", range:yr, zeroline:true, zerolinecolor:"#B9C4C0"},
     yaxis2:{overlaying:"y", side:"right", showgrid:false, tickformat:"+.0%", range:[yr[0] * k, yr[1] * k], zeroline:false, tickfont:{color:"#B08414"}},
-    shapes:[], annotations:[{ xref:"paper", yref:"paper", x:0.995, y:0.97, xanchor:"right", showarrow:false, align:"right", bgcolor:"rgba(255,255,255,.9)", bordercolor:"#E4E9E6", borderpad:6,
-      font:{size:11.5, color:C.ink}, text: LANG === "ko"
-        ? `<b>r = ${R.corr.post.r.toFixed(2).replace("-", "−")}</b> · 엔화 싸진 달 평균 <b>${pct(R.corr.post.cheaper_avg_visitors_yoy)}</b> vs 비싸진 달 <b>${pct(R.corr.post.pricier_avg_visitors_yoy)}</b>`
-        : `<b>r = ${R.corr.post.r.toFixed(2).replace("-", "−")}</b> · cheaper-yen months avg <b>${pct(R.corr.post.cheaper_avg_visitors_yoy)}</b> vs pricier <b>${pct(R.corr.post.pricier_avg_visitors_yoy)}</b>` }]
-  }, cfg);
+    annotations:[{ xref:"paper", yref:"paper", x:0.995, y:0.98, xanchor:"right", showarrow:false, bgcolor:"rgba(255,255,255,.92)", bordercolor:"#E4E9E6", borderpad:6,
+      font:{size:11.5, color:C.ink}, text:T.ann }] }, cfg);
 }
-let VIEW = new URLSearchParams(location.search).get("view") === "corr" ? "corr" : "trend";
-const drawC1 = () => { (VIEW === "corr" ? drawCorr : drawTrend)(); $("seg").innerHTML = ["trend", "corr"].map((v, i) => `<button class="${v === VIEW ? "on" : ""}" data-v="${v}">${T.seg[i]}${i ? `<span class="new">${T.segNew}</span>` : ""}</button>`).join(""); };
-$("seg").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { VIEW = b.dataset.v; drawC1(); } });
-drawC1();
 
-// ---------- chart 2: scatter ----------
-const inWin = (m, a, b) => m >= a && m <= b;
-const post = PANEL.filter(r => inWin(r.month, "2024-04", "2099-12") && r.fx_yoy !== null && r.visitors_yoy !== null);
-const pre  = PANEL.filter(r => inWin(r.month, "2016-01", "2019-06") && r.fx_yoy !== null && r.visitors_yoy !== null);
-const xs = post.map(r => r.fx_yoy), xmin = Math.min(...xs) - 0.01, xmax = Math.max(...xs) + 0.01;
-const mx = post.reduce((s, r) => s + Math.log(1 + r.fx_yoy), 0) / post.length;
-const my = post.reduce((s, r) => s + Math.log(1 + r.visitors_yoy), 0) / post.length;
-const fitX = [], fitY = []; for (let i = 0; i <= 20; i++) { const x = xmin + (xmax - xmin) * i / 20; fitX.push(x); fitY.push(Math.exp(my + E * (Math.log(1 + x) - mx)) - 1); }
-Plotly.newPlot("c2", [
-  { type:"scatter", mode:"markers", x:pre.map(r => r.fx_yoy), y:pre.map(r => r.visitors_yoy), text:pre.map(r => r.month), name:T.pre,
-    marker:{color:"#C9D3CF", size:6}, hovertemplate:"%{text}<br>FX %{x:+.1%} · " + T.nameV + " <b>%{y:+.1%}</b><extra></extra>" },
-  { type:"scatter", mode:"markers", x:post.map(r => r.fx_yoy), y:post.map(r => r.visitors_yoy), text:post.map(r => r.month), name:T.post,
-    marker:{color:C.teal, size:9, line:{color:"#fff", width:1}}, hovertemplate:"%{text}<br>FX %{x:+.1%} · " + T.nameV + " <b>%{y:+.1%}</b><extra></extra>" },
-  { type:"scatter", mode:"lines", x:fitX, y:fitY, name:T.fit, line:{color:C.mustard, width:2.5, dash:"dot"}, hoverinfo:"skip" }
-], { ...base, margin:{l:52,r:12,t:6,b:38},
-  xaxis:{title:{text:T.xS, font:{size:11, color:"#8A9592"}}, tickformat:"+.0%", showgrid:false, zeroline:true, zerolinecolor:"#C9D3CF"},
-  yaxis:{title:{text:T.yS, font:{size:11, color:"#8A9592"}}, tickformat:"+.0%", gridcolor:C.grid, zeroline:true, zerolinecolor:"#C9D3CF", range:[-0.5, 0.75]} }, cfg);
+// ---------- ② 성장 분해 ----------
+{
+  const xs = DEC.map(T.yr);
+  Plotly.newPlot("c2", [
+    { type:"bar", x:xs, y:DEC.map(d => d.partM), name:T.nM, marker:{color:C.teal2}, text:DEC.map(d => pct(d.partM)), textposition:"inside", insidetextanchor:"middle",
+      customdata:DEC.map(T.hov), hovertemplate:"%{customdata}<extra></extra>" },
+    { type:"bar", x:xs, y:DEC.map(d => d.partS), name:T.nS, marker:{color:C.teal}, text:DEC.map(d => pct(d.partS)), textposition:"inside", insidetextanchor:"middle",
+      textfont:{color:"#fff"}, customdata:DEC.map(T.hov), hovertemplate:"%{customdata}<extra></extra>" },
+    { type:"scatter", mode:"text", x:xs, y:DEC.map(d => Math.max(d.g, 0) + 0.025), text:DEC.map(d => `<b>${pct(d.g)}</b>`), textposition:"top center", showlegend:false, hoverinfo:"skip", cliponaxis:false }
+  ], { ...base, barmode:"relative", bargap:0.45, margin:{l:40,r:10,t:8,b:26},
+    xaxis:{type:"category", showgrid:false}, yaxis:{gridcolor:C.grid, tickformat:"+.0%", zeroline:true, zerolinecolor:"#B9C4C0", range:[Math.min(0, ...DEC.map(d => Math.min(d.partM, d.partS))) - 0.02, Math.max(...DEC.map(d => d.g)) * 1.3]},
+    uniformtext:{minsize:9, mode:"hide"} }, cfg);
+}
 
-// ---------- chart 3: lag ----------
-const lags = R.yoy.post.lags;
-Plotly.newPlot("c3", [{ type:"bar", x:lags.map(l => T.lagName(l.lag)), y:lags.map(l => Math.abs(l.elasticity)),
-  marker:{color:lags.map((l, i) => i === 0 ? C.teal : "#C9DDD9")},
-  customdata:lags.map(l => [l.elasticity, l.r2, l.se]),
-  hovertemplate:"%{x}<br>" + (LANG === "ko" ? "탄력성" : "Elasticity") + " <b>%{customdata[0]}</b> (SE %{customdata[2]})<br>R² %{customdata[1]}<extra></extra>",
-  text:lags.map(l => Math.abs(l.elasticity).toFixed(2)), textposition:"outside", cliponaxis:false }],
-  { ...base, showlegend:false, margin:{l:44,r:10,t:14,b:38},
-    xaxis:{title:{text:T.xL, font:{size:11, color:"#8A9592"}}}, yaxis:{visible:false, range:[0, 1.75]} }, cfg);
+// ---------- ③ 반응 시점 (시차별 탄력성) ----------
+{
+  const lags = R.yoy.post.lags;
+  Plotly.newPlot("c3", [{ type:"bar", x:lags.map(l => String(l.lag)), y:lags.map(l => Math.abs(l.elasticity)),
+    marker:{color:lags.map(l => l.lag <= 2 ? C.teal : "#C9DDD9")},
+    customdata:lags.map(l => [neg(l.elasticity), l.r2, l.se]),
+    hovertemplate:"%{x}<br>" + T.el + " <b>%{customdata[0]}</b> (SE %{customdata[2]})<br>R² %{customdata[1]}<extra></extra>",
+    text:lags.map(l => Math.abs(l.elasticity).toFixed(2)), textposition:"outside", cliponaxis:false }],
+    { ...base, showlegend:false, margin:{l:14,r:10,t:16,b:34},
+      xaxis:{title:{text:T.xL, font:{size:11, color:C.faint}}}, yaxis:{visible:false, range:[0, 1.75]} }, cfg);
+}
 
-// ---------- sparkline: last 90 days of daily FX ----------
-if (FXD.length && document.getElementById("spark")) {
+// ---------- 선행 지표 스파크라인: 최근 90영업일 ----------
+if (FXD.length && $("spark")) {
   Plotly.newPlot("spark", [
     { type:"scatter", mode:"lines", x:FXD.map(p => p.d), y:FXD.map(p => p.v), line:{color:C.mustard, width:2}, fill:"tozeroy", fillcolor:"rgba(217,165,32,0.12)",
       hovertemplate:"%{x|%Y.%m.%d}<br><b>%{y:,.2f}</b><extra></extra>" },
@@ -289,9 +258,10 @@ if (FXD.length && document.getElementById("spark")) {
        xaxis:{visible:false}, yaxis:{visible:false, range:[Math.min(...FXD.map(p => p.v)) * 0.995, Math.max(...FXD.map(p => p.v)) * 1.003]}, hoverlabel:{font:{size:11}} }, cfg);
 }
 
-// ---------- simulator ----------
+// ---------- What-if: 과거 탄력성(±95% 구간)을 5년 평균 대비 환율 수준에 적용 ----------
 const slider = $("slider");
-const draw = () => { const x = +slider.value; const ratio = x / K.fx_5y_avg; $("simout").innerHTML = T.sim(x, 1 - ratio, Math.pow(ratio, E) - 1); };
+const draw = () => { const x = +slider.value, ratio = x / K.fx_5y_avg;
+  $("simout").innerHTML = T.sim(x, 1 - ratio, Math.pow(ratio, E) - 1, Math.pow(ratio, ratio < 1 ? hi95 : lo95) - 1, Math.pow(ratio, ratio < 1 ? lo95 : hi95) - 1); };
 slider.value = Math.round(fxNow / 5) * 5; slider.addEventListener("input", draw); draw();
 </script>
 </body>

@@ -104,17 +104,17 @@
 
 > If they wonder "do people really travel more when it's cheap?", they look at the chart below. Each dot is a month: **the cheaper the yen got, the more Japan trips grew.** The correlation is −0.78.
 
-🖱️ Click step ③ "Dashboard · long-run trend"
+🖱️ Click step ③ "Dashboard · growth split"
 
-> On the dashboard, the bars are visitors and the yellow line is the exchange rate. You can see the collapse during the boycott and COVID, then the recovery.
+> The dashboard splits this growth to show **where it came from**. Japan trips equal all trips abroad times Japan's share, and **about 90% of this year's gain came from share, not the market**.
 
 🖱️ Click step ④ "Lag chart" (the chart on the right is outlined)
 
-> Their second question is **"when?"** The lag chart shows that **the reaction is strongest in the same month** and fades after that. There is little reason to wait.
+> Their second question is **"when?"** The lag chart shows that **the reaction is strongest in the same month** and fades after that. So to measure an effect, look at **a 0–2 month window**.
 
-🖱️ Click step ⑤ "Value slider" → slowly move the slider on the right to the left
+🖱️ Click step ⑤ "What-if slider" → slowly move the slider on the right to the left
 
-> Finally, they move the slider. If the yen gets cheaper, the visitor change implied by past patterns **updates instantly**.
+> Finally, they move the slider. If the yen gets cheaper, the visitor change implied by past patterns **updates instantly, with its 95% range**.
 > So in three clicks this user has an answer: **home says "it's cheap now", the chart says "people really do go", and the slider says "this is how much difference it makes".**
 
 ---

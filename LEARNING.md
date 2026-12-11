@@ -207,3 +207,19 @@
 - Improvements come from **finding the weaknesses first**. The SQL/Python reproduction and robustness checks here both started from asking "what's weak about this?"
 
 🎤 **Interview line:** "I measured the yen–Japan travel link as a range and automated it, admitted that having no user data is the main limit, and used competition and sample-size math to decide that demand validation comes before an app."
+
+## 21. Growth split: "Did the market grow, or did our share?"
+
+💡 **In plain words:** Japan trips = **all trips abroad (market)** × **Japan's share**. Split the growth into those two pieces to see where it came from. Dashboard chart ②.
+
+| Period | Japan trips | Market (all trips abroad) | Share | Reading |
+|---|---|---|---|---|
+| 2024 | +26.7% | +26.3% | 30.0% → 30.1% | 🌊 Almost all **market recovery** after COVID |
+| 2025 | +7.0% | +3.0% | 30.1% → 31.2% | ⚖️ About half market, half share |
+| Jan–Sep 2026 | +22.1% | +2.0% | 30.5% → 36.6% | 🎯 **About 90% of the gain came from share** |
+
+- Because it is a product, **logs** make the pieces add up exactly: ln(trip change) = ln(market change) + ln(share change).
+- The same frame in growth work: revenue = users × revenue per user, sign-ups = visits × conversion rate. First ask **"did volume grow, or did the rate?"**
+- The KPIs are split by role too: **outcome** (Japan trips) · **growth driver** (share) · **sensitivity** (elasticity with a 95% range) · **leading indicator** (today's rate).
+
+🎤 **Interview line:** "When I split Japan travel into market × share, about 90% of the 2026 gain came from share, so I proposed tracking share as its own KPI."

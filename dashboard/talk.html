@@ -464,9 +464,9 @@ const COLS = [
 const DEMO = [
   { p:"home", sel:null, t:T("오늘의 엔화 확인","Check today's yen"), d:T("100엔 = 819원, 5년 평균보다 12.6% 쌈 → \"지금 싸다\"","100 yen = 819 won, 12.6% below the 5-year average → \"cheap now\"") },
   { p:"home", sel:"#sc", t:T("진짜 그런가? 산점도","Is it real? Scatter"), d:T("점 하나 = 한 달. 엔화가 싼 달일수록 일본행↑ (상관 −0.78)","Each dot is a month: cheaper yen, more trips (r = −0.78)") },
-  { p:"dash", sel:null, t:T("대시보드 · 큰 추이","Dashboard · long-run trend"), d:T("막대 = 방문객, 선 = 환율. 노재팬·코로나 급락 후 회복","Bars = visitors, line = FX; collapse and recovery") },
-  { p:"dash", sel:"#c3t", t:T("시차 차트 · 언제?","Lag chart · when?"), d:T("같은 달 반응이 가장 큼 → 망설일 이유가 적다","Strongest in the same month → little reason to wait") },
-  { p:"dash", sel:"#slider", t:T("가성비 슬라이더","Value slider"), d:T("환율을 움직이면 과거 패턴상 차이가 바로 바뀜 (예측 아님)","Move FX and the past-pattern gap updates (not a forecast)") }
+  { p:"dash", sel:"#c2t", t:T("대시보드 · 성장 분해","Dashboard · growth split"), d:T("방일 = 해외여행 × 일본 점유율. 올해 증가는 대부분 점유율","Trips = all trips abroad × Japan share; this year's gain is mostly share") },
+  { p:"dash", sel:"#c3t", t:T("시차 차트 · 언제?","Lag chart · when?"), d:T("같은 달 반응이 가장 큼 → 효과는 0~2개월 창으로 측정","Strongest in the same month → measure effects in a 0–2 month window") },
+  { p:"dash", sel:"#slider", t:T("What-if 슬라이더","What-if slider"), d:T("환율을 움직이면 과거 탄력성 기준 변화와 95% 범위가 바뀜 (예측 아님)","Move FX: the change and its 95% range update (not a forecast)") }
 ];
 
 const N = 5;
