@@ -29,6 +29,6 @@ foreach ($l in @(@{ lang = 'ko'; file = 'dashboard.ko.html'; title = '엔화가 
 # 홈 페이지: 최신 환율·KPI를 넣어 index.html 생성 (한/영 전환은 페이지 안에서)
 $panelLast = ($panel | Select-Object -Last 1).month
 $homeHtml = [IO.File]::ReadAllText((Join-Path $root 'dashboard/home.template.html'), [Text.Encoding]::UTF8)
-$homeHtml = $homeHtml.Replace('__RESULTS__', $results).Replace('__FXDAILY__', $fxJson).Replace('__UPDATED__', $updated).Replace('__PANELLAST__', $panelLast)
+$homeHtml = $homeHtml.Replace('__RESULTS__', $results).Replace('__FXDAILY__', $fxJson).Replace('__UPDATED__', $updated).Replace('__PANELLAST__', $panelLast).Replace('__PANEL__', $panelJson)
 [IO.File]::WriteAllText((Join-Path $root 'dashboard/index.html'), $homeHtml, $utf8)
 "built index.html ($([math]::Round($homeHtml.Length / 1KB)) KB)"

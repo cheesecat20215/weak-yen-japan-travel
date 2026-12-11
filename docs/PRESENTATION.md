@@ -98,7 +98,7 @@
 🖱️ Press → for **04 Dashboard demo** → step ① "Check today's yen" on the left (the live home page on the right)
 
 > On the home page, **today's yen** is on the right. Today 100 yen is **819 won**, **12.6% cheaper than the five-year average**.
-> The **travel value index** below it is a reference point: "if past patterns hold, visitors could be this much higher." **It is not a forecast.**
+> Below it, past elasticity is applied to today's rate as a reference, shown with its **95% range**. **It is not a forecast.**
 
 🖱️ Click step ② "Is it real? Scatter"
 
