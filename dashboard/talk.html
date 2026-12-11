@@ -168,6 +168,13 @@
   .dec { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
   .dec div { border-radius:12px; padding:12px 14px; font-size:13.4px; line-height:1.5; border:1px solid var(--line); background:#fff; } .dec b { display:block; font-size:14px; margin-bottom:3px; }
   .honest { background:#FFF8E6; border:1px solid #F1D48A; border-radius:12px; padding:12px 14px; font-size:13.6px; line-height:1.55; } .honest b { color:var(--coral); }
+  .hint2 { font-size:11.8px; color:var(--muted); margin:-3px 0 6px; line-height:1.5; } .hint2 b { color:var(--ink); }
+  .why3 { display:grid; grid-template-columns:1fr 18px 1fr 18px 1.15fr; align-items:stretch; gap:6px; }
+  .why3 .w { border-radius:12px; padding:9px 12px; font-size:12.6px; line-height:1.5; background:#fff; border:1px solid var(--line); }
+  .why3 .w .k { display:block; font-size:11px; font-weight:900; color:var(--teal); margin-bottom:2px; }
+  .why3 .w.warn { background:#FFF8E6; border-color:#F1D48A; } .why3 .w.warn .k { color:#8A6300; }
+  .why3 .w.end { background:#FBEDE9; border-color:#F1CFC5; } .why3 .w.end .k { color:var(--coral); }
+  .why3 .w b { color:var(--ink); } .why3 .ar { display:grid; place-items:center; color:#9BB3AE; font-weight:900; }
   @media (max-width:1100px) { .wrap { height:auto; } .ins, .cols, .meth, .chk { grid-template-columns:repeat(2,minmax(0,1fr)); } .demo { grid-template-columns:1fr; } .screen { height:520px; flex:none; } .flow { flex-wrap:wrap; } }
 </style>
 </head>
@@ -360,10 +367,11 @@ check[<span class="s">"match"</span>] = [abs(a - b) &lt;= 1e-3 * max(1, abs(a))
       <div class="pn" id="pn-ab">
         <div class="ph"><h2>🧪 <span class="ko">A/B 테스트 설계 — "엔저가 오면 바로 일본 프로모션"은 예약을 늘릴까?</span><span class="en">A/B test design — does a weak-yen Japan promotion raise bookings?</span></h2>
           <button class="btn x" data-close>✕ <span class="ko">닫기</span><span class="en">Close</span></button></div>
-        <p class="easy" style="margin:-4px 0 0"><span class="ko">💡 쉽게 말해: 분석으로 찾은 건 "같이 움직인다"까지. <b>사람을 무작위로 둘로 나눠 한쪽에만 프로모션</b>을 보내야 "프로모션 때문에 늘었다"를 확인할 수 있다.</span><span class="en">💡 In plain words: the analysis only shows "they move together". To show <b>the promotion caused it</b>, randomly split people in two and promote to one half only.</span></p>
+        <div class="why3"><div class="w"><span class="k"><span class="ko">① 왜 설계했나</span><span class="en">① Why design it</span></span><span class="ko">분석은 "엔화가 싸지면 <b>같이</b> 늘었다"까지. "우리 <b>프로모션 때문에</b> 더 늘까?"는 실험으로만 알 수 있다</span><span class="en">The analysis only shows trips rose <b>together</b> with a cheap yen. Whether <b>our promotion</b> adds more needs an experiment</span></div><span class="ar">→</span><div class="w warn"><span class="k"><span class="ko">② 실제로 돌리지는 않았다</span><span class="en">② Not actually run</span></span><span class="ko"><b>설계만</b> 했다. 여기 숫자는 실험 결과가 아니라 <b>몇 명이 필요한지 계산한 결과</b></span><span class="en"><b>Designed only.</b> The numbers here are not results but <b>how many people it would take</b></span></div><span class="ar">→</span><div class="w end"><span class="k"><span class="ko">③ 그래서 결론</span><span class="en">③ So the conclusion</span></span><span class="ko">필요한 사람 <b>약 16만 명</b> vs 지금 사용자 <b>0명</b> → 지금은 A/B 대신 <b>퍼널 측정부터</b>, 사용자가 수만 명이 되면 이 설계서를 쓴다</span><span class="en">Needs <b>about 160,000 people</b> vs <b>0 users</b> today → measure the <b>funnel first</b>; use this design once there are tens of thousands of users</span></div></div>
         <div class="three" style="grid-template-columns:1.15fr 1fr 1fr">
           <div class="card" style="padding:13px 15px">
             <div class="lbl"><span class="ko">① 두 그룹 (50 : 50 무작위)</span><span class="en">① Two groups (random 50:50)</span></div>
+            <div class="hint2"><span class="ko">💡 무작위로 나누면 두 그룹은 <b>프로모션만 빼고 똑같다</b> → 차이가 나면 그게 프로모션 효과</span><span class="en">💡 Random split means the groups differ <b>only in the promotion</b> → any gap is its effect</span></div>
             <div class="arms">
               <div class="arm"><div class="k">A · <span class="ko">홀드아웃</span><span class="en">holdout</span></div><h3><span class="ko">평소대로</span><span class="en">Business as usual</span></h3><p><span class="ko">프로모션 없음</span><span class="en">No promotion</span></p></div>
               <div class="arm b"><div class="k">B · <span class="ko">엔저 프로모션</span><span class="en">weak-yen promo</span></div><h3><span class="ko">환율 카드 + 일본 숙소 쿠폰</span><span class="en">FX card + Japan hotel coupon</span></h3><p><span class="ko">엔저 구간일 때 발송</span><span class="en">Sent while the yen is in the cheap zone</span></p></div>
@@ -375,14 +383,16 @@ check[<span class="s">"match"</span>] = [abs(a - b) &lt;= 1e-3 * max(1, abs(a))
           </div>
           <div class="card" style="padding:13px 15px;display:flex;flex-direction:column;gap:9px">
             <div class="lbl"><span class="ko">② 몇 명이 필요할까? (검정력 80%, 유의수준 5%)</span><span class="en">② How many people? (80% power, 5% significance)</span></div>
-            <div><div class="lbl" style="margin:0 0 4px"><span class="ko">기준 전환율</span><span class="en">Baseline conversion</span></div><div class="seg" id="segP"></div></div>
-            <div><div class="lbl" style="margin:0 0 4px"><span class="ko">잡고 싶은 최소 개선 (MDE)</span><span class="en">Smallest lift to detect (MDE)</span></div><div class="seg" id="segM"></div></div>
+            <div class="hint2"><span class="ko">💡 검정력 80% = 효과가 진짜 있으면 <b>10번 중 8번</b> 잡아냄 · 유의수준 5% = 없는데 있다고 <b>착각할 확률 5%</b></span><span class="en">💡 80% power = a real effect is caught <b>8 times in 10</b> · 5% significance = <b>5% chance</b> of a false alarm</span></div>
+            <div><div class="lbl" style="margin:0 0 2px"><span class="ko">기준 전환율</span><span class="en">Baseline conversion</span></div><div class="hint2" style="margin:0 0 5px"><span class="ko">프로모션 <b>없이도</b> 원래 예약하는 비율. 2% = 100명 중 2명 (가정치)</span><span class="en">Share who book <b>without</b> any promotion. 2% = 2 in 100 (assumed)</span></div><div class="seg" id="segP"></div></div>
+            <div><div class="lbl" style="margin:0 0 2px"><span class="ko">잡고 싶은 최소 개선 (MDE)</span><span class="en">Smallest lift to detect (MDE)</span></div><div class="hint2" style="margin:0 0 5px"><span class="ko">실험이 "진짜 차이"로 잡아내고 싶은 <b>가장 작은 차이</b>. 작을수록 우연과 구분하기 어렵다</span><span class="en">The <b>smallest gap</b> the test should catch as real. The smaller, the harder to tell from luck</span></div><div class="seg" id="segM"></div></div>
             <div><div class="nbig nomoney" id="nOut"></div><div class="easy" id="nSub" style="margin:4px 0 0"></div></div>
             <div id="nBars" style="display:flex;flex-direction:column;gap:6px"></div>
-            <div class="easy" style="margin:auto 0 0"><span class="ko">💡 <b>작은 차이</b>를 잡으려 할수록 필요한 사람이 <b>제곱으로</b> 늘어난다. 설계서 기준은 2% → 2.2% (+10%).</span><span class="en">💡 The <b>smaller</b> the lift, the more people you need — it grows <b>with the square</b>. The design uses 2% → 2.2% (+10%).</span></div>
+            <div class="easy" style="margin:auto 0 0"><span class="ko">💡 동전이 51:49로 기울었는지 보려면 수만 번 던져야 하듯, <b>작은 차이</b>일수록 사람이 <b>제곱으로</b> 늘어난다. +10%는 <b>쿠폰 비용을 뽑을 최소 효과</b>라서 골랐다.</span><span class="en">💡 Like needing thousands of flips to spot a 51:49 coin, a <b>smaller</b> gap needs people <b>with the square</b>. +10% was chosen as the <b>smallest effect that pays for the coupons</b>.</span></div>
           </div>
           <div class="card" style="padding:13px 15px;display:flex;flex-direction:column;gap:9px">
             <div class="lbl"><span class="ko">③ 미리 정해 둔 결정 규칙</span><span class="en">③ Decision rules, fixed in advance</span></div>
+            <div class="hint2"><span class="ko">💡 결과를 보기 <b>전에</b> 정해 둔다. 결과를 보고 해석을 입맛대로 바꾸지 않으려고</span><span class="en">💡 Fixed <b>before</b> seeing results, so the reading can't be bent to fit them</span></div>
             <div class="dec" style="grid-template-columns:1fr">
               <div><b>✅ <span class="ko">B가 이기고 가드레일 정상</span><span class="en">B wins, guardrails fine</span></b><span class="ko">엔저 구간마다 자동 발송으로 도입</span><span class="en">Roll out automatic sends in every weak-yen period</span></div>
               <div><b>⚠️ <span class="ko">일본만 늘고 전체 예약은 그대로</span><span class="en">Japan up, total bookings flat</span></b><span class="ko">다른 여행지에서 옮겨 온 것뿐 → 보류</span><span class="en">Demand merely shifted → hold</span></div>
@@ -512,7 +522,7 @@ function drawAB() {
   $("nOut").innerHTML = `${n.toLocaleString()}<small>${LANG === "ko" ? "명 / 그룹" : "per group"}</small>`;
   const mx = NT[abP][0];
   $("nBars").innerHTML = MDE.map((m, i) => `<div style="display:grid;grid-template-columns:44px 1fr 72px;gap:8px;align-items:center;font-size:12px;font-weight:800;color:${i === abM ? "#C2553D" : "#8A9592"}"><span>+${m}%</span><span style="height:12px;border-radius:6px;background:#F3F6F3;overflow:hidden"><span style="display:block;height:100%;width:${Math.max(1.5, NT[abP][i] / mx * 100)}%;background:${i === abM ? "#C2553D" : "#B8C6C2"}"></span></span><span style="text-align:right;font-variant-numeric:tabular-nums">${NT[abP][i].toLocaleString()}</span></div>`).join("");
-  $("nSub").innerHTML = LANG === "ko" ? `합계 <b>${(n * 2).toLocaleString()}명</b> · 전환율 ${p}% → ${to}% 차이를 잡는 데 필요` : `<b>${(n * 2).toLocaleString()}</b> in total · to detect ${p}% → ${to}%`;
+  $("nSub").innerHTML = LANG === "ko" ? `합계 <b>${(n * 2).toLocaleString()}명</b> · ${p}% → ${to}%, 즉 1,000명 중 <b>${p * 10}명 → ${Math.round(p * 10 * (1 + MDE[abM] / 100) * 10) / 10}명</b>의 차이를 잡는 데 필요` : `<b>${(n * 2).toLocaleString()}</b> in total · to detect ${p}% → ${to}%, i.e. <b>${p * 10} → ${Math.round(p * 10 * (1 + MDE[abM] / 100) * 10) / 10}</b> bookings per 1,000 people`;
 }
 function drawMT() {
   const half = r => `<table class="mt"><tr><th>${LANG === "ko" ? "지표" : "Metric"}</th><th style="text-align:right">PS</th><th style="text-align:right">Py·SQL</th><th></th></tr>${r.map(x => `<tr><td>${L(x[0])}</td><td class="r">${x[1]}</td><td class="r">${x[2]}</td><td class="ok">✓</td></tr>`).join("")}</table>`;
