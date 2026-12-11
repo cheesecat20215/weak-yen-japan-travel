@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엔저 여행 — 발표 / Talk</title>
+<script src="nav.js?v=20261211-talk"></script>
+<style>
+  :root { --teal:#1F7A74; --coral:#C2553D; --mustard:#D9A520; --navy:#2B3A55; --ink:#1F2A2A; --muted:#5B6866; --dim:#8A9592; --line:#E1E6E3; --soft:#F3F6F3; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:#FAFBFA; color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
+  body.ko .en, body.en .ko { display:none !important; }
+  .wrap { max-width:1400px; height:100vh; margin:0 auto; padding:12px 26px 14px; display:flex; flex-direction:column; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:10px; }
+  .brand { display:flex; align-items:center; gap:11px; min-width:0; }
+  .logo { width:36px; height:36px; border-radius:11px; display:grid; place-items:center; font-size:19px; background:#E8F3F1; border:1px solid var(--line); flex-shrink:0; }
+  h1 { margin:0; font-size:19px; font-weight:800; white-space:nowrap; } h1 .hl { color:var(--teal); }
+  .sub { font-size:11.8px; color:var(--muted); margin-top:2px; }
+
+  /* five-part stepper */
+  .steps { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:8px; margin-bottom:12px; }
+  .st { all:unset; cursor:pointer; display:flex; align-items:center; gap:10px; padding:9px 13px; border-radius:14px; background:#fff; border:1px solid var(--line); position:relative; overflow:hidden; }
+  .st .n { font-size:22px; font-weight:900; color:#C9D3D0; font-variant-numeric:tabular-nums; }
+  .st .tt { font-size:14.5px; font-weight:900; line-height:1.2; }
+  .st .tm { font-size:11px; color:var(--dim); font-weight:700; margin-top:2px; }
+  .st:hover { border-color:#BFD8D3; }
+  .st.on { background:var(--teal); border-color:var(--teal); color:#fff; }
+  .st.on .n { color:#9FE1D4; } .st.on .tm { color:#CDEDE7; }
+  .st.done .n { color:var(--teal); }
+
+  .stage { flex:1; min-height:0; position:relative; }
+  .sec { display:none; height:100%; }
+  .sec.on { display:flex; flex-direction:column; gap:12px; animation:in .25s ease; }
+  @keyframes in { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 18px; }
+  .card h2 { margin:0 0 4px; font-size:16px; font-weight:900; display:flex; align-items:center; gap:7px; }
+  .easy { font-size:12.4px; color:var(--muted); margin:0 0 10px; line-height:1.5; } .easy b { color:var(--ink); }
+  .grid { display:grid; gap:12px; min-height:0; }
+  .dark { background:linear-gradient(135deg,#2B3A3A,#1F2A2A); color:#fff; border-radius:18px; padding:22px 26px; }
+  .dark .e { font-size:11.5px; font-weight:800; opacity:.65; letter-spacing:.3px; }
+  .dark .q { font-size:30px; font-weight:900; line-height:1.35; margin:8px 0 12px; } .dark .q .y { color:#F5C95B; } .dark .q .g { color:#7FD6C9; }
+  .dark p { margin:0; font-size:13.5px; line-height:1.7; opacity:.9; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 16px; }
+  .kpi .t { font-size:12px; font-weight:800; color:var(--muted); }
+  .kpi .v { font-size:30px; font-weight:900; color:var(--teal); line-height:1.15; margin:4px 0; font-variant-numeric:tabular-nums; }
+  .kpi .v small { font-size:13px; color:var(--muted); margin-left:3px; font-weight:800; }
+  .kpi p { margin:0; font-size:12.2px; color:var(--muted); line-height:1.5; } .kpi p b { color:var(--ink); }
+  .who { display:grid; grid-template-columns:58px 1fr; gap:16px; align-items:start; padding:22px 0; border-top:1px dashed #E4E9E7; }
+  .who:first-of-type { border-top:0; }
+  .who .av { width:58px; height:58px; border-radius:16px; display:grid; place-items:center; font-size:28px; background:var(--bg); }
+  .who h3 { margin:0 0 6px; font-size:17px; font-weight:900; }
+  .who p { margin:0; font-size:14.5px; line-height:1.7; color:#33413F; } .who p b { color:var(--coral); }
+  .qs { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .qq { border-radius:16px; padding:22px 22px; display:flex; flex-direction:column; justify-content:center; background:#E8F3F1; border:1px solid #C6E3DD; }
+  .qq.c { background:#FBEDE9; border-color:#F1CFC5; }
+  .qq .k { font-size:14px; font-weight:900; color:var(--teal); } .qq.c .k { color:var(--coral); }
+  .qq .h { font-size:27px; font-weight:900; margin:8px 0 8px; }
+  .qq p { margin:0; font-size:14px; color:var(--muted); line-height:1.5; }
+
+  /* data & method */
+  .flow { display:flex; align-items:stretch; gap:0; }
+  .node { flex:1; background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:11px 12px; text-align:center; position:relative; }
+  .node .i { font-size:22px; } .node b { display:block; font-size:13.2px; margin:3px 0 2px; } .node span { font-size:11.6px; color:var(--muted); line-height:1.4; display:block; }
+  .arrow { width:28px; display:grid; place-items:center; color:#9BB3AE; font-weight:900; font-size:18px; flex-shrink:0; }
+  .tag { display:inline-block; font-size:10.8px; font-weight:800; border-radius:999px; padding:2px 8px; margin-top:5px; }
+  .tag.auto { background:#DDF2EC; color:#0F6E56; } .tag.man { background:#FFF3D1; color:#8A6300; }
+  .meth { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  .m { border:1px solid var(--line); border-radius:14px; padding:13px 15px; border-top:5px solid var(--teal); }
+  .m .k { font-size:11.5px; font-weight:900; color:var(--teal); }
+  .m h3 { margin:3px 0 6px; font-size:15px; font-weight:900; }
+  .m p { margin:0; font-size:12.6px; line-height:1.6; color:#33413F; } .m p b { color:var(--ink); }
+  .m .why { margin-top:7px; font-size:11.8px; color:var(--muted); background:var(--soft); border-radius:9px; padding:6px 9px; }
+  .chk { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  .chk .kpi .v { font-size:24px; }
+
+  /* insights */
+  .ins { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; flex:1; min-height:0; }
+  .in { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 17px; display:flex; flex-direction:column; gap:10px; }
+  .in.top { border:2px solid var(--teal); }
+  .in .k { font-size:11.5px; font-weight:800; color:var(--dim); }
+  .in .big { font-size:42px; font-weight:900; color:var(--teal); line-height:1; } .in .big small { font-size:12.5px; color:var(--muted); margin-left:4px; }
+  .in.cor .big { color:var(--coral); }
+  .in h3 { margin:4px 0 6px; font-size:16.5px; font-weight:900; line-height:1.4; }
+  .in .r { display:grid; grid-template-columns:54px 1fr; gap:6px; font-size:13.6px; line-height:1.6; color:#33413F; padding-top:6px; border-top:1px dashed #E4E9E7; }
+  .in .r .l { font-size:12px; font-weight:900; color:var(--teal); }
+  .in .r.so .l { color:var(--coral); } .in .r b { color:var(--ink); }
+  .in .src { margin-top:auto; font-size:10.8px; color:var(--dim); }
+  .comp { display:flex; align-items:center; gap:16px; background:#FFF8E6; border:1px solid #F1D48A; border-radius:14px; padding:11px 16px; font-size:13px; line-height:1.55; }
+  .comp b { color:var(--coral); } .comp .go { margin-left:auto; white-space:nowrap; }
+  .btn { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:10px; font-size:12.5px; font-weight:800; text-decoration:none; color:var(--teal); background:#fff; border:1px solid #BFD8D3; cursor:pointer; }
+  .btn:hover { background:#E8F3F1; }
+
+  /* demo */
+  .demo { display:grid; grid-template-columns:330px 1fr; gap:14px; flex:1; min-height:0; }
+  .scen { display:flex; flex-direction:column; gap:8px; min-height:0; }
+  .persona { background:var(--navy); color:#fff; border-radius:16px; padding:13px 16px; }
+  .persona .e { font-size:11px; font-weight:800; opacity:.65; }
+  .persona .h { font-size:15.5px; font-weight:900; margin:4px 0 3px; line-height:1.4; } .persona .h .y { color:#F5C95B; }
+  .persona p { margin:0; font-size:12px; opacity:.85; line-height:1.5; }
+  .ds { all:unset; cursor:pointer; display:grid; grid-template-columns:28px 1fr; gap:9px; padding:9px 11px; border-radius:13px; background:#fff; border:1px solid var(--line); }
+  .ds .n { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-size:12.5px; font-weight:900; background:var(--soft); color:var(--muted); }
+  .ds b { font-size:13.4px; display:block; } .ds span { font-size:11.8px; color:var(--muted); line-height:1.45; display:block; margin-top:2px; }
+  .ds .pg { display:inline-block; font-size:10.5px; font-weight:800; color:var(--teal); background:#E8F3F1; border-radius:6px; padding:1px 6px; margin-right:4px; }
+  .ds:hover { border-color:#BFD8D3; }
+  .ds.on { border:2px solid var(--teal); background:#F4FAF8; } .ds.on .n { background:var(--teal); color:#fff; }
+  .ans { margin-top:auto; font-size:12.4px; line-height:1.55; background:#FFF8E6; border:1px solid #F1D48A; border-radius:13px; padding:10px 12px; } .ans b { color:var(--coral); }
+  .browser { display:flex; flex-direction:column; border:1px solid #CFD8D5; border-radius:14px; overflow:hidden; background:#fff; min-height:0; box-shadow:0 10px 30px rgba(31,42,42,.08); }
+  .bar { display:flex; align-items:center; gap:8px; padding:7px 10px; background:#EEF2F0; border-bottom:1px solid var(--line); }
+  .bar .dots i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; background:#D5DCD9; }
+  .bar .tab { all:unset; cursor:pointer; font-size:12px; font-weight:800; padding:5px 12px; border-radius:8px; color:var(--muted); }
+  .bar .tab.on { background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .bar .url { flex:1; font-size:11.5px; color:var(--dim); background:#fff; border-radius:7px; padding:4px 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bar a { font-size:11.5px; font-weight:800; color:var(--teal); text-decoration:none; white-space:nowrap; }
+  .screen { flex:1; position:relative; overflow:hidden; background:#FAFBFA; }
+  .screen iframe { position:absolute; top:0; left:0; border:0; width:1440px; transform-origin:0 0; background:#FAFBFA; }
+
+  /* retro */
+  .rtop { display:grid; grid-template-columns:1.25fr 1fr; gap:12px; }
+  .cols { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; flex:1; min-height:0; }
+  .col { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 17px; border-top:5px solid var(--c); }
+  .col h2 { margin:0 0 4px; font-size:17px; font-weight:900; }
+  .it { display:grid; grid-template-columns:24px 1fr; gap:9px; padding:13px 0; border-top:1px dashed #E8ECEA; font-size:14.2px; line-height:1.5; color:#33413F; }
+  .it:first-of-type { border-top:0; } .it b { color:var(--ink); }
+  .it small { display:block; font-size:12.2px; color:var(--muted); margin-top:4px; line-height:1.5; }
+  .it .n { width:22px; height:22px; border-radius:50%; background:var(--bg); color:var(--c); display:grid; place-items:center; font-size:11.5px; font-weight:900; }
+  .mic { background:#FFF8E6; border:1px solid #F1D48A; border-radius:16px; padding:14px 18px; display:flex; flex-direction:column; justify-content:center; }
+  .mic .k { font-size:12px; font-weight:900; color:#8A6300; }
+  .mic .q { font-size:14.5px; line-height:1.6; font-weight:700; margin-top:5px; } .mic .q b { color:var(--coral); }
+
+  .foot { display:flex; align-items:center; gap:10px; margin-top:10px; font-size:11.8px; color:var(--dim); }
+  .foot .sp { flex:1; }
+  kbd { font-family:inherit; font-size:11px; background:#fff; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:0 5px; }
+  @media (max-width:1100px) { .wrap { height:auto; } .ins, .cols, .meth, .chk { grid-template-columns:repeat(2,minmax(0,1fr)); } .demo { grid-template-columns:1fr; } .screen { height:520px; flex:none; } .flow { flex-wrap:wrap; } }
+</style>
+</head>
+<body class="ko">
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">🎤</div><div>
+      <h1><span class="ko">엔화가 싸지면 <span class="hl">일본 여행은 얼마나 늘까?</span></span><span class="en">Cheaper yen, <span class="hl">more Japan trips?</span></span></h1>
+      <div class="sub"><span class="ko">발표 화면 · 5단계 · 목표 8분 20초 · <kbd>←</kbd> <kbd>→</kbd> 키로 넘기기</span><span class="en">Talk view · 5 parts · target 8 min 20 s · use <kbd>←</kbd> <kbd>→</kbd></span></div></div></div>
+    <div id="nav"></div>
+  </header>
+
+  <nav class="steps" id="steps">
+    <button class="st" data-s="1"><span class="n">01</span><span><div class="tt"><span class="ko">주제 · 문제</span><span class="en">Topic & problem</span></div><div class="tm">0:00–1:15</div></span></button>
+    <button class="st" data-s="2"><span class="n">02</span><span><div class="tt"><span class="ko">데이터 · 방법</span><span class="en">Data & method</span></div><div class="tm">1:15–2:45</div></span></button>
+    <button class="st" data-s="3"><span class="n">03</span><span><div class="tt"><span class="ko">핵심 인사이트</span><span class="en">Key insights</span></div><div class="tm">2:45–5:00</div></span></button>
+    <button class="st" data-s="4"><span class="n">04</span><span><div class="tt"><span class="ko">대시보드 시연</span><span class="en">Dashboard demo</span></div><div class="tm">5:00–7:05</div></span></button>
+    <button class="st" data-s="5"><span class="n">05</span><span><div class="tt"><span class="ko">회고</span><span class="en">Retrospective</span></div><div class="tm">7:05–8:20</div></span></button>
+  </nav>
+
+  <main class="stage">
+
+    <!-- 1 topic & problem -->
+    <section class="sec" data-s="1">
+      <div class="grid" style="grid-template-columns:1.35fr 1fr">
+        <div class="dark">
+          <div class="e"><span class="ko">왜 이 주제인가</span><span class="en">WHY THIS TOPIC</span></div>
+          <div class="q"><span class="ko">"엔저라서 일본 간다"<br>— 그런데 <span class="y">얼마나</span>, 그리고 <span class="g">언제</span>?</span><span class="en">"The yen is cheap, so I'm going to Japan"<br>— but <span class="y">how much</span>, and <span class="g">when</span>?</span></div>
+          <p><span class="ko">💡 쉽게 말해: 모두가 <b>느낌</b>으로 아는 이야기를, 공개 데이터로 <b>숫자</b>로 바꿔 보는 프로젝트입니다.</span><span class="en">💡 In plain words: turning something everyone <b>feels</b> into a <b>number</b>, using public data.</span></p>
+        </div>
+        <div class="grid" style="grid-template-columns:1fr 1fr">
+          <div class="kpi"><div class="t"><span class="ko">2026년 1~9월 방일 한국인</span><span class="en">Koreans to Japan, Jan–Sep 2026</span></div><div class="v nomoney"><span class="ko">807</span><span class="en">8.07</span><small><span class="ko">만 명</span><span class="en">M</span></small></div><p><span class="ko">작년보다 <b>+22.1%</b></span><span class="en"><b>+22.1%</b> on last year</span></p></div>
+          <div class="kpi"><div class="t"><span class="ko">해외여행 중 일본 비중</span><span class="en">Japan's share of trips abroad</span></div><div class="v nomoney">31.8<small>%</small></div><p><span class="ko">23.8% → 31.8%, <b>세 명 중 한 명</b></span><span class="en">23.8% → 31.8%, <b>about one in three</b></span></p></div>
+          <div class="kpi" style="grid-column:1/-1"><div class="t"><span class="ko">오늘 100엔 (한국은행, 12월 10일)</span><span class="en">100 yen today (Bank of Korea, Dec 10)</span></div><div class="v nomoney">819<small><span class="ko">원</span><span class="en">won</span></small></div><p><span class="ko">5년 평균 937원보다 <b>12.6% 쌈</b></span><span class="en"><b>12.6% cheaper</b> than the 5-year average of 937</span></p></div>
+        </div>
+      </div>
+      <div class="grid" style="grid-template-columns:1.35fr 1fr; flex:1">
+        <div class="card">
+          <h2>👥 <span class="ko">누구의 어떤 문제인가</span><span class="en">Whose problem, and what is it?</span></h2>
+          <div class="who"><div class="av" style="--bg:#FBEDE9">📣</div><div><h3><span class="ko">여행사 · 항공사 마케터</span><span class="en">Travel agency and airline marketers</span></h3><p><span class="ko">엔저 때 프로모션을 해야 한다는 건 알지만, <b>효과가 얼마나 큰지, 언제 해야 하는지</b> 몰라서 예산을 정할 수 없다.</span><span class="en">They know to run promotions when the yen is cheap, but not <b>how big the effect is or when to act</b>, so they can't set a budget.</span></p></div></div>
+          <div class="who"><div class="av" style="--bg:#E8F3F1">🧳</div><div><h3><span class="ko">일본 여행을 고민하는 사람</span><span class="en">People thinking about a Japan trip</span></h3><p><span class="ko">"100엔 = 819원"이라는 숫자만으로는 <b>지금이 싼 때인지</b> 판단하기 어렵다.</span><span class="en">"100 yen = 819 won" on its own doesn't say <b>whether now is a cheap time</b>.</span></p></div></div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column">
+          <h2>🎯 <span class="ko">그래서 세운 두 질문</span><span class="en">So, two questions</span></h2>
+          <p class="easy"><span class="ko">💡 쉽게 말해: <b>크기</b>를 알면 예산을, <b>타이밍</b>을 알면 시기를 정할 수 있다.</span><span class="en">💡 In plain words: the <b>size</b> sets the budget, the <b>timing</b> sets the date.</span></p>
+          <div class="qs" style="flex:1">
+            <div class="qq"><div class="k">Q1</div><div class="h"><span class="ko">얼마나 늘었나?</span><span class="en">How much?</span></div><p><span class="ko">엔화가 1% 싸질 때 방문객은 몇 % 늘까</span><span class="en">How many % more visitors per 1% cheaper yen</span></p></div>
+            <div class="qq c"><div class="k">Q2</div><div class="h"><span class="ko">언제 반응하나?</span><span class="en">When?</span></div><p><span class="ko">같은 달? 몇 달 뒤?</span><span class="en">The same month, or months later?</span></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 data & method -->
+    <section class="sec" data-s="2">
+      <div class="card">
+        <h2>🔌 <span class="ko">어떤 데이터를, 어떻게 모았나</span><span class="en">What data, and how it's collected</span></h2>
+        <p class="easy"><span class="ko">💡 쉽게 말해: 환율은 <b>매일 자동</b>, 여행 통계는 발표가 늦어서 <b>한 달에 한 번 수동</b>. 운영 비용은 <b>월 0원</b>.</span><span class="en">💡 In plain words: FX arrives <b>automatically every day</b>; travel statistics come out late, so they're <b>updated by hand monthly</b>. Running cost: <b>zero</b>.</span></p>
+        <div class="flow">
+          <div class="node"><div class="i">🏦</div><b><span class="ko">한국은행 ECOS API</span><span class="en">Bank of Korea ECOS API</span></b><span><span class="ko">원/100엔 일별 환율</span><span class="en">Daily KRW per 100 JPY</span></span><span class="tag auto"><span class="ko">자동 · 평일 18시</span><span class="en">auto · weekdays 18:00</span></span></div>
+          <div class="node"><div class="i">🗾</div><b><span class="ko">일본 법무성 · JNTO</span><span class="en">Japan MOJ · JNTO</span></b><span><span class="ko">월별 방일 한국인</span><span class="en">Monthly Korean visitors</span></span><span class="tag man"><span class="ko">수동 · 2~3개월 늦음</span><span class="en">manual · 2–3 months late</span></span></div>
+          <div class="node"><div class="i">✈️</div><b><span class="ko">관광지식정보시스템</span><span class="en">Tourism statistics (KR)</span></b><span><span class="ko">월별 한국인 출국자</span><span class="en">Monthly Korean departures</span></span><span class="tag man"><span class="ko">수동 · 월 1회</span><span class="en">manual · monthly</span></span></div>
+          <div class="arrow">→</div>
+          <div class="node"><div class="i">⚙️</div><b>GitHub Actions</b><span><span class="ko">불러오기 → CSV 저장<br>같은 날짜는 덮어쓰기</span><span class="en">Fetch → save CSV<br>same dates overwritten</span></span></div>
+          <div class="arrow">→</div>
+          <div class="node"><div class="i">🧮</div><b><span class="ko">분석</span><span class="en">Analysis</span></b><span>PowerShell<br>SQL (DuckDB) · Python</span></div>
+          <div class="arrow">→</div>
+          <div class="node"><div class="i">📊</div><b><span class="ko">대시보드</span><span class="en">Dashboard</span></b><span class="nomoney">GitHub Pages<br><span class="ko">월 0원</span><span class="en">free hosting</span></span></div>
+        </div>
+      </div>
+      <div class="card" style="flex:1">
+        <h2>🧪 <span class="ko">어떻게 분석했나 — 세 단계</span><span class="en">How it was analysed — three steps</span></h2>
+        <p class="easy"><span class="ko">💡 쉽게 말해: <b>계절을 빼고</b>, <b>충격 구간을 빼고</b>, 환율 1%당 방문객 변화를 잰다.</span><span class="en">💡 In plain words: <b>remove seasons</b>, <b>remove shock periods</b>, then measure visitors per 1% of FX.</span></p>
+        <div class="meth">
+          <div class="m"><div class="k">STEP 1</div><h3><span class="ko">작년 같은 달과 비교</span><span class="en">Compare with the same month last year</span></h3><p><span class="ko">방문객·환율 모두 <b>전년 동월 대비 변화율</b>로 바꿨다.</span><span class="en">Both visitors and FX became <b>year-over-year changes</b>.</span></p><div class="why"><span class="ko">왜? 여름·연휴마다 여행이 늘어서, 전월 대비로 보면 계절이 섞인다.</span><span class="en">Why? Travel rises every summer and holiday; month-on-month mixes in seasonality.</span></div></div>
+          <div class="m" style="border-top-color:var(--coral)"><div class="k" style="color:var(--coral)">STEP 2</div><h3><span class="ko">분석 구간 고르기</span><span class="en">Choose the window</span></h3><p><span class="ko"><b>2024년 4월 ~ 2026년 9월, 30개월</b>. 노재팬(−62%)과 코로나(월 10명) 구간은 뺐다.</span><span class="en"><b>Apr 2024 – Sep 2026, 30 months</b>. The boycott (−62%) and COVID (10 visitors a month) are excluded.</span></p><div class="why"><span class="ko">왜? 그 시기엔 환율과 상관없이 여행이 무너졌다.</span><span class="en">Why? Travel collapsed then regardless of the exchange rate.</span></div></div>
+          <div class="m" style="border-top-color:var(--mustard)"><div class="k" style="color:#8A6300">STEP 3</div><h3><span class="ko">탄력성 계산</span><span class="en">Calculate the elasticity</span></h3><p><span class="ko">환율이 1% 변할 때 방문객이 몇 % 변하나. 로그 회귀로 <b>−1.40</b>, 시차 0~6개월도 확인.</span><span class="en">% change in visitors per 1% FX change. Log regression gives <b>−1.40</b>; lags 0–6 months checked too.</span></p><div class="why"><span class="ko">왜? '얼마나'와 '언제'에 숫자로 답하려고.</span><span class="en">Why? To answer 'how much' and 'when' with numbers.</span></div></div>
+        </div>
+        <div class="chk" style="margin-top:12px">
+          <div class="kpi"><div class="t"><span class="ko">SQL·Python 재현</span><span class="en">SQL + Python reproduction</span></div><div class="v nomoney">18/18<small><span class="ko">일치</span><span class="en">match</span></small></div></div>
+          <div class="kpi"><div class="t"><span class="ko">견고성 점검</span><span class="en">Robustness runs</span></div><div class="v nomoney">13~16<small>%</small></div></div>
+          <div class="kpi"><div class="t"><span class="ko">분석 기간</span><span class="en">Window</span></div><div class="v nomoney">30<small><span class="ko">개월</span><span class="en">months</span></small></div></div>
+          <div class="kpi"><div class="t"><span class="ko">운영 비용</span><span class="en">Running cost</span></div><div class="v nomoney">0<small><span class="ko">원 / 월</span><span class="en">won / month</span></small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 insights -->
+    <section class="sec" data-s="3">
+      <div class="ins" id="ins"></div>
+      <div class="comp">
+        <span style="font-size:22px">⚔️</span>
+        <span><span class="ko"><b>경쟁 분석 한 줄:</b> 환율 알림은 토스·트래블월렛이 이미 <b>무료로, 환전까지</b> 해 준다. 비어 있는 자리는 <b>환율 + 항공 + 숙소를 합친 총 여행비 지수</b>. 서비스를 실제로 시작할 때의 이야기라, 자세한 내용은 따로 정리했다.</span><span class="en"><b>Competition in one line:</b> Toss and Travel Wallet already give FX alerts <b>for free, with exchange included</b>. The open space is a <b>total trip cost index (FX + flights + hotels)</b>. That matters only once a service launches, so the details live on their own page.</span></span>
+        <a class="btn go" id="toComp" href="competition.html?lang=ko">💡 <span class="ko">경쟁 분석 자세히</span><span class="en">Competition details</span> →</a>
+      </div>
+    </section>
+
+    <!-- 4 demo -->
+    <section class="sec" data-s="4">
+      <div class="demo">
+        <div class="scen">
+          <div class="persona">
+            <div class="e"><span class="ko">사용자 시나리오</span><span class="en">USER SCENARIO</span></div>
+            <div class="h"><span class="ko">다음 달 일본 여행을 고민하는 직장인<br>"<span class="y">지금 가도 될까?</span>"</span><span class="en">An office worker eyeing a Japan trip next month:<br>"<span class="y">Is now a good time?</span>"</span></div>
+            <p><span class="ko">💡 왼쪽 단계를 누르면 오른쪽 실제 화면이 그 자리로 이동합니다.</span><span class="en">💡 Click a step; the live page on the right jumps there.</span></p>
+          </div>
+          <div id="dsteps" style="display:flex;flex-direction:column;gap:7px"></div>
+          <div class="ans"><span class="ko">✅ 세 번의 클릭으로 답: 홈에서 <b>"지금 싸다"</b> → 그래프에서 <b>"실제로 많이 간다"</b> → 슬라이더에서 <b>"이만큼 차이 난다"</b></span><span class="en">✅ An answer in three clicks: home says <b>"it's cheap now"</b> → the chart says <b>"people really go"</b> → the slider says <b>"this much difference"</b></span></div>
+        </div>
+        <div class="browser">
+          <div class="bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <button class="tab" data-p="home">🏠 <span class="ko">홈</span><span class="en">Home</span></button>
+            <button class="tab" data-p="dash">📊 <span class="ko">대시보드</span><span class="en">Dashboard</span></button>
+            <span class="url" id="url"></span>
+            <a id="newwin" href="index.html" target="_blank" rel="noopener">↗ <span class="ko">새 창</span><span class="en">New tab</span></a>
+          </div>
+          <div class="screen" id="screen"><iframe id="frame" title="dashboard demo"></iframe></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 retro -->
+    <section class="sec" data-s="5">
+      <div class="rtop">
+        <div class="dark" style="padding:16px 22px">
+          <div class="e"><span class="ko">한 줄 회고</span><span class="en">IN ONE LINE</span></div>
+          <div class="q" style="font-size:21px;margin:6px 0 6px"><span class="ko">숫자를 <span class="y">재는 것</span>보다, 그 숫자로 <span class="g">할지 말지 정하는 것</span>이 분석이었다</span><span class="en">Measuring the number was the easy part; <span class="g">deciding what to do with it</span> was the analysis</span></div>
+          <p><span class="ko">💡 쉽게 말해: "+16%"보다 <b>언제 맞고 언제 안 맞는지</b>, <b>지금 만들어도 되는지</b>를 따진 과정이 더 큰 배움이었다.</span><span class="en">💡 In plain words: more than "+16%", the lesson was <b>when it holds</b> and <b>whether to build now</b>.</span></p>
+        </div>
+        <div class="mic">
+          <div class="k">🎤 <span class="ko">면접 한 줄</span><span class="en">Interview line</span></div>
+          <div class="q"><span class="ko">"엔화와 일본 여행의 관계를 <b>범위로</b> 재고 자동화했지만, 경쟁과 표본 크기를 따져 <b>지금은 앱보다 수요 검증이 먼저</b>라고 판단했습니다."</span><span class="en">"I measured the yen–Japan travel link <b>as a range</b> and automated it, then used competition and sample-size math to decide that <b>demand validation comes before an app</b>."</span></div>
+        </div>
+      </div>
+      <div class="cols" id="cols"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <a class="btn" id="toRetro" href="retro.html?lang=ko">🪞 <span class="ko">회고 자세히</span><span class="en">Full retrospective</span></a>
+        <a class="btn" id="toTrip" href="travel.html?lang=ko">☁️ <span class="ko">여행 앨범으로 마무리</span><span class="en">Close with the travel album</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div class="foot">
+    <button class="btn" id="prev">← <span class="ko">이전</span><span class="en">Back</span></button>
+    <span id="pos"></span>
+    <span class="sp"></span>
+    <span><span class="ko">💡 숫자 기준: 2026-12-10 생성 결과 · 인과가 아니라 함께 움직인 관계 · 환율 예측·투자 조언 아님</span><span class="en">💡 Figures as of 2026-12-10 · association, not causation · not an FX forecast or investment advice</span></span>
+    <button class="btn" id="next"><span class="ko">다음</span><span class="en">Next</span> →</button>
+  </div>
+</div>
+<script>
+{
+let LANG = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko";
+const T = (ko, en) => ({ ko, en });
+const L = o => (o && typeof o === "object" && "ko" in o) ? o[LANG] : o;
+
+const INS = [
+  { top:true, k:T("1 · 얼마나","1 · How much"), big:"+16%", u:T("방문객","visitors"), h:T("엔화가 10% 싸지면 일본행이 약 16% 늘었다","A 10% cheaper yen came with about 16% more trips to Japan"),
+    w:T("탄력성 <b>−1.40</b>, 환율 하나로 변화의 <b>61%</b> 설명","Elasticity <b>−1.40</b>; FX explains <b>61%</b> of the change"),
+    s:T("시작 달 18가지로 바꿔도 <b>13~16%</b>. 숫자보다 <b>범위</b>로 말한다","18 start months give <b>13–16%</b>: quote a <b>range</b>"), src:T("2024.04~2026.09 · 30개월","Apr 2024–Sep 2026 · 30 months") },
+  { k:T("2 · 언제","2 · When"), big:"0", u:T("개월 (같은 달)","months (same month)"), h:T("반응은 같은 달이 가장 크고, 6개월이면 절반 아래","Strongest in the same month, below half by month 6"),
+    w:T("같은 달 <b>−1.40</b> → 6개월 뒤 <b>−0.60</b>","<b>−1.40</b> same month → <b>−0.60</b> six months on"),
+    s:T("마케팅은 <b>엔저가 보이는 달에 바로</b>","Market <b>in the month the yen drops</b>"), src:T("시차 0~6개월 회귀","Lag 0–6 month regressions") },
+  { cor:true, k:T("3 · 언제나?","3 · Always?"), big:"−0.17", u:T("상관","correlation"), h:T("2016~2019년엔 환율과 거의 관계가 없었다","In 2016–2019, FX barely mattered"),
+    w:T("p <b>0.27</b>로 우연과 구분 안 됨 (지금은 <b>−0.78</b>)","p <b>0.27</b>, no different from chance (now <b>−0.78</b>)"),
+    s:T("그땐 저가항공 성장이 더 컸다. <b>기간 선택이 결론을 바꾼다</b>","LCC growth mattered more then: <b>the period changes the answer</b>"), src:T("같은 방법, 다른 기간","Same method, different periods") },
+  { k:T("4 · 시장","4 · Market"), big:"31.8%", u:T("일본 비중","Japan share"), h:T("해외여행 가는 한국인 세 명 중 한 명이 일본으로","One in three Korean trips abroad goes to Japan"),
+    w:T("23.8% → <b>31.8%</b>, 1~9월 <b>807만 명 (+22.1%)</b>","23.8% → <b>31.8%</b>; Jan–Sep <b>8.07M (+22.1%)</b>"),
+    s:T("수요는 이미 크다. 문제는 <b>언제 잡느냐</b>","Demand is already large; the question is <b>when to catch it</b>"), src:T("2015~2018 평균 vs 2023년 이후","2015–18 avg vs 2023 onward") },
+  { cor:true, k:T("5 · 그래서","5 · So"), big:T("8만","80k"), u:T("명 / 그룹","per group"), h:T("만들기 전에 숫자로 \"아직은 아니다\"를 확인했다","The numbers said \"not yet\" before anything was built"),
+    w:T("A/B 테스트에 그룹당 <b>80,638명</b> 필요, 지금 사용자 0명","An A/B test needs <b>80,638 per group</b>; users today: 0"),
+    s:T("앱보다 <b>랜딩 페이지 100명</b>으로 수요부터","Validate demand with a <b>100-person landing page</b> first"), src:T("표본 크기 계산 · 경쟁 조사","Sample-size math · competitor scan") }
+];
+
+const COLS = [
+  { c:"#1F7A74", bg:"#E8F3F1", t:T("📚 배운 점","📚 What I learned"), items:[
+    [T("<b>구간 선택이 결론을 바꾼다</b>. 충격 구간을 빼야 환율 효과가 보였다","<b>The period changes the answer</b>; the FX effect shows only without shock periods"), T("2016~2019년 −0.17(p 0.27), 2024년 이후 −0.78. 같은 방법, 다른 답","2016–19: −0.17 (p 0.27); since 2024: −0.78. Same method, different answer")],
+    [T("<b>작년 같은 달과 비교</b>하면 계절 효과가 빠진다","<b>Year-over-year comparison</b> removes seasonality"), T("여름·연휴마다 여행이 늘어서 전월이 아니라 작년 같은 달과 비교했다","Travel rises every summer and holiday, so compare with last year, not last month")],
+    [T("숫자는 <b>범위와 한계</b>를 같이 말해야 믿을 수 있다","A number is trustworthy only with its <b>range and limits</b>"), T("+16% 대신 13~16%, 그리고 '인과가 아니라 함께 움직인 관계'","13–16% instead of +16%, plus 'association, not causation'")]]},
+  { c:"#C2553D", bg:"#FBEDE9", t:T("😅 아쉬운 점","😅 What fell short"), items:[
+    [T("<b>사용자 데이터 0명</b>. 퍼널·리텐션을 못 봤다","<b>No user data</b>: no funnel or retention"), T("그로스 분석의 핵심인 전환율·리텐션을 직접 재지 못했다","Conversion and retention, the core of growth analysis, went unmeasured")],
+    [T("표본 <b>30개월</b>, 유류할증료·좌석 수는 통제 못 함","Only <b>30 months</b>; surcharges and seats not controlled"), T("그래서 인과라고 말할 수 없다. 견고성 점검으로 최대한 보완","So it can't be called causal; robustness checks narrow the gap")],
+    [T("<b>일별 819원 / 월평균 844.6원</b>이 화면마다 섞임","<b>Daily 819 / monthly 844.6</b> mixed across screens"), T("홈은 오늘 하루 값, 분석은 월평균. 기준을 더 분명히 적어야 한다","Home shows today's rate; analysis uses monthly averages. Label the basis")]]},
+  { c:"#B98400", bg:"#FFF3D1", t:T("🔧 개선한 것","🔧 What I improved"), items:[
+    [T("<b>SQL + Python으로 재현</b>, 18개 지표 일치","<b>Reproduced in SQL + Python</b>; 18 metrics match"), T("DuckDB SQL로 정리하고 Python으로 다시 계산, 자동 검사까지","DuckDB SQL plus Python, re-checked automatically in CI")],
+    [T("+16% 하나를 <b>13~16% 범위</b>로","One +16% became a <b>13–16% range</b>"), T("시작 달 18가지, 18개월 굴린 창, 회복 추세 모델로 점검","18 start months, rolling 18-month windows, a recovery-trend model")],
+    [T("아이디어를 <b>A/B 테스트 설계서</b>로","The idea became an <b>A/B test design</b>"), T("주 지표·가드레일·그룹당 80,638명·결정 규칙을 미리 적었다","Primary metric, guardrails, 80,638 per group, decision rules up front")]]},
+  { c:"#5B6EA8", bg:"#ECEFF8", t:T("🚀 다음에 해볼 것","🚀 What's next"), items:[
+    [T("<b>랜딩 페이지 100명</b>, 방문 → 예약 단계별 전환율","<b>100-person landing page</b>, visit → booking conversion"), T("방문 → 슬라이더 → 알림 신청 → 클릭 → 예약, 가장 많이 빠지는 단계부터","Visit → slider → alert sign-up → click → booking; fix the biggest drop first")],
+    [T("<b>총 여행비 지수</b>: 환율 + 항공 + 숙소","<b>Total trip cost index</b>: FX + flights + hotels"), T("여행자가 궁금한 건 환율이 아니라 '전체로 얼마나 싸냐'","Travellers care about the whole trip, not just FX")],
+    [T("<b>대조군 비교</b>(대만·홍콩 방일객)로 인과에 더 가깝게","<b>Control-group comparison</b> (Taiwan, Hong Kong) toward causation"), T("같은 엔저를 겪은 다른 나라와 비교하는 '차이의 차이(DiD)'","Difference-in-differences against markets facing the same yen")]]}
+];
+
+const DEMO = [
+  { p:"home", sel:null, t:T("오늘의 엔화 확인","Check today's yen"), d:T("100엔 = 819원, 5년 평균보다 12.6% 쌈 → \"지금 싸다\"","100 yen = 819 won, 12.6% below the 5-year average → \"cheap now\"") },
+  { p:"home", sel:"#sc", t:T("진짜 그런가? 산점도","Is it real? Scatter"), d:T("점 하나 = 한 달. 엔화가 싼 달일수록 일본행↑ (상관 −0.78)","Each dot is a month: cheaper yen, more trips (r = −0.78)") },
+  { p:"dash", sel:null, t:T("대시보드 · 큰 추이","Dashboard · long-run trend"), d:T("막대 = 방문객, 선 = 환율. 노재팬·코로나 급락 후 회복","Bars = visitors, line = FX; collapse and recovery") },
+  { p:"dash", sel:"#c3t", t:T("시차 차트 · 언제?","Lag chart · when?"), d:T("같은 달 반응이 가장 큼 → 망설일 이유가 적다","Strongest in the same month → little reason to wait") },
+  { p:"dash", sel:"#slider", t:T("가성비 슬라이더","Value slider"), d:T("환율을 움직이면 과거 패턴상 차이가 바로 바뀜 (예측 아님)","Move FX and the past-pattern gap updates (not a forecast)") }
+];
+
+const N = 5;
+let cur = Math.min(N, Math.max(1, parseInt(location.hash.slice(1)) || 1));
+let demoStep = 0, framePage = null;
+const $ = id => document.getElementById(id);
+const pageUrl = p => p === "home" ? `index.html?lang=${LANG}` : (LANG === "ko" ? "dashboard.ko.html" : "dashboard.html");
+
+function fit() {
+  const sc = $("screen"), f = $("frame"); if (!sc.clientWidth) return;
+  const s = sc.clientWidth / 1440; f.style.transform = `scale(${s})`; f.style.height = (sc.clientHeight / s) + "px";
+}
+function scrollFrame(sel) {
+  try {
+    const w = $("frame").contentWindow, d = w.document;
+    if (!sel) { w.scrollTo({ top:0, behavior:"smooth" }); return; }
+    const el = d.querySelector(sel); if (!el) return;
+    const card = el.closest(".card, .panel, section") || el;
+    w.scrollTo({ top: Math.max(0, card.getBoundingClientRect().top + w.scrollY - 16), behavior:"smooth" });
+    card.style.transition = "box-shadow .3s"; card.style.boxShadow = "0 0 0 4px #C2553D"; setTimeout(() => card.style.boxShadow = "", 2600);
+  } catch (e) {}
+}
+function goDemo(i) {
+  demoStep = i; const s = DEMO[i];
+  [...$("dsteps").children].forEach((b, k) => b.classList.toggle("on", k === i));
+  showPage(s.p, s.sel);
+}
+function showPage(p, sel) {
+  document.querySelectorAll(".bar .tab").forEach(b => b.classList.toggle("on", b.dataset.p === p));
+  const url = pageUrl(p); $("url").textContent = "weak-yen-japan-travel / dashboard / " + url; $("newwin").href = url;
+  const f = $("frame");
+  if (framePage === p + LANG) { scrollFrame(sel); return; }
+  framePage = p + LANG;
+  f.onload = () => setTimeout(() => scrollFrame(sel), 500);
+  f.src = url;
+}
+
+function render() {
+  document.body.className = LANG; document.documentElement.lang = LANG;
+  $("ins").innerHTML = INS.map(c => `<div class="in${c.top ? " top" : ""}${c.cor ? " cor" : ""}"><div class="k">${L(c.k)}</div>
+    <div class="big nomoney">${L(c.big)}<small>${L(c.u)}</small></div><h3>${L(c.h)}</h3>
+    <div class="r"><span class="l">${LANG === "ko" ? "무엇이" : "What"}</span><span>${L(c.w)}</span></div>
+    <div class="r so"><span class="l">${LANG === "ko" ? "그래서" : "So what"}</span><span>${L(c.s)}</span></div>
+    <div class="src">${L(c.src)}</div></div>`).join("");
+  $("cols").innerHTML = COLS.map(c => `<div class="col" style="--c:${c.c};--bg:${c.bg}"><h2>${L(c.t)}</h2>
+    ${c.items.map((it, i) => `<div class="it"><span class="n">${i + 1}</span><span>${L(it[0])}<small>${L(it[1])}</small></span></div>`).join("")}</div>`).join("");
+  $("dsteps").innerHTML = DEMO.map((s, i) => `<button class="ds${i === demoStep ? " on" : ""}" data-i="${i}"><span class="n">${i + 1}</span><span><b><span class="pg">${s.p === "home" ? (LANG === "ko" ? "홈" : "Home") : (LANG === "ko" ? "대시보드" : "Dashboard")}</span>${L(s.t)}</b><span class="nomoney">${L(s.d)}</span></span></button>`).join("");
+  $("dsteps").querySelectorAll(".ds").forEach(b => b.onclick = () => goDemo(+b.dataset.i));
+  $("toComp").href = `competition.html?lang=${LANG}`; $("toRetro").href = `retro.html?lang=${LANG}`; $("toTrip").href = `travel.html?lang=${LANG}`;
+  show(cur, true);
+}
+function show(n, keep) {
+  cur = n;
+  document.querySelectorAll(".sec").forEach(s => s.classList.toggle("on", +s.dataset.s === n));
+  document.querySelectorAll(".st").forEach(s => { const k = +s.dataset.s; s.classList.toggle("on", k === n); s.classList.toggle("done", k < n); });
+  $("pos").textContent = `${n} / ${N}`;
+  $("prev").style.visibility = n === 1 ? "hidden" : "visible"; $("next").style.visibility = n === N ? "hidden" : "visible";
+  if (location.hash !== "#" + n) location.hash = n;
+  if (n === 4) { fit(); if (framePage === null) goDemo(demoStep); }
+}
+document.querySelectorAll(".st").forEach(b => b.onclick = () => show(+b.dataset.s));
+document.querySelectorAll(".bar .tab").forEach(b => b.onclick = () => showPage(b.dataset.p, null));
+$("prev").onclick = () => show(Math.max(1, cur - 1));
+$("next").onclick = () => show(Math.min(N, cur + 1));
+document.addEventListener("keydown", e => {
+  if (e.target.closest("input, textarea")) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); show(Math.min(N, cur + 1)); }
+  if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(Math.max(1, cur - 1)); }
+  if (/^[1-5]$/.test(e.key)) show(+e.key);
+});
+addEventListener("hashchange", () => { const n = parseInt(location.hash.slice(1)); if (n && n !== cur) show(n); });
+addEventListener("resize", fit);
+
+render();
+TopNav.render($("nav"), "talk", LANG, l => { LANG = l; framePage = null; try { history.replaceState(null, "", `?lang=${l}#${cur}`); } catch (e) {} render(); });
+}
+</script>
+</body>
+</html>

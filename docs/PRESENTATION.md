@@ -4,15 +4,16 @@
 > Timing: the Korean script is about 1,830 spoken syllables ≈ **6 min 50 s** (4.5 syllables/s) + about **1 min 30 s** of screen changes and pauses
 > Order: **① Topic & problem → ② Data & method → ③ Key insights → ④ Dashboard demo → ⑤ Retrospective**
 > 💡 In plain words: **why → how → what we learned → show it live → look back**.
+> 🎤 **Talk screen: [dashboard/talk.html](../dashboard/talk.html)** (🎤 Talk in the menu). Click tabs 01–05 at the top or press →. Tab 04 (dashboard demo) contains the live home and dashboard pages.
 > Notation: 🖱️ = on-screen action, ⏱️ = running time, **bold** = stress
 
 | Part | Screen | Time | Length |
 |---|---|---|---|
-| ① Topic & problem | 🏠 Home | 0:00–1:15 | 1 min 15 s |
-| ② Data & method | 🏗️ Architecture | 1:15–2:45 | 1 min 30 s |
-| ③ Key insights | 💡 Insights | 2:45–5:00 | 2 min 15 s |
-| ④ Dashboard demo | 🏠 Home → 📊 Dashboard | 5:00–7:05 | 2 min 05 s |
-| ⑤ Retrospective | 🪞 Retro → ☁️ Travel album | 7:05–8:20 | 1 min 15 s |
+| ① Topic & problem | 🎤 Talk 01 | 0:00–1:15 | 1 min 15 s |
+| ② Data & method | 🎤 Talk 02 | 1:15–2:45 | 1 min 30 s |
+| ③ Key insights | 🎤 Talk 03 | 2:45–5:00 | 2 min 15 s |
+| ④ Dashboard demo | 🎤 Talk 04 (Home → Dashboard) | 5:00–7:05 | 2 min 05 s |
+| ⑤ Retrospective | 🎤 Talk 05 → ☁️ Travel album | 7:05–8:20 | 1 min 15 s |
 
 ---
 
@@ -20,7 +21,7 @@
 
 💡 In plain words: start with who gains when "I'm going to Japan because the yen is cheap" becomes a number.
 
-🖱️ Start with 🏠 Home on screen
+🖱️ Start with tab **01 Topic & problem** of the 🎤 Talk screen
 
 > Hello. Today's topic is **"When the yen gets cheaper, how much does Japan travel grow?"**
 > We hear "the yen is cheap, so I'm going to Japan" all the time. From January to September this year, **8.07 million** Koreans visited Japan, **up 22%** on last year.
@@ -36,7 +37,7 @@
 
 💡 In plain words: two datasets, one line on automation, three analysis steps.
 
-🖱️ Click **Architecture** in the top menu → "What actually runs today (v1 · $0)"
+🖱️ Press → for **02 Data & method** (top: data flow, bottom: three analysis steps)
 
 > There are two datasets.
 > First, the **won–yen rate from the Bank of Korea API**. GitHub Actions fetches it **automatically every weekday at 6 p.m.**
@@ -56,7 +57,7 @@
 
 💡 In plain words: read the five cards left to right as "what → so what", then close the competition part in one sentence.
 
-🖱️ Click **Insights** in the top menu → ① key insight cards
+🖱️ Press → for **03 Key insights** (five cards)
 
 > The project taught me five things.
 
@@ -79,7 +80,7 @@
 
 > Fourth, the market is already large. Japan's share of Korean trips abroad went from **23.8% to 31.8%**, or **about one in three**.
 
-🖱️ Card 5 (80k) → scroll a little to ② Competition
+🖱️ Card 5 (80k) → the yellow "Competition in one line" strip below
 
 > Fifth, could this become a service?
 > Looking at competitors, apps like Toss and Travel Wallet already offer FX alerts **for free, with currency exchange included**. The one open space was a **total trip cost index combining FX, flights and hotels**.
@@ -94,24 +95,24 @@
 
 > Now let's use it. The user is **an office worker thinking about a trip to Japan next month**. They have one question: **"Is now a good time to go?"**
 
-🖱️ Click **Home** in the top menu → "Today's yen" card on the right
+🖱️ Press → for **04 Dashboard demo** → step ① "Check today's yen" on the left (the live home page on the right)
 
 > On the home page, **today's yen** is on the right. Today 100 yen is **819 won**, **12.6% cheaper than the five-year average**.
 > The **travel value index** below it is a reference point: "if past patterns hold, visitors could be this much higher." **It is not a forecast.**
 
-🖱️ Scroll down → "Is it real?" scatter plot
+🖱️ Click step ② "Is it real? Scatter"
 
 > If they wonder "do people really travel more when it's cheap?", they look at the chart below. Each dot is a month: **the cheaper the yen got, the more Japan trips grew.** The correlation is −0.78.
 
-🖱️ Click **Dashboard** in the top menu → long-run trend chart
+🖱️ Click step ③ "Dashboard · long-run trend"
 
 > For more detail, they open the dashboard. The bars are visitors and the yellow line is the exchange rate. You can see the collapse during the 2019 boycott and 2020 COVID, and the recovery from 2023.
 
-🖱️ Hover over the lag chart
+🖱️ Click step ④ "Lag chart" (the chart on the right is outlined)
 
 > Their second question is **"when?"** The lag chart shows that **the reaction is strongest in the same month** and fades after that. There is little reason to wait.
 
-🖱️ Slowly move the value slider to the left
+🖱️ Click step ⑤ "Value slider" → slowly move the slider on the right to the left
 
 > Finally, they move the slider. If the yen gets cheaper, the visitor change implied by past patterns **updates instantly**.
 > So in three clicks this user has an answer: **home says "it's cheap now", the chart says "people really do go", and the slider says "this is how much difference it makes".**
@@ -122,7 +123,7 @@
 
 💡 In plain words: one line per box, then close with one sentence.
 
-🖱️ Click **Retro** in the top menu
+🖱️ Press → for **05 Retrospective**
 
 > Finally, a look back.
 > **What I learned:** the period you choose changes the conclusion, and a number is only trustworthy when you state its **range and limits** alongside it.
@@ -130,7 +131,7 @@
 > **What I improved:** I reproduced the analysis in SQL and Python, turned one number into a range with robustness checks, and designed the A/B test in advance.
 > **What's next:** measuring **step-by-step conversion from visit to booking** with a 100-person landing page, and building the total trip cost index.
 
-🖱️ Click **Travel album** in the top menu (last 10 seconds)
+🖱️ Click **Close with the travel album** at the bottom right (last 10 seconds)
 
 > What I wanted to show is not a single number but **the process of asking a question, measuring it with data, and deciding whether to build now**.
 > I'll take my next photo in Japan, when the yen is cheap. Thank you.
@@ -152,8 +153,8 @@
 
 ## ✅ Pre-talk checklist
 
-- [ ] Open Home in **Korean**, browser zoom 100%, full screen (F11)
-- [ ] Check the menu shows **Insights · Retro · Travel album** (if not, press Ctrl + F5)
+- [ ] Open the **🎤 Talk screen (talk.html)** in **Korean**, browser zoom 100%, full screen (F11)
+- [ ] Check the menu shows **🎤 Talk** (if not, press Ctrl + F5)
 - [ ] Check that the dashboard charts load (charts need internet)
 - [ ] Move the slider once beforehand
 - [ ] Short on time: skip card 4 (market) in ③ and the trend-chart line in ④ (saves about 25 s)
