@@ -17,18 +17,18 @@
   .money { display:inline-block; font-weight:800; color:#7A5200; background:#FFF3D1; border:1px solid #F1D48A; border-radius:8px; padding:0 7px; font-variant-numeric:tabular-nums; white-space:nowrap; }
 
   /* hero: 결론 + 선행 지표 */
-  .hero { display:grid; grid-template-columns:1.2fr 1fr; gap:18px; align-items:stretch; }
-  .pitch { background:var(--teal); color:#fff; border-radius:20px; padding:26px 30px; display:flex; flex-direction:column; }
+  .hero { display:grid; grid-template-columns:1.5fr 1fr; gap:18px; align-items:stretch; }
+  .pitch { background:var(--teal); color:#fff; border-radius:20px; padding:26px 30px; display:flex; flex-direction:column; justify-content:center; }
   .eyebrow { font-size:12px; font-weight:800; opacity:.85; }
   .q { margin-top:12px; font-size:14px; font-weight:700; opacity:.9; }
-  .pitch h1 { margin:6px 0 0; font-size:40px; font-weight:900; line-height:1.15; letter-spacing:-1px; }
+  .pitch h1 { margin:6px 0 0; font-size:36px; font-weight:900; line-height:1.15; letter-spacing:-1px; }
   .pitch h1 .y { color:#FFE7A6; }
-  body.en .pitch h1 { font-size:33px; }
+  body.en .pitch h1 { font-size:30px; }
   .meth { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
   .meth span { font-size:12px; font-weight:700; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.25); border-radius:8px; padding:3px 9px; }
   .pitch .how { margin-top:12px; font-size:13.5px; line-height:1.6; opacity:.92; }
   .pitch .how b { color:#fff; }
-  .ctas { display:flex; gap:10px; margin-top:auto; padding-top:18px; }
+  .ctas { display:flex; gap:10px; margin-top:20px; }
   .btn { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:11px; font-size:13.5px; font-weight:800; text-decoration:none; }
   .btn.p { background:#fff; color:var(--teal); } .btn.s { background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.35); }
   .btn:hover { filter:brightness(1.05); }
@@ -48,7 +48,7 @@
   .live .foot { font-size:11.5px; color:var(--dim); }
 
   /* KPI: 역할 표시 */
-  .ribbon { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:16px 0 26px; }
+  .ribbon { display:none; }
   .k { background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 16px; }
   .k .l { font-size:12px; color:var(--muted); font-weight:700; margin-top:5px; }
   .k .v { font-size:28px; font-weight:900; margin-top:2px; letter-spacing:-.6px; }
@@ -59,7 +59,7 @@
   .secsub { font-size:12.5px; color:var(--muted); margin-bottom:12px; } .secsub b { color:var(--ink); }
 
   /* 발견 4가지 */
-  .finds { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  .finds { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:28px; }
   .f { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; }
   .f .fq { font-size:12px; font-weight:800; color:var(--teal); }
   .f .fa { font-size:17px; font-weight:800; line-height:1.35; }
@@ -98,6 +98,8 @@
   .ps b { display:block; font-size:13.3px; } .ps span { font-size:12.3px; color:var(--muted); line-height:1.45; }
   .ps code { font-family:Consolas,monospace; font-size:11.3px; background:var(--soft); padding:0 5px; border-radius:5px; color:#33413F; }
 
+  .dline { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:14px; padding:11px 16px; font-size:12.8px; color:var(--muted); margin-bottom:28px; }
+  .dline > b { color:var(--ink); } .dline b { color:var(--ink); }
   /* 다음 페이지 */
   .path { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
   .go { display:flex; flex-direction:column; gap:7px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; text-decoration:none; color:inherit; transition:box-shadow .15s; }
@@ -123,7 +125,6 @@
       <div class="q"><span class="ko">질문: 엔화가 싸지면 일본 여행은 얼마나, 언제 늘까?</span><span class="en">Question: when the yen gets cheaper, how much and when do Japan trips grow?</span></div>
       <h1 id="hl"></h1>
       <div class="how" id="how"></div>
-      <div class="meth"><span class="ko">📦 공공 데이터 4종</span><span class="en">📦 4 public datasets</span><span class="ko">📐 로그 차분 회귀</span><span class="en">📐 Log-difference regression</span><span class="ko">🔗 상관 · 시차 분석</span><span class="en">🔗 Correlation · lags</span><span class="ko">🧮 성장 분해</span><span class="en">🧮 Growth split</span><span class="ko">✅ SQL · Python 재현</span><span class="en">✅ SQL · Python reproduction</span><span class="ko">⚙️ GitHub Actions 자동화</span><span class="en">⚙️ GitHub Actions automation</span></div>
       <div class="ctas">
         <a class="btn p" id="ctaDash" href="dashboard.ko.html">📊 <span class="ko">대시보드 보기</span><span class="en">Open the dashboard</span></a>
         <a class="btn s" id="ctaTalk" href="talk.html?lang=ko">🎤 <span class="ko">발표로 보기</span><span class="en">See the talk</span></a>
@@ -133,18 +134,14 @@
       <div class="top"><span><span class="tag fx"><span class="ko">선행 지표</span><span class="en">Leading indicator</span></span><span class="ko">오늘의 엔화 · 한국은행</span><span class="en">Today's yen · Bank of Korea</span></span><span id="fxDate"></span></div>
       <div class="rate"><span class="l">100<span class="ko">엔 =</span><span class="en"> JPY =</span></span><span class="money" id="fxNow"></span></div>
       <div class="chips" id="fxChips"></div>
-      <svg id="spark" viewBox="0 0 500 110" preserveAspectRatio="none"></svg>
       <div class="vi" id="vi"></div>
       <div class="foot" id="fxFoot"></div>
     </div>
   </section>
 
-  <section class="ribbon" id="ribbon"></section>
-
-  <h2 class="sec">📌 <span class="ko">발견 4가지</span><span class="en">Four findings</span></h2>
+  <h2 class="sec" style="margin-top:24px">📌 <span class="ko">발견 4가지</span><span class="en">Four findings</span></h2>
   <div class="secsub"><span class="ko">💡 쉽게 말해: 얼마나 · 언제 · 어디서 · 언제나 그런가, 네 질문에 하나씩 답했다.</span><span class="en">💡 In plain words: one answer each to how much, when, where from, and always?</span></div>
   <section class="finds" id="finds"></section>
-  <div class="next" id="next"></div>
 
   <h2 class="sec">📈 <span class="ko">검증: 엔화가 싸진 달일수록 방일 증가율이 높았다</span><span class="en">Check: the cheaper the yen, the faster Japan trips grew</span></h2>
   <div class="secsub"><span class="ko">💡 쉽게 말해: 2024년 4월 이후 30개월을 한 달씩 점으로 찍었다. <b>오른쪽일수록 엔화가 작년보다 쌌던 달</b>, <b>위로 갈수록 방문객이 작년보다 많이 늘어난 달</b>. 점이 오른쪽 위로 몰리면 관계가 있다는 뜻이다.</span><span class="en">💡 In plain words: each dot is one of 30 months since April 2024. <b>Further right = the yen was cheaper than a year earlier</b>; <b>higher = visitors grew more than a year earlier</b>. Dots rising to the right mean the two are related.</span></div>
@@ -153,30 +150,11 @@
     <div class="panel proof" id="proof"></div>
   </section>
 
-  <h2 class="sec">🔌 <span class="ko">데이터: 어디서 받고 어떻게 가공하나</span><span class="en">Data: where it comes from and how it's processed</span></h2>
-  <div class="secsub"><span class="ko">💡 쉽게 말해: <b>일별 환율은 자동</b>, <b>월별 방문객 통계는 수동</b>(발표가 2~3개월 늦어 자동화 효과가 작다).</span><span class="en">💡 In plain words: <b>daily FX is automatic</b>; <b>monthly visitor stats are manual</b> (published 2–3 months late, so automating them adds little).</span></div>
-  <section class="data">
-    <div class="panel">
-      <table>
-        <tr><th><span class="ko">데이터</span><span class="en">Data</span></th><th><span class="ko">출처 · 방법</span><span class="en">Source · method</span></th><th><span class="ko">갱신</span><span class="en">Refresh</span></th><th><span class="ko">최신</span><span class="en">Latest</span></th></tr>
-        <tr><td><b><span class="ko">일별 환율</span><span class="en">Daily FX</span></b><small><span class="ko">원/100엔 매매기준율</span><span class="en">KRW per 100 JPY</span></small></td><td><span class="ko">한국은행 ECOS API → GitHub Actions 평일 18시</span><span class="en">Bank of Korea ECOS API → GitHub Actions, weekdays 18:00</span></td><td><span class="st auto">🟢 <span class="ko">자동</span><span class="en">auto</span></span></td><td id="fxLatest"></td></tr>
-        <tr><td><b><span class="ko">방일 한국인 (월)</span><span class="en">Korean visitors to Japan (monthly)</span></b><small><span class="ko">신규 입국자</span><span class="en">new entrants</span></small></td><td><span class="ko">일본 법무성 e-Stat 엑셀 → '한국' 행 추출</span><span class="en">Japan MOJ e-Stat Excel → Korea row extracted</span></td><td><span class="st man">🟡 <span class="ko">수동 · 월 1회</span><span class="en">manual · monthly</span></span></td><td id="mLatest1"></td></tr>
-        <tr><td><b><span class="ko">한국인 출국자 (월)</span><span class="en">Korean departures (monthly)</span></b><small><span class="ko">점유율 분모</span><span class="en">share denominator</span></small></td><td><span class="ko">관광지식정보시스템 통계</span><span class="en">Tourism Knowledge Information System</span></td><td><span class="st man">🟡 <span class="ko">수동 · 월 1회</span><span class="en">manual · monthly</span></span></td><td id="mLatest2"></td></tr>
-        <tr><td><b><span class="ko">월평균 환율 (장기)</span><span class="en">Monthly FX (long run)</span></b></td><td><span class="ko">미국 연준 FRED 원/달러 ÷ 엔/달러</span><span class="en">FRED KRW/USD ÷ JPY/USD</span></td><td><span class="st man">🟡 <span class="ko">수동</span><span class="en">manual</span></span></td><td id="mLatest3"></td></tr>
-      </table>
-      <div class="note"><span class="ko">⚠️ 한계: 사용자 행동 데이터는 아직 없다(국가 통계만 사용). 지금 ECOS는 테스트용 공개 키로 받고 있어, 정식 키를 저장소 Secrets에 등록하는 게 다음 할 일.</span><span class="en">⚠️ Limits: no user behaviour data yet (national statistics only). ECOS currently uses the public test key; registering a real key in the repo's Secrets is next.</span></div>
-    </div>
-    <div class="panel">
-      <div style="font-size:13.5px;font-weight:800;margin-bottom:10px">⚙️ <span class="ko">처리 순서 (일별 환율)</span><span class="en">Processing steps (daily FX)</span></div>
-      <div class="pipe">
-        <div class="ps"><div class="n">1</div><div><b><span class="ko">받기</span><span class="en">Fetch</span></b><span><span class="ko">마지막 날짜 3일 전부터 다시 받아 늦은 정정도 반영</span><span class="en">Re-fetch from 3 days before the last date to catch late corrections</span> · <code>fetch_ecos_fx.ps1</code></span></div></div>
-        <div class="ps"><div class="n">2</div><div><b><span class="ko">검증</span><span class="en">Validate</span></b><span><span class="ko">빈 값·숫자 아닌 값 제거, 같은 날짜는 덮어쓰기 → 여러 번 돌려도 같은 결과(멱등)</span><span class="en">Drop blanks and non-numbers; same dates overwrite → same result on reruns (idempotent)</span></span></div></div>
-        <div class="ps"><div class="n">3</div><div><b><span class="ko">분석</span><span class="en">Analyse</span></b><span><span class="ko">전년 같은 달 대비 로그 변화 → 회귀로 탄력성 · 상관 · 시차 · 성장 분해</span><span class="en">YoY log changes → regression for elasticity · correlation · lags · growth split</span> · <code>analyze.ps1</code></span></div></div>
-        <div class="ps"><div class="n">4</div><div><b><span class="ko">재현</span><span class="en">Reproduce</span></b><span><span class="ko">SQL(DuckDB) + Python으로 다시 계산, 18개 지표 일치를 GitHub에서 자동 검사</span><span class="en">Recomputed in SQL (DuckDB) + Python; GitHub checks that all 18 metrics match</span> · <code>reproduce.py</code></span></div></div>
-        <div class="ps"><div class="n">5</div><div><b><span class="ko">게시</span><span class="en">Publish</span></b><span><span class="ko">최근 90일 환율과 결과를 넣어 대시보드·홈을 다시 만든다</span><span class="en">Rebuild the dashboard and this page with the last 90 days and results</span> · <code>build_dashboard.ps1</code></span></div></div>
-      </div>
-    </div>
-  </section>
+  <div class="dline"><b>🔌 <span class="ko">데이터</span><span class="en">Data</span></b>
+    <span><span class="st auto">🟢 <span class="ko">자동</span><span class="en">auto</span></span> <span class="ko">일별 환율 · 한국은행 ECOS, 평일 18시</span><span class="en">Daily FX · Bank of Korea ECOS, weekdays 18:00</span></span>
+    <span><span class="st man">🟡 <span class="ko">수동 · 월 1회</span><span class="en">manual · monthly</span></span> <span class="ko">방일 한국인(e-Stat) · 출국자(관광지식정보시스템) · 월평균 환율(FRED)</span><span class="en">Visitors (e-Stat) · departures (Tourism KIS) · monthly FX (FRED)</span></span>
+    <span class="ko">최신 월 <b id="mLatest"></b></span><span class="en">Latest month <b id="mLatestEn"></b></span>
+  </div>
 
   <h2 class="sec">🧭 <span class="ko">다음에 볼 페이지</span><span class="en">Where to go next</span></h2>
   <div class="secsub"><span class="ko">결과 → 해석 → 돌아보기 → 만든 방법 순서</span><span class="en">Results → interpretation → retrospective → how it's built</span></div>
@@ -221,8 +199,8 @@ function render() {
 
   document.getElementById("hl").innerHTML = ko ? `엔화 10%↓ ↔ 방일 한국인 <span class="y">${per10}</span>` : `Yen −10% ↔ Korean visitors <span class="y">${per10}</span>`;
   document.getElementById("how").innerHTML = ko
-    ? `2024.04 이후 ${CP.n}개월, 전년 같은 달 대비 로그 변화를 회귀해 <b>탄력성 ${neg(E)}</b>(95% 구간 ${neg(lo95)} ~ ${neg(hi95)})을 얻었다. 같은 데이터를 SQL·Python으로 다시 계산해 <b>18개 지표 일치</b>를 확인했다.`
-    : `Regressing year-over-year log changes over ${CP.n} months since 2024-04 gives an <b>elasticity of ${neg(E)}</b> (95% range ${neg(lo95)} to ${neg(hi95)}). Recomputing in SQL and Python confirmed that <b>all 18 metrics match</b>.`;
+    ? `2024.04 이후 ${CP.n}개월 회귀 · <b>탄력성 ${neg(E)}</b> (95% 구간 ${neg(lo95)} ~ ${neg(hi95)}) · SQL·Python 재현 <b>18개 지표 일치</b>`
+    : `${CP.n}-month regression since 2024-04 · <b>elasticity ${neg(E)}</b> (95% range ${neg(lo95)} to ${neg(hi95)}) · <b>18 metrics</b> reproduced in SQL and Python`;
 
   document.getElementById("fxNow").textContent = ko ? `${fmt(fxNow)}원` : `${fmt(fxNow)} KRW`;
   document.getElementById("fxDate").textContent = last ? last.d.replace(/-/g, ".") : "";
@@ -234,23 +212,7 @@ function render() {
     ? `과거 탄력성을 지금 환율에 적용하면 방문객 <b class="t">${pct(chg, 0)}</b> <span class="r">(95% 범위 ${pct(cA, 0)} ~ ${pct(cB, 0)})</span>`
     : `Past elasticity applied to today's rate: visitors <b class="t">${pct(chg, 0)}</b> <span class="r">(95% range ${pct(cA, 0)} to ${pct(cB, 0)})</span>`;
   document.getElementById("fxFoot").innerHTML = ko ? `🟢 평일 18:00 자동 갱신 · 마지막 빌드 ${UPDATED} KST · 예측이 아니라 과거 관계 기반 참고치` : `🟢 Auto-refreshed weekdays 18:00 KST · last build ${UPDATED} KST · a past-pattern reference, not a forecast`;
-  document.getElementById("fxLatest").innerHTML = last ? `<b>${last.d}</b><small>${ko ? `${FXD.length}영업일 표시` : `${FXD.length} business days shown`}</small>` : "—";
-  ["mLatest1", "mLatest2", "mLatest3"].forEach(id => document.getElementById(id).innerHTML = `<b>${PANEL_LAST}</b><small>${ko ? "발표 2~3개월 지연" : "published 2–3 months late"}</small>`);
-
-  // KPI: 결과 · 성장 요인 · 민감도 · 검증
-  const ytd = K.ytd_visitors_2026 / K.ytd_visitors_2025_same - 1;
-  const items = [
-    [ko ? "결과 지표" : "Outcome", ko ? `방일 한국인 · ${Ylast}.1~${lm}월` : `Korean visitors · Jan–${mon} ${Ylast}`, K.ytd_visitors_2026 / (ko ? 1e4 : 1e6), ko ? "만 명" : "M", ko ? 0 : 2, ko ? `전년 같은 기간 대비 <b>${pct(ytd)}</b>` : `<b>${pct(ytd)}</b> vs same period last year`],
-    [ko ? "성장 요인" : "Growth driver", ko ? "해외여행 중 일본 점유율 · 같은 기간" : "Japan's share of trips abroad · same period", D.s1 * 100, "%", 1, ko ? `전년 ${s1(D.s0)} → <b>${pp(D.s1 - D.s0)}</b> · 시장 ${pct(D.mkt)}` : `${s1(D.s0)} last year → <b>${pp(D.s1 - D.s0)}</b> · market ${pct(D.mkt)}`],
-    [ko ? "민감도" : "Sensitivity", ko ? `환율 탄력성 · 2024.04~ (${CP.n}개월)` : `FX elasticity · since 2024-04 (${CP.n} months)`, E, "", 2, ko ? `95% 구간 <b>${neg(lo95)} ~ ${neg(hi95)}</b> · R² ${R.yoy.post.lags[0].r2}` : `95% range <b>${neg(lo95)} to ${neg(hi95)}</b> · R² ${R.yoy.post.lags[0].r2}`, true],
-    [ko ? "검증" : "Check", ko ? "상관계수 r · 같은 기간" : "Correlation r · same window", CP.r, "", 2, ko ? `p < 0.001 · 2016~2019년엔 <b>${neg(CQ.r)}</b>` : `p < 0.001 · <b>${neg(CQ.r)}</b> in 2016–2019`]
-  ];
-  document.getElementById("ribbon").innerHTML = items.map(it => `<div class="k ${it[6] ? "main" : ""}"><span class="tag">${it[0]}</span><div class="l">${it[1]}</div><div class="v"><span data-to="${it[2]}" data-dec="${it[4]}">0</span>${it[3]}</div><div class="d">${it[5]}</div></div>`).join("");
-  document.querySelectorAll("[data-to]").forEach(el => {
-    const to = +el.dataset.to, dec = +el.dataset.dec, t0 = performance.now();
-    const step = now => { const p = STATIC ? 1 : Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - p, 3); el.textContent = (to * e).toLocaleString(ko ? "ko-KR" : "en-US", { minimumFractionDigits:dec, maximumFractionDigits:dec }).replace("-", "−"); if (p < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  });
+  document.getElementById("mLatest").textContent = PANEL_LAST; document.getElementById("mLatestEn").textContent = PANEL_LAST;
 
   // 발견 4가지
   const F = ko ? [
@@ -265,12 +227,9 @@ function render() {
     ["Always?", "No. The link was weak before 2019", `2016–2019 <b>r = ${neg(CQ.r)}, p = ${CQ.p.toFixed(2)}</b> → the result holds only for the window since 2024-04`, "warn"]
   ];
   document.getElementById("finds").innerHTML = F.map(([q, a, s, c]) => `<div class="f ${c || ""}"><div class="fq">${q}</div><div class="fa">${a}</div><div class="fs">${s}</div></div>`).join("");
-  document.getElementById("next").innerHTML = ko
-    ? `<span class="lab">다음 분석</span> ① 환율을 <b>선행 지표</b>로 주간 모니터링 · ② 일본 <b>점유율</b>을 별도 KPI로 추적 · ③ 효과는 <b>A/B · 0~2개월 창</b>으로 측정<span class="cav">⚠️ 연관이지 인과 증명은 아님</span>`
-    : `<span class="lab">Next analysis</span> ① Track FX weekly as a <b>leading indicator</b> · ② Make Japan <b>share</b> its own KPI · ③ Measure effects with <b>A/B and a 0–2 month window</b><span class="cav">⚠️ Association, not proof of causation</span>`;
 
   // sparkline
-  if (FXD.length > 1) {
+  if (FXD.length > 1 && document.getElementById("spark")) {
     const vals = FXD.map(p => p.v), mn = Math.min(...vals), mx = Math.max(...vals), W = 500, H = 110, pad = 8;
     const pts = vals.map((v, i) => [i / (vals.length - 1) * W, pad + (1 - (v - mn) / (mx - mn || 1)) * (H - 2 * pad)]);
     const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
@@ -307,7 +266,6 @@ function render() {
       <div class="row"><span>${ko ? `엔화 비싸진 달 (${CP.pricier_months}개월)` : `Pricier-yen months (${CP.pricier_months})`}</span><span class="bar"><i style="width:${CP.pricier_avg_visitors_yoy / mx2 * 100}%;background:#9DB89A"></i></span><span class="val" style="color:#5B7F5E">${pct(CP.pricier_avg_visitors_yoy)}</span></div>
       <div style="font-size:11.5px;color:#8A9592">${ko ? "방일 한국인 평균 변화 (전년 같은 달 대비) → 약 " : "Average visitor change vs last year → about "}<b style="color:#1F2A2A">${(CP.cheaper_avg_visitors_yoy / CP.pricier_avg_visitors_yoy).toFixed(1)}${ko ? "배" : "×"}</b></div>
     </div>
-    <div class="easy">💡 ${ko ? `쉽게 말해: 엔화가 싸진 달엔 일본 가는 사람이 <b>약 ${(CP.cheaper_avg_visitors_yoy / CP.pricier_avg_visitors_yoy).toFixed(0)}배 빠르게</b> 늘었다. 상관계수는 −1~+1 사이로, 0에서 멀수록 함께 움직인다는 뜻.` : `In plain words: in cheaper-yen months, Japan trips grew <b>about ${(CP.cheaper_avg_visitors_yoy / CP.pricier_avg_visitors_yoy).toFixed(0)}× faster</b>. Correlation runs from −1 to +1; the further from 0, the more two things move together.`}</div>
     <div class="then">${ko ? `비교: 2016~2019년엔 <b>r = ${CQ.r.toFixed(2).replace("-", "−")}, p = ${CQ.p.toFixed(2)}</b> → 우연과 구분되지 않음. 그때는 환율보다 저가항공 성장이 더 컸다. ⚠️ 함께 움직인 관계이지 인과 증명은 아님.` : `For contrast: in 2016–2019 <b>r = ${CQ.r.toFixed(2).replace("-", "−")}, p = ${CQ.p.toFixed(2)}</b> → indistinguishable from chance; low-cost carrier growth mattered more. ⚠️ Association, not proof of causation.`}</div>`;
 
   document.getElementById("ctaDash").href = HREF.dash(LANG); document.getElementById("ctaTalk").href = HREF.talk(LANG);
