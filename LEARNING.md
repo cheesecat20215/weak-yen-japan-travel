@@ -192,3 +192,18 @@
 - **An honest limit:** a 100-person landing page can only detect lifts of +129% or more, so an A/B test is impossible → start with funnel measurement.
 
 🎤 **Interview line:** "I designed the finding as a holdout A/B test, calculated it needs about 80,000 users per group, and set cannibalization of other destinations as a guardrail. I also showed with the numbers that it isn't feasible at our scale."
+
+## 20. Retrospective: learned · fell short · improved · next
+
+💡 **In plain words:** when a project ends, don't only list what went well. Sort it into four boxes: **what you learned, what fell short, what you already fixed, and what you'll do next**. Retro page: [dashboard/retro.html](dashboard/retro.html)
+
+| Box | Plain meaning | This project |
+|---|---|---|
+| 📚 **Learned** | Habits to keep | The period changes the answer; state a number with its range and limits |
+| 😅 **Fell short** | Limits, stated honestly | No user data, only 30 months, few control variables |
+| 🔧 **Improved** | Fixes actually made after review | SQL + Python reproduction (18 metrics match), robustness checks, A/B design |
+| 🚀 **Next** | Prioritised next actions | 100-person landing-page funnel, total trip cost index, control-group comparison |
+
+- Improvements come from **finding the weaknesses first**. The SQL/Python reproduction and robustness checks here both started from asking "what's weak about this?"
+
+🎤 **Interview line:** "I measured the yen–Japan travel link as a range and automated it, admitted that having no user data is the main limit, and used competition and sample-size math to decide that demand validation comes before an app."

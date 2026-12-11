@@ -1,176 +1,160 @@
-# Presentation script: When the yen gets cheaper, how much does Japan travel grow?
+# Presentation script: when the yen gets cheaper, how much does Japan travel grow?
 
-> Order: **🏠 Home → 📊 Dashboard → ⚔️ Competition** · about **9 minutes** + Q&A
-> 💡 In plain words: **conclusion first → evidence (data) → a sober verdict → next steps**.
-> Legend: 🖱️ = on-screen action, ⏱️ = running time, **bold** = stress this
-> Same content as the slide speaker notes (source: `docs/script_notes.json`).
+> Target **8 min 20 s** (allowed 7–9 min, under 8:30) + Q&A
+> Timing: the Korean script is about 1,830 spoken syllables ≈ **6 min 50 s** (4.5 syllables/s) + about **1 min 30 s** of screen changes and pauses
+> Order: **① Topic & problem → ② Data & method → ③ Key insights → ④ Dashboard demo → ⑤ Retrospective**
+> 💡 In plain words: **why → how → what we learned → show it live → look back**.
+> Notation: 🖱️ = on-screen action, ⏱️ = running time, **bold** = stress
 
----
-
-## 0. Opening (⏱️ 0:00–0:30)
-
-🖱️ Start with the home page on screen
-
-> Hi everyone. My topic today is **"When the yen gets cheaper, how much does Japan travel grow?"**
-> We often hear "the yen is cheap, so let's go to Japan." I wanted to measure **how big that effect really is, in numbers.**
-> If travel agencies and airlines know **when and how strongly** the exchange rate moves demand, they can **time their marketing**.
-> I'll go in this order: **the conclusion on the home page, the evidence on the dashboard, and on the competition page, whether it would work as a service.**
+| Part | Screen | Time | Length |
+|---|---|---|---|
+| ① Topic & problem | 🏠 Home | 0:00–1:15 | 1 min 15 s |
+| ② Data & method | 🏗️ Architecture | 1:15–2:45 | 1 min 30 s |
+| ③ Key insights | 💡 Insights | 2:45–5:00 | 2 min 15 s |
+| ④ Dashboard demo | 🏠 Home → 📊 Dashboard | 5:00–7:05 | 2 min 05 s |
+| ⑤ Retrospective | 🪞 Retro → ☁️ Travel album | 7:05–8:20 | 1 min 15 s |
 
 ---
 
-## 1. 🏠 Home: the conclusion first (⏱️ 0:30–3:35)
+## ① Topic & problem: why this topic, and whose problem is it (⏱️ 0:00–1:15)
 
-💡 In plain words: one screen shows what I found and that the data pipeline really runs.
+💡 In plain words: start with who gains when "I'm going to Japan because the yen is cheap" becomes a number.
 
-🖱️ Point to the big **+16%** on the left
+🖱️ Start with 🏠 Home on screen
 
-> Let me start with the conclusion. Since April 2024, **when the yen got 10% cheaper, Korean visitors to Japan rose by about 16%.**
-> This relationship is called elasticity, and it's **−1.40**: a 1% move in the exchange rate went with a 1.4% move in visitors, in the opposite direction.
-> Why 16% and not 1.4 times 10, which is 14%? For a big move like 10%, the effect **compounds one percent at a time**, which gives about 16%. I recomputed it with 18 different start months: the direction never changed, and the size stayed between 13 and 16%.
-
-🖱️ The "Today's yen" card on the right
-
-> On the right is **today's yen**. Today 100 yen costs **819 won**, **12.6% cheaper** than the five-year average of 937 won.
-> I don't type this in by hand. It's pulled **automatically from the Bank of Korea API every weekday at 6 p.m.**
-> The "travel value index +21%" below **applies the elasticity to today's rate divided by the five-year average**. It's a reference: if the past pattern holds, visitors could be about that much higher. **It is not a forecast.**
-
-🖱️ The KPI row
-
-> Four key numbers:
-> - From January to September this year, **8.07 million** Koreans visited Japan, **up 22.1%** on the same period last year.
-> - Japan's share of Korean trips abroad rose **from 23.8% to 31.8%**, so roughly **one in three** Koreans travelling abroad goes to Japan.
-> - Running all of this costs **$0 a month**.
-
-🖱️ Scroll down to the "Is it real?" scatter
-
-> But is this a real relationship? I plotted each of the 30 months as a dot. **Further right means the yen was cheaper than a year earlier; higher means more people went to Japan.**
-> The dots rise to the right. The correlation is **−0.78** and the p-value is **below 0.001**, so it's hard to put down to chance.
-> In plain words: in months the yen got cheaper, visitors rose **27.7%** on average; in months it got pricier, **9.3%**, about a **3×** gap.
-> For comparison, the same check on **2016 to 2019** gives a correlation of **−0.17** and a p-value of **0.27**, which can't be told apart from chance. Back then, **the growth of low-cost carriers** seems to have mattered more than the exchange rate.
-
-🖱️ Scroll down to "Is the data actually flowing?"
-
-> And to be honest about it: **daily FX is automated; monthly visitor stats are updated by hand.** Japan's statistics come out two to three months late, so automating them adds little.
-> The data goes through five steps: **fetch → validate → store → process → publish.** Same dates are overwritten, so **it gives the same result however many times it runs.**
-> That's called **idempotency**: if a run fails and is retried, the data doesn't pile up twice.
-
-> Now let's see where these numbers come from, on the dashboard.
-
----
-
-## 2. 📊 Dashboard: why it happens (⏱️ 3:35–5:35)
-
-💡 In plain words: three charts show not just that things moved together, but when and how strongly.
-
-🖱️ Click **Dashboard** in the top menu
-
-**① The main trend chart**
-
-> Bars are Korean visitors to Japan; the yellow line is won per 100 yen. The dark teal bars are the analysis window. The big trend is on top; below are the scatter, lag chart and value slider.
-> You can see **two shocks bigger than the exchange rate**: during the 2019 **"No Japan" boycott**, visitors fell **62%** on average over six months, and under the 2020 **COVID entry ban** they dropped to as few as **10 a month**.
-> Analyse the whole period and those shocks drown out the FX effect, so I **split out the period from April 2024 onward**.
-
-**② The scatter plot (bottom left)**
-
-> Each dot is a month. The x-axis is **how much the rate changed versus the same month last year**; the y-axis is **how much visitors changed**.
-> Comparing with the same month last year **removes seasonality**.
-> The post-2024 dots slope **down to the right**: slope −1.40, R² **0.61**. That means the exchange rate alone explains **about 61% of the change in visitors**.
-
-**③ The lag chart (middle)**
-
-> So **when** do people react? The response is strongest **in the same month**, at 1.40, and by **six months later it's 0.60**, less than half.
-> Japan is close, so people may decide quickly when they see the rate, but that is **still a hypothesis**.
-> From a marketing point of view: **"when the yen drops, run the promotion right away."**
-
-**④ Value slider (right)**
-
-🖱️ Move the slider a little to the left
-
-> Move the slider on the right and it shows how visitors would have changed under the past pattern.
-
-🖱️ Optionally expand "Sources · method · caveats" at the bottom
-
-> One caveat: this is **association, not proof of causation.** Fuel surcharges and low-cost carrier seats are mixed in too.
-
-> That's the analysis. Next I asked a hard question: **would a service built on this survive the market?**
-
----
-
-## 3. ⚔️ Competition: would it survive? (⏱️ 5:35–8:15)
-
-💡 In plain words: before building, check whether someone already does it for free, and say so when the answer is no.
-
-🖱️ Click **Competition** in the top menu
-
-**① The bottom line (dark card, top left)**
-
-> The verdict: **"As a business it's still weak; as a portfolio it's strong."**
-
-**② The real competitors table**
-
-> My idea was an app that alerts you when the yen drops below a certain level. But it turns out:
-> - **Toss and KakaoBank** offer target-rate alerts, and **Travel Wallet** tops up automatically at a target rate, all **for free, with exchange built in**. **Hana Travelog**, a free-exchange travel card, has over 10 million subscribers.
-> - **Google Flights and Skyscanner** already send free flight price alerts.
+> Hello. Today's topic is **"When the yen gets cheaper, how much does Japan travel grow?"**
+> We hear "the yen is cheap, so I'm going to Japan" all the time. From January to September this year, **8.07 million** Koreans visited Japan, **up 22%** on last year.
+> But that saying is a **feeling**. Nobody puts a number on how much trips rose, or when.
 >
-> In other words, **every piece of the idea already exists for free** somewhere. **Because I checked before building**, I avoided rebuilding something that already exists.
-
-**③ The positioning map (right)**
-
-> So I placed competitors on two axes: the vertical asks "does it cover FX?", the horizontal asks "does it cover flight and hotel prices?"
-> Banks cover only FX; Google covers only prices. **The quadrant covering both is empty.**
-> What travellers want to know isn't the exchange rate alone but **"how much cheaper is a Japan trip overall right now?"** So I narrowed the direction to a **total trip cost index: FX + flights + hotels.**
-> In ratings: B2C alerts and affiliate revenue are **low**, B2B is **medium** as a free report, and portfolio value is **high**.
-
-**④ Feasibility and the money math (bottom)**
-
-> What I can ship alone right now is **a web dashboard with email and web-push alerts**. KakaoTalk AlimTalk needs a **business registration**, plus privacy consent, ad disclosure and a "not investment advice" notice.
-> I also ran the numbers. One hotel booking earns about **₩7,500**, so earning **₩1 million a month** takes **133 bookings**.
-> If **1 to 2% of clicks** turn into bookings, that's **6,700 to 13,300 clicks**. Starting from zero users, that's a tall order.
-
-**⑤ Five fixes**
-
-> So the next steps are five:
-> 1. Build the **total trip cost index**
-> 2. Replace fixed thresholds like "800 won" with **"the cheapest 20% of the last five years"**, and backtest them
-> 3. **Strengthen the model** by controlling for season, fuel surcharges and more
-> 4. **Start with channels** that need no business registration
-> 5. **Validate demand with a landing page and 100 sign-ups** before building an app
->
-> On the landing page I'll track conversion at each step: **visit → use the slider → sign up for alerts → click an alert → affiliate booking**, and fix **the step where most people drop off** first.
+> The people this hurts are **marketers at travel agencies and airlines**. They know to run promotions when the yen is cheap, but without knowing **how big the effect is and when to act**, they can't set a budget.
+> It's a problem for travellers too: an exchange rate on its own doesn't tell you **whether now is a cheap time**.
+> So I set two questions: **how much did trips rise, and when do people react?**
 
 ---
 
-## 4. Closing (⏱️ 8:15–8:55)
+## ② Data & method: what data, and how it was handled (⏱️ 1:15–2:45)
 
-🖱️ Click **Home** in the top menu
+💡 In plain words: two datasets, one line on automation, three analysis steps.
 
-> To wrap up:
-> 1. **What happened:** when the yen got 10% cheaper, Japan trips rose about 13 to 16%.
-> 2. **Why:** the response peaks in the same month and falls below half within six months.
-> 3. **So what:** strong free competitors already exist, so I'll start with a total trip cost index and demand validation.
+🖱️ Click **Architecture** in the top menu → "What actually runs today (v1 · $0)"
+
+> There are two datasets.
+> First, the **won–yen rate from the Bank of Korea API**. GitHub Actions fetches it **automatically every weekday at 6 p.m.**
+> Second, **monthly Korean visitor numbers from the Japan National Tourism Organization**. They come out two to three months late, so I update them **by hand**.
+> Rows for the same date are overwritten, so a rerun gives the same result, and running it costs **nothing a month**.
 >
-> What I wanted to show isn't a single number but the process: **asking a question, measuring it with data, and deciding whether to build at all.**
-> And all of this runs automatically every weekday for **$0 a month**. Thank you.
+> The analysis had three steps.
+> 1. **Compare with the same month last year.** Travel rises every summer and holiday, so this removes seasonality.
+> 2. **Split the period.** During the 2019 boycott and 2020 COVID, travel collapsed regardless of the exchange rate. So I analysed the **30 months from April 2024**, after demand returned to normal.
+> 3. Calculate the **elasticity**: by how many percent visitors change when the rate moves 1%.
+>
+> I first did the calculations in PowerShell. Looking back, I **recomputed them in SQL and Python** and confirmed that all 18 metrics match.
 
 ---
 
-## 🙋 Likely questions
+## ③ Key insights: what the project revealed (⏱️ 2:45–5:00)
 
-| Question | Answer (under 30 seconds) |
+💡 In plain words: read the five cards left to right as "what → so what", then close the competition part in one sentence.
+
+🖱️ Click **Insights** in the top menu → ① key insight cards
+
+> The project taught me five things.
+
+🖱️ Card 1 (+16%)
+
+> First, **when the yen got 10% cheaper, trips to Japan rose by about 16%.** The elasticity is −1.40, and the exchange rate alone explains **61%** of the change in visitors.
+> But recomputing with 18 different start months gives **13 to 16%**, so I state it **as a range, not a single number**. And it is **association, not causation**.
+
+🖱️ Card 2 (0 months)
+
+> Second, **the reaction is strongest in the same month and falls below half within six months.**
+> So my answer for marketers is: **"act in the month the yen drops."**
+
+🖱️ Card 3 (−0.17)
+
+> Third, this didn't always hold. For **2016 to 2019**, the same method gave a correlation of −0.17, **no different from chance**. Back then, the growth of low-cost carriers mattered more.
+> **Which period you study changes the answer**: that was my biggest lesson.
+
+🖱️ Card 4 (31.8%)
+
+> Fourth, the market is already large. Japan's share of Korean trips abroad went from **23.8% to 31.8%**, or **about one in three**.
+
+🖱️ Card 5 (80k) → scroll a little to ② Competition
+
+> Fifth, could this become a service?
+> Looking at competitors, apps like Toss and Travel Wallet already offer FX alerts **for free, with currency exchange included**. The one open space was a **total trip cost index combining FX, flights and hotels**.
+> To prove the effect with an A/B test, I'd need **80,000 users per group**, and today there are none.
+> So my conclusion is: **"before building an app, gather 100 people on a landing page to validate demand."** Competition only matters once a service launches, which is a long way off, so I'll stop there for today.
+
+---
+
+## ④ Dashboard demo: clicking through a user scenario (⏱️ 5:00–7:05)
+
+💡 In plain words: follow the screens through the eyes of one person thinking about a Japan trip next month.
+
+> Now let's use it. The user is **an office worker thinking about a trip to Japan next month**. They have one question: **"Is now a good time to go?"**
+
+🖱️ Click **Home** in the top menu → "Today's yen" card on the right
+
+> On the home page, **today's yen** is on the right. Today 100 yen is **819 won**, **12.6% cheaper than the five-year average**.
+> The **travel value index** below it is a reference point: "if past patterns hold, visitors could be this much higher." **It is not a forecast.**
+
+🖱️ Scroll down → "Is it real?" scatter plot
+
+> If they wonder "do people really travel more when it's cheap?", they look at the chart below. Each dot is a month: **the cheaper the yen got, the more Japan trips grew.** The correlation is −0.78.
+
+🖱️ Click **Dashboard** in the top menu → long-run trend chart
+
+> For more detail, they open the dashboard. The bars are visitors and the yellow line is the exchange rate. You can see the collapse during the 2019 boycott and 2020 COVID, and the recovery from 2023.
+
+🖱️ Hover over the lag chart
+
+> Their second question is **"when?"** The lag chart shows that **the reaction is strongest in the same month** and fades after that. There is little reason to wait.
+
+🖱️ Slowly move the value slider to the left
+
+> Finally, they move the slider. If the yen gets cheaper, the visitor change implied by past patterns **updates instantly**.
+> So in three clicks this user has an answer: **home says "it's cheap now", the chart says "people really do go", and the slider says "this is how much difference it makes".**
+
+---
+
+## ⑤ Retrospective: learned, fell short, improved, next (⏱️ 7:05–8:20)
+
+💡 In plain words: one line per box, then close with one sentence.
+
+🖱️ Click **Retro** in the top menu
+
+> Finally, a look back.
+> **What I learned:** the period you choose changes the conclusion, and a number is only trustworthy when you state its **range and limits** alongside it.
+> **What fell short:** there is **no user data**. With public statistics only, I couldn't see the funnel and retention that growth analysis is built on, and the sample is only 30 months.
+> **What I improved:** I reproduced the analysis in SQL and Python, turned one number into a range with robustness checks, and designed the A/B test in advance.
+> **What's next:** measuring **step-by-step conversion from visit to booking** with a 100-person landing page, and building the total trip cost index.
+
+🖱️ Click **Travel album** in the top menu (last 10 seconds)
+
+> What I wanted to show is not a single number but **the process of asking a question, measuring it with data, and deciding whether to build now**.
+> I'll take my next photo in Japan, when the yen is cheap. Thank you.
+
+---
+
+## 🙋 Expected questions
+
+| Question | Answer (under 30 s) |
 |---|---|
-| Is this causal? | No, it's **association**. Comparing with the same month last year removes seasonality, but fuel surcharges, seat capacity and holidays aren't controlled for yet. That's the next step. |
-| Why start from April 2024? | To measure the FX effect, I need to look **after demand returned to normal**, past the boycott and COVID shocks. The sample is only 30 months, so I re-ran it with 18 start months and checked confidence intervals: the effect stayed between 13 and 16%. |
-| Is the data really automated? | Yes. **GitHub Actions calls the Bank of Korea API every weekday at 6 p.m.** and appends daily FX. Monthly visitor stats come out late, so they're refreshed by hand. |
-| What would it cost? | **$0 today.** As a service, one database is **$20–30 a month**; with full resilience, **$60–100 a month**. AlimTalk costs ₩6.5–13 per message, so push notifications come first. |
-| So did the project fail? | The result is that **the data showed** the business idea is weak. Validating the market before building, to save time and money, is part of a growth analyst's job. |
-| What would you measure next? | The funnel conversion on a landing page: **visit → use the slider → sign up for alerts → click an alert → affiliate booking.** |
+| Is this causal? | No. It is **association**. Comparing with the same month last year removes seasonality, but fuel surcharges, seat capacity and holidays aren't controlled for. A next step is a control-group comparison with Taiwanese and Hong Kong visitors to Japan. |
+| Why start in April 2024? | To isolate the FX effect, I start **after demand returned to normal** following the boycott and COVID. Across 18 different start months the effect stayed between 13 and 16%. |
+| Why 819 won in one place and 844.6 won in another? | 819 is **today's daily rate**; 844.6 is the **November monthly average** used in the analysis. Stating the basis more clearly on each screen is still on my list. |
+| Is the data really automatic? | Yes. **GitHub Actions calls the Bank of Korea API every weekday at 18:00.** Visitor statistics come out late, so those are manual. |
+| So did the project fail? | The result is **confirming with data, before building anything,** that it's still weak as a business. Saving time and money with that call is part of a growth analyst's job. |
+| What would you measure next? | Step-by-step conversion on the landing page: **visit → use slider → sign up for alerts → click alert → affiliate booking**, fixing the biggest drop first. |
 
 ---
 
 ## ✅ Pre-talk checklist
 
-- [ ] Open the home page in **Korean** (`dashboard/index.html`)
-- [ ] Browser zoom 100%, full screen (F11)
-- [ ] Check the dashboard charts load (Plotly needs internet)
+- [ ] Open Home in **Korean**, browser zoom 100%, full screen (F11)
+- [ ] Check the menu shows **Insights · Retro · Travel album** (if not, press Ctrl + F5)
+- [ ] Check that the dashboard charts load (charts need internet)
 - [ ] Move the slider once beforehand
-- [ ] If short on time, trim the 2016–2019 comparison and Competition ④ (saves about 30 seconds)
+- [ ] Short on time: skip card 4 (market) in ③ and the trend-chart line in ④ (saves about 25 s)
+- [ ] Time to spare: show the competitor table in ③ for 10 more seconds

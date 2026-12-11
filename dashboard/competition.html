@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>엔저 여행 — 경쟁·실현 가능성 / Competition & viability</title>
-<script src="nav.js?v=20261211-trip"></script>
+<title>엔저 여행 — 핵심 인사이트·경쟁 분석 / Key insights & competition</title>
+<script src="nav.js?v=20261211-retro"></script>
 <style>
   :root { --teal:#1F7A74; --mustard:#D9A520; --sage:#7FA882; --red:#C2553D; --ink:#1F2A2A; --muted:#5B6866; --dim:#8A9592; --line:#E1E6E3; --soft:#F3F6F3; }
   * { box-sizing:border-box; }
@@ -63,16 +63,42 @@
   .src { font-size:11px; color:var(--dim); line-height:1.6; margin-top:14px; }
   .src a { color:var(--muted); }
   body.ko .en, body.en .ko { display:none !important; }
+
+  /* key insights */
+  .part { display:flex; align-items:baseline; gap:10px; margin:4px 0 10px; flex-wrap:wrap; }
+  .part .no { font-size:12px; font-weight:900; color:#fff; background:var(--teal); border-radius:999px; padding:3px 11px; }
+  .part.later .no { background:var(--dim); }
+  .part h2 { margin:0; font-size:18px; } .part .ps { font-size:12.5px; color:var(--muted); } .part .ps b { color:var(--ink); }
+  .ins { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px; margin-bottom:22px; }
+  .in { background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 15px; display:flex; flex-direction:column; gap:7px; }
+  .in.top { border:2px solid var(--teal); box-shadow:0 8px 20px rgba(31,122,116,.1); }
+  .in .k { font-size:11.5px; font-weight:800; color:var(--dim); }
+  .in .big { font-size:28px; font-weight:900; line-height:1.05; color:var(--teal); font-variant-numeric:tabular-nums; }
+  .in .big small { font-size:13px; font-weight:800; color:var(--muted); margin-left:4px; }
+  .in h3 { margin:0; font-size:14.2px; line-height:1.4; }
+  .in .row { display:grid; grid-template-columns:52px 1fr; gap:6px; font-size:12.2px; line-height:1.45; color:#33413F; }
+  .in .row span:first-child { font-size:11px; font-weight:800; color:var(--teal); padding-top:1px; }
+  .in .row b { color:var(--ink); }
+  .in .srcl { margin-top:auto; font-size:10.8px; color:var(--dim); border-top:1px dashed var(--line); padding-top:6px; }
+  .divider { border-top:1px dashed #CBD3CF; margin:2px 0 16px; }
+  @media (max-width:1100px) { .ins { grid-template-columns:repeat(2, minmax(0,1fr)); } }
 </style>
 </head>
 <body class="ko">
 <div class="wrap">
   <header>
     <div class="brand"><div class="logo">⚔️</div><div>
-      <h1><span class="ko">시장에서 통할까? — <span class="hl">경쟁·실현 가능성</span></span><span class="en">Would it survive the market? — <span class="hl">competition & viability</span></span></h1>
-      <div class="sub"><span class="ko">실제 경쟁 서비스와 비교한 냉정한 평가 · 2026년 12월 공개 자료 기준</span><span class="en">A sober comparison with real competitors · based on public sources, December 2026</span></div></div></div>
+      <h1><span class="ko">무엇을 알게 됐나 — <span class="hl">핵심 인사이트 · 경쟁 분석</span></span><span class="en">What we learned — <span class="hl">insights & competition</span></span></h1>
+      <div class="sub"><span class="ko">① 데이터로 알게 된 5가지 · ② 서비스를 시작한다면 (공개 자료, 2026년 12월 기준)</span><span class="en">① Five things the data showed · ② If it became a service (public sources, December 2026)</span></div></div></div>
     <div id="nav"></div>
   </header>
+
+  <div class="part"><span class="no">①</span><h2><span class="ko">핵심 인사이트</span><span class="en">Key insights</span></h2>
+    <span class="ps"><span class="ko">💡 쉽게 말해: 카드마다 <b>무엇이 → 왜 → 그래서</b> 순서로 읽으면 된다.</span><span class="en">💡 In plain words: read each card as <b>what → why → so what</b>.</span></span></div>
+  <section class="ins" id="ins"></section>
+  <div class="divider"></div>
+  <div class="part later"><span class="no">②</span><h2><span class="ko">경쟁 분석</span><span class="en">Competition</span></h2>
+    <span class="ps"><span class="ko">서비스를 실제로 시작한다면 — 아직은 먼 미래의 이야기</span><span class="en">If this ever became a real service — still a distant future</span></span></div>
 
   <section class="bottom-line">
     <div class="bl">
@@ -155,8 +181,40 @@ const FIX = [
   T("<b>사업자 없이 되는 채널부터</b>: 웹 푸시·이메일·텔레그램 → 알림톡은 사업자 등록 후. 개인정보·광고·투자 고지는 첫날부터","<b>Start with channels that need no business registration</b>: web push, email, Telegram → AlimTalk after registering. Privacy, ad and investment notices from day one"),
   T("<b>앱보다 수요 검증 먼저</b>: 랜딩 페이지 + 뉴스레터로 <b>100명</b> 모으기, 알림 클릭률·제휴 전환율을 퍼널 KPI로 측정","<b>Validate demand before the app</b>: landing page + newsletter to <b>100 sign-ups</b>; track alert CTR and affiliate conversion as funnel KPIs")
 ];
+const INS = [
+  { top:true, k:T("1 · 얼마나","1 · How much"), big:"+16%", u:T("방문객","visitors"), h:T("엔화가 10% 싸지면 일본행이 약 16% 늘었다","A 10% cheaper yen came with about 16% more trips to Japan"),
+    w:T("탄력성 <b>−1.40</b>. 환율 하나로 방문객 변화의 <b>61%</b>를 설명 (R²)","Elasticity <b>−1.40</b>; FX alone explains <b>61%</b> of the change (R²)"),
+    y:T("시작 달을 18번 바꿔도 방향은 같고, 크기는 <b>13~16%</b>","Across 18 start months the sign held and the size stayed at <b>13–16%</b>"),
+    s:T("숫자 하나보다 <b>범위</b>로 말한다. 인과가 아니라 <b>함께 움직인 관계</b>","Quote a <b>range</b>, not one number. It is <b>association</b>, not causation"),
+    src:T("2024.04~2026.09 · 30개월 · 작년 같은 달 대비","Apr 2024–Sep 2026 · 30 months · year over year") },
+  { k:T("2 · 언제","2 · When"), big:"0", u:T("개월 (같은 달)","months (same month)"), h:T("반응은 같은 달에 가장 크고, 6개월이면 절반 아래로","The reaction peaks in the same month and halves within six"),
+    w:T("탄력성 같은 달 <b>−1.40</b> → 6개월 뒤 <b>−0.60</b>","Elasticity <b>−1.40</b> in the same month → <b>−0.60</b> six months later"),
+    y:T("일본은 가까워서 환율을 보고 <b>바로</b> 정하기 쉬운 여행지 (가설)","Japan is close, so people can decide <b>right away</b> (a hypothesis)"),
+    s:T("마케팅은 <b>엔저가 보이는 달에 바로</b>. 늦으면 효과가 줄어든다","Market <b>in the month the yen drops</b>; waiting loses the effect"),
+    src:T("시차 0~6개월 회귀","Lag 0–6 month regressions") },
+  { k:T("3 · 언제나 그럴까","3 · Always?"), big:"−0.17", u:T("상관계수","correlation"), h:T("예전(2016~2019)엔 환율과 거의 관계가 없었다","Before (2016–2019), FX barely mattered"),
+    w:T("상관 <b>−0.17</b>, p <b>0.27</b>로 우연과 구분 안 됨 (지금은 −0.78)","Correlation <b>−0.17</b>, p <b>0.27</b>: no different from chance (now −0.78)"),
+    y:T("그땐 <b>저가항공 성장</b>이, 2019~2020년엔 <b>노재팬(−62%)·코로나</b>가 더 컸다","Then <b>LCC growth</b> dominated; in 2019–20, the <b>boycott (−62%) and COVID</b>"),
+    s:T("<b>어느 기간을 보느냐</b>가 결론을 바꾼다. 구간 선택도 분석이다","<b>Which period</b> you study changes the answer; choosing it is part of the analysis"),
+    src:T("같은 방법, 다른 기간","Same method, different periods") },
+  { k:T("4 · 시장","4 · Market"), big:"31.8%", u:T("일본 비중","Japan share"), h:T("해외여행 가는 한국인 세 명 중 한 명꼴이 일본으로","About one in three Korean trips abroad now goes to Japan"),
+    w:T("해외여행 중 일본 비중 <b>23.8% → 31.8%</b>","Japan share of outbound trips <b>23.8% → 31.8%</b>"),
+    y:T("2026년 1~9월 <b>807만 명</b>, 작년 같은 기간보다 <b>+22.1%</b>","<b>8.07M</b> visitors in Jan–Sep 2026, <b>+22.1%</b> year over year"),
+    s:T("수요는 이미 크다. 문제는 <b>언제</b> 잡느냐","Demand is already large; the question is <b>when</b> to catch it"),
+    src:T("2015~2018년 평균 vs 2023년 이후","2015–2018 average vs 2023 onward") },
+  { k:T("5 · 그래서","5 · So"), big:T("8만","80k"), u:T("명 / 그룹","per group"), h:T("만들기 전에 숫자로 \"아직은 아니다\"를 확인했다","The numbers said \"not yet\" before anything was built"),
+    w:T("A/B 테스트로 +10%를 잡으려면 그룹당 <b>80,638명</b> 필요","An A/B test needs <b>80,638 users per group</b> to detect +10%"),
+    y:T("환율 알림은 은행·핀테크가 이미 <b>무료</b>. 빈자리는 <b>총 여행비 지수</b>뿐","Banks and fintechs already offer FX alerts <b>free</b>; the gap is a <b>total trip cost index</b>"),
+    s:T("앱보다 <b>랜딩 페이지 100명</b>으로 수요 검증부터","Validate demand with a <b>100-person landing page</b> before an app"),
+    src:T("표본 크기 계산 · 경쟁 조사 (아래 ②)","Sample-size math · competitor scan (② below)") }
+];
 function render() {
   const ko = LANG === "ko";
+  const lbl = ko ? ["무엇이", "왜", "그래서"] : ["What", "Why", "So what"];
+  document.getElementById("ins").innerHTML = INS.map(c => `<div class="in${c.top ? " top" : ""}"><div class="k">${L(c.k)}</div>
+    <div class="big nomoney">${L(c.big)}<small>${L(c.u)}</small></div><h3>${L(c.h)}</h3>
+    ${[c.w, c.y, c.s].map((r, i) => `<div class="row"><span>${lbl[i]}</span><span>${L(r)}</span></div>`).join("")}
+    <div class="srcl">${L(c.src)}</div></div>`).join("");
   document.body.className = LANG; document.documentElement.lang = LANG;
   document.getElementById("verdicts").innerHTML = VERD.map(v => `<div class="vd"><div class="t">${L(v.t)}</div><div class="lvl ${v.c}">${L(v.l)}</div>
     <div class="meter">${[1,2,3,4,5].map(i => `<i style="background:${i <= v.lv ? (v.c === "low" ? "#C2553D" : v.c === "mid" ? "#D9A520" : "#1F7A74") : "#EEF1EE"}"></i>`).join("")}</div><p>${L(v.p)}</p></div>`).join("");

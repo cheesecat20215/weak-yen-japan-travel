@@ -4,7 +4,7 @@
 
 > A growth-analytics mini-project that overlays the KRW/JPY exchange rate with monthly Korean visitors to Japan (2015–2026) to answer **"a 10% cheaper yen → X% more Japan trips"** with a number. (Growth data analyst portfolio, 2-day project, Dec 10–11, 2026)
 
-🌐 **Live site:** [https://cheesecat20215.github.io/weak-yen-japan-travel/](https://cheesecat20215.github.io/weak-yen-japan-travel/) (Home · Dashboard · Architecture · Roadmap · Competition · Travel album · Tech explained, EN/KO)
+🌐 **Live site:** [https://cheesecat20215.github.io/weak-yen-japan-travel/](https://cheesecat20215.github.io/weak-yen-japan-travel/) (Home · Dashboard · Architecture · Roadmap · Insights · Retro · Travel album · Tech explained, EN/KO)
 
 ## 🎯 Purpose
 
@@ -61,7 +61,7 @@ dashboard/            HTML dashboards (EN/KO) + template.html
 - [x] Analysis: elasticity, lag, share
 - [x] HTML dashboard (Korean/English)
 - [x] Correlation test (r = −0.78, p < 0.001) · public site
-- [ ] Presentation & retrospective
+- [x] Presentation & retrospective ([retro page](dashboard/retro.html), [script](docs/PRESENTATION.md))
 
 ## 📊 Key metrics
 
@@ -120,10 +120,11 @@ Compute: `python analysis/ab_test_plan.py` → `data/ab_test_plan.json`, `docs/i
 - 📈 **Is it real? (correlation test)**: Home shows a 30-month scatter + correlation r = −0.78, the p-value and a cheaper-yen vs pricier-yen month comparison; the dashboard's first chart has a **📈 Full trend ⇄ 🔗 Cheap yen ↔ trips** toggle (visitor-change bars and a yen-discount line overlaid, to show whether they rise and fall together)
 - 📑 **Slides & documents**: [slides](docs/presentation_weak-yen_en.pptx) (15 slides, script in speaker notes) · [presentation script](docs/presentation_script_en.docx) · [tech explained](docs/tech_explained_en.docx). Upload to Google Drive to open them as Google Slides/Docs. Rebuild: `analysis/build_slides.ps1` · `analysis/build_docs.ps1`
 - 🏠 **Home**: [dashboard/index.html](dashboard/index.html). The headline (yen −10% → visitors +16%), **today's yen** (auto-refreshed on weekdays, vs. the 5-year average, 90-day trend), KPIs, **whether data is actually flowing** (auto / manual / planned) with the fetch → validate → store → process → publish pipeline, and a reading order. Regenerated with the latest FX every weekday
-- ⚔️ **Competition & viability**: [dashboard/competition.html](dashboard/competition.html). Real competitors (Toss, Travel Wallet, Google Flights …), a positioning map, whether a solo builder can ship it (legal and business requirements), affiliate revenue math, and five fixes. Verdict: weak as a business so far, strong as a portfolio
+- 💡 **Key insights & competition**: [dashboard/competition.html](dashboard/competition.html). At the top, five things the data showed (how much: +16% · when: the same month · always? not in 2016–2019 · market: 31.8% · so: validate demand first) as 'what → why → so what' cards. Below, the competition analysis: Real competitors (Toss, Travel Wallet, Google Flights …), a positioning map, whether a solo builder can ship it (legal and business requirements), affiliate revenue math, and five fixes. Verdict: weak as a business so far, strong as a portfolio
 - 📖 **Tech explained**: [dashboard/learn.html](dashboard/learn.html). Embeds the real architecture diagrams, with a flow script that follows the diagram numbers, 31 tool cards (🧩 what · 🍳 analogy · 🔧 in this project · 💰 cost · 🎤 interview line) and a 12-term glossary
-- 🎙️ **Presentation script**: [docs/PRESENTATION.md](docs/PRESENTATION.md). Home → dashboard → competition, about 8–9 minutes, with on-screen cues, likely questions and a checklist
-- 💰 Amounts on every page are highlighted in yellow. The top-right menu on every page links Home, Dashboard, Architecture, Roadmap, Competition, Travel album and Tech explained
+- 🪞 **Retrospective**: [dashboard/retro.html](dashboard/retro.html). What I learned · what fell short · what I improved · what's next, the project's path, and an interview line
+- 🎙️ **Presentation script**: [docs/PRESENTATION.md](docs/PRESENTATION.md). ① topic & problem → ② data & method → ③ key insights → ④ dashboard demo (user scenario) → ⑤ retrospective, target 8 min 20 s (the pptx/docx/Google Slides still follow the earlier order), with on-screen cues, likely questions and a checklist
+- 💰 Amounts on every page are highlighted in yellow. The top-right menu on every page links Home, Dashboard, Architecture, Roadmap, Insights, Retro, Travel album and Tech explained
 - 🏗️ **Architecture** (single file, EN/KO toggle): [dashboard/architecture.html](dashboard/architecture.html). 7 tabs: today (v1) → as a service (AWS + MariaDB) → app → tech stack (21 tools: purpose, why chosen, alternatives) → security (five layers) → why (8 design decisions) → ops & cost. Each diagram has a reading-order panel and a ▶ walkthrough that steps through the flow; every box shows a 💰 monthly or per-use cost, and each tab shows a monthly min–max (today $0 → as a service $20–100)
 - 🚀 **Roadmap**: [dashboard/roadmap.html](dashboard/roadmap.html). 12 improvements ranked by impact × effort, phased timeline, growth-funnel metrics
 - Rebuild: `analysis/analyze.ps1` → `analysis/build_dashboard.ps1` (PowerShell only)

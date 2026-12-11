@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엔저 여행 — 회고 / Retrospective</title>
+<script src="nav.js?v=20261211-retro"></script>
+<style>
+  :root { --teal:#1F7A74; --coral:#C2553D; --mustard:#D9A520; --ink:#1F2A2A; --muted:#5B6866; --dim:#8A9592; --line:#E1E6E3; --soft:#F3F6F3; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:#FAFBFA; color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
+  body.ko .en, body.en .ko { display:none !important; }
+  .wrap { max-width:1360px; margin:0 auto; padding:14px 28px 18px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:12px; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .logo { width:38px; height:38px; border-radius:11px; display:grid; place-items:center; font-size:20px; background:#E8F3F1; border:1px solid var(--line); }
+  h1 { margin:0; font-size:20px; font-weight:800; } h1 .hl { color:var(--teal); }
+  .sub { font-size:12px; color:var(--muted); margin-top:2px; }
+  .hint { font-size:12.3px; color:var(--muted); margin:0 0 9px; line-height:1.5; } .hint b { color:var(--ink); }
+
+  /* top */
+  .top { display:grid; grid-template-columns:1.5fr 2.5fr; gap:14px; margin-bottom:14px; }
+  .bl { background:linear-gradient(135deg, #2B3A3A, #1F2A2A); color:#fff; border-radius:18px; padding:16px 22px; }
+  .bl .e { font-size:11.5px; font-weight:800; opacity:.7; }
+  .bl h3 { margin:6px 0 8px; font-size:20px; line-height:1.4; } .bl h3 .y { color:#F5C95B; } .bl h3 .g { color:#7FD6C9; }
+  .bl p { margin:0; font-size:12.8px; line-height:1.6; opacity:.9; }
+  .kpis { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:16px; padding:13px 15px; display:flex; flex-direction:column; gap:5px; cursor:help; }
+  .kpi .t { font-size:12px; font-weight:800; color:var(--muted); }
+  .kpi .v { font-size:26px; font-weight:900; line-height:1.1; color:var(--teal); font-variant-numeric:tabular-nums; }
+  .kpi.bad .v { color:var(--coral); }
+  .kpi .v small { font-size:13px; color:var(--muted); font-weight:800; margin-left:3px; }
+  .kpi p { margin:0; font-size:12px; color:var(--muted); line-height:1.45; } .kpi p b { color:var(--ink); }
+
+  /* four columns */
+  .cols { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:14px; margin-bottom:14px; }
+  .col { background:#fff; border:1px solid var(--line); border-radius:16px; padding:13px 15px; border-top:5px solid var(--c); }
+  .col h2 { margin:0 0 3px; font-size:16px; font-weight:900; display:flex; align-items:center; gap:7px; }
+  .col h2 .cnt { margin-left:auto; font-size:11px; font-weight:800; color:var(--c); background:var(--bg); border-radius:999px; padding:2px 9px; }
+  .item { display:grid; grid-template-columns:22px 1fr; gap:8px; padding:7px 0; border-top:1px dashed #E8ECEA; font-size:12.6px; line-height:1.48; color:#33413F; cursor:help; }
+  .item:first-of-type { border-top:0; }
+  .item .n { width:22px; height:22px; border-radius:50%; background:var(--bg); color:var(--c); display:grid; place-items:center; font-size:11.5px; font-weight:900; }
+  .item b { color:var(--ink); }
+  .item:hover { background:#FBFCFB; }
+
+  /* journey */
+  .bottom { display:grid; grid-template-columns:2.6fr 1.4fr; gap:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:13px 16px; }
+  .card h2 { margin:0 0 3px; font-size:15px; font-weight:900; }
+  .road { display:flex; align-items:center; gap:0; overflow-x:auto; padding:6px 0 2px; }
+  .step { flex:1 0 auto; display:flex; flex-direction:column; align-items:center; gap:5px; min-width:92px; position:relative; cursor:help; }
+  .step::after { content:""; position:absolute; top:15px; left:calc(50% + 17px); right:calc(-50% + 17px); height:2px; background:repeating-linear-gradient(90deg, #B8C6C2 0 6px, transparent 6px 11px); }
+  .step:last-child::after { display:none; }
+  .step .dot { width:32px; height:32px; border-radius:50%; display:grid; place-items:center; font-size:15px; background:#E8F3F1; border:2px solid var(--teal); }
+  .step.fix .dot { background:#FFF3D1; border-color:var(--mustard); }
+  .step.now .dot { background:var(--teal); color:#fff; }
+  .step span { font-size:11.6px; font-weight:700; text-align:center; line-height:1.3; color:#33413F; }
+  .legend { display:flex; gap:14px; font-size:11.3px; color:var(--dim); margin-top:8px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+  .mic { background:#FFF8E6; border:1px solid #F1D48A; }
+  .mic .q { font-size:14px; line-height:1.6; font-weight:700; margin-top:4px; }
+  .mic .q b { color:var(--coral); }
+
+  #tip { position:fixed; z-index:50; max-width:300px; background:#1F2A2A; color:#fff; font-size:12px; line-height:1.5; padding:8px 11px; border-radius:10px; pointer-events:none; opacity:0; transition:opacity .12s; box-shadow:0 8px 20px rgba(0,0,0,.2); }
+  #tip.on { opacity:1; }
+  @media (max-width:1100px) { .top, .bottom { grid-template-columns:1fr; } .cols { grid-template-columns:repeat(2, minmax(0,1fr)); } .kpis { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+</style>
+</head>
+<body class="ko">
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">🪞</div><div>
+      <h1><span class="ko">프로젝트 <span class="hl">회고</span></span><span class="en">Project <span class="hl">retrospective</span></span></h1>
+      <div class="sub"><span class="ko">배운 점 · 아쉬운 점 · 개선한 것 · 다음에 해볼 것 · 항목에 마우스를 올리면 자세히</span><span class="en">Learned · fell short · improved · next · hover any item for details</span></div></div></div>
+    <div id="nav"></div>
+  </header>
+
+  <section class="top">
+    <div class="bl">
+      <div class="e"><span class="ko">한 줄 회고</span><span class="en">IN ONE LINE</span></div>
+      <h3><span class="ko">숫자를 <span class="y">재는 것</span>보다,<br>그 숫자로 <span class="g">할지 말지 정하는 것</span>이 분석이었다</span><span class="en">Measuring the number was the easy part;<br><span class="g">deciding what to do with it</span> was the analysis</span></h3>
+      <p><span class="ko">💡 쉽게 말해: "+16%"를 찾은 것보다, 그 숫자가 <b>언제 맞고 언제 안 맞는지</b>, 그리고 <b>지금 서비스를 만들어도 되는지</b>를 따진 과정이 더 큰 배움이었습니다.</span><span class="en">💡 In plain words: finding "+16%" mattered less than learning <b>when it holds and when it doesn't</b>, and whether <b>building a service now</b> makes sense.</span></p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </section>
+
+  <section class="cols" id="cols"></section>
+
+  <section class="bottom">
+    <div class="card">
+      <h2>🧭 <span class="ko">프로젝트가 걸어온 길</span><span class="en">How the project unfolded</span></h2>
+      <div class="hint"><span class="ko">💡 쉽게 말해: 처음 계획대로 간 게 아니라, <b>아쉬운 점을 발견할 때마다 한 단계씩 고쳐 온</b> 기록입니다.</span><span class="en">💡 In plain words: not a straight plan but a record of <b>fixing one weakness at a time</b>.</span></div>
+      <div class="road" id="road"></div>
+      <div class="legend"><span><i style="background:#E8F3F1;border:2px solid #1F7A74"></i><span class="ko">처음 만든 것</span><span class="en">First build</span></span><span><i style="background:#FFF3D1;border:2px solid #D9A520"></i><span class="ko">회고 후 보완한 것</span><span class="en">Added after review</span></span><span><i style="background:#1F7A74"></i><span class="ko">지금</span><span class="en">Now</span></span></div>
+    </div>
+    <div class="card mic">
+      <h2>🎤 <span class="ko">면접 한 줄</span><span class="en">Interview line</span></h2>
+      <div class="q"><span class="ko">"엔화와 일본 여행의 관계를 <b>범위로</b> 재고, 자동화 대시보드로 만들었지만, 경쟁과 표본 크기를 따져 <b>지금은 앱보다 수요 검증이 먼저</b>라고 판단했습니다."</span><span class="en">"I measured the yen–Japan travel link <b>as a range</b> and automated it, then used competition and sample-size math to decide that <b>demand validation comes before an app</b>."</span></div>
+    </div>
+  </section>
+</div>
+<div id="tip"></div>
+<script>
+{
+let LANG = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko";
+const T = (ko, en) => ({ ko, en });
+
+const KPI = [
+  { t:T("재현한 지표","Metrics reproduced"), v:"18/18", u:T("일치","match"), p:T("PowerShell 결과를 <b>SQL·Python</b>으로 다시 계산","PowerShell results recomputed in <b>SQL + Python</b>"), tip:T("DuckDB SQL로 데이터를 정리하고 Python으로 다시 계산해 18개 지표가 모두 같았다. GitHub Actions가 코드가 바뀔 때마다 자동으로 다시 확인한다.","Rebuilt the panel in DuckDB SQL and recomputed in Python: all 18 metrics matched. GitHub Actions re-checks on every change.") },
+  { t:T("견고성 점검","Robustness checks"), v:"18", u:T("번","runs"), p:T("시작 달을 바꿔 다시 계산 → <b>13~16%</b>","Recomputed with different start months → <b>13–16%</b>"), tip:T("2023-10부터 2025-03까지 시작 달을 바꿔도 방향은 항상 같았다. 18개월씩 굴려 본 창, 회복 추세를 넣은 모델도 확인했다.","From 2023-10 to 2025-03 start months, the sign never changed. Rolling 18-month windows and a recovery-trend model were checked too.") },
+  { t:T("운영 비용","Running cost"), v:"0", u:T("원 / 월","won / month"), p:T("평일 18시 <b>자동 갱신</b>","<b>Auto-refresh</b> weekdays 18:00"), tip:T("한국은행 ECOS API를 GitHub Actions가 평일 저녁마다 불러 쌓는다. 같은 날짜는 덮어써서 몇 번 돌려도 결과가 같다(멱등성).","GitHub Actions calls the Bank of Korea ECOS API every weekday evening. Same dates are overwritten, so reruns give the same result (idempotent).") },
+  { bad:true, t:T("사용자 데이터","User data"), v:"0", u:T("명","users"), p:T("가장 큰 아쉬움: <b>퍼널·리텐션</b>을 못 봤다","Biggest gap: no <b>funnel or retention</b>"), tip:T("공개 집계 통계만 써서 클릭, 가입, 재방문 같은 행동 데이터가 없다. 그래서 다음 단계가 랜딩 페이지 100명 모으기다.","Only public aggregate statistics: no clicks, sign-ups or return visits. That is why the next step is a 100-person landing page.") }
+];
+
+const COLS = [
+  { c:"#1F7A74", bg:"#E8F3F1", i:"📚", t:T("배운 점","What I learned"), s:T("💡 다음 프로젝트에도 그대로 쓸 것","💡 Habits to keep"), items:[
+    [T("<b>구간 선택이 결론을 바꾼다</b>. 노재팬·코로나 같은 충격을 빼고 봐야 환율 효과가 보였다","<b>The period changes the answer</b>: the FX effect appears only once shocks like the boycott and COVID are excluded"), T("2016~2019년은 상관 −0.17(p 0.27), 2024년 이후는 −0.78(p<0.001). 같은 방법인데 결과가 완전히 달랐다.","2016–2019: −0.17 (p 0.27); since 2024: −0.78 (p<0.001). Same method, very different answers.")],
+    [T("<b>작년 같은 달과 비교</b>하면 계절 효과를 쉽게 뺄 수 있다","<b>Year-over-year comparison</b> is a simple way to remove seasonality"), T("여름·연휴마다 여행이 늘기 때문에, 전월 대비가 아니라 작년 같은 달 대비 변화율로 비교했다.","Travel rises every summer and holiday, so changes are measured against the same month last year, not last month.")],
+    [T("숫자는 <b>범위와 한계</b>를 같이 말해야 믿을 수 있다","A number is trustworthy only with its <b>range and limits</b>"), T("+16% 하나 대신 13~16%, 그리고 '인과가 아니라 함께 움직인 관계'라고 함께 말한다.","Say 13–16% instead of a single +16%, and add 'association, not causation'.")],
+    [T("<b>만들기 전에 검증</b>하는 것도 그로스 분석이다","<b>Validating before building</b> is growth analysis too"), T("경쟁 조사로 환율 알림은 이미 무료임을 확인했고, 표본 크기 계산으로 지금 규모에선 A/B 테스트가 불가능함을 알았다.","The competitor scan showed FX alerts are already free, and sample-size math showed an A/B test isn't possible at today's scale.")]
+  ]},
+  { c:"#C2553D", bg:"#FBEDE9", i:"😅", t:T("아쉬운 점","What fell short"), s:T("💡 솔직하게 인정하는 한계","💡 Limits, stated honestly"), items:[
+    [T("<b>사용자 데이터가 없다</b>. 공개 통계뿐이라 퍼널·코호트를 못 봤다","<b>No user data</b>: public statistics only, so no funnel or cohorts"), T("그로스 분석의 핵심인 전환율·리텐션을 직접 재지 못했다. 다음 단계에서 랜딩 페이지로 보완한다.","Conversion and retention, the core of growth analysis, couldn't be measured. The landing page is the fix.")],
+    [T("표본이 <b>30개월</b>뿐이고, 유류할증료·좌석 수·연휴는 통제 못 했다","Only <b>30 months</b>, with no controls for fuel surcharges, seats or holidays"), T("그래서 인과라고 말할 수 없다. 자기상관을 고려한 HAC 신뢰구간과 견고성 점검으로 최대한 보완했다.","So it can't be called causal. HAC intervals and robustness checks narrow the gap as far as possible.")],
+    [T("방문객 통계는 <b>2~3개월 늦고 수동 갱신</b>이다","Visitor statistics arrive <b>2–3 months late and are updated by hand</b>"), T("일본정부관광국(JNTO) 발표가 늦어서 자동화 효과가 작다고 판단했다. 환율만 자동이다.","JNTO publishes late, so automating it gains little. Only FX is automated.")],
+    [T("<b>일별(819원)과 월평균(844.6원)</b> 환율이 화면마다 섞여 헷갈릴 수 있다","<b>Daily (819) and monthly-average (844.6)</b> rates appear on different screens and can confuse"), T("홈의 '오늘의 엔화'는 일별 값, 분석은 월평균 값이다. 화면마다 기준을 더 분명히 적어야 한다.","Home's 'today' card uses the daily rate; the analysis uses monthly averages. Each screen should state its basis more clearly.")]
+  ]},
+  { c:"#B98400", bg:"#FFF3D1", i:"🔧", t:T("개선한 것","What I improved"), s:T("💡 회고 후 실제로 고친 것","💡 Fixes made after review"), items:[
+    [T("PowerShell 분석을 <b>SQL + Python으로 재현</b>, 18개 지표 일치","Reproduced the PowerShell analysis in <b>SQL + Python</b>; 18 metrics match"), T("analysis/sql 폴더의 DuckDB 쿼리와 reproduce.py. 실무 도구로 같은 답이 나오는지 확인했다.","DuckDB queries in analysis/sql plus reproduce.py: the same answer with industry tools.")],
+    [T("숫자 하나(+16%)를 <b>범위(13~16%)</b>로 바꿨다","Turned one number (+16%) into a <b>range (13–16%)</b>"), T("시작 달 18가지, 18개월 굴린 창, 회복 추세를 넣은 모델로 점검했다.","Checked with 18 start months, rolling 18-month windows and a recovery-trend model.")],
+    [T("\"앱을 만들자\"에서 <b>총 여행비 지수</b>로 방향을 좁혔다","Narrowed \"build an app\" to a <b>total trip cost index</b>"), T("은행·핀테크가 이미 무료로 하는 환율 알림 대신, 환율+항공+숙소를 합친 빈자리를 찾았다.","Instead of FX alerts banks already give free, the gap is FX + flights + hotels combined.")],
+    [T("아이디어를 <b>A/B 테스트 설계서</b>로 구체화했다","Turned the idea into an <b>A/B test design</b>"), T("주 지표·가드레일·표본 크기(그룹당 80,638명)·결정 규칙을 미리 적었다.","Primary metric, guardrails, sample size (80,638 per group) and decision rules written down in advance.")]
+  ]},
+  { c:"#5B6EA8", bg:"#ECEFF8", i:"🚀", t:T("다음에 해볼 것","What's next"), s:T("💡 우선순위 순서","💡 In priority order"), items:[
+    [T("<b>랜딩 페이지 100명</b>으로 수요 검증, 단계별 전환율 측정","<b>100-person landing page</b> to validate demand, with step-by-step conversion"), T("방문 → 슬라이더 사용 → 알림 신청 → 알림 클릭 → 제휴 예약. 가장 많이 빠지는 단계부터 고친다.","Visit → use slider → sign up for alerts → click alert → affiliate booking. Fix the biggest drop first.")],
+    [T("<b>총 여행비 지수</b>: 환율 + 항공 + 숙소 + 유류할증료","<b>Total trip cost index</b>: FX + flights + hotels + fuel surcharge"), T("여행자가 궁금한 건 환율 하나가 아니라 '지금 가면 전체로 얼마나 싸냐'다.","Travellers care less about FX than 'how cheap is the whole trip right now'.")],
+    [T("<b>대조군 비교</b>(대만·홍콩 방일객)로 인과에 더 가깝게","<b>Control-group comparison</b> (Taiwan and Hong Kong visitors) to get closer to causation"), T("엔화가 똑같이 싸졌을 때 다른 나라 방문객과 비교하는 '차이의 차이(DiD)' 방법이다.","A difference-in-differences comparison against visitors from other markets facing the same yen.")],
+    [T("<b>엔저 구간 알림 백테스트</b> → 사용자가 생기면 A/B 테스트","<b>Backtest weak-yen-zone alerts</b> → run the A/B test once there are users"), T("최근 5년 중 가장 싼 20% 구간에 들어온 달은 지난 11년간 5번이었다.","Entries into the cheapest-20%-of-5-years zone happened 5 times in the last 11 years.")]
+  ]}
+];
+
+const ROAD = [
+  ["❓", T("질문 세우기","Ask the question"), T("엔화가 싸지면 일본 여행은 얼마나 늘까?","How much do Japan trips rise when the yen gets cheaper?"), ""],
+  ["🔌", T("수집 자동화","Automate data"), T("한국은행 API + GitHub Actions, 월 0원","Bank of Korea API + GitHub Actions, $0 a month"), ""],
+  ["📐", T("탄력성 분석","Elasticity"), T("작년 같은 달 대비, 2024.04 이후 30개월","Year over year, 30 months since Apr 2024"), ""],
+  ["📊", T("대시보드","Dashboard"), T("홈 · 대시보드 · 아키텍처 · 로드맵","Home · dashboard · architecture · roadmap"), ""],
+  ["⚔️", T("경쟁 분석","Competition"), T("조각은 이미 무료 → 총 여행비 지수","Pieces already free → total trip cost index"), ""],
+  ["🐍", T("SQL·Python 재현","SQL + Python"), T("18개 지표 일치, 자동 검사","18 metrics match, CI check"), "fix"],
+  ["🧪", T("견고성 · A/B 설계","Robustness · A/B"), T("13~16% 범위, 그룹당 80,638명","13–16% range, 80,638 per group"), "fix"],
+  ["🪞", T("회고","Retrospective"), T("지금 이 페이지","This page"), "now"]
+];
+
+function render() {
+  const L = o => o[LANG];
+  document.body.className = LANG; document.documentElement.lang = LANG;
+  document.getElementById("kpis").innerHTML = KPI.map(k => `<div class="kpi${k.bad ? " bad" : ""}" data-tip="${L(k.tip)}"><div class="t">${L(k.t)}</div>
+    <div class="v nomoney">${k.v}<small>${L(k.u)}</small></div><p>${L(k.p)}</p></div>`).join("");
+  document.getElementById("cols").innerHTML = COLS.map(c => `<div class="col" style="--c:${c.c};--bg:${c.bg}">
+    <h2>${c.i} ${L(c.t)}<span class="cnt">${c.items.length}</span></h2><div class="hint">${L(c.s)}</div>
+    ${c.items.map((it, i) => `<div class="item" data-tip="${L(it[1])}"><span class="n">${i + 1}</span><span>${L(it[0])}</span></div>`).join("")}</div>`).join("");
+  document.getElementById("road").innerHTML = ROAD.map(r => `<div class="step ${r[3]}" data-tip="${L(r[2])}"><div class="dot">${r[0]}</div><span>${L(r[1])}</span></div>`).join("");
+}
+
+const tip = document.getElementById("tip");
+document.addEventListener("mousemove", e => {
+  const el = e.target.closest("[data-tip]");
+  if (!el) { tip.classList.remove("on"); return; }
+  tip.textContent = el.dataset.tip; tip.classList.add("on");
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 10), y = e.clientY + 18 + tip.offsetHeight > innerHeight ? e.clientY - tip.offsetHeight - 12 : e.clientY + 18;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+});
+
+render();
+TopNav.render(document.getElementById("nav"), "retro", LANG, l => { LANG = l; try { history.replaceState(null, "", `?lang=${l}`); } catch (e) {} render(); });
+}
+</script>
+</body>
+</html>
