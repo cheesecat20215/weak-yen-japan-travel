@@ -130,6 +130,44 @@
   .foot { display:flex; align-items:center; gap:10px; margin-top:10px; font-size:11.8px; color:var(--dim); }
   .foot .sp { flex:1; }
   kbd { font-family:inherit; font-size:11px; background:#fff; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:0 5px; }
+
+  /* show panels */
+  .show { all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:4px; margin-top:6px; font-size:12px; font-weight:800; color:#fff; background:var(--c); border-radius:8px; padding:4px 10px; }
+  .show:hover { filter:brightness(1.08); }
+  .ov { display:none; position:absolute; inset:0; z-index:20; background:#FAFBFA; border-radius:16px; }
+  .ov.on { display:flex; flex-direction:column; gap:12px; }
+  .pn { display:none; flex-direction:column; gap:12px; height:100%; }
+  .pn.on { display:flex; }
+  .ph { display:flex; align-items:center; gap:12px; }
+  .ph h2 { margin:0; font-size:19px; font-weight:900; } .ph .easy { margin:0; }
+  .ph .x { margin-left:auto; }
+  .three { display:grid; grid-template-columns:.95fr 1.65fr .8fr; gap:12px; flex:1; min-height:0; }
+  .code { background:#1F2A2A; color:#DDE7E4; border-radius:12px; padding:12px 14px; font:12.2px/1.6 Consolas,"D2Coding",monospace; white-space:pre; overflow:auto; margin:0; }
+  .code .c { color:#8FB3AC; } .code .k { color:#F5C95B; } .code .s { color:#7FD6C9; }
+  .lbl { font-size:11.5px; font-weight:900; color:var(--muted); margin:2px 0 6px; }
+  table.mt { width:100%; border-collapse:collapse; font-size:12.4px; font-variant-numeric:tabular-nums; }
+  table.mt th { text-align:left; font-size:10.5px; color:var(--dim); font-weight:800; padding:3px 4px; border-bottom:1px solid var(--line); }
+  table.mt td { white-space:nowrap; padding:9px 4px; border-bottom:1px dashed #EDF1EF; } table.mt td.r { text-align:right; } table.mt td.ok { color:#0F6E56; font-weight:900; text-align:center; }
+  .mtw { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .ci { display:flex; flex-direction:column; gap:7px; }
+  .cs { display:grid; grid-template-columns:26px 1fr; gap:8px; align-items:center; font-size:12.6px; background:var(--soft); border-radius:10px; padding:8px 10px; }
+  .cs .d { width:26px; height:26px; border-radius:50%; display:grid; place-items:center; background:#DDF2EC; color:#0F6E56; font-weight:900; font-size:12px; }
+  .cs small { display:block; color:var(--muted); font-size:11.2px; font-family:Consolas,monospace; }
+  .okbig { background:#E8F3F1; border:1px solid #C6E3DD; border-radius:12px; padding:12px; text-align:center; }
+  .okbig b { display:block; font-size:26px; color:var(--teal); } .okbig span { font-size:12px; color:var(--muted); }
+  .arms { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .arm { border-radius:12px; padding:12px 13px; border:1px solid var(--line); background:var(--soft); }
+  .arm.b { background:#FBEDE9; border-color:#F1CFC5; }
+  .arm .k { font-size:11.5px; font-weight:900; color:var(--muted); } .arm.b .k { color:var(--coral); }
+  .arm h3 { margin:4px 0 5px; font-size:17px; font-weight:900; } .arm p { margin:0; font-size:13px; color:var(--muted); line-height:1.5; }
+  .mrow { display:grid; grid-template-columns:84px 1fr; gap:8px; font-size:13.6px; line-height:1.6; padding:11px 0; border-top:1px dashed #E4E9E7; }
+  .mrow .l { font-size:11.5px; font-weight:900; color:var(--teal); } .mrow b { color:var(--ink); }
+  .seg { display:flex; gap:4px; flex-wrap:wrap; } .seg button { all:unset; cursor:pointer; font-size:12px; font-weight:800; padding:5px 10px; border-radius:8px; background:var(--soft); color:var(--muted); border:1px solid var(--line); }
+  .seg button.on { background:var(--teal); color:#fff; border-color:var(--teal); }
+  .nbig { font-size:40px; font-weight:900; color:var(--coral); line-height:1.1; font-variant-numeric:tabular-nums; } .nbig small { font-size:13px; color:var(--muted); margin-left:4px; }
+  .dec { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .dec div { border-radius:12px; padding:12px 14px; font-size:13.4px; line-height:1.5; border:1px solid var(--line); background:#fff; } .dec b { display:block; font-size:14px; margin-bottom:3px; }
+  .honest { background:#FFF8E6; border:1px solid #F1D48A; border-radius:12px; padding:12px 14px; font-size:13.6px; line-height:1.55; } .honest b { color:var(--coral); }
   @media (max-width:1100px) { .wrap { height:auto; } .ins, .cols, .meth, .chk { grid-template-columns:repeat(2,minmax(0,1fr)); } .demo { grid-template-columns:1fr; } .screen { height:520px; flex:none; } .flow { flex-wrap:wrap; } }
 </style>
 </head>
@@ -138,7 +176,7 @@
   <header>
     <div class="brand"><div class="logo">🎤</div><div>
       <h1><span class="ko">엔화가 싸지면 <span class="hl">일본 여행은 얼마나 늘까?</span></span><span class="en">Cheaper yen, <span class="hl">more Japan trips?</span></span></h1>
-      <div class="sub"><span class="ko">발표 화면 · 5단계 · 목표 8분 20초 · <kbd>←</kbd> <kbd>→</kbd> 키로 넘기기</span><span class="en">Talk view · 5 parts · target 8 min 20 s · use <kbd>←</kbd> <kbd>→</kbd></span></div></div></div>
+      <div class="sub"><span class="ko">발표 화면 · 5단계 · 목표 8분 25초 · <kbd>←</kbd> <kbd>→</kbd> 키로 넘기기</span><span class="en">Talk view · 5 parts · target 8 min 25 s · use <kbd>←</kbd> <kbd>→</kbd></span></div></div></div>
     <div id="nav"></div>
   </header>
 
@@ -146,8 +184,8 @@
     <button class="st" data-s="1"><span class="n">01</span><span><div class="tt"><span class="ko">주제 · 문제</span><span class="en">Topic & problem</span></div><div class="tm">0:00–1:15</div></span></button>
     <button class="st" data-s="2"><span class="n">02</span><span><div class="tt"><span class="ko">데이터 · 방법</span><span class="en">Data & method</span></div><div class="tm">1:15–2:45</div></span></button>
     <button class="st" data-s="3"><span class="n">03</span><span><div class="tt"><span class="ko">핵심 인사이트</span><span class="en">Key insights</span></div><div class="tm">2:45–5:00</div></span></button>
-    <button class="st" data-s="4"><span class="n">04</span><span><div class="tt"><span class="ko">대시보드 시연</span><span class="en">Dashboard demo</span></div><div class="tm">5:00–7:05</div></span></button>
-    <button class="st" data-s="5"><span class="n">05</span><span><div class="tt"><span class="ko">회고</span><span class="en">Retrospective</span></div><div class="tm">7:05–8:20</div></span></button>
+    <button class="st" data-s="4"><span class="n">04</span><span><div class="tt"><span class="ko">대시보드 시연</span><span class="en">Dashboard demo</span></div><div class="tm">5:00–6:50</div></span></button>
+    <button class="st" data-s="5"><span class="n">05</span><span><div class="tt"><span class="ko">회고</span><span class="en">Retrospective</span></div><div class="tm">6:50–8:25</div></span></button>
   </nav>
 
   <main class="stage">
@@ -271,6 +309,91 @@
         <a class="btn" id="toTrip" href="travel.html?lang=ko">☁️ <span class="ko">여행 앨범으로 마무리</span><span class="en">Close with the travel album</span></a>
       </div>
     </section>
+
+    <div class="ov" id="ov">
+      <div class="pn" id="pn-sql">
+        <div class="ph"><h2>🐍 <span class="ko">SQL + Python으로 재현 — 18개 지표 일치</span><span class="en">Reproduced in SQL + Python — 18 metrics match</span></h2>
+          <button class="btn x" data-close>✕ <span class="ko">닫기</span><span class="en">Close</span></button></div>
+        <p class="easy" style="margin:-4px 0 0"><span class="ko">💡 쉽게 말해: 처음 PowerShell로 낸 숫자를 <b>실무 도구로 처음부터 다시 계산</b>해서 같은지 맞춰 봤다. 코드가 바뀌면 GitHub가 <b>자동으로 다시 검사</b>한다.</span><span class="en">💡 In plain words: the PowerShell numbers were <b>recomputed from scratch with industry tools</b> and compared. GitHub <b>re-checks automatically</b> on every change.</span></p>
+        <div class="three">
+          <div style="display:flex;flex-direction:column;gap:8px;min-height:0">
+            <div class="lbl">① SQL (DuckDB) — <span class="ko">데이터 정리</span><span class="en">shape the data</span></div>
+            <pre class="code"><span class="c">-- 02_yoy_features.sql <span class="ko">(발췌) · 작년 같은 달 대비 로그 변화</span><span class="en">(excerpt) · log change vs same month last year</span></span>
+<span class="k">CREATE OR REPLACE VIEW</span> yoy_long <span class="k">AS</span>
+<span class="k">SELECT</span> m.month, l.lag,
+  ln(m.visitors / v_ly.visitors)        <span class="k">AS</span> dlog_visitors,
+  ln(f_k.krw_per_100jpy
+     / f_k12.krw_per_100jpy)            <span class="k">AS</span> dlog_fx
+<span class="k">FROM</span> m <span class="k">CROSS JOIN</span> lags l              <span class="c">-- <span class="ko">시차 0~6개월</span><span class="en">lags 0–6 months</span></span>
+<span class="k">JOIN</span> visitors v_ly <span class="k">ON</span> v_ly.month =
+     strftime(m.d - <span class="k">INTERVAL</span> 12 MONTH, <span class="s">'%Y-%m'</span>)
+<span class="k">JOIN</span> fx f_k   <span class="k">ON</span> ... - to_months(l.lag)
+<span class="k">JOIN</span> fx f_k12 <span class="k">ON</span> ... - to_months(l.lag + 12);</pre>
+            <div class="lbl">② Python — <span class="ko">다시 계산하고 대조</span><span class="en">recompute and compare</span></div>
+            <pre class="code"><span class="c"># reproduce.py <span class="ko">(발췌)</span><span class="en">(excerpt)</span></span>
+con = load()              <span class="c"># <span class="ko">CSV → DuckDB, SQL 뷰 생성</span><span class="en">CSV → DuckDB, build SQL views</span></span>
+py, df = reproduce(con)   <span class="c"># <span class="ko">탄력성·상관·KPI 재계산</span><span class="en">recompute elasticity, r, KPIs</span></span>
+check[<span class="s">"match"</span>] = [abs(a - b) &lt;= 1e-3 * max(1, abs(a))
+                  <span class="k">for</span> a, b <span class="k">in</span> zip(ps, py)]
+<span class="c"># → ✅ <span class="ko">18개 지표 모두 일치</span><span class="en">all 18 metrics match</span></span></pre>
+          </div>
+          <div class="card" style="padding:12px 12px;overflow:hidden">
+            <div class="lbl">③ <span class="ko">결과 — PowerShell vs Python·SQL (실제 실행 결과)</span><span class="en">Result — PowerShell vs Python + SQL (actual run)</span></div>
+            <div class="mtw" id="mt"></div>
+          </div>
+          <div class="ci">
+            <div class="lbl">④ <span class="ko">자동 검사 (GitHub Actions)</span><span class="en">Automatic check (GitHub Actions)</span></div>
+            <div class="cs"><span class="d">1</span><span><span class="ko">분석 코드·데이터가 바뀌어 푸시</span><span class="en">Analysis code or data pushed</span><small>on: push · analysis/**, data/**</small></span></div>
+            <div class="cs"><span class="d">2</span><span><span class="ko">Python 3.12 설치, 패키지 설치</span><span class="en">Set up Python 3.12 and packages</span><small>pip install -r requirements.txt</small></span></div>
+            <div class="cs"><span class="d">3</span><span><span class="ko">18개 지표 대조</span><span class="en">Compare 18 metrics</span><small>python reproduce.py --check-only</small></span></div>
+            <div class="cs"><span class="d">4</span><span><span class="ko">A/B 표본 크기 계산도 검사</span><span class="en">Check the A/B sample size too</span><small>python ab_test_plan.py --check-only</small></span></div>
+            <div class="okbig"><b>✅ 18 / 18</b><span><span class="ko">최근 3번 실행 모두 성공 · 한 번에 약 1분</span><span class="en">Last 3 runs all passed · about 1 min each</span></span></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <a class="btn" target="_blank" rel="noopener" href="https://github.com/cheesecat20215/weak-yen-japan-travel/actions/workflows/reproduce.yml">⚙️ <span class="ko">실행 기록</span><span class="en">Run history</span></a>
+              <a class="btn" target="_blank" rel="noopener" href="https://github.com/cheesecat20215/weak-yen-japan-travel/tree/main/analysis/sql">🗄️ SQL</a>
+              <a class="btn" target="_blank" rel="noopener" href="https://github.com/cheesecat20215/weak-yen-japan-travel/blob/main/analysis/reproduce.py">🐍 Python</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pn" id="pn-ab">
+        <div class="ph"><h2>🧪 <span class="ko">A/B 테스트 설계 — "엔저가 오면 바로 일본 프로모션"은 예약을 늘릴까?</span><span class="en">A/B test design — does a weak-yen Japan promotion raise bookings?</span></h2>
+          <button class="btn x" data-close>✕ <span class="ko">닫기</span><span class="en">Close</span></button></div>
+        <p class="easy" style="margin:-4px 0 0"><span class="ko">💡 쉽게 말해: 분석으로 찾은 건 "같이 움직인다"까지. <b>사람을 무작위로 둘로 나눠 한쪽에만 프로모션</b>을 보내야 "프로모션 때문에 늘었다"를 확인할 수 있다.</span><span class="en">💡 In plain words: the analysis only shows "they move together". To show <b>the promotion caused it</b>, randomly split people in two and promote to one half only.</span></p>
+        <div class="three" style="grid-template-columns:1.15fr 1fr 1fr">
+          <div class="card" style="padding:13px 15px">
+            <div class="lbl"><span class="ko">① 두 그룹 (50 : 50 무작위)</span><span class="en">① Two groups (random 50:50)</span></div>
+            <div class="arms">
+              <div class="arm"><div class="k">A · <span class="ko">홀드아웃</span><span class="en">holdout</span></div><h3><span class="ko">평소대로</span><span class="en">Business as usual</span></h3><p><span class="ko">프로모션 없음</span><span class="en">No promotion</span></p></div>
+              <div class="arm b"><div class="k">B · <span class="ko">엔저 프로모션</span><span class="en">weak-yen promo</span></div><h3><span class="ko">환율 카드 + 일본 숙소 쿠폰</span><span class="en">FX card + Japan hotel coupon</span></h3><p><span class="ko">엔저 구간일 때 발송</span><span class="en">Sent while the yen is in the cheap zone</span></p></div>
+            </div>
+            <div class="mrow" style="margin-top:10px"><span class="l">⏱️ <span class="ko">흐름</span><span class="en">Flow</span></span><span><span class="ko">엔저 구간 진입 → <b>무작위 배정</b> → B에만 발송 → <b>14일 관찰</b> → 결정 규칙대로 판단</span><span class="en">Weak-yen zone starts → <b>random assignment</b> → send to B only → <b>observe 14 days</b> → apply the rules</span></span></div>
+            <div class="mrow"><span class="l">⭐ <span class="ko">주 지표</span><span class="en">Primary</span></span><span><span class="ko">배정 후 <b>14일 안 일본 예약 전환율</b> — 승패를 정하는 단 하나의 숫자</span><span class="en"><b>Japan booking conversion within 14 days</b> — the one number that decides</span></span></div>
+            <div class="mrow"><span class="l">🛡️ <span class="ko">가드레일</span><span class="en">Guardrails</span></span><span><span class="ko"><b>전체 예약</b>(다른 여행지에서 옮겨 온 것뿐인지) · 알림 해지율 · 예약 취소율</span><span class="en"><b>Total bookings</b> (just shifted from elsewhere?) · alert unsubscribes · cancellations</span></span></div>
+            <div class="mrow"><span class="l">🔎 SRM</span><span><span class="ko">50:50인데 인원이 크게 어긋나면(p &lt; 0.001) 배정 버그 → 결과 보기 전에 중단</span><span class="en">If a 50:50 split is badly off (p &lt; 0.001), it's an assignment bug → stop before reading results</span></span></div>
+          </div>
+          <div class="card" style="padding:13px 15px;display:flex;flex-direction:column;gap:9px">
+            <div class="lbl"><span class="ko">② 몇 명이 필요할까? (검정력 80%, 유의수준 5%)</span><span class="en">② How many people? (80% power, 5% significance)</span></div>
+            <div><div class="lbl" style="margin:0 0 4px"><span class="ko">기준 전환율</span><span class="en">Baseline conversion</span></div><div class="seg" id="segP"></div></div>
+            <div><div class="lbl" style="margin:0 0 4px"><span class="ko">잡고 싶은 최소 개선 (MDE)</span><span class="en">Smallest lift to detect (MDE)</span></div><div class="seg" id="segM"></div></div>
+            <div><div class="nbig nomoney" id="nOut"></div><div class="easy" id="nSub" style="margin:4px 0 0"></div></div>
+            <div id="nBars" style="display:flex;flex-direction:column;gap:6px"></div>
+            <div class="easy" style="margin:auto 0 0"><span class="ko">💡 <b>작은 차이</b>를 잡으려 할수록 필요한 사람이 <b>제곱으로</b> 늘어난다. 설계서 기준은 2% → 2.2% (+10%).</span><span class="en">💡 The <b>smaller</b> the lift, the more people you need — it grows <b>with the square</b>. The design uses 2% → 2.2% (+10%).</span></div>
+          </div>
+          <div class="card" style="padding:13px 15px;display:flex;flex-direction:column;gap:9px">
+            <div class="lbl"><span class="ko">③ 미리 정해 둔 결정 규칙</span><span class="en">③ Decision rules, fixed in advance</span></div>
+            <div class="dec" style="grid-template-columns:1fr">
+              <div><b>✅ <span class="ko">B가 이기고 가드레일 정상</span><span class="en">B wins, guardrails fine</span></b><span class="ko">엔저 구간마다 자동 발송으로 도입</span><span class="en">Roll out automatic sends in every weak-yen period</span></div>
+              <div><b>⚠️ <span class="ko">일본만 늘고 전체 예약은 그대로</span><span class="en">Japan up, total bookings flat</span></b><span class="ko">다른 여행지에서 옮겨 온 것뿐 → 보류</span><span class="en">Demand merely shifted → hold</span></div>
+              <div><b>❌ <span class="ko">차이 없음</span><span class="en">No difference</span></b><span class="ko">도입 안 함. 이것도 의미 있는 결과</span><span class="en">Don't roll out; still a useful result</span></div>
+            </div>
+            <div class="honest"><span class="ko">🙋 <b>정직한 결론:</b> 지금 사용자는 0명. 100명 랜딩 페이지로는 <b>+129% 이상</b> 차이만 잡힌다 → 지금은 A/B 대신 <b>퍼널 측정부터</b>.</span><span class="en">🙋 <b>Honest conclusion:</b> users today: 0. A 100-person landing page could only detect <b>+129% or more</b> → measure the <b>funnel first</b>, not an A/B test.</span></div>
+            <a class="btn" style="align-self:flex-start" target="_blank" rel="noopener" href="https://github.com/cheesecat20215/weak-yen-japan-travel/blob/main/docs/AB_TEST.ko.md" id="abDoc">📄 <span class="ko">설계서 전체</span><span class="en">Full design doc</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
   <div class="foot">
@@ -315,9 +438,9 @@ const COLS = [
     [T("표본 <b>30개월</b>, 유류할증료·좌석 수는 통제 못 함","Only <b>30 months</b>; surcharges and seats not controlled"), T("그래서 인과라고 말할 수 없다. 견고성 점검으로 최대한 보완","So it can't be called causal; robustness checks narrow the gap")],
     [T("<b>일별 819원 / 월평균 844.6원</b>이 화면마다 섞임","<b>Daily 819 / monthly 844.6</b> mixed across screens"), T("홈은 오늘 하루 값, 분석은 월평균. 기준을 더 분명히 적어야 한다","Home shows today's rate; analysis uses monthly averages. Label the basis")]]},
   { c:"#B98400", bg:"#FFF3D1", t:T("🔧 개선한 것","🔧 What I improved"), items:[
-    [T("<b>SQL + Python으로 재현</b>, 18개 지표 일치","<b>Reproduced in SQL + Python</b>; 18 metrics match"), T("DuckDB SQL로 정리하고 Python으로 다시 계산, 자동 검사까지","DuckDB SQL plus Python, re-checked automatically in CI")],
+    [T("<b>SQL + Python으로 재현</b>, 18개 지표 일치","<b>Reproduced in SQL + Python</b>; 18 metrics match"), T("DuckDB SQL로 정리하고 Python으로 다시 계산, 자동 검사까지","DuckDB SQL plus Python, re-checked automatically in CI"), "sql"],
     [T("+16% 하나를 <b>13~16% 범위</b>로","One +16% became a <b>13–16% range</b>"), T("시작 달 18가지, 18개월 굴린 창, 회복 추세 모델로 점검","18 start months, rolling 18-month windows, a recovery-trend model")],
-    [T("아이디어를 <b>A/B 테스트 설계서</b>로","The idea became an <b>A/B test design</b>"), T("주 지표·가드레일·그룹당 80,638명·결정 규칙을 미리 적었다","Primary metric, guardrails, 80,638 per group, decision rules up front")]]},
+    [T("아이디어를 <b>A/B 테스트 설계서</b>로","The idea became an <b>A/B test design</b>"), T("주 지표·가드레일·그룹당 80,638명·결정 규칙을 미리 적었다","Primary metric, guardrails, 80,638 per group, decision rules up front"), "ab"]]},
   { c:"#5B6EA8", bg:"#ECEFF8", t:T("🚀 다음에 해볼 것","🚀 What's next"), items:[
     [T("<b>랜딩 페이지 100명</b>, 방문 → 예약 단계별 전환율","<b>100-person landing page</b>, visit → booking conversion"), T("방문 → 슬라이더 → 알림 신청 → 클릭 → 예약, 가장 많이 빠지는 단계부터","Visit → slider → alert sign-up → click → booking; fix the biggest drop first")],
     [T("<b>총 여행비 지수</b>: 환율 + 항공 + 숙소","<b>Total trip cost index</b>: FX + flights + hotels"), T("여행자가 궁금한 건 환율이 아니라 '전체로 얼마나 싸냐'","Travellers care about the whole trip, not just FX")],
@@ -367,6 +490,44 @@ function showPage(p, sel) {
   f.src = url;
 }
 
+
+const MT = [
+  [T("방일 한국인 1~9월","Visitors Jan–Sep"),"8,072,010","8,072,010"],[T("전년 같은 기간","Same period LY"),"6,611,239","6,611,239"],
+  [T("100엔당 원화","KRW per 100 JPY"),"844.6","844.6"],[T("5년 평균","5-year average"),"937.2","937.2"],
+  [T("일본 비중 2015~18","Japan share 2015–18"),"0.2378","0.2378"],[T("일본 비중 2023~","Japan share 2023–"),"0.3178","0.3178"],
+  [T("탄력성","Elasticity"),"−1.397","−1.397"],["R²","0.612","0.612"],[T("10% 싸질 때","Per 10% cheaper"),"0.1586","0.1586"],
+  [T("시차 6개월","Lag 6"),"−0.598","−0.598"],[T("비중 탄력성","Share elasticity"),"−0.675","−0.675"],[T("2016~19 탄력성","2016–19 elasticity"),"−0.405","−0.405"],
+  [T("상관계수 r","Correlation r"),"−0.783","−0.783"],[T("2016~19 p","2016–19 p"),"0.270","0.270"],[T("싸진 달 평균","Cheaper months"),"0.2773","0.2773"],
+  [T("비싸진 달 평균","Pricier months"),"0.0926","0.0926"],[T("노재팬 6개월","Boycott 6 mo"),"−0.625","−0.625"],[T("코로나 최저","COVID low"),"10","10"]
+];
+const NT = { "1":[636916,163004,74105,42607,19744], "2":[315161,80638,36650,21067,9758], "3":[207909,53182,24165,13887,6429] };
+const MDE = [5,10,15,20,30];
+let abP = "2", abM = 1;
+function drawAB() {
+  $("segP").innerHTML = ["1","2","3"].map(k => `<button data-p="${k}" class="${k === abP ? "on" : ""}">${k}%</button>`).join("");
+  $("segM").innerHTML = MDE.map((m, i) => `<button data-m="${i}" class="${i === abM ? "on" : ""}">+${m}%</button>`).join("");
+  $("segP").querySelectorAll("button").forEach(b => b.onclick = () => { abP = b.dataset.p; drawAB(); });
+  $("segM").querySelectorAll("button").forEach(b => b.onclick = () => { abM = +b.dataset.m; drawAB(); });
+  const n = NT[abP][abM], p = +abP, to = (p * (1 + MDE[abM] / 100)).toFixed(2).replace(/0$/, "");
+  $("nOut").innerHTML = `${n.toLocaleString()}<small>${LANG === "ko" ? "명 / 그룹" : "per group"}</small>`;
+  const mx = NT[abP][0];
+  $("nBars").innerHTML = MDE.map((m, i) => `<div style="display:grid;grid-template-columns:44px 1fr 72px;gap:8px;align-items:center;font-size:12px;font-weight:800;color:${i === abM ? "#C2553D" : "#8A9592"}"><span>+${m}%</span><span style="height:12px;border-radius:6px;background:#F3F6F3;overflow:hidden"><span style="display:block;height:100%;width:${Math.max(1.5, NT[abP][i] / mx * 100)}%;background:${i === abM ? "#C2553D" : "#B8C6C2"}"></span></span><span style="text-align:right;font-variant-numeric:tabular-nums">${NT[abP][i].toLocaleString()}</span></div>`).join("");
+  $("nSub").innerHTML = LANG === "ko" ? `합계 <b>${(n * 2).toLocaleString()}명</b> · 전환율 ${p}% → ${to}% 차이를 잡는 데 필요` : `<b>${(n * 2).toLocaleString()}</b> in total · to detect ${p}% → ${to}%`;
+}
+function drawMT() {
+  const half = r => `<table class="mt"><tr><th>${LANG === "ko" ? "지표" : "Metric"}</th><th style="text-align:right">PS</th><th style="text-align:right">Py·SQL</th><th></th></tr>${r.map(x => `<tr><td>${L(x[0])}</td><td class="r">${x[1]}</td><td class="r">${x[2]}</td><td class="ok">✓</td></tr>`).join("")}</table>`;
+  $("mt").innerHTML = half(MT.slice(0, 9)) + half(MT.slice(9));
+}
+let openPanel = null;
+function openShow(k) {
+  openPanel = k; $("ov").classList.add("on");
+  document.querySelectorAll(".pn").forEach(p => p.classList.toggle("on", p.id === "pn-" + k));
+}
+function closeShow() { openPanel = null; $("ov").classList.remove("on"); }
+document.addEventListener("click", e => {
+  const s = e.target.closest("[data-show]"); if (s) { openShow(s.dataset.show); return; }
+  if (e.target.closest("[data-close]")) closeShow();
+});
 function render() {
   document.body.className = LANG; document.documentElement.lang = LANG;
   $("ins").innerHTML = INS.map(c => `<div class="in${c.top ? " top" : ""}${c.cor ? " cor" : ""}"><div class="k">${L(c.k)}</div>
@@ -375,14 +536,15 @@ function render() {
     <div class="r so"><span class="l">${LANG === "ko" ? "그래서" : "So what"}</span><span>${L(c.s)}</span></div>
     <div class="src">${L(c.src)}</div></div>`).join("");
   $("cols").innerHTML = COLS.map(c => `<div class="col" style="--c:${c.c};--bg:${c.bg}"><h2>${L(c.t)}</h2>
-    ${c.items.map((it, i) => `<div class="it"><span class="n">${i + 1}</span><span>${L(it[0])}<small>${L(it[1])}</small></span></div>`).join("")}</div>`).join("");
+    ${c.items.map((it, i) => `<div class="it"><span class="n">${i + 1}</span><span>${L(it[0])}<small>${L(it[1])}</small>${it[2] ? `<button class="show" data-show="${it[2]}">🔍 ${LANG === "ko" ? "보여 주기" : "Show"}</button>` : ""}</span></div>`).join("")}</div>`).join("");
   $("dsteps").innerHTML = DEMO.map((s, i) => `<button class="ds${i === demoStep ? " on" : ""}" data-i="${i}"><span class="n">${i + 1}</span><span><b><span class="pg">${s.p === "home" ? (LANG === "ko" ? "홈" : "Home") : (LANG === "ko" ? "대시보드" : "Dashboard")}</span>${L(s.t)}</b><span class="nomoney">${L(s.d)}</span></span></button>`).join("");
   $("dsteps").querySelectorAll(".ds").forEach(b => b.onclick = () => goDemo(+b.dataset.i));
   $("toComp").href = `competition.html?lang=${LANG}`; $("toRetro").href = `retro.html?lang=${LANG}`; $("toTrip").href = `travel.html?lang=${LANG}`;
+  drawMT(); drawAB(); $("abDoc").href = `https://github.com/cheesecat20215/weak-yen-japan-travel/blob/main/docs/${LANG === "ko" ? "AB_TEST.ko.md" : "AB_TEST.md"}`;
   show(cur, true);
 }
 function show(n, keep) {
-  cur = n;
+  cur = n; if (n !== 5) closeShow();
   document.querySelectorAll(".sec").forEach(s => s.classList.toggle("on", +s.dataset.s === n));
   document.querySelectorAll(".st").forEach(s => { const k = +s.dataset.s; s.classList.toggle("on", k === n); s.classList.toggle("done", k < n); });
   $("pos").textContent = `${n} / ${N}`;
@@ -396,6 +558,7 @@ $("prev").onclick = () => show(Math.max(1, cur - 1));
 $("next").onclick = () => show(Math.min(N, cur + 1));
 document.addEventListener("keydown", e => {
   if (e.target.closest("input, textarea")) return;
+  if (openPanel) { if (e.key === "Escape") closeShow(); return; }
   if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); show(Math.min(N, cur + 1)); }
   if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(Math.max(1, cur - 1)); }
   if (/^[1-5]$/.test(e.key)) show(+e.key);

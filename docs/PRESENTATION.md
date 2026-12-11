@@ -1,7 +1,7 @@
 # Presentation script: when the yen gets cheaper, how much does Japan travel grow?
 
-> Target **8 min 20 s** (allowed 7–9 min, under 8:30) + Q&A
-> Timing: the Korean script is about 1,830 spoken syllables ≈ **6 min 50 s** (4.5 syllables/s) + about **1 min 30 s** of screen changes and pauses
+> Target **8 min 25 s** (allowed 7–9 min, under 8:30) + Q&A
+> Timing: the Korean script is about 1,960 spoken syllables ≈ **7 min 15 s** (4.5 syllables/s) + about **1 min 10 s** of screen changes and pauses
 > Order: **① Topic & problem → ② Data & method → ③ Key insights → ④ Dashboard demo → ⑤ Retrospective**
 > 💡 In plain words: **why → how → what we learned → show it live → look back**.
 > 🎤 **Talk screen: [dashboard/talk.html](../dashboard/talk.html)** (🎤 Talk in the menu). Click tabs 01–05 at the top or press →. Tab 04 (dashboard demo) contains the live home and dashboard pages.
@@ -12,8 +12,8 @@
 | ① Topic & problem | 🎤 Talk 01 | 0:00–1:15 | 1 min 15 s |
 | ② Data & method | 🎤 Talk 02 | 1:15–2:45 | 1 min 30 s |
 | ③ Key insights | 🎤 Talk 03 | 2:45–5:00 | 2 min 15 s |
-| ④ Dashboard demo | 🎤 Talk 04 (Home → Dashboard) | 5:00–7:05 | 2 min 05 s |
-| ⑤ Retrospective | 🎤 Talk 05 → ☁️ Travel album | 7:05–8:20 | 1 min 15 s |
+| ④ Dashboard demo | 🎤 Talk 04 (Home → Dashboard) | 5:00–6:50 | 1 min 50 s |
+| ⑤ Retrospective | 🎤 Talk 05 (🔍 two Show panels) → ☁️ Travel album | 6:50–8:25 | 1 min 35 s |
 
 ---
 
@@ -89,7 +89,7 @@
 
 ---
 
-## ④ Dashboard demo: clicking through a user scenario (⏱️ 5:00–7:05)
+## ④ Dashboard demo: clicking through a user scenario (⏱️ 5:00–6:50)
 
 💡 In plain words: follow the screens through the eyes of one person thinking about a Japan trip next month.
 
@@ -106,7 +106,7 @@
 
 🖱️ Click step ③ "Dashboard · long-run trend"
 
-> For more detail, they open the dashboard. The bars are visitors and the yellow line is the exchange rate. You can see the collapse during the 2019 boycott and 2020 COVID, and the recovery from 2023.
+> On the dashboard, the bars are visitors and the yellow line is the exchange rate. You can see the collapse during the boycott and COVID, then the recovery.
 
 🖱️ Click step ④ "Lag chart" (the chart on the right is outlined)
 
@@ -119,16 +119,26 @@
 
 ---
 
-## ⑤ Retrospective: learned, fell short, improved, next (⏱️ 7:05–8:20)
+## ⑤ Retrospective: learned, fell short, improved, next (⏱️ 6:50–8:25)
 
-💡 In plain words: one line per box, then close with one sentence.
+💡 In plain words: one line per box, but **show** "What I improved" with the two 🔍 Show panels (about 15 s each).
 
 🖱️ Press → for **05 Retrospective**
 
 > Finally, a look back.
 > **What I learned:** the period you choose changes the conclusion, and a number is only trustworthy when you state its **range and limits** alongside it.
 > **What fell short:** there is **no user data**. With public statistics only, I couldn't see the funnel and retention that growth analysis is built on, and the sample is only 30 months.
-> **What I improved:** I reproduced the analysis in SQL and Python, turned one number into a range with robustness checks, and designed the A/B test in advance.
+> **What I improved** is easier to show than to tell.
+
+🖱️ Click **🔍 Show** on item 1 of "What I improved" → SQL + Python panel
+
+> I took the numbers I first produced in PowerShell, **shaped the data in SQL and recomputed everything in Python** from scratch. As the table in the middle shows, **all 18 metrics match**, and as on the right, **GitHub re-checks it automatically** whenever the code changes.
+
+🖱️ Press **Esc** → click **🔍 Show** on item 3 → A/B test panel (click +5%, then back to +10%)
+
+> I also **designed an A/B test** for "does a promotion during a weak yen raise bookings?" Detecting a move from 2% to 2.2% needs **80,000 people per group**; a smaller +5% would need 310,000. With no users yet, the conclusion is to **measure the funnel before running an A/B test**.
+
+🖱️ Press **Esc**
 > **What's next:** measuring **step-by-step conversion from visit to booking** with a 100-person landing page, and building the total trip cost index.
 
 🖱️ Click **Close with the travel album** at the bottom right (last 10 seconds)
@@ -157,5 +167,6 @@
 - [ ] Check the menu shows **🎤 Talk** (if not, press Ctrl + F5)
 - [ ] Check that the dashboard charts load (charts need internet)
 - [ ] Move the slider once beforehand
+- [ ] In 05 Retrospective, open both 🔍 Show panels once beforehand (Esc closes them)
 - [ ] Short on time: skip card 4 (market) in ③ and the trend-chart line in ④ (saves about 25 s)
 - [ ] Time to spare: show the competitor table in ③ for 10 more seconds
