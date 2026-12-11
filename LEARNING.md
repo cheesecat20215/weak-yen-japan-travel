@@ -173,3 +173,22 @@
 ![Robustness checks](docs/img/robustness-en.png)
 
 🎤 **Interview line:** "Across 18 different start months and every 18-month window the elasticity stayed negative, and with a recovery trend it held at −1.42. So rather than '+16%', I say '**+13–16%**, and the direction is solid'."
+## 19. A/B test design: power, MDE, guardrails, SRM, CUPED
+
+💡 **In plain words:** a way to **act on the "they move together" finding and confirm causation**: split users at random, change something for one group only, and compare. Design doc: [docs/AB_TEST.md](docs/AB_TEST.md)
+
+| Concept | Plain explanation | In this project |
+|---|---|---|
+| **Holdout** | A group that deliberately gets nothing new | A: no weak-yen promotion |
+| **MDE (minimum detectable effect)** | The smallest difference the experiment can detect | +10% relative (2.0% → 2.2%) |
+| **Power** | The chance of not missing an effect that's really there | 80% |
+| **Power analysis** | Working out the users needed from the MDE, power and significance level | 80,638 per group |
+| **Guardrail metric** | Checks whether winning broke something else | Total bookings (cannibalization), unsubscribes, cancellations |
+| **SRM** | A 50:50 split whose group sizes come out oddly uneven → a sign of an assignment bug | Stop and investigate if chi-square p < 0.001 |
+| **CUPED** | Uses pre-assignment behaviour to cut variance, detecting smaller differences with the same users | Bookings in the 90 days before assignment |
+| **Peeking** | Checking the p-value daily and stopping when it's significant → more false positives | Wait for the planned sample |
+
+- **Key finding:** the rate *entered* the weak-yen zone only 5 times in 11 years (0.46 a year), so waiting for that moment would make the test take years. Phase 1 therefore runs **while the weak-yen period lasts**, and the timing comparison moves to phase 2.
+- **An honest limit:** a 100-person landing page can only detect lifts of +129% or more, so an A/B test is impossible → start with funnel measurement.
+
+🎤 **Interview line:** "I designed the finding as a holdout A/B test, calculated it needs about 80,000 users per group, and set cannibalization of other destinations as a guardrail. I also showed with the numbers that it isn't feasible at our scale."

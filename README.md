@@ -49,6 +49,8 @@ data/                 Processed data (monthly KRW per 100 JPY)
 analysis/             Collection scripts, analysis code (PowerShell)
 analysis/sql/         SQL for the monthly panel, YoY changes and KPIs (DuckDB)
 analysis/reproduce.*  SQL + Python reproduction and robustness checks (.py script, .ipynb notebook)
+analysis/ab_test_plan.py  A/B test sample size and trigger frequency
+docs/AB_TEST.md       A/B test design doc
 dashboard/            HTML dashboards (EN/KO) + template.html
 ```
 
@@ -98,6 +100,20 @@ dashboard/            HTML dashboards (EN/KO) + template.html
 - Notebook: [analysis/reproduce.ipynb](analysis/reproduce.ipynb) · script: [analysis/reproduce.py](analysis/reproduce.py) · SQL: [analysis/sql/](analysis/sql/)
 - Run: `pip install -r requirements.txt` → `python analysis/reproduce.py`. GitHub Actions (`reproduce.yml`) reruns the check whenever the analysis code or data change.
 - Reading: the direction (cheaper yen, more visitors) holds in every window. The size depends on the window, so the +16% in the talk is at the upper end; a conservative figure is **about +13%**. Details are in [learning notes 17–18](LEARNING.md).
+## 🧪 A/B test design
+
+💡 **In plain words:** an experiment that tests the finding 'people react to a weak yen in the same month' as an actual marketing action. Design doc: [docs/AB_TEST.md](docs/AB_TEST.md)
+
+| Item | Detail |
+|---|---|
+| Groups | A holdout vs B weak-yen promotion (FX card + Japan hotel coupon) |
+| Primary · guardrails | 14-day Japan booking conversion · total bookings (cannibalization), unsubscribes, cancellations |
+| Sample size | **80,638 per group** to detect +10% relative on a 2% baseline (α 0.05, 80% power) |
+| Trigger | Cheapest 20% of the previous 60 months. As of 2026-11 the rate is **inside the zone** (844.6 < 905.4 won) |
+| Honest limit | A 100-person landing page can only detect +129% or more, so start with funnel measurement |
+
+Compute: `python analysis/ab_test_plan.py` → `data/ab_test_plan.json`, `docs/img/ab-sample-size-*.png`
+
 ## 🖥️ Dashboard
 
 - [dashboard/dashboard.html](dashboard/dashboard.html) (English) · [dashboard/dashboard.ko.html](dashboard/dashboard.ko.html) (Korean)

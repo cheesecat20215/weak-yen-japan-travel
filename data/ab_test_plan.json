@@ -1,0 +1,147 @@
+{
+  "settings": {
+    "alpha": 0.05,
+    "alpha_adjusted": 0.05,
+    "power": 0.8,
+    "arms": 2
+  },
+  "main_case": {
+    "baseline": 0.02,
+    "lift": 0.1,
+    "n_per_arm": 80638,
+    "total_users": 161276
+  },
+  "sample_size_table": [
+    {
+      "baseline": 0.01,
+      "lift": 0.05,
+      "n_per_arm": 636916,
+      "total_users": 1273832
+    },
+    {
+      "baseline": 0.01,
+      "lift": 0.1,
+      "n_per_arm": 163004,
+      "total_users": 326008
+    },
+    {
+      "baseline": 0.01,
+      "lift": 0.15,
+      "n_per_arm": 74105,
+      "total_users": 148210
+    },
+    {
+      "baseline": 0.01,
+      "lift": 0.2,
+      "n_per_arm": 42607,
+      "total_users": 85214
+    },
+    {
+      "baseline": 0.01,
+      "lift": 0.3,
+      "n_per_arm": 19744,
+      "total_users": 39488
+    },
+    {
+      "baseline": 0.02,
+      "lift": 0.05,
+      "n_per_arm": 315161,
+      "total_users": 630322
+    },
+    {
+      "baseline": 0.02,
+      "lift": 0.1,
+      "n_per_arm": 80638,
+      "total_users": 161276
+    },
+    {
+      "baseline": 0.02,
+      "lift": 0.15,
+      "n_per_arm": 36650,
+      "total_users": 73300
+    },
+    {
+      "baseline": 0.02,
+      "lift": 0.2,
+      "n_per_arm": 21067,
+      "total_users": 42134
+    },
+    {
+      "baseline": 0.02,
+      "lift": 0.3,
+      "n_per_arm": 9758,
+      "total_users": 19516
+    },
+    {
+      "baseline": 0.03,
+      "lift": 0.05,
+      "n_per_arm": 207909,
+      "total_users": 415818
+    },
+    {
+      "baseline": 0.03,
+      "lift": 0.1,
+      "n_per_arm": 53182,
+      "total_users": 106364
+    },
+    {
+      "baseline": 0.03,
+      "lift": 0.15,
+      "n_per_arm": 24165,
+      "total_users": 48330
+    },
+    {
+      "baseline": 0.03,
+      "lift": 0.2,
+      "n_per_arm": 13887,
+      "total_users": 27774
+    },
+    {
+      "baseline": 0.03,
+      "lift": 0.3,
+      "n_per_arm": 6429,
+      "total_users": 12858
+    }
+  ],
+  "triggers": {
+    "window": "2016-01~2026-11",
+    "months": 131,
+    "months_in_zone": 34,
+    "entries": 5,
+    "entries_per_year": 0.46,
+    "entry_months": [
+      "2017-12",
+      "2022-04",
+      "2023-05",
+      "2024-10",
+      "2026-08"
+    ],
+    "drop3_months": 8,
+    "drop3_per_year": 0.73,
+    "latest": {
+      "month": "2026-11",
+      "fx": 844.6,
+      "p20_threshold": 905.4,
+      "in_zone": true
+    }
+  },
+  "duration": [
+    {
+      "weekly_eligible": 20000,
+      "weeks_needed": 9
+    },
+    {
+      "weekly_eligible": 50000,
+      "weeks_needed": 4
+    },
+    {
+      "weekly_eligible": 100000,
+      "weeks_needed": 2
+    }
+  ],
+  "landing_page_100": {
+    "n_per_arm": 50,
+    "baseline_alert_click": 0.2,
+    "mde_relative": 1.29
+  }
+}

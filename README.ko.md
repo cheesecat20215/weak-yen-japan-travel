@@ -49,6 +49,8 @@ data/                 가공 데이터 (100엔당 원화 월별)
 analysis/             데이터 수집 스크립트, 분석 코드 (PowerShell)
 analysis/sql/         월별 패널·전년 대비 변화·KPI를 만드는 SQL (DuckDB)
 analysis/reproduce.*  SQL + Python 재현·견고성 점검 (.py 스크립트, .ipynb 노트북)
+analysis/ab_test_plan.py  A/B 테스트 표본 크기·트리거 빈도 계산
+docs/AB_TEST.ko.md    A/B 테스트 설계서
 dashboard/            HTML 대시보드 (한/영) + template.html
 ```
 
@@ -98,6 +100,20 @@ dashboard/            HTML 대시보드 (한/영) + template.html
 - 노트북: [analysis/reproduce.ipynb](analysis/reproduce.ipynb) · 스크립트: [analysis/reproduce.py](analysis/reproduce.py) · SQL: [analysis/sql/](analysis/sql/)
 - 실행: `pip install -r requirements.txt` → `python analysis/reproduce.py`. GitHub Actions(`reproduce.yml`)가 분석 코드나 데이터가 바뀔 때마다 대조를 다시 돌린다.
 - 해석: 방향(엔화가 싸지면 방문객 증가)은 어느 구간에서도 같다. 크기는 구간에 따라 달라서 발표의 +16%는 범위의 위쪽이고, 보수적으로는 **약 +13%**다. 자세한 설명은 [학습 노트 17~18](LEARNING.ko.md)에 있다.
+## 🧪 A/B 테스트 설계
+
+💡 **쉽게 말해:** 분석에서 찾은 '엔저면 같은 달에 바로 반응'을 실제 마케팅 행동으로 검증하는 실험 설계. 설계서: [docs/AB_TEST.ko.md](docs/AB_TEST.ko.md)
+
+| 항목 | 내용 |
+|---|---|
+| 그룹 | A 홀드아웃 vs B 엔저 프로모션 (환율 카드 + 일본 숙소 쿠폰) |
+| 주 지표 · 가드레일 | 14일 일본 예약 전환율 · 전체 예약(잠식), 해지율, 취소율 |
+| 표본 크기 | 기준 2%에서 상대 +10%를 잡으려면 그룹당 **80,638명** (α 0.05, 검정력 80%) |
+| 트리거 | 직전 60개월 중 가장 싼 20%. 2026-11 현재 **엔저 구간 안** (844.6원 < 905.4원) |
+| 정직한 한계 | 100명 랜딩 페이지로는 +129% 이상만 잡을 수 있어 지금은 퍼널 측정부터 |
+
+계산: `python analysis/ab_test_plan.py` → `data/ab_test_plan.json`, `docs/img/ab-sample-size-*.png`
+
 ## 🖥️ 대시보드
 
 - [dashboard/dashboard.ko.html](dashboard/dashboard.ko.html) (한국어) · [dashboard/dashboard.html](dashboard/dashboard.html) (English)

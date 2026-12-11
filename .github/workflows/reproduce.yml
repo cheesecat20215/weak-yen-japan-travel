@@ -30,3 +30,7 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
         run: python analysis/reproduce.py --check-only
+      - name: A/B 테스트 표본 크기 계산 (A/B sample size)
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python analysis/ab_test_plan.py --check-only
