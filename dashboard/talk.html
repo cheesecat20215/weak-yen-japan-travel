@@ -321,10 +321,11 @@
       <div class="pn" id="pn-sql">
         <div class="ph"><h2>🐍 <span class="ko">SQL + Python으로 재현 — 18개 지표 일치</span><span class="en">Reproduced in SQL + Python — 18 metrics match</span></h2>
           <button class="btn x" data-close>✕ <span class="ko">닫기</span><span class="en">Close</span></button></div>
-        <p class="easy" style="margin:-4px 0 0"><span class="ko">💡 쉽게 말해: 처음 PowerShell로 낸 숫자를 <b>실무 도구로 처음부터 다시 계산</b>해서 같은지 맞춰 봤다. 코드가 바뀌면 GitHub가 <b>자동으로 다시 검사</b>한다.</span><span class="en">💡 In plain words: the PowerShell numbers were <b>recomputed from scratch with industry tools</b> and compared. GitHub <b>re-checks automatically</b> on every change.</span></p>
+        <div class="why3"><div class="w"><span class="k"><span class="ko">① 왜 했나</span><span class="en">① Why</span></span><span class="ko">처음 분석은 <b>PowerShell</b>로 했다. 실무에서 쓰는 도구로 <b>처음부터 다시 계산해도 같은 숫자</b>가 나오는지 확인하고 싶었다</span><span class="en">The first analysis was in <b>PowerShell</b>. I wanted to know whether <b>industry tools, starting from scratch, give the same numbers</b></span></div><span class="ar">→</span><div class="w warn"><span class="k"><span class="ko">② 어떻게 했나</span><span class="en">② How</span></span><span class="ko"><b>SQL</b>로 데이터를 표로 정리 → <b>Python</b>으로 탄력성·상관 등을 다시 계산 → 처음 값과 <b>0.1% 안</b>으로 같은지 하나씩 비교</span><span class="en"><b>SQL</b> shapes the data into tables → <b>Python</b> recomputes elasticity, correlation and more → each value is compared with the original <b>within 0.1%</b></span></div><span class="ar">→</span><div class="w end"><span class="k"><span class="ko">③ 결과</span><span class="en">③ Result</span></span><span class="ko"><b>18개 지표가 모두 같았다</b> → 계산 실수가 없다는 근거. 이제 코드가 바뀌면 <b>GitHub가 자동으로 다시 검사</b>한다</span><span class="en"><b>All 18 metrics matched</b> → evidence there are no calculation slips. Now <b>GitHub re-checks automatically</b> whenever the code changes</span></div></div>
         <div class="three">
           <div style="display:flex;flex-direction:column;gap:8px;min-height:0">
             <div class="lbl">① SQL (DuckDB) — <span class="ko">데이터 정리</span><span class="en">shape the data</span></div>
+            <div class="hint2"><span class="ko">💡 SQL = 데이터에 질문하는 언어. 여기선 "작년 같은 달보다 몇 % 변했나" 표를 만든다 (<b>ln</b> = 로그, 변화율을 다루기 쉽게)</span><span class="en">💡 SQL is a language for asking data questions. Here it builds a "% change vs the same month last year" table (<b>ln</b> = log, to handle changes easily)</span></div>
             <pre class="code"><span class="c">-- 02_yoy_features.sql <span class="ko">(발췌) · 작년 같은 달 대비 로그 변화</span><span class="en">(excerpt) · log change vs same month last year</span></span>
 <span class="k">CREATE OR REPLACE VIEW</span> yoy_long <span class="k">AS</span>
 <span class="k">SELECT</span> m.month, l.lag,
@@ -337,6 +338,7 @@
 <span class="k">JOIN</span> fx f_k   <span class="k">ON</span> ... - to_months(l.lag)
 <span class="k">JOIN</span> fx f_k12 <span class="k">ON</span> ... - to_months(l.lag + 12);</pre>
             <div class="lbl">② Python — <span class="ko">다시 계산하고 대조</span><span class="en">recompute and compare</span></div>
+            <div class="hint2"><span class="ko">💡 SQL이 만든 표로 숫자를 다시 계산하고, 처음 값과 <b>차이가 0.1% 안</b>이면 "일치"로 본다</span><span class="en">💡 Recompute from the SQL tables; a gap <b>within 0.1%</b> counts as a match</span></div>
             <pre class="code"><span class="c"># reproduce.py <span class="ko">(발췌)</span><span class="en">(excerpt)</span></span>
 con = load()              <span class="c"># <span class="ko">CSV → DuckDB, SQL 뷰 생성</span><span class="en">CSV → DuckDB, build SQL views</span></span>
 py, df = reproduce(con)   <span class="c"># <span class="ko">탄력성·상관·KPI 재계산</span><span class="en">recompute elasticity, r, KPIs</span></span>
@@ -346,10 +348,12 @@ check[<span class="s">"match"</span>] = [abs(a - b) &lt;= 1e-3 * max(1, abs(a))
           </div>
           <div class="card" style="padding:12px 12px;overflow:hidden">
             <div class="lbl">③ <span class="ko">결과 — PowerShell vs Python·SQL (실제 실행 결과)</span><span class="en">Result — PowerShell vs Python + SQL (actual run)</span></div>
+            <div class="hint2"><span class="ko">💡 <b>PS</b> = 처음 PowerShell로 낸 값 · <b>Py·SQL</b> = 다시 계산한 값 · <b>✓</b> = 같다. 홈의 핵심 숫자(807만 명, −1.40, 31.8% 등)를 여기서 검증했다</span><span class="en">💡 <b>PS</b> = original PowerShell value · <b>Py·SQL</b> = recomputed value · <b>✓</b> = same. The key home-page numbers (8.07M, −1.40, 31.8% and more) are checked here</span></div>
             <div class="mtw" id="mt"></div>
           </div>
           <div class="ci">
             <div class="lbl">④ <span class="ko">자동 검사 (GitHub Actions)</span><span class="en">Automatic check (GitHub Actions)</span></div>
+            <div class="hint2"><span class="ko">💡 코드를 올릴 때마다 <b>GitHub 컴퓨터가 대신 실행</b>해 준다. 숫자가 어긋나면 ❌로 알려 준다 (이런 자동 검사를 <b>CI</b>라고 한다)</span><span class="en">💡 Every push, <b>GitHub's machines run it for me</b> and flag ❌ if numbers drift (automatic checks like this are called <b>CI</b>)</span></div>
             <div class="cs"><span class="d">1</span><span><span class="ko">분석 코드·데이터가 바뀌어 푸시</span><span class="en">Analysis code or data pushed</span><small>on: push · analysis/**, data/**</small></span></div>
             <div class="cs"><span class="d">2</span><span><span class="ko">Python 3.12 설치, 패키지 설치</span><span class="en">Set up Python 3.12 and packages</span><small>pip install -r requirements.txt</small></span></div>
             <div class="cs"><span class="d">3</span><span><span class="ko">18개 지표 대조</span><span class="en">Compare 18 metrics</span><small>python reproduce.py --check-only</small></span></div>
