@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엔저 여행 — 여행 앨범 / Travel album</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<script src="nav.js"></script>
+<style>
+  :root { --ink:#24304A; --muted:#5C6780; --coral:#E07A5F; --coral-d:#C2553D; --peach:#FFE3D6; --hand:"Gaegu","Caveat",cursive; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
+  body { min-height:100vh; overflow-x:hidden;
+    background:linear-gradient(180deg, #C9E4F6 0%, #E4F1FA 28%, #FBEFEA 62%, #FFE4D8 100%) fixed; }
+  body.en .ko, body.ko .en { display:none; }
+
+  /* ☁️ drifting clouds (behind everything) */
+  .sky { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .cloud { position:absolute; left:0; will-change:transform; filter:drop-shadow(0 10px 18px rgba(120,150,190,.18)); animation:drift linear infinite; }
+  .cloud svg { display:block; width:100%; height:auto; }
+  @keyframes drift { from { transform:translateX(-30vw); } to { transform:translateX(115vw); } }
+  .sun { position:fixed; top:-120px; right:-80px; width:380px; height:380px; border-radius:50%; z-index:0; pointer-events:none;
+    background:radial-gradient(circle, rgba(255,214,186,.85) 0%, rgba(255,214,186,.35) 45%, rgba(255,214,186,0) 70%); }
+
+  .wrap { position:relative; z-index:1; max-width:1240px; margin:0 auto; padding:14px 28px 0; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .logo { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; font-size:20px; background:rgba(255,255,255,.8); border:1px solid rgba(255,255,255,.9); box-shadow:0 4px 14px rgba(36,48,74,.08); }
+  .brand b { font-size:15px; } .brand small { display:block; font-size:11.5px; color:var(--muted); }
+
+  /* hero */
+  .hero { position:relative; text-align:center; padding:54px 0 30px; }
+  .hero .kick { display:inline-block; font-family:var(--hand); font-size:22px; color:var(--coral-d); background:rgba(255,255,255,.7); padding:2px 16px; border-radius:999px; box-shadow:0 4px 14px rgba(224,122,95,.15); }
+  .hero h1 { margin:14px 0 10px; font-size:46px; line-height:1.2; font-weight:900; letter-spacing:-1px; }
+  .hero h1 .hl { background:linear-gradient(transparent 62%, rgba(224,122,95,.32) 62%); }
+  .hero p { margin:0 auto; max-width:640px; font-size:16px; line-height:1.7; color:var(--muted); }
+  .hero p b { color:var(--ink); }
+  .chips { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .chip { background:rgba(255,255,255,.78); border:1px solid #fff; border-radius:999px; padding:7px 14px; font-size:13px; font-weight:700; box-shadow:0 4px 12px rgba(36,48,74,.06); cursor:pointer; color:var(--ink); text-decoration:none; transition:transform .15s; }
+  .chip:hover { transform:translateY(-2px); }
+  .flight { position:absolute; inset:0; pointer-events:none; }
+  .flight svg { position:absolute; left:0; top:10px; width:100%; height:170px; }
+  .plane { position:absolute; top:0; left:0; font-size:26px; offset-path:path("M -40 140 C 240 20, 520 160, 760 70 S 1180 30, 1300 90"); offset-rotate:auto 45deg; animation:fly 14s ease-in-out infinite; }
+  @keyframes fly { 0% { offset-distance:0%; opacity:0; } 8% { opacity:1; } 92% { opacity:1; } 100% { offset-distance:100%; opacity:0; } }
+
+  /* chapters */
+  .chapter { margin:34px 0 10px; scroll-margin-top:20px; }
+  .ch-head { display:flex; align-items:center; gap:14px; margin-bottom:6px; }
+  .bubble { position:relative; display:inline-flex; align-items:center; gap:10px; background:#fff; padding:10px 22px 10px 16px; border-radius:999px; box-shadow:0 8px 22px rgba(36,48,74,.08); }
+  .bubble::before, .bubble::after { content:""; position:absolute; background:#fff; border-radius:50%; z-index:-1; }
+  .bubble::before { width:44px; height:44px; top:-16px; left:28px; } .bubble::after { width:30px; height:30px; top:-10px; left:62px; }
+  .bubble .em { font-size:26px; } .bubble h2 { margin:0; font-size:21px; font-weight:900; }
+  .bubble .n { font-family:var(--hand); font-size:19px; color:var(--coral-d); margin-left:4px; }
+  .ch-sub { font-family:var(--hand); font-size:21px; color:var(--muted); }
+
+  /* polaroids */
+  .grid { columns:4 250px; column-gap:22px; padding:14px 4px 0; }
+  .pol { break-inside:avoid; display:block; margin:0 0 26px; background:#fff; padding:10px 10px 12px; border-radius:6px; position:relative;
+    box-shadow:0 12px 26px rgba(36,48,74,.13), 0 2px 4px rgba(36,48,74,.06); transform:rotate(var(--r,0deg)); transition:transform .25s ease, box-shadow .25s ease; cursor:zoom-in; border:0; width:100%; text-align:left; font:inherit; color:inherit; }
+  .pol:hover, .pol:focus-visible { transform:rotate(0deg) translateY(-6px) scale(1.02); box-shadow:0 22px 40px rgba(36,48,74,.2); z-index:2; outline:none; }
+  .pol img { display:block; width:100%; height:auto; border-radius:3px; background:#EEF3F8; }
+  .grid.few { columns:auto; display:flex; flex-wrap:wrap; gap:0 26px; align-items:flex-start; }
+  .grid.few .pol { width:270px; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+  @media (max-width:760px) { .pair { grid-template-columns:1fr; } }
+  .pol .cap { font-family:var(--hand); font-size:19px; line-height:1.25; margin:9px 4px 0; color:#3A4560; }
+  .pol .place { display:block; font-family:"Pretendard","Malgun Gothic","Segoe UI",sans-serif; font-size:11.5px; font-weight:700; color:var(--coral-d); margin-bottom:2px; letter-spacing:.2px; }
+  .pol::before { content:""; position:absolute; top:-11px; left:50%; width:86px; height:24px; transform:translateX(-50%) rotate(var(--tr,-3deg));
+    background:var(--tape,rgba(255,200,180,.75)); border-radius:2px; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+
+  /* yen note card inside Japan chapter */
+  .yen { break-inside:avoid; margin:0 0 26px; background:rgba(255,255,255,.88); border:2px dashed rgba(224,122,95,.45); border-radius:18px; padding:16px 18px; transform:rotate(1deg); }
+  .yen h3 { margin:0 0 4px; font-size:15.5px; font-weight:900; } .yen .s { font-size:12.3px; color:var(--muted); line-height:1.55; margin-bottom:10px; }
+  .yen table { width:100%; border-collapse:collapse; font-size:13px; }
+  .yen td { padding:6px 2px; border-bottom:1px dashed #F0D9CF; } .yen td:last-child { text-align:right; font-weight:800; }
+  .yen .foot { font-size:11.3px; color:var(--muted); margin-top:9px; line-height:1.5; }
+
+  /* bottom cloud bank + CTA */
+  .bank { position:relative; z-index:1; margin-top:30px; }
+  .bank svg { display:block; width:100%; height:150px; }
+  .cta { background:#fff; text-align:center; padding:6px 20px 40px; position:relative; z-index:1; }
+  .cta h3 { margin:0 0 6px; font-size:24px; font-weight:900; }
+  .cta p { margin:0 0 18px; color:var(--muted); font-size:14.5px; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:14px; font-weight:800; font-size:14.5px; text-decoration:none; margin:4px; }
+  .btn.main { background:var(--coral); color:#fff; box-shadow:0 10px 22px rgba(224,122,95,.35); } .btn.main:hover { background:var(--coral-d); }
+  .btn.sub { background:#FFF2EC; color:var(--coral-d); }
+  .cta .note { font-size:11.5px; color:#8C95A8; margin-top:16px; }
+
+  /* lightbox */
+  .lb { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; flex-direction:column; gap:14px;
+    background:rgba(30,40,62,.62); backdrop-filter:blur(8px); }
+  .lb.on { display:flex; }
+  .lb figure { margin:0; background:#fff; padding:12px 12px 16px; border-radius:8px; box-shadow:0 30px 60px rgba(0,0,0,.35); max-width:92vw; animation:pop .25s ease; }
+  @keyframes pop { from { transform:scale(.94); opacity:0; } to { transform:none; opacity:1; } }
+  .lb img { display:block; max-width:min(86vw, 1000px); max-height:76vh; border-radius:4px; }
+  .lb figcaption { font-family:var(--hand); font-size:23px; margin:10px 4px 0; color:#3A4560; }
+  .lb figcaption small { display:block; font-family:"Pretendard","Malgun Gothic",sans-serif; font-size:12.5px; font-weight:700; color:var(--coral-d); }
+  .lb button { all:unset; cursor:pointer; position:absolute; color:#fff; font-size:34px; width:54px; height:54px; display:grid; place-items:center; border-radius:50%; background:rgba(255,255,255,.14); }
+  .lb button:hover { background:rgba(255,255,255,.28); }
+  .lb .prev { left:22px; top:50%; } .lb .next { right:22px; top:50%; } .lb .close { right:22px; top:18px; font-size:26px; }
+  .lb .count { color:#fff; font-size:13px; font-weight:700; opacity:.85; }
+
+  @media (max-width:760px) { .hero h1 { font-size:32px; } header { flex-direction:column; align-items:flex-start; } .topnav .pill { flex-wrap:wrap; } }
+  @media (prefers-reduced-motion:reduce) { .cloud, .plane { animation:none; } .plane { display:none; } }
+</style>
+</head>
+<body class="ko">
+<div class="sun"></div>
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">☁️</div><div>
+      <b><span class="ko">여행 앨범</span><span class="en">Travel album</span></b>
+      <small><span class="ko">직접 다녀온 여행의 순간들</span><span class="en">Moments from trips I actually took</span></small>
+    </div></div>
+    <div id="nav"></div>
+  </header>
+
+  <section class="hero">
+    <div class="flight" aria-hidden="true">
+      <svg viewBox="0 0 1240 170" preserveAspectRatio="none"><path d="M -40 140 C 240 20, 520 160, 760 70 S 1180 30, 1300 90" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" opacity=".9"/></svg>
+      <div class="plane">✈️</div>
+    </div>
+    <span class="kick"><span class="ko">구름 따라, 다음 여행으로</span><span class="en">follow the clouds ~</span></span>
+    <h1><span class="ko">떠나고 싶은 마음은<br><span class="hl">사진 한 장</span>에서 시작돼요</span><span class="en">Wanderlust starts<br>with <span class="hl">a single photo</span></span></h1>
+    <p><span class="ko">제가 직접 다녀온 <b>5개 나라</b>의 <b>18장</b>입니다. 우동 한 그릇, 분수 앞의 밤, 1리터 맥주잔까지. 사진을 누르면 크게 볼 수 있어요.</span>
+       <span class="en"><b>18 photos</b> from <b>5 countries</b> I actually visited: a bowl of udon, a night by the fountain, a one-litre beer mug. Click any photo to see it large.</span></p>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <main id="chapters"></main>
+</div>
+
+<div class="bank" aria-hidden="true">
+  <svg viewBox="0 0 1440 150" preserveAspectRatio="none">
+    <path fill="#fff" opacity=".55" d="M0 90 Q 60 40 140 70 Q 190 20 270 55 Q 340 10 420 60 Q 500 25 560 70 Q 640 30 720 65 Q 800 15 880 60 Q 950 25 1020 68 Q 1100 20 1180 62 Q 1250 30 1320 66 Q 1390 40 1440 70 L1440 150 L0 150 Z"/>
+    <path fill="#fff" d="M0 115 Q 80 70 170 100 Q 240 60 320 95 Q 400 55 480 98 Q 560 62 650 100 Q 730 58 810 96 Q 890 60 970 100 Q 1050 64 1130 98 Q 1210 60 1290 98 Q 1370 70 1440 96 L1440 150 L0 150 Z"/>
+  </svg>
+</div>
+<section class="cta">
+  <h3><span class="ko">다음 사진은 일본에서 ✈️</span><span class="en">Next photo: Japan ✈️</span></h3>
+  <p><span class="ko">엔화가 쌀 때 같은 여행이 얼마나 가벼워지는지, 데이터로 확인해 보세요.</span><span class="en">See in the data how much lighter the same trip gets when the yen is cheap.</span></p>
+  <a class="btn main" id="toDash" href="dashboard.ko.html">📊 <span class="ko">엔저 대시보드 보기</span><span class="en">Open the weak-yen dashboard</span></a>
+  <a class="btn sub" id="toHome" href="index.html?lang=ko">🏠 <span class="ko">홈으로</span><span class="en">Back to home</span></a>
+  <div class="note"><span class="ko">사진 속 개인 정보(숙소 보드의 이름)는 가렸고, 사진의 위치 정보는 지웠습니다.</span><span class="en">Personal details (the name on the guesthouse board) are blurred, and location data is removed from the photos.</span></div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="photo">
+  <button class="close" aria-label="close">✕</button>
+  <button class="prev" aria-label="previous">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <div class="count" id="lbCount"></div>
+  <button class="next" aria-label="next">›</button>
+</div>
+
+<script>
+let LANG = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko";
+const T = (ko, en) => ({ ko, en });
+
+// 2026년 11월 월평균 원/100엔 (data/ab_test_plan.json의 최신 달과 같은 값) / Nov-2026 monthly average KRW per 100 JPY
+const FX100 = 844.6;
+
+const CHAPTERS = [
+  { id:"japan", em:"🗾", t:T("일본 · 가가와","Japan · Kagawa"), s:T("우동의 고장에서 먹고, 굽고, 쉬었던 날들","Days of eating, grilling and resting in udon country"), yen:true,
+    tape:"rgba(255,196,178,.8)", photos:[
+      ["kagawa-udon-shop", T("사누키 우동","Sanuki udon"), T("우동 가게 앞에서 잠깐 쉬어 가기","A quick rest outside the udon shop")],
+      ["kagawa-toriten-udon", T("가가와","Kagawa"), T("닭튀김 올린 우동 + 시원한 생맥주","Chicken-tempura udon + a cold draft beer")],
+      ["kagawa-yakiniku", T("야키니쿠","Yakiniku"), T("화로 위에서 굽는 호르몬 야키니쿠","Horumon yakiniku on the table grill")],
+      ["kagawa-yakiniku-menu", T("야키니쿠 식당","Yakiniku diner"), T("생맥주(중) ¥638, 원화로는 얼마?","Medium draft ¥638 — how much in won?")],
+      ["kagawa-teishoku", T("가가와","Kagawa"), T("생선 조림 정식, 된장국, 오이 절임","Simmered fish set, miso soup, pickles")],
+      ["kagawa-welcome", T("숙소","Guesthouse"), T("숙소 곰돌이의 환영 인사 (이름은 가렸어요)","A welcome from the guesthouse bear (name blurred)")],
+      ["kagawa-bath", T("숙소","Guesthouse"), T("하루의 끝은 일본식 욕조에서","Ending the day in a Japanese bathtub")],
+      ["japan-forest-shop", T("일본","Japan"), T("숲속 같은 캐릭터 숍 입구","A forest-themed character shop entrance")]
+    ]},
+  { id:"italy", em:"🏛️", t:T("이탈리아 · 로마","Italy · Rome"), s:T("2천 년 된 돌과 한밤의 분수","Two-thousand-year-old stone and a fountain at night"),
+    tape:"rgba(190,222,242,.85)", photos:[
+      ["rome-colosseum", T("로마 콜로세움","Colosseum, Rome"), T("구름까지 완벽했던 날의 콜로세움","The Colosseum on a perfect-cloud day")],
+      ["rome-colosseum-selfie", T("로마 콜로세움","Colosseum, Rome"), T("콜로세움 앞 셀카 한 장","A selfie in front of the Colosseum")],
+      ["rome-colosseum-selfie2", T("로마 콜로세움","Colosseum, Rome"), T("바람 많이 불던 날","A very windy day")],
+      ["rome-pasta", T("로마","Rome"), T("로마식 토마토 파스타와 레드 와인","Roman tomato pasta with red wine")],
+      ["rome-trevi", T("트레비 분수","Trevi Fountain"), T("밤의 트레비 분수 앞에서","By the Trevi Fountain at night")]
+    ]},
+  { id:"spain", em:"🌞", t:T("스페인","Spain"), s:T("그라나다 · 세비야 · 바르셀로나, 햇살 가득한 남쪽","Granada · Seville · Barcelona, the sunny south"),
+    tape:"rgba(255,226,150,.85)", photos:[
+      ["granada-alhambra", T("그라나다 알람브라","Alhambra, Granada"), T("사자의 정원, 열두 마리 사자 분수","Court of the Lions and its twelve-lion fountain")],
+      ["sevilla-setas", T("세비야","Seville"), T("메트로폴 파라솔(세타스)과 새파란 하늘","Metropol Parasol (Las Setas) under a deep blue sky")],
+      ["barcelona-sagrada", T("바르셀로나","Barcelona"), T("아직도 짓고 있는 사그라다 파밀리아","Sagrada Família, still under construction")]
+    ]},
+  { id:"portugal", em:"🌉", t:T("포르투갈 · 포르투","Portugal · Porto"), s:T("주황 지붕이 내려다보이는 다리 위","On the bridge above the orange rooftops"),
+    tape:"rgba(200,230,200,.85)", photos:[
+      ["porto-bridge", T("포르투","Porto"), T("동 루이스 1세 다리 위에서 엄지 척","Thumbs up on the Dom Luís I Bridge")]
+    ]},
+  { id:"germany", em:"🍺", t:T("독일","Germany"), s:T("브라스 밴드와 1리터 맥주잔","A brass band and a one-litre mug"),
+    tape:"rgba(222,205,240,.85)", photos:[
+      ["germany-beer", T("맥주 축제 텐트","Beer-festival tent"), T("1리터 맥주잔 들고 브이!","Peace sign with a one-litre mug!")]
+    ]}
+];
+const ALL = CHAPTERS.flatMap(c => c.photos.map(p => ({ src:p[0], place:p[1], cap:p[2] })));
+const ROT = [-2.4, 1.8, -1.2, 2.6, -2, 1.1, 2.2, -1.6];
+
+const won = y => Math.round(y * FX100 / 100 / 10) * 10;
+const YEN = [[T("생맥주(중)","Draft beer (medium)"),638],[T("생맥주(대)","Draft beer (large)"),990],[T("하이볼","Highball"),550],[T("우롱차","Oolong tea"),330]];
+
+function render() {
+  const ko = LANG === "ko"; const L = o => o[LANG];
+  document.body.className = LANG; document.documentElement.lang = LANG;
+  document.getElementById("toDash").href = ko ? "dashboard.ko.html" : "dashboard.html";
+  document.getElementById("toHome").href = `index.html?lang=${LANG}`;
+  document.getElementById("chips").innerHTML = CHAPTERS.map(c =>
+    `<a class="chip" href="#${c.id}">${c.em} ${L(c.t)} · ${c.photos.length}${ko ? "장" : ""}</a>`).join("");
+  let idx = 0;
+  const secs = CHAPTERS.map(c => {
+    const cards = c.photos.map((p, i) => {
+      const n = idx++; const r = ROT[n % ROT.length];
+      return `<button class="pol" data-i="${n}" style="--r:${r}deg;--tr:${-r * 1.4}deg;--tape:${c.tape}">
+        <img src="img/travel/${p[0]}.jpg" alt="${L(p[2])}" loading="lazy">
+        <div class="cap"><span class="place">📍 ${L(p[1])}</span>${L(p[2])}</div></button>`;
+    });
+    if (c.yen) cards.splice(4, 0, `<div class="yen">
+      <h3>💴 ${ko ? "사진 속 메뉴, 원화로 바꾸면?" : "That menu, in Korean won?"}</h3>
+      <div class="s">${ko ? `야키니쿠 집 음료판의 세금 포함 가격을 <b>100엔 = ${FX100}원</b>으로 바꿔 봤어요.` : `Tax-included prices from the yakiniku drinks menu at <b>100 yen = ${FX100} won</b>.`}</div>
+      <table>${YEN.map(([n, y]) => `<tr><td>${L(n)} · ¥${y}</td><td>${ko ? "약 " : "≈ "}${won(y).toLocaleString()}${ko ? "원" : " won"}</td></tr>`).join("")}</table>
+      <div class="foot">${ko ? "2026년 11월 월평균 환율로 계산한 예시입니다. 환율이 바뀌면 금액도 달라져요." : "Example at the November 2026 monthly average rate; the won amounts change with the rate."}</div></div>`);
+    return `<section class="chapter" id="${c.id}">
+      <div class="ch-head"><div class="bubble"><span class="em">${c.em}</span><h2>${L(c.t)}</h2><span class="n">${c.photos.length}${ko ? "장" : " photos"}</span></div>
+      <span class="ch-sub">${L(c.s)}</span></div>
+      <div class="grid${c.photos.length < 4 ? " few" : ""}">${cards.join("")}</div></section>`;
+  });
+  // 사진 1장짜리 나라는 나란히 / single-photo countries side by side
+  const html = []; for (let i = 0; i < CHAPTERS.length; i++) {
+    if (CHAPTERS[i].photos.length === 1 && CHAPTERS[i + 1] && CHAPTERS[i + 1].photos.length === 1) { html.push(`<div class="pair">${secs[i]}${secs[i + 1]}</div>`); i++; }
+    else html.push(secs[i]);
+  }
+  document.getElementById("chapters").innerHTML = html.join("");
+  document.querySelectorAll(".pol").forEach(b => b.onclick = () => openLb(+b.dataset.i));
+  if (lbOpen) showLb();
+}
+
+// lightbox
+const lb = document.getElementById("lb"); let cur = 0, lbOpen = false;
+function showLb() {
+  const p = ALL[cur];
+  document.getElementById("lbImg").src = `img/travel/${p.src}.jpg`;
+  document.getElementById("lbImg").alt = p.cap[LANG];
+  document.getElementById("lbCap").innerHTML = `<small>📍 ${p.place[LANG]}</small>${p.cap[LANG]}`;
+  document.getElementById("lbCount").textContent = `${cur + 1} / ${ALL.length}`;
+}
+function openLb(i) { cur = i; lbOpen = true; showLb(); lb.classList.add("on"); }
+function closeLb() { lbOpen = false; lb.classList.remove("on"); }
+const step = d => { cur = (cur + d + ALL.length) % ALL.length; showLb(); };
+lb.querySelector(".close").onclick = closeLb;
+lb.querySelector(".prev").onclick = e => { e.stopPropagation(); step(-1); };
+lb.querySelector(".next").onclick = e => { e.stopPropagation(); step(1); };
+lb.onclick = e => { if (e.target === lb) closeLb(); };
+document.addEventListener("keydown", e => { if (!lbOpen) return; if (e.key === "Escape") closeLb(); if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+
+// ☁️ clouds: several fluffy SVGs drifting at different heights and speeds
+(function () {
+  const shape = `<svg viewBox="0 0 220 110"><g fill="#fff"><circle cx="60" cy="70" r="34"/><circle cx="100" cy="50" r="42"/><circle cx="148" cy="62" r="34"/><circle cx="182" cy="78" r="24"/><rect x="34" y="70" width="160" height="34" rx="17"/></g></svg>`;
+  const sky = document.getElementById("sky");
+  const spec = [[6,260,.95,95],[18,180,.8,130],[34,320,.7,160],[52,150,.85,110],[66,240,.6,180],[80,200,.75,140],[12,120,.6,200],[44,210,.55,220],[90,280,.5,170]];
+  spec.forEach(([top, w, op, dur], i) => {
+    const d = document.createElement("div"); d.className = "cloud"; d.innerHTML = shape;
+    d.style.cssText = `top:${top}vh;width:${w}px;opacity:${op};animation-duration:${dur}s;animation-delay:${-(dur * ((i * 0.37) % 1)).toFixed(1)}s`;
+    sky.appendChild(d);
+  });
+})();
+
+render();
+TopNav.render(document.getElementById("nav"), "trip", LANG, l => { LANG = l; history.replaceState(null, "", `?lang=${l}${location.hash}`); render(); });
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 
 > A growth-analytics mini-project that overlays the KRW/JPY exchange rate with monthly Korean visitors to Japan (2015–2026) to answer **"a 10% cheaper yen → X% more Japan trips"** with a number. (Growth data analyst portfolio, 2-day project, Dec 10–11, 2026)
 
-🌐 **Live site:** [https://cheesecat20215.github.io/weak-yen-japan-travel/](https://cheesecat20215.github.io/weak-yen-japan-travel/) (Home · Dashboard · Architecture · Roadmap · Competition · A/B test · Tech explained, EN/KO)
+🌐 **Live site:** [https://cheesecat20215.github.io/weak-yen-japan-travel/](https://cheesecat20215.github.io/weak-yen-japan-travel/) (Home · Dashboard · Architecture · Roadmap · Competition · Travel album · Tech explained, EN/KO)
 
 ## 🎯 Purpose
 
@@ -102,7 +102,7 @@ dashboard/            HTML dashboards (EN/KO) + template.html
 - Reading: the direction (cheaper yen, more visitors) holds in every window. The size depends on the window, so the +16% in the talk is at the upper end; a conservative figure is **about +13%**. Details are in [learning notes 17–18](LEARNING.md).
 ## 🧪 A/B test design
 
-💡 **In plain words:** an experiment that tests the finding 'people react to a weak yen in the same month' as an actual marketing action. Design doc: [docs/AB_TEST.md](docs/AB_TEST.md) · dashboard page: [dashboard/abtest.html](dashboard/abtest.html) (sample size calculator, weak-yen zone chart, decision rules)
+💡 **In plain words:** an experiment that tests the finding 'people react to a weak yen in the same month' as an actual marketing action. Design doc: [docs/AB_TEST.md](docs/AB_TEST.md)
 
 | Item | Detail |
 |---|---|
@@ -123,7 +123,7 @@ Compute: `python analysis/ab_test_plan.py` → `data/ab_test_plan.json`, `docs/i
 - ⚔️ **Competition & viability**: [dashboard/competition.html](dashboard/competition.html). Real competitors (Toss, Travel Wallet, Google Flights …), a positioning map, whether a solo builder can ship it (legal and business requirements), affiliate revenue math, and five fixes. Verdict: weak as a business so far, strong as a portfolio
 - 📖 **Tech explained**: [dashboard/learn.html](dashboard/learn.html). Embeds the real architecture diagrams, with a flow script that follows the diagram numbers, 31 tool cards (🧩 what · 🍳 analogy · 🔧 in this project · 💰 cost · 🎤 interview line) and a 12-term glossary
 - 🎙️ **Presentation script**: [docs/PRESENTATION.md](docs/PRESENTATION.md). Home → dashboard → competition, about 8–9 minutes, with on-screen cues, likely questions and a checklist
-- 💰 Amounts on every page are highlighted in yellow. The top-right menu on every page links Home, Dashboard, Architecture, Roadmap, Competition, A/B test and Tech explained
+- 💰 Amounts on every page are highlighted in yellow. The top-right menu on every page links Home, Dashboard, Architecture, Roadmap, Competition, Travel album and Tech explained
 - 🏗️ **Architecture** (single file, EN/KO toggle): [dashboard/architecture.html](dashboard/architecture.html). 7 tabs: today (v1) → as a service (AWS + MariaDB) → app → tech stack (21 tools: purpose, why chosen, alternatives) → security (five layers) → why (8 design decisions) → ops & cost. Each diagram has a reading-order panel and a ▶ walkthrough that steps through the flow; every box shows a 💰 monthly or per-use cost, and each tab shows a monthly min–max (today $0 → as a service $20–100)
 - 🚀 **Roadmap**: [dashboard/roadmap.html](dashboard/roadmap.html). 12 improvements ranked by impact × effort, phased timeline, growth-funnel metrics
 - Rebuild: `analysis/analyze.ps1` → `analysis/build_dashboard.ps1` (PowerShell only)
