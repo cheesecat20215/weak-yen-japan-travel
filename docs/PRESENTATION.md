@@ -93,29 +93,28 @@
 
 💡 In plain words: follow the screens through the eyes of one person thinking about a Japan trip next month.
 
-> Now let's use it. The user is **an office worker thinking about a trip to Japan next month**. They have one question: **"Is now a good time to go?"**
+> Now let's use it. The user is **a growth analyst on a travel platform**. Their question: **"How much, and when, did the weak yen move Japan demand?"**
 
-🖱️ Press → for **04 Dashboard demo** → step ① "Check today's yen" on the left (the live home page on the right)
+🖱️ Press → for **04 Dashboard demo** → step ① "Answer first · home" on the left (the live home page on the right)
 
-> On the home page, **today's yen** is on the right. Today 100 yen is **819 won**, **12.6% cheaper than the five-year average**.
-> Below it, past elasticity is applied to today's rate as a reference, shown with its **95% range**. **It is not a forecast.**
+> The answer is on the home page: **when the yen got 10% cheaper, Korean visitors to Japan rose about 16%.** The elasticity is −1.40.
 
 🖱️ Click step ② "Is it real? Scatter"
 
-> If they wonder "do people really travel more when it's cheap?", they look at the chart below. Each dot is a month: **the cheaper the yen got, the more Japan trips grew.** The correlation is −0.78.
+> To check it's real, look at the scatter below. Each dot is a month: **the cheaper the yen, the faster Japan trips grew.** The correlation is −0.78, with under a 0.1% chance of this by luck.
 
-🖱️ Click step ③ "Dashboard · growth split"
+🖱️ Click step ③ "Where from? Growth split"
 
 > The dashboard splits this growth to show **where it came from**. Japan trips equal all trips abroad times Japan's share, and **about 90% of this year's gain came from share, not the market**.
 
-🖱️ Click step ④ "Lag chart" (the chart on the right is outlined)
+🖱️ Click step ④ "When? Timing" (the chart on the right is outlined)
 
-> Their second question is **"when?"** The lag chart shows that **the reaction is strongest in the same month** and fades after that. So to measure an effect, look at **a 0–2 month window**.
+> Next, **"when?"** **The reaction is strongest in the same month** and fades after that. So to measure an effect, look at **a 0–2 month window**.
 
-🖱️ Click step ⑤ "What-if slider" → slowly move the slider on the right to the left
+🖱️ Click step ⑤ "Always? Robustness"
 
-> Finally, they move the slider. If the yen gets cheaper, the visitor change implied by past patterns **updates instantly, with its 95% range**.
-> So in three clicks this user has an answer: **home says "it's cheap now", the chart says "people really do go", and the slider says "this is how much difference it makes".**
+> Finally, **"is it always true?"** Before 2019 the elasticity was **not distinguishable from zero**, and since 2025 alone it has weakened to −1.18.
+> So the conclusion carries **a condition: since 2024, same month**. How much → is it real → where from → when → always: five clicks, and the answer is laid out.
 
 ---
 
@@ -157,7 +156,7 @@
 | Why 819 won in one place and 844.6 won in another? | 819 is **today's daily rate**; 844.6 is the **November monthly average** used in the analysis. Stating the basis more clearly on each screen is still on my list. |
 | Is the data really automatic? | Yes. **GitHub Actions calls the Bank of Korea API every weekday at 18:00.** Visitor statistics come out late, so those are manual. |
 | So did the project fail? | The result is **confirming with data, before building anything,** that it's still weak as a business. Saving time and money with that call is part of a growth analyst's job. |
-| What would you measure next? | Step-by-step conversion on the landing page: **visit → use slider → sign up for alerts → click alert → affiliate booking**, fixing the biggest drop first. |
+| What would you measure next? | Step-by-step conversion on the landing page: **visit → explore the dashboard → sign up for alerts → click alert → affiliate booking**, fixing the biggest drop first. |
 
 ---
 
@@ -166,7 +165,7 @@
 - [ ] Open the **🎤 Talk screen (talk.html)** in **Korean**, browser zoom 100%, full screen (F11)
 - [ ] Check the menu shows **🎤 Talk** (if not, press Ctrl + F5)
 - [ ] Check that the dashboard charts load (charts need internet)
-- [ ] Move the slider once beforehand
+- [ ] Check beforehand that dashboard chart ④ (robustness) shows
 - [ ] In 05 Retrospective, open both 🔍 Show panels once beforehand (Esc closes them)
 - [ ] Short on time: skip card 4 (market) in ③ and the trend-chart line in ④ (saves about 25 s)
 - [ ] Time to spare: show the competitor table in ③ for 10 more seconds

@@ -223,3 +223,21 @@
 - The KPIs are split by role too: **outcome** (Japan trips) · **growth driver** (share) · **sensitivity** (elasticity with a 95% range) · **leading indicator** (today's rate).
 
 🎤 **Interview line:** "When I split Japan travel into market × share, about 90% of the 2026 gain came from share, so I proposed tracking share as its own KPI."
+
+## 22. Dashboard design: one widget = one question
+
+💡 **In plain words:** a dashboard is a **list of questions**, not a pile of charts. Each widget's title states the question it answers, and no number appears twice.
+
+| Widget | Question | One-line answer |
+|---|---|---|
+| 📌 Three KPIs | Where are we now? | Outcome (Japan trips) · growth driver (share) · sensitivity (elasticity) |
+| ① Correlation chart | How much? | Cheaper-yen months +27.7% vs pricier +9.3% |
+| ② Growth split | Where from? | Share gains drove 2026 |
+| ③ Lag chart | When? | Peak in the same month; measure within 0–2 months |
+| ④ Elasticity by period | Always? | Not distinguishable from 0 before 2019 → period-specific |
+
+- **Overlap check:** write down every number; if one appears twice, keep it in one place. Put questions, not numbers, in titles.
+- **The robustness chart (④)** shows first where my conclusion could be wrong. If a 95% range bar crosses 0, I can't claim a relationship for that period.
+- I removed the forecasting tool (the what-if slider), because it could look like applying a past relationship straight to the future.
+
+🎤 **Interview line:** "I designed the dashboard around four questions (how much, where from, when, always?) with one answer per widget, and the last widget shows the periods where my conclusion doesn't hold."

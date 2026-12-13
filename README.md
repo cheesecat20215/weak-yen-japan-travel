@@ -6,11 +6,24 @@
 
 🌐 **Live site:** [https://cheesecat20215.github.io/weak-yen-japan-travel/](https://cheesecat20215.github.io/weak-yen-japan-travel/) (Home · Talk · Dashboard · Architecture · Roadmap · Insights · Retro · Travel album · Tech explained, EN/KO)
 
+## ⚡ 30-second summary (growth analytics portfolio)
+
+| | |
+|---|---|
+| ❓ **Question** | When the yen gets cheaper, **how much, where from and when** does Japan travel demand grow, and does it **always** hold? |
+| 🔢 **Answer** | Yen −10% ↔ Korean visitors to Japan **+16%** (elasticity −1.40, 95% range −1.81 to −0.99, 30 months) |
+| 🧩 **Where from** | Split Japan trips = market × Japan's share → **about 90%** of the Jan–Sep 2026 gain came from share |
+| ⏱️ **When** | Strongest in the same month → measure effects within **0–2 months** |
+| 🧪 **Always?** | Not distinguishable from 0 in 2016–2019; weaker since 2025 (−1.18) → the result is **period-specific** |
+| 🛠️ **What I did** | Collected and cleaned three public datasets → log-difference regression and correlation tests → **reproduced 18 metrics independently in SQL and Python** → one-screen dashboard · A/B test design · weekday auto-refresh (GitHub Actions) |
+
+💡 **In plain words:** each dashboard widget answers one question, and no number is shown twice.
+
 ## 🎯 Purpose
 
 - Test the claim "the weak yen made Japan trips explode" as an **exchange-rate elasticity**.
 - Separate non-FX shocks (2019 boycott, COVID, visa-free reopening) and seasonality.
-- Ship an HTML dashboard a travel-app growth manager can use to time promotion budgets.
+- Build an analysis dashboard with **KPIs split by role**: outcome (Japan trips) · growth driver (share) · sensitivity (elasticity) · leading indicator (FX).
 
 💡 **In plain words:** "When the exchange rate moves 1%, by what % do Japan trips move?"
 
@@ -79,7 +92,7 @@ dashboard/            HTML dashboards (EN/KO) + template.html
 1. **What:** since 2024, months when the yen was 10% cheaper than a year earlier saw about 16% more Japan trips. 2025+ alone gives an elasticity of −1.18, same direction.
 2. **Why:** in 2016–2019 there was almost no link (elasticity −0.41, not significant) — **low-cost carrier expansion** drove growth then. The boycott (−62%) and COVID were far bigger shocks than FX.
 3. **So what:** share elasticity is −0.68, so **about half the weak-yen effect is demand switching from other destinations to Japan**.
-4. **Now what:** the response peaks in the same month and falls below half by month 6. Travel apps should run Japan promotions **without delay** in weak-yen periods and expect softer demand for other destinations (e.g. Southeast Asia) then.
+4. **Now what:** the response peaks in the same month and falls below half by month 6. So ① track **Japan's share as its own KPI**, ② measure FX-related experiments and campaigns in a **0–2 month window**, and ③ state the **period condition** ("since 2024") with the result.
 
 ⚠️ Association, not proof of causation. Methods and limits are in the [learning notes](LEARNING.md).
 
@@ -117,7 +130,7 @@ Compute: `python analysis/ab_test_plan.py` → `data/ab_test_plan.json`, `docs/i
 ## 🖥️ Dashboard
 
 - [dashboard/dashboard.html](dashboard/dashboard.html) (English) · [dashboard/dashboard.ko.html](dashboard/dashboard.ko.html) (Korean)
-- 📊 **Simplified one-screen layout**: one line of three numbers (Korean visitors · FX elasticity · 100 JPY today) → a 2×2 of ① yen discount ↔ visitor growth · ② **growth split** (Japan trips = all trips abroad × Japan share; about 90% of the Jan–Sep 2026 gain came from share) · ③ response timing (0–2 months) · 🔧 what-if (95% range). Sources, method and limits sit in a fold-out at the bottom
+- 📊 **Four questions = four widgets (one screen)**: three KPIs (Korean visitors 8.07M +22.1% · Japan share 36.6% +6.0%p · FX elasticity −1.40) → ① **How much?** yen discount ↔ visitor growth · ② **Where from?** growth split (market vs share) · ③ **When?** response timing (0–2 months) · ④ **Always?** elasticity by period with 95% ranges. Each number appears once; sources, method and limits sit in a fold-out at the bottom
 - 📈 **Is it real? (correlation test)**: Home shows a 30-month scatter + correlation r = −0.78, the p-value and a cheaper-yen vs pricier-yen month comparison; the dashboard's first chart overlays visitor-change bars and a yen-discount line to show whether they rise and fall together
 - 📑 **Slides & documents**: [slides](docs/presentation_weak-yen_en.pptx) (15 slides, script in speaker notes) · [presentation script](docs/presentation_script_en.docx) · [tech explained](docs/tech_explained_en.docx). Upload to Google Drive to open them as Google Slides/Docs. Rebuild: `analysis/build_slides.ps1` · `analysis/build_docs.ps1`
 - 🏠 **Home**: [dashboard/index.html](dashboard/index.html). The question and answer (yen −10% ↔ visitors +16%, with the elasticity's 95% range) + today's yen (auto-refreshed on weekdays, with past elasticity applied) → **four findings** (how much · when · where from · always?) → the scatter check → a one-line data summary → where to go next. Regenerated with the latest FX every weekday

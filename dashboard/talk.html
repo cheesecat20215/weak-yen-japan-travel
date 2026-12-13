@@ -277,12 +277,12 @@
       <div class="demo">
         <div class="scen">
           <div class="persona">
-            <div class="e"><span class="ko">사용자 시나리오</span><span class="en">USER SCENARIO</span></div>
-            <div class="h"><span class="ko">다음 달 일본 여행을 고민하는 직장인<br>"<span class="y">지금 가도 될까?</span>"</span><span class="en">An office worker eyeing a Japan trip next month:<br>"<span class="y">Is now a good time?</span>"</span></div>
+            <div class="e"><span class="ko">사용자 시나리오 · 그로스 분석</span><span class="en">USER SCENARIO · GROWTH ANALYSIS</span></div>
+            <div class="h"><span class="ko">여행 플랫폼 그로스팀 분석가<br>"<span class="y">엔저가 일본 수요를 얼마나, 언제 움직였나?</span>"</span><span class="en">A growth analyst on a travel platform:<br>"<span class="y">How much, and when, did the weak yen move Japan demand?</span>"</span></div>
             <p><span class="ko">💡 왼쪽 단계를 누르면 오른쪽 실제 화면이 그 자리로 이동합니다.</span><span class="en">💡 Click a step; the live page on the right jumps there.</span></p>
           </div>
           <div id="dsteps" style="display:flex;flex-direction:column;gap:7px"></div>
-          <div class="ans"><span class="ko">✅ 세 번의 클릭으로 답: 홈에서 <b>"지금 싸다"</b> → 그래프에서 <b>"실제로 많이 간다"</b> → 슬라이더에서 <b>"이만큼 차이 난다"</b></span><span class="en">✅ An answer in three clicks: home says <b>"it's cheap now"</b> → the chart says <b>"people really go"</b> → the slider says <b>"this much difference"</b></span></div>
+          <div class="ans"><span class="ko">✅ 다섯 번의 클릭으로: <b>얼마나</b>(+16%) → <b>진짜인가</b>(r −0.78) → <b>어디서</b>(점유율) → <b>언제</b>(0~2개월) → <b>언제나</b>(기간 한정)</span><span class="en">✅ Five clicks: <b>how much</b> (+16%) → <b>is it real</b> (r −0.78) → <b>where from</b> (share) → <b>when</b> (0–2 months) → <b>always</b> (period-specific)</span></div>
         </div>
         <div class="browser">
           <div class="bar">
@@ -456,17 +456,17 @@ const COLS = [
     [T("+16% 하나를 <b>13~16% 범위</b>로","One +16% became a <b>13–16% range</b>"), T("시작 달 18가지, 18개월 굴린 창, 회복 추세 모델로 점검","18 start months, rolling 18-month windows, a recovery-trend model")],
     [T("아이디어를 <b>A/B 테스트 설계서</b>로","The idea became an <b>A/B test design</b>"), T("주 지표·가드레일·그룹당 80,638명·결정 규칙을 미리 적었다","Primary metric, guardrails, 80,638 per group, decision rules up front"), "ab"]]},
   { c:"#5B6EA8", bg:"#ECEFF8", t:T("🚀 다음에 해볼 것","🚀 What's next"), items:[
-    [T("<b>랜딩 페이지 100명</b>, 방문 → 예약 단계별 전환율","<b>100-person landing page</b>, visit → booking conversion"), T("방문 → 슬라이더 → 알림 신청 → 클릭 → 예약, 가장 많이 빠지는 단계부터","Visit → slider → alert sign-up → click → booking; fix the biggest drop first")],
+    [T("<b>랜딩 페이지 100명</b>, 방문 → 예약 단계별 전환율","<b>100-person landing page</b>, visit → booking conversion"), T("방문 → 대시보드 탐색 → 알림 신청 → 클릭 → 예약, 가장 많이 빠지는 단계부터","Visit → dashboard use → alert sign-up → click → booking; fix the biggest drop first")],
     [T("<b>총 여행비 지수</b>: 환율 + 항공 + 숙소","<b>Total trip cost index</b>: FX + flights + hotels"), T("여행자가 궁금한 건 환율이 아니라 '전체로 얼마나 싸냐'","Travellers care about the whole trip, not just FX")],
     [T("<b>대조군 비교</b>(대만·홍콩 방일객)로 인과에 더 가깝게","<b>Control-group comparison</b> (Taiwan, Hong Kong) toward causation"), T("같은 엔저를 겪은 다른 나라와 비교하는 '차이의 차이(DiD)'","Difference-in-differences against markets facing the same yen")]]}
 ];
 
 const DEMO = [
-  { p:"home", sel:null, t:T("오늘의 엔화 확인","Check today's yen"), d:T("100엔 = 819원, 5년 평균보다 12.6% 쌈 → \"지금 싸다\"","100 yen = 819 won, 12.6% below the 5-year average → \"cheap now\"") },
-  { p:"home", sel:"#sc", t:T("진짜 그런가? 산점도","Is it real? Scatter"), d:T("점 하나 = 한 달. 엔화가 싼 달일수록 일본행↑ (상관 −0.78)","Each dot is a month: cheaper yen, more trips (r = −0.78)") },
-  { p:"dash", sel:"#c2t", t:T("대시보드 · 성장 분해","Dashboard · growth split"), d:T("방일 = 해외여행 × 일본 점유율. 올해 증가는 대부분 점유율","Trips = all trips abroad × Japan share; this year's gain is mostly share") },
-  { p:"dash", sel:"#c3t", t:T("시차 차트 · 언제?","Lag chart · when?"), d:T("같은 달 반응이 가장 큼 → 효과는 0~2개월 창으로 측정","Strongest in the same month → measure effects in a 0–2 month window") },
-  { p:"dash", sel:"#slider", t:T("What-if 슬라이더","What-if slider"), d:T("환율을 움직이면 과거 탄력성 기준 변화와 95% 범위가 바뀜 (예측 아님)","Move FX: the change and its 95% range update (not a forecast)") }
+  { p:"home", sel:null, t:T("결론 먼저 · 홈","Answer first · home"), d:T("첫 화면: 엔화 10%↓ ↔ 방일 +16% (탄력성 −1.40)","Front page: yen −10% ↔ visitors +16% (elasticity −1.40)") },
+  { p:"home", sel:"#sc", t:T("진짜인가? 산점도","Is it real? Scatter"), d:T("30개월을 한 달씩: r = −0.78, 우연일 확률 0.1% 미만","30 months, one dot each: r = −0.78, under 0.1% chance by luck") },
+  { p:"dash", sel:"#c2t", t:T("어디서? 성장 분해","Where from? Growth split"), d:T("방일 = 해외여행 × 점유율. 2026년 증가는 대부분 점유율","Trips = all trips abroad × share; 2026's gain is mostly share") },
+  { p:"dash", sel:"#c3t", t:T("언제? 반응 시점","When? Timing"), d:T("같은 달 반응이 가장 큼 → 효과 측정 창은 0~2개월","Strongest in the same month → measure within 0–2 months") },
+  { p:"dash", sel:"#c4t", t:T("언제나? 견고성 점검","Always? Robustness"), d:T("2019년 전엔 0과 구분 안 됨 → 결론에 기간 조건을 붙인다","Not distinguishable from 0 before 2019 → state the period") }
 ];
 
 const N = 5;

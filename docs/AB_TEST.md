@@ -137,7 +137,7 @@ The analysis says the response is strongest in the same month, so it's tempting 
 💡 **In plain words:** with no users, an A/B test isn't possible. Knowing that from the numbers in advance is a skill too.
 
 - Splitting 100 landing-page sign-ups into two groups of 50, with a 20% alert click-through, could only detect a difference of **+129%** relative or more. In practice an A/B test is impossible.
-- So for now I'll only **measure the funnel** (visit → use the slider → sign up for alerts → click an alert → affiliate booking) to see where people drop off, and use this design **after partnering with a travel app or OTA, or once there are tens of thousands of users**.
+- So for now I'll only **measure the funnel** (visit → explore the dashboard → sign up for alerts → click an alert → affiliate booking) to see where people drop off, and use this design **after partnering with a travel app or OTA, or once there are tens of thousands of users**.
 
 ## 10. Risks and mitigations
 
