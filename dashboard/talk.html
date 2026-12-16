@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>엔저 여행 — 발표 / Talk</title>
-<script src="nav.js?v=20261211-wrap"></script>
+<script src="nav.js?v=20261216b"></script>
 <style>
   :root { --teal:#1F7A74; --coral:#C2553D; --mustard:#D9A520; --navy:#2B3A55; --ink:#1F2A2A; --muted:#5B6866; --dim:#8A9592; --line:#E1E6E3; --soft:#F3F6F3; }
   * { box-sizing:border-box; }
@@ -74,7 +74,7 @@
   .chk .kpi .v { font-size:24px; }
 
   /* insights */
-  .ins { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; flex:1; min-height:0; }
+  .ins { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; flex:1; min-height:0; }
   .in { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 17px; display:flex; flex-direction:column; gap:10px; }
   .in.top { border:2px solid var(--teal); }
   .in .k { font-size:11.5px; font-weight:800; color:var(--dim); }
@@ -116,7 +116,7 @@
 
   /* retro */
   .rtop { display:grid; grid-template-columns:1.25fr 1fr; gap:12px; }
-  .cols { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; flex:1; min-height:0; }
+  .cols { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; flex:1; min-height:0; }
   .col { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 17px; border-top:5px solid var(--c); }
   .col h2 { margin:0 0 4px; font-size:17px; font-weight:900; }
   .it { display:grid; grid-template-columns:24px 1fr; gap:9px; padding:13px 0; border-top:1px dashed #E8ECEA; font-size:14.2px; line-height:1.5; color:#33413F; }
@@ -219,7 +219,6 @@
         </div>
         <div class="card" style="display:flex;flex-direction:column">
           <h2>🎯 <span class="ko">그래서 세운 두 질문</span><span class="en">So, two questions</span></h2>
-          <p class="easy"><span class="ko">💡 쉽게 말해: <b>크기</b>를 알면 예산을, <b>타이밍</b>을 알면 시기를 정할 수 있다.</span><span class="en">💡 In plain words: the <b>size</b> sets the budget, the <b>timing</b> sets the date.</span></p>
           <div class="qs" style="flex:1">
             <div class="qq"><div class="k">Q1</div><div class="h"><span class="ko">얼마나 늘었나?</span><span class="en">How much?</span></div><p><span class="ko">엔화가 1% 싸질 때 방문객은 몇 % 늘까</span><span class="en">How many % more visitors per 1% cheaper yen</span></p></div>
             <div class="qq c"><div class="k">Q2</div><div class="h"><span class="ko">언제 반응하나?</span><span class="en">When?</span></div><p><span class="ko">같은 달? 몇 달 뒤?</span><span class="en">The same month, or months later?</span></p></div>
@@ -251,13 +250,7 @@
         <div class="meth">
           <div class="m"><div class="k">STEP 1</div><h3><span class="ko">작년 같은 달과 비교</span><span class="en">Compare with the same month last year</span></h3><p><span class="ko">방문객·환율 모두 <b>전년 동월 대비 변화율</b>로 바꿨다.</span><span class="en">Both visitors and FX became <b>year-over-year changes</b>.</span></p><div class="why"><span class="ko">왜? 여름·연휴마다 여행이 늘어서, 전월 대비로 보면 계절이 섞인다.</span><span class="en">Why? Travel rises every summer and holiday; month-on-month mixes in seasonality.</span></div></div>
           <div class="m" style="border-top-color:var(--coral)"><div class="k" style="color:var(--coral)">STEP 2</div><h3><span class="ko">분석 구간 고르기</span><span class="en">Choose the window</span></h3><p><span class="ko"><b>2024년 4월 ~ 2026년 9월, 30개월</b>. 노재팬(−62%)과 코로나(월 10명) 구간은 뺐다.</span><span class="en"><b>Apr 2024 – Sep 2026, 30 months</b>. The boycott (−62%) and COVID (10 visitors a month) are excluded.</span></p><div class="why"><span class="ko">왜? 그 시기엔 환율과 상관없이 여행이 무너졌다.</span><span class="en">Why? Travel collapsed then regardless of the exchange rate.</span></div></div>
-          <div class="m" style="border-top-color:var(--mustard)"><div class="k" style="color:#8A6300">STEP 3</div><h3><span class="ko">탄력성 계산</span><span class="en">Calculate the elasticity</span></h3><p><span class="ko">환율이 1% 변할 때 방문객이 몇 % 변하나. 로그 회귀로 <b>−1.40</b>, 시차 0~6개월도 확인.</span><span class="en">% change in visitors per 1% FX change. Log regression gives <b>−1.40</b>; lags 0–6 months checked too.</span></p><div class="why"><span class="ko">왜? '얼마나'와 '언제'에 숫자로 답하려고.</span><span class="en">Why? To answer 'how much' and 'when' with numbers.</span></div></div>
-        </div>
-        <div class="chk" style="margin-top:12px">
-          <div class="kpi"><div class="t"><span class="ko">SQL·Python 재현</span><span class="en">SQL + Python reproduction</span></div><div class="v nomoney">18/18<small><span class="ko">일치</span><span class="en">match</span></small></div></div>
-          <div class="kpi"><div class="t"><span class="ko">견고성 점검</span><span class="en">Robustness runs</span></div><div class="v nomoney">13~16<small>%</small></div></div>
-          <div class="kpi"><div class="t"><span class="ko">분석 기간</span><span class="en">Window</span></div><div class="v nomoney">30<small><span class="ko">개월</span><span class="en">months</span></small></div></div>
-          <div class="kpi"><div class="t"><span class="ko">운영 비용</span><span class="en">Running cost</span></div><div class="v nomoney">0<small><span class="ko">원 / 월</span><span class="en">won / month</span></small></div></div>
+          <div class="m" style="border-top-color:var(--mustard)"><div class="k" style="color:#8A6300">STEP 3</div><h3><span class="ko">탄력성 계산</span><span class="en">Calculate the elasticity</span></h3><p><span class="ko">환율이 1% 변할 때 방문객이 몇 % 변하나. <b>로그 회귀</b>로 재고, 시차 0~6개월도 확인.</span><span class="en">% change in visitors per 1% FX change, via <b>log regression</b>; lags 0–6 months checked too.</span></p><div class="why"><span class="ko">왜? '얼마나'와 '언제'에 숫자로 답하려고.</span><span class="en">Why? To answer 'how much' and 'when' with numbers.</span></div></div>
         </div>
       </div>
     </section>
@@ -267,7 +260,7 @@
       <div class="ins" id="ins"></div>
       <div class="comp">
         <span style="font-size:22px">⚔️</span>
-        <span><span class="ko"><b>경쟁 분석 한 줄:</b> 환율 알림은 토스·트래블월렛이 이미 <b>무료로, 환전까지</b> 해 준다. 비어 있는 자리는 <b>환율 + 항공 + 숙소를 합친 총 여행비 지수</b>. 서비스를 실제로 시작할 때의 이야기라, 자세한 내용은 따로 정리했다.</span><span class="en"><b>Competition in one line:</b> Toss and Travel Wallet already give FX alerts <b>for free, with exchange included</b>. The open space is a <b>total trip cost index (FX + flights + hotels)</b>. That matters only once a service launches, so the details live on their own page.</span></span>
+        <span><span class="ko"><b>경쟁:</b> 환율 알림은 토스·트래블월렛이 이미 무료로 한다. 빈자리는 <b>환율 + 항공 + 숙소 총 여행비 지수</b>.</span><span class="en"><b>Competition:</b> Toss and Travel Wallet already offer free FX alerts. The gap is a <b>total trip cost index (FX + flights + hotels)</b>.</span></span>
         <a class="btn go" id="toComp" href="competition.html?lang=ko">💡 <span class="ko">경쟁 분석 자세히</span><span class="en">Competition details</span> →</a>
       </div>
     </section>
@@ -282,7 +275,6 @@
             <p><span class="ko">💡 왼쪽 단계를 누르면 오른쪽 실제 화면이 그 자리로 이동합니다.</span><span class="en">💡 Click a step; the live page on the right jumps there.</span></p>
           </div>
           <div id="dsteps" style="display:flex;flex-direction:column;gap:7px"></div>
-          <div class="ans"><span class="ko">✅ 다섯 번의 클릭으로: <b>얼마나</b>(+16%) → <b>진짜인가</b>(r −0.78) → <b>어디서</b>(점유율) → <b>언제</b>(0~2개월) → <b>언제나</b>(기간 한정)</span><span class="en">✅ Five clicks: <b>how much</b> (+16%) → <b>is it real</b> (r −0.78) → <b>where from</b> (share) → <b>when</b> (0–2 months) → <b>always</b> (period-specific)</span></div>
         </div>
         <div class="browser">
           <div class="bar">
@@ -303,7 +295,6 @@
         <div class="dark" style="padding:16px 22px">
           <div class="e"><span class="ko">한 줄 회고</span><span class="en">IN ONE LINE</span></div>
           <div class="q" style="font-size:21px;margin:6px 0 6px"><span class="ko">숫자를 <span class="y">재는 것</span>보다, 그 숫자로 <span class="g">할지 말지 정하는 것</span>이 분석이었다</span><span class="en">Measuring the number was the easy part; <span class="g">deciding what to do with it</span> was the analysis</span></div>
-          <p><span class="ko">💡 쉽게 말해: "+16%"보다 <b>언제 맞고 언제 안 맞는지</b>, <b>지금 만들어도 되는지</b>를 따진 과정이 더 큰 배움이었다.</span><span class="en">💡 In plain words: more than "+16%", the lesson was <b>when it holds</b> and <b>whether to build now</b>.</span></p>
         </div>
         <div class="mic">
           <div class="k">🎤 <span class="ko">면접 한 줄</span><span class="en">Interview line</span></div>
@@ -402,7 +393,6 @@ check[<span class="s">"match"</span>] = [abs(a - b) &lt;= 1e-3 * max(1, abs(a))
               <div><b>⚠️ <span class="ko">일본만 늘고 전체 예약은 그대로</span><span class="en">Japan up, total bookings flat</span></b><span class="ko">다른 여행지에서 옮겨 온 것뿐 → 보류</span><span class="en">Demand merely shifted → hold</span></div>
               <div><b>❌ <span class="ko">차이 없음</span><span class="en">No difference</span></b><span class="ko">도입 안 함. 이것도 의미 있는 결과</span><span class="en">Don't roll out; still a useful result</span></div>
             </div>
-            <div class="honest"><span class="ko">🙋 <b>정직한 결론:</b> 지금 사용자는 0명. 100명 랜딩 페이지로는 <b>+129% 이상</b> 차이만 잡힌다 → 지금은 A/B 대신 <b>퍼널 측정부터</b>.</span><span class="en">🙋 <b>Honest conclusion:</b> users today: 0. A 100-person landing page could only detect <b>+129% or more</b> → measure the <b>funnel first</b>, not an A/B test.</span></div>
             <a class="btn" style="align-self:flex-start" target="_blank" rel="noopener" href="https://github.com/cheesecat20215/weak-yen-japan-travel/blob/main/docs/AB_TEST.ko.md" id="abDoc">📄 <span class="ko">설계서 전체</span><span class="en">Full design doc</span></a>
           </div>
         </div>
@@ -434,46 +424,33 @@ const INS = [
   { cor:true, k:T("3 · 언제나?","3 · Always?"), big:"−0.17", u:T("상관","correlation"), h:T("2016~2019년엔 환율과 거의 관계가 없었다","In 2016–2019, FX barely mattered"),
     w:T("p <b>0.27</b>로 우연과 구분 안 됨 (지금은 <b>−0.78</b>)","p <b>0.27</b>, no different from chance (now <b>−0.78</b>)"),
     s:T("그땐 저가항공 성장이 더 컸다. <b>기간 선택이 결론을 바꾼다</b>","LCC growth mattered more then: <b>the period changes the answer</b>"), src:T("같은 방법, 다른 기간","Same method, different periods") },
-  { k:T("4 · 시장","4 · Market"), big:"31.8%", u:T("일본 비중","Japan share"), h:T("해외여행 가는 한국인 세 명 중 한 명이 일본으로","One in three Korean trips abroad goes to Japan"),
-    w:T("23.8% → <b>31.8%</b>, 1~9월 <b>807만 명 (+22.1%)</b>","23.8% → <b>31.8%</b>; Jan–Sep <b>8.07M (+22.1%)</b>"),
-    s:T("수요는 이미 크다. 문제는 <b>언제 잡느냐</b>","Demand is already large; the question is <b>when to catch it</b>"), src:T("2015~2018 평균 vs 2023년 이후","2015–18 avg vs 2023 onward") },
-  { cor:true, k:T("5 · 그래서","5 · So"), big:T("8만","80k"), u:T("명 / 그룹","per group"), h:T("만들기 전에 숫자로 \"아직은 아니다\"를 확인했다","The numbers said \"not yet\" before anything was built"),
-    w:T("A/B 테스트에 그룹당 <b>80,638명</b> 필요, 지금 사용자 0명","An A/B test needs <b>80,638 per group</b>; users today: 0"),
-    s:T("앱보다 <b>랜딩 페이지 100명</b>으로 수요부터","Validate demand with a <b>100-person landing page</b> first"), src:T("표본 크기 계산 · 경쟁 조사","Sample-size math · competitor scan") }
 ];
 
 const COLS = [
-  { c:"#1F7A74", bg:"#E8F3F1", t:T("📚 배운 점","📚 What I learned"), items:[
-    [T("<b>구간 선택이 결론을 바꾼다</b>. 충격 구간을 빼야 환율 효과가 보였다","<b>The period changes the answer</b>; the FX effect shows only without shock periods"), T("2016~2019년 −0.17(p 0.27), 2024년 이후 −0.78. 같은 방법, 다른 답","2016–19: −0.17 (p 0.27); since 2024: −0.78. Same method, different answer")],
-    [T("<b>작년 같은 달과 비교</b>하면 계절 효과가 빠진다","<b>Year-over-year comparison</b> removes seasonality"), T("여름·연휴마다 여행이 늘어서 전월이 아니라 작년 같은 달과 비교했다","Travel rises every summer and holiday, so compare with last year, not last month")],
-    [T("숫자는 <b>범위와 한계</b>를 같이 말해야 믿을 수 있다","A number is trustworthy only with its <b>range and limits</b>"), T("+16% 대신 13~16%, 그리고 '인과가 아니라 함께 움직인 관계'","13–16% instead of +16%, plus 'association, not causation'")]]},
   { c:"#C2553D", bg:"#FBEDE9", t:T("😅 아쉬운 점","😅 What fell short"), items:[
-    [T("<b>사용자 데이터 0명</b>. 퍼널·리텐션을 못 봤다","<b>No user data</b>: no funnel or retention"), T("그로스 분석의 핵심인 전환율·리텐션을 직접 재지 못했다","Conversion and retention, the core of growth analysis, went unmeasured")],
-    [T("표본 <b>30개월</b>, 유류할증료·좌석 수는 통제 못 함","Only <b>30 months</b>; surcharges and seats not controlled"), T("그래서 인과라고 말할 수 없다. 견고성 점검으로 최대한 보완","So it can't be called causal; robustness checks narrow the gap")],
-    [T("<b>일별 819원 / 월평균 844.6원</b>이 화면마다 섞임","<b>Daily 819 / monthly 844.6</b> mixed across screens"), T("홈은 오늘 하루 값, 분석은 월평균. 기준을 더 분명히 적어야 한다","Home shows today's rate; analysis uses monthly averages. Label the basis")]]},
+    [T("<b>사용자 데이터 0명</b>. 퍼널·리텐션을 못 봤다","<b>No user data</b>: no funnel or retention"), T("전환율·리텐션을 직접 재지 못했다","Conversion and retention went unmeasured")],
+    [T("표본 <b>30개월</b>, 유류할증료·좌석 수는 통제 못 함","Only <b>30 months</b>; surcharges and seats not controlled"), T("그래서 인과라고 말할 수 없다","So it can't be called causal")]]},
   { c:"#B98400", bg:"#FFF3D1", t:T("🔧 개선한 것","🔧 What I improved"), items:[
-    [T("<b>SQL + Python으로 재현</b>, 18개 지표 일치","<b>Reproduced in SQL + Python</b>; 18 metrics match"), T("DuckDB SQL로 정리하고 Python으로 다시 계산, 자동 검사까지","DuckDB SQL plus Python, re-checked automatically in CI"), "sql"],
-    [T("+16% 하나를 <b>13~16% 범위</b>로","One +16% became a <b>13–16% range</b>"), T("시작 달 18가지, 18개월 굴린 창, 회복 추세 모델로 점검","18 start months, rolling 18-month windows, a recovery-trend model")],
-    [T("아이디어를 <b>A/B 테스트 설계서</b>로","The idea became an <b>A/B test design</b>"), T("주 지표·가드레일·그룹당 80,638명·결정 규칙을 미리 적었다","Primary metric, guardrails, 80,638 per group, decision rules up front"), "ab"]]},
+    [T("<b>SQL + Python으로 재현</b>, 18개 지표 일치","<b>Reproduced in SQL + Python</b>; 18 metrics match"), T("코드가 바뀌면 자동으로 다시 검사(CI)","Re-checked automatically in CI"), "sql"],
+    [T("아이디어를 <b>A/B 테스트 설계서</b>로","The idea became an <b>A/B test design</b>"), T("주 지표·가드레일·결정 규칙을 미리 적었다","Primary metric, guardrails, decision rules up front"), "ab"]]},
   { c:"#5B6EA8", bg:"#ECEFF8", t:T("🚀 다음에 해볼 것","🚀 What's next"), items:[
-    [T("<b>랜딩 페이지 100명</b>, 방문 → 예약 단계별 전환율","<b>100-person landing page</b>, visit → booking conversion"), T("방문 → 대시보드 탐색 → 알림 신청 → 클릭 → 예약, 가장 많이 빠지는 단계부터","Visit → dashboard use → alert sign-up → click → booking; fix the biggest drop first")],
-    [T("<b>총 여행비 지수</b>: 환율 + 항공 + 숙소","<b>Total trip cost index</b>: FX + flights + hotels"), T("여행자가 궁금한 건 환율이 아니라 '전체로 얼마나 싸냐'","Travellers care about the whole trip, not just FX")],
-    [T("<b>대조군 비교</b>(대만·홍콩 방일객)로 인과에 더 가깝게","<b>Control-group comparison</b> (Taiwan, Hong Kong) toward causation"), T("같은 엔저를 겪은 다른 나라와 비교하는 '차이의 차이(DiD)'","Difference-in-differences against markets facing the same yen")]]}
+    [T("<b>랜딩 페이지 100명</b>, 방문 → 예약 단계별 전환율","<b>100-person landing page</b>, visit → booking conversion"), T("가장 많이 빠지는 단계부터 고친다","Fix the biggest drop first")],
+    [T("<b>대조군 비교</b>(대만·홍콩 방일객)로 인과에 더 가깝게","<b>Control-group comparison</b> (Taiwan, Hong Kong) toward causation"), T("같은 엔저를 겪은 나라와 비교하는 DiD","Difference-in-differences vs markets facing the same yen")]]}
 ];
 
 const DEMO = [
-  { p:"home", sel:null, t:T("결론 먼저 · 홈","Answer first · home"), d:T("첫 화면: 엔화 10%↓ ↔ 방일 +16% (탄력성 −1.40)","Front page: yen −10% ↔ visitors +16% (elasticity −1.40)") },
-  { p:"home", sel:"#sc", t:T("진짜인가? 산점도","Is it real? Scatter"), d:T("30개월을 한 달씩: r = −0.78, 우연일 확률 0.1% 미만","30 months, one dot each: r = −0.78, under 0.1% chance by luck") },
-  { p:"dash", sel:"#c2t", t:T("어디서? 성장 분해","Where from? Growth split"), d:T("방일 = 해외여행 × 점유율. 2026년 증가는 대부분 점유율","Trips = all trips abroad × share; 2026's gain is mostly share") },
-  { p:"dash", sel:"#c3t", t:T("언제? 반응 시점","When? Timing"), d:T("같은 달 반응이 가장 큼 → 효과 측정 창은 0~2개월","Strongest in the same month → measure within 0–2 months") },
-  { p:"dash", sel:"#c4t", t:T("언제나? 견고성 점검","Always? Robustness"), d:T("2019년 전엔 0과 구분 안 됨 → 결론에 기간 조건을 붙인다","Not distinguishable from 0 before 2019 → state the period") }
+  { p:"home", sel:null, t:T("결론 먼저 · 홈","Answer first · home"), d:T("첫 화면의 결론 한 줄","The one-line answer up front") },
+  { p:"home", sel:"#sc", t:T("진짜인가? 산점도","Is it real? Scatter"), d:T("한 달 = 점 하나, r = −0.78","One dot per month, r = −0.78") },
+  { p:"dash", sel:"#c2t", t:T("어디서? 성장 분해","Where from? Growth split"), d:T("방일 = 해외여행 × 점유율","Trips = all trips abroad × share") },
+  { p:"dash", sel:"#c3t", t:T("언제? 반응 시점","When? Timing"), d:T("시차 0~6개월별 반응 크기","Response by lag, 0–6 months") },
+  { p:"dash", sel:"#c4t", t:T("언제나? 견고성 점검","Always? Robustness"), d:T("기간을 바꿔 같은 계산을 다시","Same calculation, different periods") }
 ];
 
 const N = 5;
 let cur = Math.min(N, Math.max(1, parseInt(location.hash.slice(1)) || 1));
 let demoStep = 0, framePage = null;
 const $ = id => document.getElementById(id);
-const pageUrl = p => p === "home" ? `index.html?lang=${LANG}` : (LANG === "ko" ? "dashboard.ko.html" : "dashboard.html");
+const pageUrl = p => p === "home" ? `index.html?lang=${LANG}&embed=1` : (LANG === "ko" ? "dashboard.ko.html?embed=1" : "dashboard.html?embed=1");
 
 function fit() {
   const sc = $("screen"), f = $("frame"); if (!sc.clientWidth) return;

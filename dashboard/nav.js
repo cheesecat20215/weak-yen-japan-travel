@@ -2,6 +2,8 @@
 // Usage: TopNav.render(containerEl, "arch", "ko", lang => { ...switch language in-page... })
 // If onLang is omitted, the toggle navigates to the same page in the other language.
 (function () {
+  // read once at load: some pages rewrite the URL (?lang=) before rendering the menu
+  const EMBED = /[?&]embed=/.test(location.search);
   const PAGES = [
     { k: "home", i: "🏠", ko: "홈",       en: "Home",         href: l => `index.html?lang=${l}` },
     { k: "talk", i: "🎤", ko: "발표", en: "Talk", href: l => `talk.html?lang=${l}` },
@@ -24,6 +26,7 @@
   .topnav .lg button.on { background:#F3F6F3; color:#1F2A2A; }
   @media (max-width:1180px) { header { flex-wrap:wrap; row-gap:10px; } .topnav { flex-shrink:1; flex-wrap:wrap; max-width:100%; } .topnav .pill { flex-wrap:wrap; } }`;
   function render(el, active, lang, onLang) {
+    if (EMBED) { el.style.display = "none"; return; }
     if (!document.getElementById("topnav-css")) { const s = document.createElement("style"); s.id = "topnav-css"; s.textContent = css; document.head.appendChild(s); }
     el.innerHTML = `<nav class="topnav" aria-label="${lang === "ko" ? "페이지 이동" : "Pages"}"><div class="pill">${PAGES.map(p =>
       `<a href="${p.href(lang)}" class="${p.k === active ? "on" : ""}"${p.k === active ? ' aria-current="page"' : ""}><span>${p.i}</span>${p[lang]}</a>`).join("")}</div>

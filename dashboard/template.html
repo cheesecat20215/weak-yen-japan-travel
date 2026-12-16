@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
-<script src="nav.js?v=20261211-wrap"></script>
+<script src="nav.js?v=20261216b"></script>
 <style>
   /* 그로스 분석 대시보드: 핵심 지표 3개 → 질문 4개(얼마나 · 어디서 · 언제 · 언제나)에 차트 하나씩. 숫자는 한 번만 보여 준다. */
   :root { --teal:#1F7A74; --teal2:#B9D6D2; --mustard:#D9A520; --ink:#1F2A2A; --muted:#5B6866; --faint:#8A9592; --line:#E4E9E6; }
@@ -101,7 +101,7 @@ const T = {
         ["해외여행 중 일본 점유율", s1(D.s1), `전년 ${s1(D.s0)} → <b>${pp(D.s1 - D.s0)}</b>`],
         ["환율 탄력성", neg(E), `엔화 10%↓ ↔ 방문객 <b>${pct(K.visitors_change_per_10pct_cheaper, 0)}</b>`]],
     c1t: `<span class="q">얼마나?</span>엔화가 싸진 달일수록 방일 증가율이 높다`,
-    c1n: `엔화 싸진 달 평균 <b>${pct(R.corr.post.cheaper_avg_visitors_yoy)}</b> vs 비싸진 달 <b>${pct(R.corr.post.pricier_avg_visitors_yoy)}</b> · 상관 r = ${neg(R.corr.post.r)}`,
+    c1n: `노란 선(엔화가 싼 정도)이 오를 때 <b>막대(방문객 증가율)도 높다</b>`,
     nameY: "방문객 증가율", nameC: "엔화가 작년보다 싼 정도",
     c2t: `<span class="q">어디서?</span>시장 성장 vs 일본 점유율`,
     c2n: `${Ylast - 2}년은 <b>시장 회복</b>, ${Ylast}년은 <b>점유율 상승</b>이 성장을 이끌었다`,
@@ -113,8 +113,7 @@ const T = {
     c4t: `<span class="q">언제나?</span>기간별 탄력성 (95% 구간)`,
     c4n: `2019년 전엔 <b>0과 구분 안 됨</b>, 2025년 이후는 <b>약해지는 중</b> → 결론은 기간 한정`,
     nm: n => `${n}개월`,
-    foot: `💡 쉽게 말해: 탄력성 ${neg(E)} = 엔화가 10% 싸지면 방문객이 약 ${Math.round(K.visitors_change_per_10pct_cheaper * 100)}% 늘었다는 뜻. 함께 움직임(연관)이지 원인 증명은 아니다.
-      방법: 전년 같은 달 대비 로그 변화의 회귀(표준오차 ${L0.se}, R² ${L0.r2}) · 성장 분해 = ln(방일 변화) = ln(해외여행 변화) + ln(점유율 변화) · SQL·Python으로 18개 지표 재현.
+    foot: `방법: 전년 같은 달 대비 로그 변화의 회귀(표준오차 ${L0.se}, R² ${L0.r2}) · 성장 분해 = ln(방일 변화) = ln(해외여행 변화) + ln(점유율 변화) · SQL·Python으로 18개 지표 재현.
       출처: 일본 법무성 출입국관리통계(e-Stat), 관광지식정보시스템, 미국 연준 FRED, 한국은행 ECOS(환율 평일 자동 갱신, 마지막 ${UPDATED} KST).`,
     footS: "방법 · 출처 · 한계", footL: "연관이지 인과 증명은 아님"
   },
@@ -125,7 +124,7 @@ const T = {
         ["Japan's share of trips abroad", s1(D.s1), `${s1(D.s0)} last year → <b>${pp(D.s1 - D.s0)}</b>`],
         ["FX elasticity", neg(E), `yen −10% ↔ visitors <b>${pct(K.visitors_change_per_10pct_cheaper, 0)}</b>`]],
     c1t: `<span class="q">How much?</span>The cheaper the yen, the faster Japan trips grew`,
-    c1n: `Cheaper-yen months avg <b>${pct(R.corr.post.cheaper_avg_visitors_yoy)}</b> vs pricier <b>${pct(R.corr.post.pricier_avg_visitors_yoy)}</b> · correlation r = ${neg(R.corr.post.r)}`,
+    c1n: `When the yellow line (how cheap the yen is) rises, <b>the bars (visitor growth) rise too</b>`,
     nameY: "Visitor growth", nameC: "How much cheaper the yen was",
     c2t: `<span class="q">Where from?</span>Market growth vs Japan's share`,
     c2n: `${Ylast - 2} growth came from <b>market recovery</b>; ${Ylast} from <b>share gains</b>`,
@@ -137,8 +136,7 @@ const T = {
     c4t: `<span class="q">Always?</span>Elasticity by period (95% range)`,
     c4n: `Before 2019 <b>not distinguishable from 0</b>; since 2025 <b>weakening</b> → the result is period-specific`,
     nm: n => `${n} months`,
-    foot: `💡 In plain words: an elasticity of ${neg(E)} means visitors rose about ${Math.round(K.visitors_change_per_10pct_cheaper * 100)}% when the yen got 10% cheaper. They move together; this is not proof of cause.
-      Method: regression of year-over-year log changes (SE ${L0.se}, R² ${L0.r2}) · growth split = ln(visitor change) = ln(departure change) + ln(share change) · 18 metrics reproduced in SQL and Python.
+    foot: `Method: regression of year-over-year log changes (SE ${L0.se}, R² ${L0.r2}) · growth split = ln(visitor change) = ln(departure change) + ln(share change) · 18 metrics reproduced in SQL and Python.
       Sources: Japan MOJ immigration statistics (e-Stat), Korea Tourism Knowledge Information System, FRED, Bank of Korea ECOS (FX auto-refreshed on weekdays, last ${UPDATED} KST).`,
     footS: "Method · sources · limits", footL: "association, not causation"
   }
