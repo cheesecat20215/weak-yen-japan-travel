@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>엔저 여행 — 회고 / Retrospective</title>
-<script src="nav.js?v=20261216b"></script>
+<script src="nav.js?v=20261217"></script>
 <style>
   :root { --teal:#1F7A74; --coral:#C2553D; --mustard:#D9A520; --ink:#1F2A2A; --muted:#5B6866; --dim:#8A9592; --line:#E1E6E3; --soft:#F3F6F3; }
   * { box-sizing:border-box; }
@@ -95,7 +95,7 @@
     </div>
     <div class="card mic">
       <h2>🎤 <span class="ko">면접 한 줄</span><span class="en">Interview line</span></h2>
-      <div class="q"><span class="ko">"엔화와 일본 여행의 관계를 <b>범위로</b> 재고, 자동화 대시보드로 만들었지만, 경쟁과 표본 크기를 따져 <b>지금은 앱보다 수요 검증이 먼저</b>라고 판단했습니다."</span><span class="en">"I measured the yen–Japan travel link <b>as a range</b> and automated it, then used competition and sample-size math to decide that <b>demand validation comes before an app</b>."</span></div>
+      <div class="q"><span class="ko">"엔화와 일본 여행의 관계를 <b>범위로</b> 재고, 자동화 대시보드로 만들었지만, 성장 분해와 표본 크기를 따져 <b>지금은 앱보다 수요 검증이 먼저</b>라고 판단했습니다."</span><span class="en">"I measured the yen–Japan travel link <b>as a range</b> and automated it, then used a growth split and sample-size math to decide that <b>demand validation comes before an app</b>."</span></div>
     </div>
   </section>
 </div>
@@ -117,7 +117,7 @@ const COLS = [
     [T("<b>구간 선택이 결론을 바꾼다</b>. 노재팬·코로나 같은 충격을 빼고 봐야 환율 효과가 보였다","<b>The period changes the answer</b>: the FX effect appears only once shocks like the boycott and COVID are excluded"), T("2016~2019년은 상관 −0.17(p 0.27), 2024년 이후는 −0.78(p<0.001). 같은 방법인데 결과가 완전히 달랐다.","2016–2019: −0.17 (p 0.27); since 2024: −0.78 (p<0.001). Same method, very different answers.")],
     [T("<b>작년 같은 달과 비교</b>하면 계절 효과를 쉽게 뺄 수 있다","<b>Year-over-year comparison</b> is a simple way to remove seasonality"), T("여름·연휴마다 여행이 늘기 때문에, 전월 대비가 아니라 작년 같은 달 대비 변화율로 비교했다.","Travel rises every summer and holiday, so changes are measured against the same month last year, not last month.")],
     [T("숫자는 <b>범위와 한계</b>를 같이 말해야 믿을 수 있다","A number is trustworthy only with its <b>range and limits</b>"), T("+16% 하나 대신 13~16%, 그리고 '인과가 아니라 함께 움직인 관계'라고 함께 말한다.","Say 13–16% instead of a single +16%, and add 'association, not causation'.")],
-    [T("<b>만들기 전에 검증</b>하는 것도 그로스 분석이다","<b>Validating before building</b> is growth analysis too"), T("경쟁 조사로 환율 알림은 이미 무료임을 확인했고, 표본 크기 계산으로 지금 규모에선 A/B 테스트가 불가능함을 알았다.","The competitor scan showed FX alerts are already free, and sample-size math showed an A/B test isn't possible at today's scale.")]
+    [T("<b>만들기 전에 검증</b>하는 것도 그로스 분석이다","<b>Validating before building</b> is growth analysis too"), T("성장 분해로 올해 성장의 90%가 점유율에서 나왔음을 확인했고, 표본 크기 계산으로 지금 규모에선 A/B 테스트가 불가능함을 알았다.","A growth split showed 90% of this year's growth came from share, and sample-size math showed an A/B test isn't possible at today's scale.")]
   ]},
   { c:"#C2553D", bg:"#FBEDE9", i:"😅", t:T("아쉬운 점","What fell short"), s:T("💡 솔직하게 인정하는 한계","💡 Limits, stated honestly"), items:[
     [T("<b>사용자 데이터가 없다</b>. 공개 통계뿐이라 퍼널·코호트를 못 봤다","<b>No user data</b>: public statistics only, so no funnel or cohorts"), T("그로스 분석의 핵심인 전환율·리텐션을 직접 재지 못했다. 다음 단계에서 랜딩 페이지로 보완한다.","Conversion and retention, the core of growth analysis, couldn't be measured. The landing page is the fix.")],
@@ -143,8 +143,8 @@ const ROAD = [
   ["❓", T("질문 세우기","Ask the question"), T("엔화가 싸지면 일본 여행은 얼마나 늘까?","How much do Japan trips rise when the yen gets cheaper?"), ""],
   ["🔌", T("수집 자동화","Automate data"), T("한국은행 API + GitHub Actions, 월 0원","Bank of Korea API + GitHub Actions, $0 a month"), ""],
   ["📐", T("탄력성 분석","Elasticity"), T("작년 같은 달 대비, 2024.04 이후 30개월","Year over year, 30 months since Apr 2024"), ""],
-  ["📊", T("대시보드","Dashboard"), T("홈 · 대시보드 · 아키텍처 · 로드맵","Home · dashboard · architecture · roadmap"), ""],
-  ["⚔️", T("경쟁 분석","Competition"), T("조각은 이미 무료 → 총 여행비 지수","Pieces already free → total trip cost index"), ""],
+  ["📊", T("대시보드","Dashboard"), T("홈 · 대시보드 · 아키텍처","Home · dashboard · architecture"), ""],
+  ["💡", T("그로스 인사이트","Growth insights"), T("성장 90%는 점유율, 반응은 같은 달 → 트리거 마케팅","90% of growth from share, same-month response → trigger marketing"), ""],
   ["🐍", T("SQL·Python 재현","SQL + Python"), T("18개 지표 일치, 자동 검사","18 metrics match, CI check"), "fix"],
   ["🧪", T("견고성 · A/B 설계","Robustness · A/B"), T("13~16% 범위, 그룹당 80,638명","13–16% range, 80,638 per group"), "fix"],
   ["🪞", T("회고","Retrospective"), T("지금 이 페이지","This page"), "now"]

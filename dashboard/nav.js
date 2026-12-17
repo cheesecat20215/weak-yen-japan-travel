@@ -1,4 +1,4 @@
-// Shared top-right navigation widget: Home · Talk · Dashboard · Architecture · Roadmap · Insights & competition · Retro · Travel album · Tech explained + KO/EN toggle.
+// Shared top-right navigation widget: Home · Talk · Dashboard · Architecture · Insights · Retro · Travel album · Tech explained + KO/EN toggle.
 // Usage: TopNav.render(containerEl, "arch", "ko", lang => { ...switch language in-page... })
 // If onLang is omitted, the toggle navigates to the same page in the other language.
 (function () {
@@ -9,8 +9,7 @@
     { k: "talk", i: "🎤", ko: "발표", en: "Talk", href: l => `talk.html?lang=${l}` },
     { k: "dash", i: "📊", ko: "대시보드", en: "Dashboard",    href: l => (l === "ko" ? "dashboard.ko.html" : "dashboard.html") },
     { k: "arch", i: "🏗️", ko: "아키텍처", en: "Architecture", href: l => `architecture.html?lang=${l}` },
-    { k: "road", i: "🚀", ko: "로드맵",   en: "Roadmap",      href: l => `roadmap.html?lang=${l}` },
-    { k: "comp", i: "💡", ko: "인사이트·경쟁", en: "Insights", href: l => `competition.html?lang=${l}` },
+    { k: "comp", i: "💡", ko: "인사이트", en: "Insights", href: l => `competition.html?lang=${l}` },
     { k: "retro", i: "🪞", ko: "회고", en: "Retro", href: l => `retro.html?lang=${l}` },
     { k: "trip", i: "☁️", ko: "여행 앨범", en: "Travel album", href: l => `travel.html?lang=${l}` },
     { k: "learn", i: "📖", ko: "기술 해설", en: "Tech explained", href: l => `learn.html?lang=${l}` }

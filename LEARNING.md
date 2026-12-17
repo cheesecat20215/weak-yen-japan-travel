@@ -103,7 +103,7 @@
 
 💡 **In plain words:** when there's a lot to do, start with **high impact, low effort (top-left)**.
 
-- **Impact × effort matrix:** four boxes — ⚡ quick wins / 🏔️ big bets / 🧹 fill-ins / 🤔 later. The roadmap page (`dashboard/roadmap.html`) places all 12 items.
+- **Impact × effort matrix:** four boxes — ⚡ quick wins / 🏔️ big bets / 🧹 fill-ins / 🤔 later.
 - **Difference-in-differences (DiD):** subtract the change for Taiwan/Hong Kong visitors, who faced the same weak yen, to isolate the Korea-specific effect — a step from "moved together" toward "closer to causal".
 - **Nowcasting:** stats arrive 2–3 months late, so estimate **this month** from signals visible now (FX, search volume). Not the same as long-range forecasting.
 
