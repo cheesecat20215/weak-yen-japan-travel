@@ -126,8 +126,8 @@
     </div>
     <span class="kick"><span class="ko">구름 따라, 다음 여행으로</span><span class="en">follow the clouds ~</span></span>
     <h1><span class="ko">떠나고 싶은 마음은<br><span class="hl">사진 한 장</span>에서 시작돼요</span><span class="en">Wanderlust starts<br>with <span class="hl">a single photo</span></span></h1>
-    <p><span class="ko">제가 직접 다녀온 <b>5개 나라</b>의 <b>18장</b>입니다. 우동 한 그릇, 분수 앞의 밤, 1리터 맥주잔까지. 사진을 누르면 크게 볼 수 있어요.</span>
-       <span class="en"><b>18 photos</b> from <b>5 countries</b> I actually visited: a bowl of udon, a night by the fountain, a one-litre beer mug. Click any photo to see it large.</span></p>
+    <p><span class="ko">제가 직접 다녀온 <b>6개 나라</b>의 <b>38장</b>입니다. 우동 한 그릇, 분수 앞의 밤, 1리터 맥주잔까지. 사진을 누르면 크게 볼 수 있어요.</span>
+       <span class="en"><b>38 photos</b> from <b>6 countries</b> I actually visited: a bowl of udon, a night by the fountain, a one-litre beer mug. Click any photo to see it large.</span></p>
     <div class="chips" id="chips"></div>
   </section>
 
@@ -183,6 +183,26 @@ const CHAPTERS = [
       ["rome-pasta", T("로마","Rome"), T("로마식 토마토 파스타와 레드 와인","Roman tomato pasta with red wine")],
       ["rome-trevi", T("트레비 분수","Trevi Fountain"), T("밤의 트레비 분수 앞에서","By the Trevi Fountain at night")]
     ]},
+  { id:"venice", em:"🛶", t:T("이탈리아 · 베네치아","Italy · Venice"), s:T("운하와 곤돌라, 밤이 되면 텅 빈 광장","Canals, gondolas and squares that empty out at night"),
+    tape:"rgba(170,214,214,.85)", photos:[
+      ["venice-canal-gondola", T("베네치아","Venice"), T("햇살 좋은 날, 다리 아래 쉬고 있는 곤돌라","A gondola resting under a bridge on a sunny day")],
+      ["venice-san-simeone", T("대운하","Grand Canal"), T("초록 돔 성당 앞을 지나는 수상버스","A water bus passing the green-domed church")],
+      ["venice-selfie", T("대운하","Grand Canal"), T("추워서 지퍼 끝까지 올린 셀카","Zipped all the way up against the cold")],
+      ["venice-campo-night", T("베네치아","Venice"), T("밤이 되니 조용해진 광장과 종탑","A quiet square and bell tower after dark")],
+      ["venice-san-marco-night", T("산마르코 광장","St Mark's Square"), T("사람이 빠진 밤의 산마르코 광장","St Mark's Square at night, almost empty")],
+      ["venice-spritz", T("베네치아 바","Venetian bar"), T("아페롤 스프리츠 두 잔과 치케티","Two Aperol spritzes and cicchetti")]
+    ]},
+  { id:"florence", em:"🎨", t:T("이탈리아 · 피렌체","Italy · Florence"), s:T("두오모의 대리석 줄무늬와 우피치의 명화들","The Duomo's marble stripes and the Uffizi's masterpieces"),
+    tape:"rgba(240,200,190,.85)", photos:[
+      ["florence-duomo-facade", T("피렌체 두오모","Florence Duomo"), T("고개를 한참 젖혀야 다 보이는 정면","A facade you have to crane your neck to take in")],
+      ["florence-duomo-dome", T("피렌체 두오모","Florence Duomo"), T("붉은 벽돌 돔, 뒤에서 본 두오모","The red-brick dome, seen from behind")],
+      ["florence-giotto-tower", T("조토의 종탑","Giotto's Campanile"), T("두오모 옆에 우뚝 선 종탑","The bell tower standing next to the Duomo")],
+      ["florence-venus", T("우피치 미술관","Uffizi Gallery"), T("보티첼리 「비너스의 탄생」","Botticelli, The Birth of Venus")],
+      ["florence-primavera", T("우피치 미술관","Uffizi Gallery"), T("보티첼리 「봄」","Botticelli, Primavera")],
+      ["florence-doni-tondo", T("우피치 미술관","Uffizi Gallery"), T("미켈란젤로 「도니 톤도」","Michelangelo, the Doni Tondo")],
+      ["florence-uffizi-laocoon", T("우피치 미술관","Uffizi Gallery"), T("반디넬리의 「라오콘」 조각","Bandinelli's Laocoön sculpture")],
+      ["florence-uffizi-statues", T("우피치 미술관","Uffizi Gallery"), T("하늘을 가리키는 조각과 입 벌린 개","A statue pointing skyward and an open-mouthed dog")]
+    ]},
   { id:"spain", em:"🌞", t:T("스페인","Spain"), s:T("그라나다 · 세비야 · 바르셀로나, 햇살 가득한 남쪽","Granada · Seville · Barcelona, the sunny south"),
     tape:"rgba(255,226,150,.85)", photos:[
       ["granada-alhambra", T("그라나다 알람브라","Alhambra, Granada"), T("사자의 정원, 열두 마리 사자 분수","Court of the Lions and its twelve-lion fountain")],
@@ -196,6 +216,15 @@ const CHAPTERS = [
   { id:"germany", em:"🍺", t:T("독일","Germany"), s:T("브라스 밴드와 1리터 맥주잔","A brass band and a one-litre mug"),
     tape:"rgba(222,205,240,.85)", photos:[
       ["germany-beer", T("맥주 축제 텐트","Beer-festival tent"), T("1리터 맥주잔 들고 브이!","Peace sign with a one-litre mug!")]
+    ]},
+  { id:"hungary", em:"🏰", t:T("헝가리 · 부다페스트","Hungary · Budapest"), s:T("금빛으로 빛나는 국회의사당의 밤","The parliament glowing gold at night"),
+    tape:"rgba(250,214,140,.85)", photos:[
+      ["budapest-bastion-sit", T("어부의 요새","Fisherman's Bastion"), T("국회의사당 야경을 등지고 한 컷","Posing with the parliament lit up behind me")],
+      ["budapest-bastion-arch", T("어부의 요새","Fisherman's Bastion"), T("아치 창문 너머로 보이는 국회의사당","The parliament framed by the arches")],
+      ["budapest-parliament-selfie", T("국회의사당","Parliament"), T("국회의사당 계단 앞 셀카","A selfie on the parliament steps")],
+      ["budapest-parliament-night", T("국회의사당","Parliament"), T("파란 하늘 아래 금빛 국회의사당","The golden parliament under a deep blue sky")],
+      ["budapest-parliament-street", T("부다페스트","Budapest"), T("해 질 녘 길 건너에서 본 국회의사당","The parliament from across the street at dusk")],
+      ["budapest-st-stephen", T("성 이슈트반 대성당","St Stephen's Basilica"), T("노을빛에 물든 성 이슈트반 대성당","St Stephen's Basilica in the evening light")]
     ]}
 ];
 const ALL = CHAPTERS.flatMap(c => c.photos.map(p => ({ src:p[0], place:p[1], cap:p[2] })));
