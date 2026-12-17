@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>엔저 일본여행 분석 / Weak-yen Japan travel</title>
-<script src="nav.js?v=20261217"></script>
+<script src="nav.js?v=20261217b"></script>
 <style>
   /* 분석 리포트 첫 화면: 결론 → 역할별 KPI → 발견 4가지 → 검증 → 데이터 → 다음 페이지. 색은 청록(결과) + 머스터드(환율). */
   :root { --teal:#1F7A74; --mustard:#D9A520; --ink:#1F2A2A; --muted:#5B6866; --dim:#8A9592; --line:#E1E6E3; --soft:#F3F6F3; }
@@ -170,7 +170,7 @@ const FXD = __FXDAILY__, UPDATED = "__UPDATED__";
 const PANEL_LAST = "__PANELLAST__";
 const K = R.kpi, E = R.yoy.post.lags[0].elasticity, SE = R.yoy.post.lags[0].se, lo95 = E - 1.96 * SE, hi95 = E + 1.96 * SE;
 let LANG = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko";
-const HREF = { dash: l => l === "ko" ? "dashboard.ko.html" : "dashboard.html", talk: l => `talk.html?lang=${l}`, comp: l => `competition.html?lang=${l}`, retro: l => `retro.html?lang=${l}`, arch: l => `architecture.html?lang=${l}` };
+const HREF = { dash: l => l === "ko" ? "dashboard.ko.html" : "dashboard.html", talk: l => `talk.html?lang=${l}`, comp: l => `competition.html?lang=${l}`, retro: l => `talk.html?lang=${l}#5`, arch: l => `architecture.html?lang=${l}` };
 const STATIC = new URLSearchParams(location.search).has("static");
 const pct = (x, d = 1) => (x >= 0 ? "+" : "") + (x * 100).toFixed(d) + "%";
 const neg = x => x.toFixed(2).replace("-", "−");

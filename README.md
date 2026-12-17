@@ -4,7 +4,7 @@
 
 > A growth-analytics mini-project that overlays the KRW/JPY exchange rate with monthly Korean visitors to Japan (2015–2026) to answer **"a 10% cheaper yen → X% more Japan trips"** with a number. (Growth data analyst portfolio, 2-day project, Dec 10–11, 2026)
 
-🌐 **Live site:** [https://cheesecat20215.github.io/weak-yen-japan-travel/](https://cheesecat20215.github.io/weak-yen-japan-travel/) (Home · Talk · Dashboard · Architecture · Insights · Retro · Travel album · Tech explained, EN/KO)
+🌐 **Live site:** [https://cheesecat20215.github.io/weak-yen-japan-travel/](https://cheesecat20215.github.io/weak-yen-japan-travel/) (Home · Talk · Dashboard · Architecture · Insights · Travel album · Tech explained, EN/KO)
 
 ## ⚡ 30-second summary (growth analytics portfolio)
 
@@ -74,7 +74,7 @@ dashboard/            HTML dashboards (EN/KO) + template.html
 - [x] Analysis: elasticity, lag, share
 - [x] HTML dashboard (Korean/English)
 - [x] Correlation test (r = −0.78, p < 0.001) · public site
-- [x] Presentation & retrospective ([retro page](dashboard/retro.html), [script](docs/PRESENTATION.md))
+- [x] Presentation & retrospective ([talk tab ⑤](dashboard/talk.html#5), [script](docs/PRESENTATION.md))
 
 ## 📊 Key metrics
 
@@ -137,9 +137,8 @@ Compute: `python analysis/ab_test_plan.py` → `data/ab_test_plan.json`, `docs/i
 - 💡 **Key insights**: [dashboard/competition.html](dashboard/competition.html). Five things the data showed (how much: +16% · where from: 90% of growth from share · when: the same month · always? not in 2016–2019 · validate: 80k per group) as 'what → why → so what + growth action' cards. Below, what a growth analyst would do next: north-star metric and funnel, three first experiments, four ways to make the analysis sturdier
 - 📖 **Tech explained**: [dashboard/learn.html](dashboard/learn.html). Embeds the real architecture diagrams, with a flow script that follows the diagram numbers, 31 tool cards (🧩 what · 🍳 analogy · 🔧 in this project · 💰 cost · 🎤 interview line) and a 12-term glossary
 - 🎤 **Talk screen**: [dashboard/talk.html](dashboard/talk.html). Five tabs, ① topic & problem → ② data & method → ③ key insights → ④ dashboard demo → ⑤ retrospective, advanced with the → key. Tab ④ embeds the live home and dashboard pages; clicking a user-scenario step on the left jumps to and outlines that chart
-- 🪞 **Retrospective**: [dashboard/retro.html](dashboard/retro.html). What I learned · what fell short · what I improved · what's next, the project's path, and an interview line
 - 🎙️ **Presentation script**: [docs/PRESENTATION.md](docs/PRESENTATION.md). ① topic & problem → ② data & method → ③ key insights → ④ dashboard demo (user scenario) → ⑤ retrospective, target 8 min 20 s (the pptx/docx/Google Slides still follow the earlier order), with on-screen cues, likely questions and a checklist
-- 💰 Amounts on every page are highlighted in yellow. The top-right menu on every page links Home, Talk, Dashboard, Architecture, Insights, Retro, Travel album and Tech explained
+- 💰 Amounts on every page are highlighted in yellow. The top-right menu on every page links Home, Talk, Dashboard, Architecture, Insights, Travel album and Tech explained
 - 🏗️ **Architecture** (single file, EN/KO toggle): [dashboard/architecture.html](dashboard/architecture.html). 7 tabs: today (v1) → as a service (AWS + MariaDB) → app → tech stack (21 tools: purpose, why chosen, alternatives) → security (five layers) → why (8 design decisions) → ops & cost. Each diagram has a reading-order panel and a ▶ walkthrough that steps through the flow; every box shows a 💰 monthly or per-use cost, and each tab shows a monthly min–max (today $0 → as a service $20–100)
 - Rebuild: `analysis/analyze.ps1` → `analysis/build_dashboard.ps1` (PowerShell only)
 

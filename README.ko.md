@@ -4,7 +4,7 @@
 
 > 원/엔 환율과 일본을 찾는 한국인 수(월별, 2015~2026)를 겹쳐 보고, "**엔화 10% 하락 → 일본 여행 몇 % 증가**"를 숫자로 답하는 그로스 분석 미니 프로젝트입니다. (그로스 데이터 분석가 포트폴리오, 2일 프로젝트 2026.12.10~11)
 
-🌐 **바로 보기:** [https://cheesecat20215.github.io/weak-yen-japan-travel/](https://cheesecat20215.github.io/weak-yen-japan-travel/) (홈 · 발표 · 대시보드 · 아키텍처 · 인사이트 · 회고 · 여행 앨범 · 기술 해설, 한/영)
+🌐 **바로 보기:** [https://cheesecat20215.github.io/weak-yen-japan-travel/](https://cheesecat20215.github.io/weak-yen-japan-travel/) (홈 · 발표 · 대시보드 · 아키텍처 · 인사이트 · 여행 앨범 · 기술 해설, 한/영)
 
 ## ⚡ 30초 요약 (그로스 분석 포트폴리오)
 
@@ -74,7 +74,7 @@ dashboard/            HTML 대시보드 (한/영) + template.html
 - [x] 분석: 탄력성·시차·점유율
 - [x] HTML 대시보드 (한/영)
 - [x] 상관 검증 (r = −0.78, p < 0.001) · 공개 주소
-- [x] 발표 · 회고 ([회고 페이지](dashboard/retro.html), [발표 대본](docs/PRESENTATION.ko.md))
+- [x] 발표 · 회고 ([발표 화면 ⑤ 회고](dashboard/talk.html#5), [발표 대본](docs/PRESENTATION.ko.md))
 
 ## 📊 핵심 지표
 
@@ -137,9 +137,8 @@ dashboard/            HTML 대시보드 (한/영) + template.html
 - 💡 **핵심 인사이트**: [dashboard/competition.html](dashboard/competition.html). 데이터로 알게 된 5가지(얼마나 +16% · 어디서 성장의 90%는 점유율 · 언제 같은 달 · 언제나? 2016~2019는 무관 · 검증 그룹당 8만 명)를 '무엇이 → 왜 → 그래서 + 그로스 액션' 카드로 정리. 그 아래 그로스 분석가 관점의 다음 할 일: 북극성 지표·퍼널, 첫 실험 3개, 분석 보완 4가지
 - 📖 **기술 해설**: [dashboard/learn.html](dashboard/learn.html). 아키텍처의 실제 그림을 그대로 넣고, 그림 번호 순서대로 읽는 흐름 대본 + 도구 31개 카드(🧩 정체 · 🍳 비유 · 🔧 이 프로젝트에서 · 💰 비용 · 🎤 면접 한 줄) + 용어 사전 12개
 - 🎤 **발표 화면**: [dashboard/talk.html](dashboard/talk.html). ① 주제·문제 → ② 데이터·방법 → ③ 핵심 인사이트 → ④ 대시보드 시연 → ⑤ 회고 다섯 칸을 → 키로 넘긴다. ④ 안에 실제 홈·대시보드 화면이 들어 있고, 왼쪽 사용자 시나리오 단계를 누르면 해당 차트로 이동·강조된다
-- 🪞 **회고**: [dashboard/retro.html](dashboard/retro.html). 배운 점 · 아쉬운 점 · 개선한 것 · 다음에 해볼 것, 프로젝트가 걸어온 길, 면접 한 줄
 - 🎙️ **발표 대본**: [docs/PRESENTATION.ko.md](docs/PRESENTATION.ko.md). ① 주제·문제 → ② 데이터·방법 → ③ 핵심 인사이트 → ④ 대시보드 시연(사용자 시나리오) → ⑤ 회고, 목표 8분 20초, 화면 조작·예상 질문·체크리스트 포함. (pptx·docx·Google 슬라이드는 이전 순서의 대본)
-- 💰 모든 페이지의 금액은 노란색으로 강조된다. 모든 페이지 오른쪽 위 메뉴로 홈·발표·대시보드·아키텍처·인사이트·회고·여행 앨범·기술 해설을 오갈 수 있다
+- 💰 모든 페이지의 금액은 노란색으로 강조된다. 모든 페이지 오른쪽 위 메뉴로 홈·발표·대시보드·아키텍처·인사이트·여행 앨범·기술 해설을 오갈 수 있다
 - 🏗️ **아키텍처** (한 파일, 한/영 전환): [dashboard/architecture.html](dashboard/architecture.html). 탭 7개: 지금 구조(v1) → 서비스가 되면(AWS + MariaDB) → 앱 구조 → 기술 스택(도구 21개의 용도·선택 이유·대안) → 보안(5겹 방어) → 왜 이렇게? (설계 결정 8개) → 장애·비용. 그림마다 오른쪽 '읽는 순서'와 ▶ 따라가기로 흐름을 단계별로 볼 수 있고, 상자마다 💰 월·건당 비용과 탭마다 월 최소~최대 비용(지금 $0 → 서비스 $20~100)이 표시된다
 - 다시 만들기: `analysis/analyze.ps1` → `analysis/build_dashboard.ps1` (PowerShell만 있으면 됨)
 

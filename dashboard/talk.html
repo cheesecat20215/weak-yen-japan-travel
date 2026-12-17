@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>엔저 여행 — 발표 / Talk</title>
-<script src="nav.js?v=20261217"></script>
+<script src="nav.js?v=20261217b"></script>
 <style>
   :root { --teal:#1F7A74; --coral:#C2553D; --mustard:#D9A520; --navy:#2B3A55; --ink:#1F2A2A; --muted:#5B6866; --dim:#8A9592; --line:#E1E6E3; --soft:#F3F6F3; }
   * { box-sizing:border-box; }
@@ -116,7 +116,7 @@
 
   /* retro */
   .rtop { display:grid; grid-template-columns:1.25fr 1fr; gap:12px; }
-  .cols { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; flex:1; min-height:0; }
+  .cols { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; flex:1; min-height:0; }
   .col { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 17px; border-top:5px solid var(--c); }
   .col h2 { margin:0 0 4px; font-size:17px; font-weight:900; }
   .it { display:grid; grid-template-columns:24px 1fr; gap:9px; padding:13px 0; border-top:1px dashed #E8ECEA; font-size:14.2px; line-height:1.5; color:#33413F; }
@@ -303,7 +303,7 @@
       </div>
       <div class="cols" id="cols"></div>
       <div style="display:flex;justify-content:flex-end;gap:8px">
-        <a class="btn" id="toRetro" href="retro.html?lang=ko">🪞 <span class="ko">회고 자세히</span><span class="en">Full retrospective</span></a>
+        
         <a class="btn" id="toTrip" href="travel.html?lang=ko">☁️ <span class="ko">여행 앨범으로 마무리</span><span class="en">Close with the travel album</span></a>
       </div>
     </section>
@@ -427,6 +427,9 @@ const INS = [
 ];
 
 const COLS = [
+  { c:"#1F7A74", bg:"#E8F3F1", t:T("📚 배운 점","📚 What I learned"), items:[
+    [T("숫자는 <b>범위와 한계</b>를 같이 말해야 믿을 수 있다","A number is trustworthy only with its <b>range and limits</b>"), T("+16% 하나 대신 13~16%, 인과가 아니라 함께 움직인 관계","13–16% instead of one +16%; association, not causation")],
+    [T("<b>만들기 전에 검증</b>하는 것도 그로스 분석이다","<b>Validating before building</b> is growth analysis too"), T("성장 분해와 표본 크기 계산으로 \"아직은 아니다\"를 먼저 확인","A growth split and sample-size math said \"not yet\" first")]]},
   { c:"#C2553D", bg:"#FBEDE9", t:T("😅 아쉬운 점","😅 What fell short"), items:[
     [T("<b>사용자 데이터 0명</b>. 퍼널·리텐션을 못 봤다","<b>No user data</b>: no funnel or retention"), T("전환율·리텐션을 직접 재지 못했다","Conversion and retention went unmeasured")],
     [T("표본 <b>30개월</b>, 유류할증료·좌석 수는 통제 못 함","Only <b>30 months</b>; surcharges and seats not controlled"), T("그래서 인과라고 말할 수 없다","So it can't be called causal")]]},
@@ -530,7 +533,7 @@ function render() {
     ${c.items.map((it, i) => `<div class="it"><span class="n">${i + 1}</span><span>${L(it[0])}<small>${L(it[1])}</small>${it[2] ? `<button class="show" data-show="${it[2]}">🔍 ${LANG === "ko" ? "보여 주기" : "Show"}</button>` : ""}</span></div>`).join("")}</div>`).join("");
   $("dsteps").innerHTML = DEMO.map((s, i) => `<button class="ds${i === demoStep ? " on" : ""}" data-i="${i}"><span class="n">${i + 1}</span><span><b><span class="pg">${s.p === "home" ? (LANG === "ko" ? "홈" : "Home") : (LANG === "ko" ? "대시보드" : "Dashboard")}</span>${L(s.t)}</b><span class="nomoney">${L(s.d)}</span></span></button>`).join("");
   $("dsteps").querySelectorAll(".ds").forEach(b => b.onclick = () => goDemo(+b.dataset.i));
-  $("toComp").href = `competition.html?lang=${LANG}`; $("toRetro").href = `retro.html?lang=${LANG}`; $("toTrip").href = `travel.html?lang=${LANG}`;
+  $("toComp").href = `competition.html?lang=${LANG}`; $("toTrip").href = `travel.html?lang=${LANG}`;
   drawMT(); drawAB(); $("abDoc").href = `https://github.com/cheesecat20215/weak-yen-japan-travel/blob/main/docs/${LANG === "ko" ? "AB_TEST.ko.md" : "AB_TEST.md"}`;
   show(cur, true);
 }
