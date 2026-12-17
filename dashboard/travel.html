@@ -126,8 +126,8 @@
     </div>
     <span class="kick"><span class="ko">구름 따라, 다음 여행으로</span><span class="en">follow the clouds ~</span></span>
     <h1><span class="ko">떠나고 싶은 마음은<br><span class="hl">사진 한 장</span>에서 시작돼요</span><span class="en">Wanderlust starts<br>with <span class="hl">a single photo</span></span></h1>
-    <p><span class="ko">제가 직접 다녀온 <b>6개 나라</b>의 <b>38장</b>입니다. 우동 한 그릇, 분수 앞의 밤, 1리터 맥주잔까지. 사진을 누르면 크게 볼 수 있어요.</span>
-       <span class="en"><b>38 photos</b> from <b>6 countries</b> I actually visited: a bowl of udon, a night by the fountain, a one-litre beer mug. Click any photo to see it large.</span></p>
+    <p><span class="ko">제가 직접 다녀온 <b>6개 나라</b>의 <b>75장</b>입니다. 우동 한 그릇, 분수 앞의 밤, 1리터 맥주잔까지. 사진을 누르면 크게 볼 수 있어요.</span>
+       <span class="en"><b>75 photos</b> from <b>6 countries</b> I actually visited: a bowl of udon, a night by the fountain, a one-litre beer mug. Click any photo to see it large.</span></p>
     <div class="chips" id="chips"></div>
   </section>
 
@@ -194,6 +194,8 @@ const CHAPTERS = [
     ]},
   { id:"florence", em:"🎨", t:T("이탈리아 · 피렌체","Italy · Florence"), s:T("두오모의 대리석 줄무늬와 우피치의 명화들","The Duomo's marble stripes and the Uffizi's masterpieces"),
     tape:"rgba(240,200,190,.85)", photos:[
+      ["florence-duomo-selfie", T("피렌체 두오모","Florence Duomo"), T("두오모 앞에서 찍은 셀카","A selfie in front of the Duomo")],
+      ["florence-stone-street", T("피렌체","Florence"), T("울퉁불퉁한 돌벽이 이어지는 골목","A street lined with rough-hewn stone walls")],
       ["florence-duomo-facade", T("피렌체 두오모","Florence Duomo"), T("고개를 한참 젖혀야 다 보이는 정면","A facade you have to crane your neck to take in")],
       ["florence-duomo-dome", T("피렌체 두오모","Florence Duomo"), T("붉은 벽돌 돔, 뒤에서 본 두오모","The red-brick dome, seen from behind")],
       ["florence-giotto-tower", T("조토의 종탑","Giotto's Campanile"), T("두오모 옆에 우뚝 선 종탑","The bell tower standing next to the Duomo")],
@@ -203,6 +205,22 @@ const CHAPTERS = [
       ["florence-uffizi-laocoon", T("우피치 미술관","Uffizi Gallery"), T("반디넬리의 「라오콘」 조각","Bandinelli's Laocoön sculpture")],
       ["florence-uffizi-statues", T("우피치 미술관","Uffizi Gallery"), T("하늘을 가리키는 조각과 입 벌린 개","A statue pointing skyward and an open-mouthed dog")]
     ]},
+  { id:"puglia", em:"🫒", t:T("이탈리아 남부","Southern Italy"), s:T("하얀 돌의 도시, 고깔지붕 마을, 바위 동굴 도시","White-stone towns, cone-roofed villages and a city carved in rock"),
+    tape:"rgba(236,226,190,.9)", photos:[
+      ["puglia-lecce-street", T("이탈리아 남부","Southern Italy"), T("파란 하늘 아래 노란 돌 건물들","Honey-coloured stone buildings under a blue sky")],
+      ["puglia-lecce-square", T("이탈리아 남부","Southern Italy"), T("노을 지기 시작한 광장과 종탑","A square and bell tower as the sunset begins")],
+      ["puglia-lecce-gate", T("이탈리아 남부","Southern Italy"), T("불 켜진 옛 성문 아치","An old city gate, lit up at dusk")],
+      ["puglia-dusk-street", T("이탈리아 남부","Southern Italy"), T("해가 진 뒤 파랗게 물든 거리","A street turning blue after sunset")],
+      ["puglia-selfie-cap", T("이탈리아 남부","Southern Italy"), T("모자 쓰고 골목에서 한 장","A cap-on selfie in the alley")],
+      ["puglia-selfie-alley", T("이탈리아 남부","Southern Italy"), T("모자 거꾸로 쓰고 또 한 장","Another one, cap on backwards")],
+      ["puglia-sandwich", T("이탈리아 남부","Southern Italy"), T("햄과 루콜라를 넣은 따끈한 빵","Warm bread stuffed with ham and rocket")],
+      ["alberobello-trulli-street", T("알베로벨로","Alberobello"), T("고깔지붕 집 '트룰리'가 늘어선 길","A street lined with cone-roofed trulli")],
+      ["alberobello-trulli-shops", T("알베로벨로","Alberobello"), T("트룰리 기념품 가게 거리","The trulli souvenir-shop street")],
+      ["alberobello-trulli-square", T("알베로벨로","Alberobello"), T("하얀 벽과 회색 지붕의 작은 광장","A little square of white walls and grey roofs")],
+      ["alberobello-steps", T("알베로벨로","Alberobello"), T("하트 그려진 계단에 앉아서","Sitting on the heart-painted steps")],
+      ["matera-sassi-alley", T("마테라","Matera"), T("바위 동굴 도시로 내려가는 골목","An alley leading down into the cave city")],
+      ["matera-san-francesco", T("마테라","Matera"), T("바로크 성당 정면과 넓은 계단","A baroque church front and its wide steps")]
+    ]},
   { id:"spain", em:"🌞", t:T("스페인","Spain"), s:T("그라나다 · 세비야 · 바르셀로나, 햇살 가득한 남쪽","Granada · Seville · Barcelona, the sunny south"),
     tape:"rgba(255,226,150,.85)", photos:[
       ["granada-alhambra", T("그라나다 알람브라","Alhambra, Granada"), T("사자의 정원, 열두 마리 사자 분수","Court of the Lions and its twelve-lion fountain")],
@@ -211,7 +229,32 @@ const CHAPTERS = [
     ]},
   { id:"portugal", em:"🌉", t:T("포르투갈 · 포르투","Portugal · Porto"), s:T("주황 지붕이 내려다보이는 다리 위","On the bridge above the orange rooftops"),
     tape:"rgba(200,230,200,.85)", photos:[
-      ["porto-bridge", T("포르투","Porto"), T("동 루이스 1세 다리 위에서 엄지 척","Thumbs up on the Dom Luís I Bridge")]
+      ["porto-bridge", T("포르투","Porto"), T("동 루이스 1세 다리 위에서 엄지 척","Thumbs up on the Dom Luís I Bridge")],
+      ["porto-bridge-road", T("포르투","Porto"), T("길 끝에 걸린 동 루이스 1세 다리","The Dom Luís I Bridge at the end of the road")],
+      ["porto-bridge-river", T("포르투","Porto"), T("다리 아래 도루강을 지나는 유람선","A cruise boat on the Douro under the bridge")],
+      ["porto-bridge-stairs", T("포르투","Porto"), T("다리 아래 광장으로 이어지는 길","The way down to the square under the bridge")],
+      ["porto-bridge-vlog", T("포르투","Porto"), T("액션캠으로 다리 찍는 중","Filming the bridge with an action cam")],
+      ["porto-douro-clouds", T("포르투","Porto"), T("구름 사이로 해가 비치는 도루강","Sun breaking through the clouds over the Douro")],
+      ["porto-muffin", T("포르투","Porto"), T("강이 보이는 공원에서 초코 머핀","A chocolate muffin in the park above the river")],
+      ["porto-coffee-view", T("포르투","Porto"), T("지붕이 내려다보이는 자리에서 핸드드립","Pour-over coffee with a rooftop view")],
+      ["porto-pastel-de-nata", T("포르투","Porto"), T("갓 구운 에그타르트(파스텔 드 나타)","Fresh pastéis de nata")],
+      ["porto-mural", T("포르투","Porto"), T("건물 한 면을 채운 알록달록 벽화","A colourful mural covering a whole wall")],
+      ["porto-azulejo-stairs", T("포르투","Porto"), T("타일(아줄레주) 건물 옆 계단길","Stairs beside azulejo-tiled houses")],
+      ["porto-flower-tree", T("포르투","Porto"), T("길가에 핀 빨간 꽃나무","A red-flowering tree by the road")]
+    ]},
+  { id:"lisbon", em:"🚋", t:T("포르투갈 · 리스본","Portugal · Lisbon"), s:T("노란 트램, 에그타르트, 그리고 LISBOA","Yellow trams, custard tarts and the LISBOA sign"),
+    tape:"rgba(255,214,120,.85)", photos:[
+      ["lisbon-sign-belem", T("리스본","Lisbon"), T("벨렝 탑을 배경으로 선 LISBOA 글자","The LISBOA letters with Belém Tower behind")],
+      ["lisbon-sign-park", T("리스본","Lisbon"), T("초록 나무 앞 노란 LISBOA 글자","Yellow LISBOA letters in front of green trees")],
+      ["lisbon-belem-garden", T("리스본","Lisbon"), T("해 질 녘 넓은 정원 산책","An evening walk through a wide garden")],
+      ["lisbon-se-tram", T("리스본 대성당","Lisbon Cathedral"), T("대성당 앞을 지나는 트램","A tram passing the cathedral")],
+      ["lisbon-fabrica-nata", T("리스본","Lisbon"), T("샹들리에 달린 에그타르트 가게","A custard-tart shop with chandeliers")],
+      ["lisbon-cafe-breakfast", T("리스본","Lisbon"), T("라떼, 에그타르트, 크루아상 아침","Latte, custard tart and croissant for breakfast")],
+      ["lisbon-sagres", T("리스본","Lisbon"), T("포르투갈 맥주 사그레스 미니","A Sagres mini, Portugal's beer")],
+      ["lisbon-adidas", T("리스본","Lisbon"), T("LISBON 티셔츠가 걸린 매장","A shop with LISBON T-shirts")],
+      ["lisbon-hardrock", T("리스본","Lisbon"), T("하드록 카페 리스본 후드티","Hard Rock Cafe Lisbon hoodies")],
+      ["lisbon-red-seats", T("리스본","Lisbon"), T("빨간 테두리 의자 두 칸","Two red-framed seats")],
+      ["lisbon-hostel-kitchen", T("숙소","Hostel"), T("숙소 공용 주방","The hostel's shared kitchen")]
     ]},
   { id:"germany", em:"🍺", t:T("독일","Germany"), s:T("브라스 밴드와 1리터 맥주잔","A brass band and a one-litre mug"),
     tape:"rgba(222,205,240,.85)", photos:[
