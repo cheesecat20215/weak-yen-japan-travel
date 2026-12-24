@@ -1,4 +1,4 @@
-// Shared top-right menu: Home · Dashboard · Insights (+ developer docs on doc pages) + KO/EN toggle.
+// Shared top-right menu: Home · Dashboard · Insights | How it's built (+ developer docs on doc pages) + KO/EN toggle.
 // Usage: TopNav.render(containerEl, "arch", "ko", lang => { ...switch language in-page... })
 // If onLang is omitted, the toggle navigates to the same page in the other language.
 (function () {
@@ -9,6 +9,7 @@
     { k: "home", g: "main", ko: "홈", en: "Home", href: l => `index.html?lang=${l}` },
     { k: "dash", g: "main", ko: "대시보드", en: "Dashboard", href: l => (l === "ko" ? "dashboard.ko.html" : "dashboard.html") },
     { k: "comp", g: "main", ko: "인사이트", en: "Insights", href: l => `competition.html?lang=${l}` },
+    { k: "how", g: "main", sep: true, ko: "만든 방법", en: "How it's built", href: l => `how.html?lang=${l}` },
     { k: "arch", g: "doc", ko: "아키텍처", en: "Architecture", href: l => `architecture.html?lang=${l}` },
     { k: "learn", g: "doc", ko: "기술 해설", en: "Tech explained", href: l => `learn.html?lang=${l}` },
     { k: "talk", g: "none", ko: "발표", en: "Talk", href: l => `talk.html?lang=${l}` },
@@ -18,6 +19,7 @@
   .topnav { display:flex; align-items:center; gap:8px; font-family:inherit; flex-shrink:0; }
   .topnav .pill { display:flex; gap:2px; background:#fff; border:1px solid #E1E6E3; border-radius:8px; padding:3px; }
   .topnav a { display:flex; align-items:center; gap:4px; padding:6px 14px; border-radius:6px; font-size:13.5px; font-weight:700; color:#5B6866; text-decoration:none; white-space:nowrap; transition:background .12s, color .12s; }
+  .topnav .pill i { width:1px; margin:5px 6px; background:#C9D3CF; }
   .topnav .doc { align-items:center; } .topnav .doc b { font-size:12px; color:#5B6866; padding:0 4px 0 10px; }
   .topnav a:hover { background:#F3F6F3; color:#1F2A2A; }
   .topnav a.on { background:#1F7A74; color:#fff; }
@@ -29,7 +31,7 @@
     if (EMBED) { el.style.display = "none"; return; }
     if (!document.getElementById("topnav-css")) { const s = document.createElement("style"); s.id = "topnav-css"; s.textContent = css; document.head.appendChild(s); }
     const cur = PAGES.find(p => p.k === active) || PAGES[0];
-    const link = p => `<a href="${p.href(lang)}" class="${p.k === active ? "on" : ""}"${p.k === active ? ' aria-current="page"' : ""}>${p[lang]}</a>`;
+    const link = p => `${p.sep ? "<i></i>" : ""}<a href="${p.href(lang)}" class="${p.k === active ? "on" : ""}"${p.k === active ? ' aria-current="page"' : ""}>${p[lang]}</a>`;
     const group = g => PAGES.filter(p => p.g === g).map(link).join("");
     const extra = cur.g === "doc" ? `<div class="pill doc"><b>${lang === "ko" ? "개발 문서" : "Developer docs"}</b>${group("doc")}</div>` : "";
     el.innerHTML = `<nav class="topnav" aria-label="${lang === "ko" ? "페이지 이동" : "Pages"}"><div class="pill">${group("main")}</div>${extra}

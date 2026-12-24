@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엔저 일본여행 분석 — 만든 방법 / How it's built</title>
+<script src="nav.js?v=20261224b"></script>
+<style>
+  /* 만든 방법 한 장: 지금 실제로 돌아가는 구조만 담는다. 계획·설계 문서는 architecture.html. 색은 청록 + 머스터드만 쓴다. */
+  :root { --key:#1F7A74; --key2:#B9D6D2; --sub:#D9A520; --sub-t:#8A6400; --ink:#1F2A2A; --muted:#5B6866; --line:#E1E6E3; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:#F3F5F4; color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
+  .page { min-height:max(100vh, 700px); display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto minmax(0,1fr) auto; gap:12px; padding:14px 24px 12px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  h1 { margin:0; font-size:20px; font-weight:800; letter-spacing:-.3px; }
+  .strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  .st { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 18px; }
+  .st .l { font-size:13px; font-weight:700; color:var(--muted); }
+  .st .v { font-size:30px; font-weight:800; letter-spacing:-.8px; line-height:1.35; color:var(--key); }
+  .st .d { font-size:13px; color:var(--muted); }
+
+  .flow { background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px 22px 22px; display:grid; grid-template-rows:auto minmax(0,1fr); gap:16px; }
+  .flow h2 { margin:0; font-size:15.5px; font-weight:800; }
+  .map { display:grid; grid-template-columns:112px repeat(4,minmax(0,1fr)); grid-template-rows:auto repeat(2,minmax(150px,1fr)); gap:14px 34px; margin:0; }
+  .hd { font-size:13px; font-weight:700; color:var(--muted); text-align:center; }
+  .lane { display:flex; flex-direction:column; justify-content:center; font-size:17px; font-weight:800; color:var(--key); }
+  .lane small { font-size:12.5px; font-weight:400; color:var(--muted); margin-top:2px; }
+  .lane.man { color:var(--sub-t); }
+  .n { position:relative; border:1px solid var(--key2); border-top:4px solid var(--key); border-radius:8px; padding:14px 16px; display:flex; flex-direction:column; justify-content:center; text-align:center; word-break:keep-all; }
+  .n.man { border-color:#F1D48A; border-top-color:var(--sub); }
+  .n svg { display:block; width:76px; height:76px; margin:0 auto 14px; fill:none; stroke:var(--key); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; } .n svg .f { fill:var(--key2); }
+  .n.man svg { stroke:var(--sub); } .n.man svg .f { fill:#F7E6B8; } .n.end svg { stroke:#fff; width:120px; height:120px; } .n.end svg .f { fill:rgba(255,255,255,.28); }
+  .n b { font-size:21px; font-weight:800; line-height:1.35; letter-spacing:-.3px; } .n span { font-size:14.5px; color:var(--muted); margin-top:4px; line-height:1.45; }
+  .n::after { content:""; position:absolute; left:calc(100% + 5px); top:50%; width:20px; height:12px; transform:translateY(-50%); background:var(--key); clip-path:polygon(0 38%,60% 38%,60% 0,100% 50%,60% 100%,60% 62%,0 62%); }
+  .n.man::after { background:var(--sub); }
+  .n.end { grid-column:5; grid-row:2 / span 2; background:var(--key); border-color:var(--key); color:#fff; } .n.end span { color:#fff; opacity:.9; } .n.end::after { display:none; }
+  .n.end b { font-size:26px; }
+
+  .links { display:flex; flex-wrap:wrap; gap:8px 24px; align-items:center; font-size:13.5px; color:var(--muted); }
+  .links b { color:var(--ink); } .links a { color:var(--key); font-weight:700; }
+  @media (max-width:1100px) { .strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .map { display:flex; flex-direction:column; gap:26px; } .hd { display:none; } .lane { margin-bottom:-14px; }
+    .n::after { left:50%; top:calc(100% + 13px); transform:translate(-50%,-50%) rotate(90deg); } }
+  @media (max-width:560px) { .page { padding:12px 14px; } .st { padding:12px; word-break:keep-all; } .st .v { font-size:21px; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header><h1 id="title"></h1><div id="nav"></div></header>
+  <section class="strip" id="strip"></section>
+  <section class="flow"><h2 id="ft"></h2><div class="map" id="map"></div></section>
+  <div class="links" id="links"></div>
+</div>
+<script>
+let LANG = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko";
+const T = (ko, en) => ({ ko, en }), L = o => o[LANG], $ = id => document.getElementById(id);
+const REPO = "https://github.com/cheesecat20215/weak-yen-japan-travel";
+// 근거: .github/workflows/daily-fx.yml · reproduce.yml, data/monthly_panel.csv(141행), analysis/reproduce.py(18개 대조)
+const KPI = [
+  [T("환율 갱신","FX refresh"), T("평일 자동","Automatic"), T("저녁 6시부터 새 환율 확인","Weekdays, from 6 p.m. KST")],
+  [T("운영 비용","Running cost"), T("월 0원","$0 a month"), T("서버와 데이터베이스 없음","No server, no database")],
+  [T("분석한 기간","Period analysed"), T("141개월","141 months"), T("2015년 1월 ~ 2026년 9월","Jan 2015 – Sep 2026")],
+  [T("다시 계산해 확인","Double-checked"), T("18개 모두 일치","18 of 18 match"), T("SQL과 Python으로 재계산","Recomputed in SQL and Python")]
+];
+// 상자 그림 (48x48 선 그림)
+const ICON = {
+  coin:'<circle class="f" cx="24" cy="24" r="17"/><path d="M17 15l7 9 7-9M24 24v11M18 26h12M18 30.500h12"/>',
+  file:'<path class="f" d="M11 5h18l8 8v30H11z"/><path d="M29 5v8h8M17 21h14M17 28h14M17 35h14"/>',
+  cycle:'<path d="M40 20A17 17 0 0 0 9 16M8 28a17 17 0 0 0 31 4M9 7v9h9M39 41v-9h-9"/><circle class="f" cx="24" cy="24" r="5"/>',
+  people:'<circle class="f" cx="18" cy="16" r="7"/><path class="f" d="M5 40c0-9 5-14 13-14s13 5 13 14z"/><path d="M31 10a7 7 0 0 1 0 12M36 27c5 2 7 7 7 13"/>',
+  table:'<rect class="f" x="6" y="9" width="36" height="9"/><rect x="6" y="9" width="36" height="30"/><path d="M6 28.500h36M18 9v30M30 9v30"/>',
+  fit:'<path d="M7 6v35h35"/><path d="M12 13l27 21"/><g class="f"><circle cx="14" cy="19" r="2.500"/><circle cx="22" cy="17" r="2.500"/><circle cx="27" cy="29" r="2.500"/><circle cx="36" cy="27" r="2.500"/></g>',
+  dash:'<rect x="4" y="7" width="40" height="28" rx="2"/><path d="M18 42h12M24 35v7"/><path class="f" d="M11 29v-7h5v7zM21 29V18h5v11zM31 29V13h5v16z"/>'
+};
+const svg = k => `<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[k]}</svg>`;
+const HEAD = [T("모으기","Collect"), T("저장","Store"), T("처리","Process"), T("보여 주기","Show")];
+const LANES = [
+  { t:T("평일마다","Weekdays"), s:T("자동","automatic"), c:"", n:[
+    [T("오늘의 환율","Today's FX rate"), T("한국은행 API","Bank of Korea API"), "coin"],
+    [T("날짜별로 쌓기","Add it by date"), T("CSV 파일 · GitHub","CSV file · GitHub"), "file"],
+    [T("화면 다시 만들기","Rebuild the pages"), T("GitHub Actions","GitHub Actions"), "cycle"]] },
+  { t:T("한 달에 한 번","Monthly"), s:T("직접","by hand"), c:"man", n:[
+    [T("방문객 · 출국자 통계","Visitor and departure stats"), T("일본 · 한국 정부 통계","Japanese and Korean government data"), "people"],
+    [T("월별 표로 합치기","Join into a monthly table"), T("방문객 + 출국자 + 환율","Visitors + departures + FX"), "table"],
+    [T("엔화 효과 계산","Estimate the yen effect"), T("전년 같은 달과 비교 · 회귀","Year-over-year · regression"), "fit"]] }
+];
+function render() {
+  document.documentElement.lang = LANG;
+  $("title").textContent = L(T("만든 방법","How it's built"));
+  $("ft").textContent = L(T("데이터가 대시보드가 되기까지","From raw data to the dashboard"));
+  $("strip").innerHTML = KPI.map(k => `<div class="st"><div class="l">${L(k[0])}</div><div class="v nomoney">${L(k[1])}</div><div class="d">${L(k[2])}</div></div>`).join("");
+  $("map").innerHTML = `<div class="hd"></div>` + HEAD.map(h => `<div class="hd">${L(h)}</div>`).join("") +
+    LANES.map(l => `<div class="lane ${l.c}">${L(l.t)}<small>${L(l.s)}</small></div>` + l.n.map(n => `<div class="n ${l.c}">${svg(n[2])}<b>${L(n[0])}</b><span>${L(n[1])}</span></div>`).join("")).join("") +
+    `<div class="n end">${svg("dash")}<b>${L(T("대시보드","Dashboard"))}</b><span>${L(T("누구나 웹에서 바로 보기","Open to anyone on the web"))}<br>GitHub Pages</span></div>`;
+  $("links").innerHTML = `<b>${L(T("직접 확인하기","See for yourself"))}</b>
+    <a href="${REPO}/actions/workflows/daily-fx.yml" target="_blank" rel="noopener">${L(T("자동 실행 기록","Automation runs"))}</a>
+    <a href="${REPO}/tree/main/analysis" target="_blank" rel="noopener">${L(T("분석 코드","Analysis code"))}</a>
+    <a href="architecture.html?lang=${LANG}">${L(T("자세한 개발 문서","Full developer docs"))}</a>`;
+}
+render();
+TopNav.render($("nav"), "how", LANG, l => { LANG = l; history.replaceState(null, "", `?lang=${l}`); render(); });
+</script>
+</body>
+</html>

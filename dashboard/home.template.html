@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>엔저 일본여행 분석 / Weak-yen Japan travel</title>
-<script src="nav.js?v=20261224"></script>
+<script src="nav.js?v=20261224b"></script>
 <style>
   /* 첫 화면: 결론 한 줄 + 오늘의 엔화 → 근거(산점도 + 비교 막대). 색은 청록(방문객) + 머스터드(엔화)만 쓴다. */
   :root { --key:#1F7A74; --key2:#B9D6D2; --sub:#D9A520; --sub-t:#8A6400; --ink:#1F2A2A; --muted:#5B6866; --line:#E1E6E3; }
@@ -40,7 +40,6 @@
   .cmp .n { border-top:1px solid #B9C4C0; padding-top:8px; font-size:13.5px; font-weight:700; } .cmp .n small { display:block; font-size:12px; font-weight:400; color:var(--muted); }
 
   footer { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:11.5px; color:var(--muted); }
-  footer a { color:var(--muted); }
   body.ko .en, body.en .ko { display:none !important; }
   @media (max-width:1100px) { .page { height:auto; } .row { grid-template-columns:minmax(0,1fr); } #spark { flex:none; height:90px; } #sc { flex:none; height:auto; aspect-ratio:720/440; } }
   @media (max-width:560px) { .page { padding:12px 14px; } .answer { grid-template-columns:minmax(0,1fr); gap:12px; padding:20px; } .answer h1 { font-size:26px; } .answer .big { font-size:72px; letter-spacing:-3px; } }
@@ -85,7 +84,6 @@
 
   <footer>
     <span><span class="ko">함께 움직인 관계이며 인과 증명은 아님 · 방문객 통계 <b id="mLatest"></b>까지</span><span class="en">Association, not proof of causation · visitor data through <b id="mLatestEn"></b></span></span>
-    <a id="docs" href="architecture.html?lang=ko"><span class="ko">개발 문서</span><span class="en">Developer docs</span></a>
   </footer>
 </div>
 <script>
@@ -133,7 +131,7 @@ function render() {
   $("cmp").innerHTML = [[a, KEY, ko ? "엔화가 싸진 달" : "Yen cheaper", CP.cheaper_months], [b, KEY2, ko ? "엔화가 비싸진 달" : "Yen pricier", CP.pricier_months]].map(([v, c, n, m]) =>
     `<div class="c"><div class="trk" style="flex-direction:column;justify-content:flex-end"><div class="v" style="width:100%">${pct(v)}</div><i style="height:${(v / Math.max(a, b) * 78).toFixed(1)}%;background:${c}"></i></div><div class="n">${n}<small>${m}${ko ? "개월" : " months"}</small></div></div>`).join("");
   $("mLatest").textContent = PANEL_LAST.replace("-", "."); $("mLatestEn").textContent = PANEL_LAST;
-  $("ctaDash").href = ko ? "dashboard.ko.html" : "dashboard.html"; $("docs").href = `architecture.html?lang=${LANG}`;
+  $("ctaDash").href = ko ? "dashboard.ko.html" : "dashboard.html";
   drawSpark(); drawScatter(ko);
 }
 function apply(l) { LANG = l; document.body.className = l; document.documentElement.lang = l; history.replaceState(null, "", `?lang=${l}`); render(); }

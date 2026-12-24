@@ -4,7 +4,7 @@
 
 > 원/엔 환율과 일본을 찾는 한국인 수(월별, 2015~2026)를 겹쳐 보고, "**엔화 10% 하락 → 일본 여행 몇 % 증가**"를 숫자로 답하는 그로스 분석 미니 프로젝트입니다. (그로스 데이터 분석가 포트폴리오, 2일 프로젝트 2026.12.10~11)
 
-🌐 **바로 보기:** [https://cheesecat20215.github.io/weak-yen-japan-travel/](https://cheesecat20215.github.io/weak-yen-japan-travel/) (홈 · 대시보드 · 인사이트, 한/영)
+🌐 **바로 보기:** [https://cheesecat20215.github.io/weak-yen-japan-travel/](https://cheesecat20215.github.io/weak-yen-japan-travel/) (홈 · 대시보드 · 인사이트 · 만든 방법, 한/영)
 
 ## ⚡ 30초 요약 (그로스 분석 포트폴리오)
 
@@ -138,7 +138,7 @@ dashboard/            HTML 대시보드 (한/영) + template.html
 - 📖 **기술 해설**: [dashboard/learn.html](dashboard/learn.html). 아키텍처의 실제 그림을 그대로 넣고, 그림 번호 순서대로 읽는 흐름 대본 + 도구 31개 카드(🧩 정체 · 🍳 비유 · 🔧 이 프로젝트에서 · 💰 비용 · 🎤 면접 한 줄) + 용어 사전 12개
 - 🎤 **발표 화면**: [dashboard/talk.html](dashboard/talk.html). ① 주제·문제 → ② 데이터·방법 → ③ 핵심 인사이트 → ④ 대시보드 시연 → ⑤ 회고 다섯 칸을 → 키로 넘긴다. ④ 안에 실제 홈·대시보드 화면이 들어 있고, 왼쪽 사용자 시나리오 단계를 누르면 해당 차트로 이동·강조된다
 - 🎙️ **발표 대본**: [docs/PRESENTATION.ko.md](docs/PRESENTATION.ko.md). ① 주제·문제 → ② 데이터·방법 → ③ 핵심 인사이트 → ④ 대시보드 시연(사용자 시나리오) → ⑤ 회고, 목표 8분 20초, 화면 조작·예상 질문·체크리스트 포함. (pptx·docx·Google 슬라이드는 이전 순서의 대본)
-- 🧭 메뉴는 홈 · 대시보드 · 인사이트 3개. 개발 문서(아키텍처 · 기술 해설)는 홈 맨 아래 링크로 분리했고, [발표 화면](dashboard/talk.html)과 [여행 앨범](dashboard/travel.html)은 메뉴에서 빼고 주소로만 연다
+- 🧭 메뉴는 홈 · 대시보드 · 인사이트 | [만든 방법](dashboard/how.html). 만든 방법은 지금 실제로 돌아가는 구조만 한 장에 담고, 자세한 개발 문서(아키텍처 · 기술 해설)는 그 페이지 아래 링크로 연다, [발표 화면](dashboard/talk.html)과 [여행 앨범](dashboard/travel.html)은 메뉴에서 빼고 주소로만 연다
 - 🏗️ **아키텍처** (한 파일, 한/영 전환): [dashboard/architecture.html](dashboard/architecture.html). 탭 7개: 지금 구조(v1) → 서비스가 되면(AWS + MariaDB) → 앱 구조 → 기술 스택(도구 21개의 용도·선택 이유·대안) → 보안(5겹 방어) → 왜 이렇게? (설계 결정 8개) → 장애·비용. 그림마다 오른쪽 '읽는 순서'와 ▶ 따라가기로 흐름을 단계별로 볼 수 있고, 상자마다 💰 월·건당 비용과 탭마다 월 최소~최대 비용(지금 $0 → 서비스 $20~100)이 표시된다
 - 다시 만들기: `analysis/analyze.ps1` → `analysis/build_dashboard.ps1` (PowerShell만 있으면 됨)
 
