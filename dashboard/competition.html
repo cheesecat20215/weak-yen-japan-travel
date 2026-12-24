@@ -3,187 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>엔저 여행 — 핵심 인사이트 / Key insights</title>
-<script src="nav.js?v=20261217b"></script>
+<title>엔저 일본여행 분석 — 인사이트 / Insights</title>
+<script src="nav.js?v=20261224"></script>
 <style>
-  :root { --teal:#1F7A74; --mustard:#D9A520; --sage:#7FA882; --red:#C2553D; --ink:#1F2A2A; --muted:#5B6866; --dim:#8A9592; --line:#E1E6E3; --soft:#F3F6F3; }
+  /* 인사이트 3개: 숫자 + 그림 + 할 일 한 줄. 자세한 내용은 접어 둔다. 색은 청록 + 머스터드만 쓴다. */
+  :root { --key:#1F7A74; --key2:#B9D6D2; --sub:#D9A520; --sub-t:#8A6400; --ink:#1F2A2A; --muted:#5B6866; --line:#E1E6E3; }
   * { box-sizing:border-box; }
-  html, body { margin:0; background:#FAFBFA; color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
-  .wrap { max-width:1360px; margin:0 auto; padding:16px 28px 26px; }
-  header { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
-  .brand { display:flex; align-items:center; gap:12px; }
-  .logo { width:38px; height:38px; border-radius:11px; display:grid; place-items:center; font-size:20px; background:#E5F4EE; border:1px solid var(--line); }
-  h1 { margin:0; font-size:20px; font-weight:800; } h1 .hl { color:var(--teal); }
-  .sub { font-size:12px; color:var(--muted); margin-top:2px; }
-  h2 { font-size:16px; font-weight:800; margin:0 0 4px; display:flex; align-items:center; gap:8px; }
-  .hint { font-size:12.3px; color:var(--muted); margin-bottom:10px; } .hint b { color:var(--ink); }
-  .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 18px; }
+  html, body { margin:0; background:#F3F5F4; color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
+  .page { min-height:100vh; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto auto; gap:12px; padding:14px 24px 12px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  h1 { margin:0; font-size:20px; font-weight:800; letter-spacing:-.3px; }
+  .ins { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  .in { background:#fff; border:1px solid var(--line); border-radius:8px; display:flex; flex-direction:column; overflow:hidden; }
+  .in .top { padding:22px 24px 0; }
+  .in .k { font-size:14px; font-weight:700; color:var(--muted); }
+  .in .big { font-size:60px; font-weight:800; letter-spacing:-2.5px; line-height:1.15; color:var(--key); }
+  .in h2 { margin:4px 0 0; font-size:20px; font-weight:800; line-height:1.4; letter-spacing:-.4px; word-break:keep-all; }
+  .in .viz { flex:1; min-height:210px; padding:14px 24px 16px; display:flex; flex-direction:column; justify-content:flex-end; }
+  .in .act { background:#FFF8E6; border-top:1px solid #F1D48A; padding:14px 24px; font-size:15px; font-weight:700; line-height:1.45; word-break:keep-all; }
+  .in .act span { display:block; font-size:12.5px; color:var(--sub-t); }
+
+  .bars { flex:1; display:flex; align-items:stretch; gap:10px; border-bottom:1px solid #B9C4C0; }
+  .bars .b { flex:1; display:flex; flex-direction:column; justify-content:flex-end; text-align:center; font-size:14px; font-weight:800; }
+  .bars .b i { display:block; border-radius:3px 3px 0 0; background:var(--key2); margin-top:4px; } .bars .b.on i { background:var(--key); }
+  .xl { display:flex; gap:10px; margin-top:6px; font-size:12.5px; color:var(--muted); } .xl span { flex:1; text-align:center; }
+  .cap { font-size:13px; color:var(--muted); }
+
+  .next { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 24px; display:grid; grid-template-columns:auto repeat(3,minmax(0,1fr)); gap:24px; align-items:center; }
+  .next h2 { margin:0; font-size:15.5px; font-weight:800; }
+  .next ol { display:contents; list-style:none; } .next li { display:block; border-left:3px solid var(--key); padding-left:12px; font-size:14.5px; font-weight:700; line-height:1.4; word-break:keep-all; } .next li small { display:block; font-size:12.5px; font-weight:400; color:var(--muted); }
+  details { font-size:13px; color:var(--muted); line-height:1.7; } summary { cursor:pointer; } details ul { margin:4px 0 0; padding-left:20px; } details b { color:var(--ink); }
   body.ko .en, body.en .ko { display:none !important; }
-
-  /* parts */
-  .part { display:flex; align-items:baseline; gap:10px; margin:4px 0 10px; flex-wrap:wrap; }
-  .part .no { font-size:12px; font-weight:900; color:#fff; background:var(--teal); border-radius:999px; padding:3px 11px; }
-  .part h2 { margin:0; font-size:18px; } .part .ps { font-size:12.5px; color:var(--muted); } .part .ps b { color:var(--ink); }
-  .divider { border-top:1px dashed #CBD3CF; margin:2px 0 16px; }
-
-  /* insight cards */
-  .ins { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:12px; margin-bottom:22px; }
-  .in { background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 15px; display:flex; flex-direction:column; gap:7px; }
-  .in.top { border:2px solid var(--teal); box-shadow:0 8px 20px rgba(31,122,116,.1); }
-  .in .k { font-size:11.5px; font-weight:800; color:var(--dim); }
-  .in .big { font-size:28px; font-weight:900; line-height:1.05; color:var(--teal); font-variant-numeric:tabular-nums; }
-  .in .big small { font-size:13px; font-weight:800; color:var(--muted); margin-left:4px; }
-  .in h3 { margin:0; font-size:14.2px; line-height:1.4; }
-  .in .row { display:grid; grid-template-columns:52px 1fr; gap:6px; font-size:12.2px; line-height:1.45; color:#33413F; }
-  .in .row span:first-child { font-size:11px; font-weight:800; color:var(--teal); padding-top:1px; }
-  .in .row b { color:var(--ink); }
-  .in .act { margin-top:2px; background:#FFF8E6; border:1px solid #F1D48A; border-radius:10px; padding:7px 9px; font-size:12.2px; line-height:1.45; color:#5A4200; }
-  .in .act b { color:#3D2C00; }
-  .in .srcl { margin-top:auto; font-size:10.8px; color:var(--dim); border-top:1px dashed var(--line); padding-top:6px; }
-
-  /* growth actions */
-  .acts { display:grid; grid-template-columns:1fr 1.05fr 1.25fr 1.1fr; gap:14px; }
-  .bl { background:linear-gradient(135deg, #2B3A3A, #1F2A2A); color:#fff; border-radius:18px; padding:18px 22px; display:flex; flex-direction:column; gap:8px; }
-  .bl .e { font-size:11.5px; font-weight:800; opacity:.7; letter-spacing:.4px; }
-  .bl h3 { margin:0; font-size:21px; line-height:1.4; }
-  .bl h3 .y { color:#F5C95B; } .bl h3 .g { color:#7FD6C9; }
-  .bl p { margin:0; font-size:13px; line-height:1.6; opacity:.9; }
-  .funnel { display:flex; flex-direction:column; gap:6px; }
-  .fs { display:grid; grid-template-columns:1fr auto; align-items:center; gap:8px; border-radius:10px; padding:7px 10px; font-size:12.6px; font-weight:700; background:var(--soft); }
-  .fs small { font-size:11.3px; font-weight:700; color:var(--muted); }
-  .fs.ns { background:#FFF3D1; border:1px solid #F1D48A; }
-  .fs.gd { background:#FBEDE9; }
-  .exp { display:flex; flex-direction:column; gap:8px; }
-  .ex { border:1px solid var(--line); border-radius:12px; padding:8px 10px; font-size:12.3px; line-height:1.45; color:#33413F; }
-  .ex .h { font-weight:800; color:var(--ink); margin-bottom:3px; }
-  .ex .m { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
-  .tag { display:inline-block; font-size:10.5px; font-weight:800; border-radius:7px; padding:1px 7px; white-space:nowrap; background:#E5F4EE; color:#1F7A55; }
-  .tag.y { background:#FFF3D1; color:#7A5200; }
-  .fix { display:flex; flex-direction:column; gap:8px; }
-  .fx { display:grid; grid-template-columns:24px 1fr; gap:8px; font-size:12.5px; line-height:1.45; color:#33413F; }
-  .fx .n { width:24px; height:24px; border-radius:50%; background:var(--teal); color:#fff; display:grid; place-items:center; font-size:12px; font-weight:800; }
-  .fx b { color:var(--ink); }
-  .note { font-size:11.5px; color:var(--dim); margin-top:8px; line-height:1.5; }
-  .src { font-size:11px; color:var(--dim); line-height:1.6; margin-top:14px; }
-  .src a { color:var(--muted); }
-  @media (max-width:1100px) { .ins { grid-template-columns:repeat(2, minmax(0,1fr)); } .acts { grid-template-columns:1fr 1fr; } }
+  @media (max-width:1100px) { .ins, .next { grid-template-columns:minmax(0,1fr); } .next { gap:12px; } }
+  @media (max-width:560px) { .page { padding:12px 14px; } }
 </style>
 </head>
 <body class="ko">
-<div class="wrap">
-  <header>
-    <div class="brand"><div class="logo">💡</div><div>
-      <h1><span class="ko">무엇을 알게 됐나 — <span class="hl">핵심 인사이트</span></span><span class="en">What we learned — <span class="hl">key insights</span></span></h1>
-      <div class="sub"><span class="ko">① 데이터로 알게 된 5가지 · ② 그로스 분석가라면 다음에 할 일</span><span class="en">① Five things the data showed · ② What a growth analyst would do next</span></div></div></div>
-    <div id="nav"></div>
-  </header>
-
-  <div class="part"><span class="no">①</span><h2><span class="ko">핵심 인사이트</span><span class="en">Key insights</span></h2>
-    <span class="ps"><span class="ko">💡 카드마다 <b>무엇이 → 왜 → 그래서</b>, 노란 칸은 <b>그로스 액션</b></span><span class="en">💡 Each card reads <b>what → why → so what</b>; the yellow box is the <b>growth action</b></span></span></div>
+<div class="page">
+  <header><h1><span class="ko">인사이트</span><span class="en">Insights</span></h1><div id="nav"></div></header>
   <section class="ins" id="ins"></section>
-  <div class="divider"></div>
-
-  <div class="part"><span class="no">②</span><h2><span class="ko">그래서 무엇을 할까</span><span class="en">So what do we do</span></h2>
-    <span class="ps"><span class="ko">인사이트를 <b>지표 · 실험 · 분석 보완</b>으로 바꾸면</span><span class="en">Turning the insights into <b>metrics, experiments and sturdier analysis</b></span></span></div>
-  <section class="acts">
-    <div class="bl">
-      <div class="e"><span class="ko">한 줄 결론</span><span class="en">BOTTOM LINE</span></div>
-      <h3><span class="ko">환율은 일본 여행 수요의<br><span class="y">타이밍 레버</span>다</span><span class="en">FX is a <span class="y">timing lever</span><br>for Japan travel demand</span></h3>
-      <p><span class="ko">반응은 <b>같은 달</b>에 오고, 올해 성장은 대부분 <b>점유율</b>에서 나왔다. 그래서 엔저 신호가 뜬 달, 여행지를 고르는 순간을 잡는 <b>트리거 마케팅</b>이 맞다. 단, 지금 규모에선 <span class="g">작은 실험으로 수요부터</span> 검증한다.</span><span class="en">The response comes in <b>the same month</b>, and this year's growth came mostly from <b>share</b>. So <b>trigger marketing</b> that catches the moment people pick a destination fits best. At today's scale, <span class="g">validate demand with small tests first</span>.</span></p>
-    </div>
-    <div class="card">
-      <h2>⭐ <span class="ko">북극성 지표 · 퍼널</span><span class="en">North star · funnel</span></h2>
-      <div class="hint"><span class="ko">단계마다 <b>무엇을 잴지</b> 먼저 정한다</span><span class="en">Decide <b>what to measure</b> at each step first</span></div>
-      <div class="funnel" id="funnel"></div>
-    </div>
-    <div class="card">
-      <h2>🧪 <span class="ko">첫 실험 3개</span><span class="en">First three experiments</span></h2>
-      <div class="hint"><span class="ko">각 실험은 위 <b>인사이트 번호</b>에서 나왔다</span><span class="en">Each comes from an <b>insight number</b> above</span></div>
-      <div class="exp" id="exp"></div>
-    </div>
-    <div class="card">
-      <h2>🔬 <span class="ko">분석을 더 믿을 수 있게</span><span class="en">Make the analysis sturdier</span></h2>
-      <div class="hint"><span class="ko">"함께 움직였다"를 <b>"그래서 늘었다"</b>에 가깝게</span><span class="en">Move from "moved together" toward <b>"caused"</b></span></div>
-      <div class="fix" id="fix"></div>
-    </div>
-  </section>
-
-  <div class="src" id="src"></div>
+  <section class="next" id="next"></section>
+  <details id="more"></details>
 </div>
 <script>
 let LANG = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko";
-const T = (ko, en) => ({ ko, en }); const L = o => (o && typeof o === "object" && "ko" in o) ? o[LANG] : o;
+const T = (ko, en) => ({ ko, en }), L = o => o[LANG];
+const bars = (vals, labels, fmt, on = 0) => { const mx = Math.max(...vals);
+  return `<div class="bars">${vals.map((v, i) => `<div class="b${i === on ? " on" : ""}">${fmt(v)}<i style="height:${(v / mx * 82).toFixed(1)}%"></i></div>`).join("")}</div><div class="xl">${labels.map(l => `<span>${l}</span>`).join("")}</div>`; };
+// 숫자 출처: data/results.json (환율이 10% 싸질 때로 환산), 대시보드의 성장 분해
 const INS = [
-  { top:true, k:T("1 · 얼마나","1 · How much"), big:"+16%", u:T("방문객","visitors"), h:T("엔화가 10% 싸지면 일본행이 약 16% 늘었다","A 10% cheaper yen came with about 16% more trips to Japan"),
-    w:T("탄력성 <b>−1.40</b>. 환율 하나로 방문객 변화의 <b>61%</b>를 설명 (R²)","Elasticity <b>−1.40</b>; FX alone explains <b>61%</b> of the change (R²)"),
-    y:T("시작 달을 18번 바꿔도 방향은 같고, 크기는 <b>13~16%</b>","Across 18 start months the sign held and the size stayed at <b>13–16%</b>"),
-    s:T("환율은 수요를 움직이는 <b>외부 레버</b>. 인과가 아니라 <b>함께 움직인 관계</b>로 말한다","FX is an <b>external demand lever</b>, stated as <b>association</b>, not causation"),
-    a:T("수요 예측·예산 배분에 환율을 <b>입력 변수</b>로. 숫자 하나보다 <b>범위</b>로 보고","Use FX as an <b>input</b> to demand forecasts and budget; report a <b>range</b>"),
-    src:T("2024.04~2026.09 · 30개월 · 작년 같은 달 대비","Apr 2024–Sep 2026 · 30 months · year over year") },
-  { k:T("2 · 어디서","2 · Where from"), big:"90%", u:T("성장 중 점유율 몫","of growth from share"), h:T("올해 성장은 시장이 아니라 '일본을 고른 사람'에서 나왔다","This year's growth came from people choosing Japan, not a bigger market"),
-    w:T("2026년 1~9월 <b>+22.1%</b> 중 점유율 <b>+19.9%p</b>, 해외여행 시장 <b>+2.1%p</b>","Of <b>+22.1%</b> in Jan–Sep 2026, share added <b>+19.9pp</b>, the market <b>+2.1pp</b>"),
-    y:T("일본 비중 <b>30.5% → 36.6%</b>. 2024년엔 반대로 시장 회복이 거의 전부","Japan's share <b>30.5% → 36.6%</b>. In 2024 it was almost all market recovery"),
-    s:T("싸움터는 '여행을 갈까'가 아니라 <b>'어디로 갈까'</b>","The battle isn't \"travel or not\" but <b>\"where to\"</b>"),
-    a:T("신규 여행자 확보보다 <b>여행지를 비교하는 순간</b>(검색·비교)을 공략","Target the <b>destination-comparison moment</b> (search, compare) over new travelers"),
-    src:T("성장 분해: 방일 = 해외여행 × 일본 점유율","Growth split: trips = all trips abroad × Japan share") },
-  { k:T("3 · 언제","3 · When"), big:"0", u:T("개월 (같은 달)","months (same month)"), h:T("반응은 같은 달에 가장 크고, 6개월이면 절반 아래로","The reaction peaks in the same month and halves within six"),
-    w:T("탄력성 같은 달 <b>−1.40</b> → 6개월 뒤 <b>−0.60</b>","Elasticity <b>−1.40</b> in the same month → <b>−0.60</b> six months later"),
-    y:T("일본은 가까워서 환율을 보고 <b>바로</b> 정하기 쉬운 여행지 (가설)","Japan is close, so people can decide <b>right away</b> (a hypothesis)"),
-    s:T("고정 캘린더 마케팅은 <b>타이밍을 놓친다</b>","Fixed-calendar marketing <b>misses the window</b>"),
-    a:T("엔저 신호가 뜬 <b>그 달에 자동 발송</b>되는 트리거 캠페인","<b>Trigger campaigns</b> that fire in the month the yen drops"),
-    src:T("시차 0~6개월 회귀","Lag 0–6 month regressions") },
-  { k:T("4 · 언제나 그럴까","4 · Always?"), big:"−0.17", u:T("상관계수","correlation"), h:T("예전(2016~2019)엔 환율과 거의 관계가 없었다","Before (2016–2019), FX barely mattered"),
-    w:T("상관 <b>−0.17</b>, p <b>0.27</b>로 우연과 구분 안 됨 (지금은 −0.78)","Correlation <b>−0.17</b>, p <b>0.27</b>: no different from chance (now −0.78)"),
-    y:T("그땐 <b>저가항공 성장</b>이, 2019~2020년엔 <b>노재팬(−62%)·코로나</b>가 더 컸다","Then <b>LCC growth</b> dominated; in 2019–20, the <b>boycott (−62%) and COVID</b>"),
-    s:T("레버의 힘은 <b>시기마다 바뀐다</b>. 한 번 잰 숫자를 영원히 믿으면 안 된다","The lever's strength <b>changes over time</b>; one estimate won't last"),
-    a:T("탄력성 자체를 <b>매달 다시 재는 모니터링 지표</b>로","Re-estimate elasticity <b>monthly as a monitored metric</b>"),
-    src:T("같은 방법, 다른 기간","Same method, different periods") },
-  { k:T("5 · 검증","5 · Validate"), big:T("8만","80k"), u:T("명 / 그룹","per group"), h:T("지금 규모로는 A/B 테스트로 증명할 수 없다","At today's scale an A/B test can't prove it"),
-    w:T("+10% 개선을 잡으려면 그룹당 <b>80,638명</b> 필요","Detecting a +10% lift needs <b>80,638 users per group</b>"),
-    y:T("예약 전환율이 낮아(가정 1~3%) 차이를 보려면 표본이 커야 한다","Booking conversion is low (assumed 1–3%), so the sample must be large"),
-    s:T("만들기 전에 숫자로 <b>\"아직은 아니다\"</b>를 확인했다","The numbers said <b>\"not yet\"</b> before anything was built"),
-    a:T("앱보다 <b>랜딩 페이지 100명 신청</b>으로 수요 검증부터","Validate demand with a <b>100-sign-up landing page</b> before an app"),
-    src:T("표본 크기 계산 · 유의수준 5% · 검정력 80%","Sample-size math · α 5% · power 80%") }
+  { k:T("얼마나?","How much?"), big:"+16%", h:T("엔화가 10% 싸지면 방문객이 16% 늘었다","A 10% cheaper yen came with 16% more visitors"),
+    cap:T("방문객 평균 증가율, 전년 같은 달 대비","Average visitor growth vs same month last year"),
+    viz:() => bars([27.7, 9.3], [L(T("엔화가 싸진 달","Yen cheaper")), L(T("엔화가 비싸진 달","Yen pricier"))], v => `+${v}%`),
+    a:T("수요 예측에 환율을 넣는다","Add the exchange rate to demand forecasts") },
+  { k:T("어디서?","Where from?"), big:"90%", h:T("2026년 성장은 대부분 일본을 고른 사람이 늘어서다","Most 2026 growth came from more people choosing Japan"),
+    cap:T("2026년 1~9월 성장 +22.1%의 구성","What made up +22.1% growth in Jan–Sep 2026"),
+    viz:() => bars([19.9, 2.1], [L(T("일본 비중 상승","Japan's bigger share")), L(T("해외여행 시장 성장","Bigger travel market"))], v => `+${v}%p`),
+    a:T("여행지를 비교하는 순간에 광고한다","Advertise while people compare destinations") },
+  { k:T("언제?","When?"), big:T("같은 달","Same month"), h:T("엔화가 싸진 그 달에 가장 크게 반응했다","The response was strongest in the month the yen fell"),
+    cap:T("엔화가 10% 쌀 때 늘어난 방문객","Extra visitors when the yen is 10% cheaper"),
+    viz:() => bars([15.9, 11.5, 6.5], [L(T("같은 달","Same month")), L(T("3개월 뒤","3 months later")), L(T("6개월 뒤","6 months later"))], v => `+${v.toFixed(0)}%`),
+    a:T("엔화가 싸진 달에 바로 알림을 보낸다","Send alerts in the month the yen drops") }
 ];
-const FUNNEL = [
-  ["", T("방문","Visit"), T("주간 방문자","weekly visitors")],
-  ["", T("가성비 확인","Check value"), T("슬라이더 사용률","slider usage")],
-  ["", T("알림 신청","Subscribe"), T("신청률","sign-up rate")],
-  ["", T("알림 클릭","Click alert"), T("클릭률(CTR)","CTR")],
-  ["ns", T("⭐ 제휴 예약","⭐ Partner booking"), T("북극성: 월 예약 수","north star: bookings/month")],
-  ["gd", T("🛡️ 가드레일","🛡️ Guardrail"), T("알림 해지율","unsubscribe rate")]
+const NEXT = [
+  [T("랜딩 페이지로 신청 100명 모으기","Collect 100 sign-ups on a landing page"), T("지표: 신청 전환율","Metric: sign-up rate")],
+  [T("엔저 알림 vs 매주 알림 비교","Weak-yen alert vs weekly alert"), T("지표: 알림 클릭률","Metric: alert click rate")],
+  [T("대만·홍콩 방문객과 비교하기","Compare with Taiwan and Hong Kong visitors"), T("목적: 엔화 효과만 떼어 보기","Goal: isolate the yen effect")]
 ];
-const EXP = [
-  { h:T("엔저 트리거 알림 vs 매주 고정 알림","Weak-yen trigger alert vs weekly fixed alert"), d:T("엔저 신호가 뜬 달에만 보내면 클릭이 더 많을까?","Do alerts sent only when the yen drops get more clicks?"), m:T("알림 CTR","Alert CTR"), from:"3" },
-  { h:T("랜딩 문구: \"엔화 10% 쌈\" vs \"도쿄 3박 총비용\"","Landing copy: \"yen 10% cheaper\" vs \"3 nights in Tokyo, total\""), d:T("여행지를 비교하는 사람에겐 총비용이 더 와닿을까?","Does total cost land better with people comparing destinations?"), m:T("신청 전환율","Sign-up rate"), from:"2" },
-  { h:T("알림 기준: 고정 800원 vs \"최근 5년 중 싼 20%\"","Threshold: fixed ₩800 vs \"cheapest 20% of 5 years\""), d:T("과거 데이터로 몇 번 울렸을지 <b>백테스트</b>부터","<b>Backtest</b> how often each would have fired"), m:T("신청률 · 해지율","Sign-up · unsubscribe"), from:"1·4" }
-];
-const FIX = [
-  T("<b>대조군 비교 (차이의 차이)</b>: 같은 엔저를 겪은 대만·홍콩 방일객과 비교해 한국만의 요인을 걷어낸다","<b>Control groups (DiD)</b>: compare with Taiwan/HK visitors facing the same yen to strip Korea-only factors"),
-  T("<b>신뢰구간</b>: 부트스트랩으로 \"+16%\"의 범위를 함께 보여 준다","<b>Confidence intervals</b>: bootstrap a range around \"+16%\""),
-  T("<b>검색량 = 선행 지표</b>: 네이버 데이터랩 '일본 여행' 검색량으로 통계 발표(2~3개월 지연)보다 먼저 수요를 본다","<b>Search as a leading signal</b>: Naver DataLab 'Japan travel' searches show demand before stats land (2–3 months late)"),
-  T("<b>통제 변수 추가</b>: 계절·연휴·유류할증료·저가항공 좌석 수","<b>More controls</b>: season, holidays, fuel surcharge, LCC seats")
+const MORE = [
+  T("<b>기간 한정 결과.</b> 2016~2019년에는 환율과 방문객의 관계가 뚜렷하지 않았다 (상관 −0.17, p 0.27). 그래서 매달 다시 계산해 확인해야 한다.","<b>Specific to this period.</b> In 2016–2019 the link was unclear (correlation −0.17, p 0.27), so it should be re-estimated monthly."),
+  T("<b>범위로 읽기.</b> 분석 시작 달을 18번 바꿔도 +13~16%였다. 함께 움직인 관계이며 인과 증명은 아니다.","<b>Read it as a range.</b> Across 18 start months the result stayed at +13–16%. It is association, not proof of causation."),
+  T("<b>A/B 테스트는 아직 이르다.</b> 10% 개선을 확인하려면 그룹당 80,638명이 필요해, 수요 확인을 먼저 한다.","<b>Too early for an A/B test.</b> Detecting a 10% lift needs 80,638 users per group, so demand comes first.")
 ];
 function render() {
-  const ko = LANG === "ko";
   document.body.className = LANG; document.documentElement.lang = LANG;
-  const lbl = ko ? ["무엇이", "왜", "그래서"] : ["What", "Why", "So what"];
-  document.getElementById("ins").innerHTML = INS.map(c => `<div class="in${c.top ? " top" : ""}"><div class="k">${L(c.k)}</div>
-    <div class="big nomoney">${L(c.big)}<small>${L(c.u)}</small></div><h3>${L(c.h)}</h3>
-    ${[c.w, c.y, c.s].map((r, i) => `<div class="row"><span>${lbl[i]}</span><span>${L(r)}</span></div>`).join("")}
-    <div class="act">🚀 ${L(c.a)}</div>
-    <div class="srcl">${L(c.src)}</div></div>`).join("");
-  document.getElementById("funnel").innerHTML = FUNNEL.map(f => `<div class="fs ${f[0]}"><span>${L(f[1])}</span><small>${L(f[2])}</small></div>`).join("") +
-    `<div class="note">${ko ? "트래픽이 적을 땐 A/B 대신 <b>기간 전후 비교</b>로 시작, 그룹당 8만 명이 넘으면 A/B." : "With little traffic, start with <b>before/after</b> comparisons; switch to A/B past 80k per group."}</div>`;
-  document.getElementById("exp").innerHTML = EXP.map(e => `<div class="ex"><div class="h">${L(e.h)}</div>${L(e.d)}
-    <div class="m"><span class="tag y">${ko ? "지표" : "Metric"}: ${L(e.m)}</span><span class="tag">${ko ? "인사이트" : "Insight"} ${e.from}</span></div></div>`).join("");
-  document.getElementById("fix").innerHTML = FIX.map((f, i) => `<div class="fx"><span class="n">${i + 1}</span><span>${L(f)}</span></div>`).join("");
-  document.getElementById("src").innerHTML = (ko ? "데이터 출처: " : "Data sources: ") + [
-    [ko ? "한국은행 ECOS (환율)" : "Bank of Korea ECOS (FX)", "https://ecos.bok.or.kr/"],
-    [ko ? "일본정부관광국 JNTO (방일객)" : "JNTO (visitor arrivals)", "https://asset.japan.travel/image/upload/v1769050010/pdf/Number_of_visitor_arrivals_to_Japan_in_December_2025.pdf"],
-    [ko ? "한국관광 데이터랩 (출국자)" : "Korea Tourism Data Lab (outbound)", "https://datalab.visitkorea.or.kr/"]
-  ].map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(" · ") +
-  (ko ? "<br>⚠️ 모든 관계는 '함께 움직였다'는 연관이며 인과가 아님. 전환율은 가정값." : "<br>⚠️ All relationships are associations, not causation. Conversion rates are assumptions.");
+  document.getElementById("ins").innerHTML = INS.map(c => `<article class="in"><div class="top"><div class="k">${L(c.k)}</div><div class="big">${typeof c.big === "string" ? c.big : L(c.big)}</div><h2>${L(c.h)}</h2></div>
+    <div class="viz"><div class="cap">${L(c.cap)}</div>${c.viz()}</div><div class="act"><span>${L(T("그래서 할 일","So we should"))}</span>${L(c.a)}</div></article>`).join("");
+  document.getElementById("next").innerHTML = `<h2>${L(T("다음 단계","Next steps"))}</h2><ol>${NEXT.map(n => `<li>${L(n[0])}<small>${L(n[1])}</small></li>`).join("")}</ol>`;
+  document.getElementById("more").innerHTML = `<summary>${L(T("해석할 때 주의할 점","Limits to keep in mind"))}</summary><ul>${MORE.map(m => `<li>${L(m)}</li>`).join("")}</ul>`;
 }
 render();
 TopNav.render(document.getElementById("nav"), "comp", LANG, l => { LANG = l; history.replaceState(null, "", `?lang=${l}`); render(); });

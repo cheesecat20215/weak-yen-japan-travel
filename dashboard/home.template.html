@@ -4,258 +4,141 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>엔저 일본여행 분석 / Weak-yen Japan travel</title>
-<script src="nav.js?v=20261217b"></script>
+<script src="nav.js?v=20261224"></script>
 <style>
-  /* 분석 리포트 첫 화면: 결론 → 역할별 KPI → 발견 4가지 → 검증 → 데이터 → 다음 페이지. 색은 청록(결과) + 머스터드(환율). */
-  :root { --teal:#1F7A74; --mustard:#D9A520; --ink:#1F2A2A; --muted:#5B6866; --dim:#8A9592; --line:#E1E6E3; --soft:#F3F6F3; }
+  /* 첫 화면: 결론 한 줄 + 오늘의 엔화 → 근거(산점도 + 비교 막대). 색은 청록(방문객) + 머스터드(엔화)만 쓴다. */
+  :root { --key:#1F7A74; --key2:#B9D6D2; --sub:#D9A520; --sub-t:#8A6400; --ink:#1F2A2A; --muted:#5B6866; --line:#E1E6E3; }
   * { box-sizing:border-box; }
-  html, body { margin:0; background:#FAFBFA; color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
-  .wrap { max-width:1320px; margin:0 auto; padding:16px 28px 26px; }
-  header { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:16px; }
-  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:15px; white-space:nowrap; }
-  .logo { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:#EEF6F5; border:1px solid var(--line); font-size:18px; }
-  .money { display:inline-block; font-weight:800; color:#7A5200; background:#FFF3D1; border:1px solid #F1D48A; border-radius:8px; padding:0 7px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  html, body { margin:0; height:100%; background:#F3F5F4; color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",sans-serif; }
+  .page { height:max(100vh, 760px); display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto minmax(0,1fr) auto; gap:12px; padding:14px 24px 10px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .brand { font-size:20px; font-weight:800; letter-spacing:-.3px; white-space:nowrap; }
+  .row { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:12px; min-height:0; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px 20px; min-height:0; min-width:0; display:flex; flex-direction:column; }
+  .card h2 { margin:0; font-size:15.5px; font-weight:800; letter-spacing:-.2px; }
+  .take { font-size:12.5px; color:var(--muted); margin-top:2px; }
 
-  /* hero: 결론 + 선행 지표 */
-  .hero { display:grid; grid-template-columns:1.5fr 1fr; gap:18px; align-items:stretch; }
-  .pitch { background:var(--teal); color:#fff; border-radius:20px; padding:26px 30px; display:flex; flex-direction:column; justify-content:center; }
-  .eyebrow { font-size:12px; font-weight:800; opacity:.85; }
-  .q { margin-top:12px; font-size:14px; font-weight:700; opacity:.9; }
-  .pitch h1 { margin:6px 0 0; font-size:36px; font-weight:900; line-height:1.15; letter-spacing:-1px; }
-  .pitch h1 .y { color:#FFE7A6; }
-  body.en .pitch h1 { font-size:30px; }
-  .meth { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
-  .meth span { font-size:12px; font-weight:700; background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.25); border-radius:8px; padding:3px 9px; }
-  .pitch .how { margin-top:12px; font-size:13.5px; line-height:1.6; opacity:.92; }
-  .pitch .how b { color:#fff; }
-  .ctas { display:flex; gap:10px; margin-top:20px; }
-  .btn { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:11px; font-size:13.5px; font-weight:800; text-decoration:none; }
-  .btn.p { background:#fff; color:var(--teal); } .btn.s { background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.35); }
-  .btn:hover { filter:brightness(1.05); }
-  .live { background:#fff; border:1px solid var(--line); border-radius:20px; padding:18px 22px; display:flex; flex-direction:column; gap:9px; }
-  .live .top { display:flex; justify-content:space-between; align-items:center; font-size:12.5px; font-weight:800; color:var(--muted); }
-  .tag { display:inline-block; font-size:10.5px; font-weight:800; border-radius:6px; padding:1px 7px; margin-right:6px; color:var(--teal); background:#E8F2F0; }
-  .tag.fx { color:#8A6400; background:#FBF1D6; }
-  .rate { display:flex; align-items:baseline; gap:10px; }
-  .rate .l { font-size:16px; font-weight:800; color:var(--muted); }
-  .rate .money { font-size:38px; padding:2px 12px; border-radius:12px; letter-spacing:-1px; }
-  .chips { display:flex; gap:8px; flex-wrap:wrap; }
-  .chip { font-size:12.5px; font-weight:700; padding:4px 10px; border-radius:9px; background:var(--soft); color:var(--muted); }
-  .chip.good { background:#E5F4EE; color:#1F7A55; } .chip b { color:var(--ink); }
-  #spark { width:100%; height:92px; }
-  .vi { background:#F6FAF9; border:1px dashed #C9DDD9; border-radius:12px; padding:8px 12px; font-size:12.8px; line-height:1.5; }
-  .vi b.t { color:var(--teal); font-size:17px; } .vi .r { color:var(--muted); font-size:12px; }
-  .live .foot { font-size:11.5px; color:var(--dim); }
+  .answer { background:var(--key); border-color:var(--key); color:#fff; padding:24px 30px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:24px; align-items:center; }
+  .answer .q { font-size:15px; opacity:.9; }
+  .answer h1 { margin:6px 0 0; font-size:33px; font-weight:800; line-height:1.3; letter-spacing:-.8px; word-break:keep-all; }
+  body.en .answer h1 { font-size:28px; }
+  .answer .btn { display:inline-block; margin-top:16px; padding:10px 18px; border-radius:6px; background:#fff; color:var(--key); font-size:14px; font-weight:800; text-decoration:none; }
+  .answer .btn:hover { background:#EEF6F5; }
+  .answer .btn:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+  .answer .big { font-size:104px; font-weight:800; letter-spacing:-5px; line-height:1; padding-right:8px; }
 
-  /* KPI: 역할 표시 */
-  .ribbon { display:none; }
-  .k { background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 16px; }
-  .k .l { font-size:12px; color:var(--muted); font-weight:700; margin-top:5px; }
-  .k .v { font-size:28px; font-weight:900; margin-top:2px; letter-spacing:-.6px; }
-  .k .d { font-size:12px; color:var(--dim); margin-top:1px; } .k .d b { color:var(--ink); }
-  .k.main { border-color:var(--teal); box-shadow:inset 0 3px 0 var(--teal); } .k.main .v { color:var(--teal); }
+  .fxv { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-top:2px; }
+  .fxv b { font-size:38px; font-weight:800; letter-spacing:-1px; color:var(--sub-t); }
+  .fxv span { font-size:13.5px; color:var(--muted); } .fxv span strong { color:var(--ink); }
+  #spark { width:100%; flex:1; min-height:70px; margin-top:6px; }
 
-  h2.sec { font-size:18px; font-weight:800; margin:0 0 4px; }
-  .secsub { font-size:12.5px; color:var(--muted); margin-bottom:12px; } .secsub b { color:var(--ink); }
+  #sc { width:100%; flex:1; min-height:0; margin-top:6px; } #sc text { font-family:inherit; }
+  .cmp { flex:1; display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:12px; min-height:180px; padding:0 8%; }
+  .cmp .c { display:flex; flex-direction:column; align-items:stretch; justify-content:flex-end; text-align:center; min-height:0; }
+  .cmp .v { font-size:30px; font-weight:800; letter-spacing:-.8px; }
+  .cmp .trk { flex:1; display:flex; align-items:flex-end; min-height:0; margin-top:4px; } .cmp .trk i { display:block; width:100%; border-radius:4px 4px 0 0; }
+  .cmp .n { border-top:1px solid #B9C4C0; padding-top:8px; font-size:13.5px; font-weight:700; } .cmp .n small { display:block; font-size:12px; font-weight:400; color:var(--muted); }
 
-  /* 발견 4가지 */
-  .finds { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:28px; }
-  .f { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; }
-  .f .fq { font-size:12px; font-weight:800; color:var(--teal); }
-  .f .fa { font-size:17px; font-weight:800; line-height:1.35; }
-  .f .fs { font-size:12.3px; color:var(--muted); line-height:1.5; } .f .fs b { color:var(--ink); }
-  .f.warn .fq { color:#A06A00; }
-  .next { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:12px 0 28px; background:#EEF6F5; border-radius:12px; padding:10px 14px; font-size:12.8px; color:#24504C; }
-  .next b { color:var(--ink); } .next .lab { font-weight:900; color:var(--teal); margin-right:4px; }
-  .next .cav { margin-left:auto; color:#7A5200; font-size:12px; }
-
-  /* 검증 */
-  .corr { display:grid; grid-template-columns:1.45fr 1fr; gap:14px; margin-bottom:28px; }
-  .panel { background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px 18px; }
-  #sc { width:100%; height:330px; display:block; } #sc text { font-family:inherit; }
-  .proof { display:flex; flex-direction:column; gap:10px; }
-  .rbig { display:flex; align-items:baseline; gap:10px; } .rbig .r { font-size:44px; font-weight:900; color:var(--teal); letter-spacing:-1.5px; line-height:1; } .rbig .lab { font-size:13px; font-weight:800; color:var(--muted); }
-  .rsub { font-size:12.5px; color:var(--muted); line-height:1.5; } .rsub b { color:var(--ink); }
-  .cmp { display:flex; flex-direction:column; gap:7px; background:var(--soft); border-radius:12px; padding:11px 13px; }
-  .cmp .row { white-space:nowrap; display:grid; grid-template-columns:150px 1fr 56px; align-items:center; gap:8px; font-size:12.3px; font-weight:700; color:#33413F; }
-  .cmp .bar { height:14px; border-radius:7px; background:#E1E6E3; overflow:hidden; } .cmp .bar i { display:block; height:100%; border-radius:7px; }
-  .cmp .val { text-align:right; font-weight:900; font-size:14px; }
-  .easy { font-size:12.5px; line-height:1.55; background:#EEF6F5; border-radius:10px; padding:8px 11px; color:#24504C; }
-  .then { font-size:12px; color:var(--dim); line-height:1.5; } .then b { color:var(--muted); }
-
-  /* 데이터 */
-  .data { display:grid; grid-template-columns:1.35fr 1fr; gap:14px; margin-bottom:28px; }
-  table { width:100%; border-collapse:collapse; font-size:12.8px; }
-  th { text-align:left; font-size:11px; color:var(--dim); font-weight:800; padding:6px; border-bottom:1px solid var(--line); }
-  td { padding:9px 6px; border-bottom:1px solid #EEF1EE; vertical-align:top; color:#33413F; line-height:1.45; }
-  td b { color:var(--ink); } td small { display:block; color:var(--dim); font-size:11.3px; }
-  .st { display:inline-block; font-size:11px; font-weight:800; padding:2px 8px; border-radius:8px; white-space:nowrap; }
-  .st.auto { background:#E5F4EE; color:#1F7A55; } .st.man { background:#FFF3D1; color:#7A5200; }
-  .note { margin-top:10px; font-size:12px; color:#7A5200; background:#FFF8E6; border-radius:10px; padding:8px 11px; line-height:1.5; }
-  .pipe { display:flex; flex-direction:column; gap:9px; }
-  .ps { display:grid; grid-template-columns:28px 1fr; gap:10px; align-items:start; }
-  .ps .n { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-weight:900; color:#fff; background:var(--teal); font-size:12.5px; }
-  .ps b { display:block; font-size:13.3px; } .ps span { font-size:12.3px; color:var(--muted); line-height:1.45; }
-  .ps code { font-family:Consolas,monospace; font-size:11.3px; background:var(--soft); padding:0 5px; border-radius:5px; color:#33413F; }
-
-  .dline { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:14px; padding:11px 16px; font-size:12.8px; color:var(--muted); margin-bottom:28px; }
-  .dline > b { color:var(--ink); } .dline b { color:var(--ink); }
-  /* 다음 페이지 */
-  .path { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-  .go { display:flex; flex-direction:column; gap:7px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; text-decoration:none; color:inherit; transition:box-shadow .15s; }
-  .go:hover { box-shadow:0 10px 22px rgba(31,42,42,.08); }
-  .go .gq { font-size:11.5px; font-weight:800; color:var(--teal); }
-  .go h3 { margin:0; font-size:16px; } .go p { margin:0; font-size:12.6px; color:var(--muted); line-height:1.5; } .go p b { color:var(--ink); }
-  .go .cta { margin-top:auto; font-size:12.5px; font-weight:800; color:var(--teal); }
-  footer { text-align:center; font-size:11.5px; color:var(--dim); margin-top:20px; }
+  footer { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:11.5px; color:var(--muted); }
+  footer a { color:var(--muted); }
   body.ko .en, body.en .ko { display:none !important; }
-  @media (max-width:900px) { .hero, .corr, .data { grid-template-columns:1fr; } .ribbon, .finds, .path { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:1100px) { .page { height:auto; } .row { grid-template-columns:minmax(0,1fr); } #spark { flex:none; height:90px; } #sc { flex:none; height:auto; aspect-ratio:720/440; } }
+  @media (max-width:560px) { .page { padding:12px 14px; } .answer { grid-template-columns:minmax(0,1fr); gap:12px; padding:20px; } .answer h1 { font-size:26px; } .answer .big { font-size:72px; letter-spacing:-3px; } }
 </style>
 </head>
 <body class="ko">
-<div class="wrap">
+<div class="page">
   <header>
-    <div class="brand"><div class="logo">💴</div><span class="ko">엔저 일본여행 분석</span><span class="en">Weak-yen Japan travel</span></div>
+    <div class="brand"><span class="ko">엔저 일본여행 분석</span><span class="en">Weak-yen Japan travel</span></div>
     <div id="nav"></div>
   </header>
 
-  <section class="hero">
-    <div class="pitch">
-      <div class="eyebrow"><span class="ko">그로스 데이터 분석 · 방일 한국인 × 원/엔 환율 · 2015~2026 월별</span><span class="en">Growth data analysis · Korean visitors to Japan × KRW/JPY · monthly 2015–2026</span></div>
-      <div class="q"><span class="ko">질문: 엔화가 싸지면 일본 여행은 얼마나, 언제 늘까?</span><span class="en">Question: when the yen gets cheaper, how much and when do Japan trips grow?</span></div>
-      <h1 id="hl"></h1>
-      <div class="how" id="how"></div>
-      <div class="ctas">
-        <a class="btn p" id="ctaDash" href="dashboard.ko.html">📊 <span class="ko">대시보드 보기</span><span class="en">Open the dashboard</span></a>
-        <a class="btn s" id="ctaTalk" href="talk.html?lang=ko">🎤 <span class="ko">발표로 보기</span><span class="en">See the talk</span></a>
+  <section class="row">
+    <div class="card answer">
+      <div>
+        <div class="q"><span class="ko">엔화가 싸지면 일본 여행은 얼마나 늘까?</span><span class="en">When the yen gets cheaper, how much does Japan travel grow?</span></div>
+        <h1><span class="ko">엔화가 10% 싸지면<br>일본에 가는 한국인이 늘었다</span><span class="en">When the yen was 10% cheaper,<br>more Koreans went to Japan</span></h1>
+        <a class="btn" id="ctaDash" href="dashboard.ko.html"><span class="ko">대시보드 보기</span><span class="en">Open the dashboard</span></a>
       </div>
+      <div class="big" id="hl"></div>
     </div>
-    <div class="live">
-      <div class="top"><span><span class="tag fx"><span class="ko">선행 지표</span><span class="en">Leading indicator</span></span><span class="ko">오늘의 엔화 · 한국은행</span><span class="en">Today's yen · Bank of Korea</span></span><span id="fxDate"></span></div>
-      <div class="rate"><span class="l">100<span class="ko">엔 =</span><span class="en"> JPY =</span></span><span class="money" id="fxNow"></span></div>
-      <div class="chips" id="fxChips"></div>
-      <div class="vi" id="vi"></div>
-      <div class="foot" id="fxFoot"></div>
+    <div class="card">
+      <h2><span class="ko">오늘의 엔화 (100엔)</span><span class="en">Yen today (100 JPY)</span></h2>
+      <div class="fxv"><b class="nomoney" id="fxNow"></b><span id="fxVs"></span></div>
+      <svg id="spark" viewBox="0 0 500 90" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="take" id="fxDate"></div>
     </div>
   </section>
 
-  <h2 class="sec" style="margin-top:24px">📈 <span class="ko">검증: 엔화가 싸진 달일수록 방일 증가율이 높았다</span><span class="en">Check: the cheaper the yen, the faster Japan trips grew</span></h2>
-  <div class="secsub"><span class="ko">💡 점 하나 = 한 달 (2024.04 이후 30개월). 오른쪽 위로 몰릴수록 관계가 강하다.</span><span class="en">💡 One dot = one month (30 months since Apr 2024). The more they rise to the right, the stronger the link.</span></div>
-  <section class="corr">
-    <div class="panel"><svg id="sc" viewBox="0 0 720 330"></svg></div>
-    <div class="panel proof" id="proof"></div>
+  <section class="row">
+    <div class="card">
+      <h2><span class="ko">엔화 가격이 내려간 달일수록 방문객이 더 늘었다</span><span class="en">The further the yen fell, the faster visitors grew</span></h2>
+      <div class="take" id="scn"></div>
+      <svg id="sc" viewBox="0 0 720 440" role="img"></svg>
+    </div>
+    <div class="card">
+      <h2 id="cmpt"></h2>
+      <div class="take"><span class="ko">방일 한국인 평균 증가율, 전년 같은 달 대비</span><span class="en">Average growth in Korean visitors vs the same month last year</span></div>
+      <div class="cmp" id="cmp"></div>
+    </div>
   </section>
 
-  <div class="dline"><b>🔌 <span class="ko">데이터</span><span class="en">Data</span></b>
-    <span><span class="st auto">🟢 <span class="ko">자동</span><span class="en">auto</span></span> <span class="ko">일별 환율 · 한국은행 ECOS, 평일 18시</span><span class="en">Daily FX · Bank of Korea ECOS, weekdays 18:00</span></span>
-    <span><span class="st man">🟡 <span class="ko">수동 · 월 1회</span><span class="en">manual · monthly</span></span> <span class="ko">방일 한국인(e-Stat) · 출국자(관광지식정보시스템) · 월평균 환율(FRED)</span><span class="en">Visitors (e-Stat) · departures (Tourism KIS) · monthly FX (FRED)</span></span>
-    <span class="ko">최신 월 <b id="mLatest"></b></span><span class="en">Latest month <b id="mLatestEn"></b></span>
-  </div>
-
-  <h2 class="sec">🧭 <span class="ko">다음에 볼 페이지</span><span class="en">Where to go next</span></h2>
-  <div class="secsub"><span class="ko">결과 → 해석 → 돌아보기 → 만든 방법 순서</span><span class="en">Results → interpretation → retrospective → how it's built</span></div>
-  <section class="path">
-    <a class="go" data-href="dash"><div class="gq">1 · <span class="ko">결과</span><span class="en">Results</span></div><h3>📊 <span class="ko">대시보드</span><span class="en">Dashboard</span></h3><p><span class="ko">핵심 지표 3개 · 질문 4개(<b>얼마나 · 어디서 · 언제 · 언제나</b>)</span><span class="en">Three KPIs · four questions (<b>how much · where · when · always</b>)</span></p><div class="cta"><span class="ko">보기 →</span><span class="en">Open →</span></div></a>
-    <a class="go" data-href="comp"><div class="gq">2 · <span class="ko">해석</span><span class="en">Interpretation</span></div><h3>💡 <span class="ko">인사이트</span><span class="en">Insights</span></h3><p><span class="ko">데이터로 알게 된 5가지를 <b>무엇이 → 왜 → 그래서</b>로 정리</span><span class="en">Five things the data showed, as <b>what → why → so what</b></span></p><div class="cta"><span class="ko">보기 →</span><span class="en">Open →</span></div></a>
-    <a class="go" data-href="retro"><div class="gq">3 · <span class="ko">돌아보기</span><span class="en">Retrospective</span></div><h3>🪞 <span class="ko">회고</span><span class="en">Retro</span></h3><p><span class="ko">배운 점 · 아쉬운 점 · <b>SQL 재현 · A/B 설계</b> · 다음 분석</span><span class="en">Learned · fell short · <b>SQL reproduction · A/B design</b> · next analysis</span></p><div class="cta"><span class="ko">보기 →</span><span class="en">Open →</span></div></a>
-    <a class="go" data-href="arch"><div class="gq">4 · <span class="ko">만든 방법</span><span class="en">How it's built</span></div><h3>🏗️ <span class="ko">아키텍처</span><span class="en">Architecture</span></h3><p><span class="ko">수집 → 검증 → 분석 → 게시 파이프라인, <b>월 0원</b>으로 운영</span><span class="en">Collect → validate → analyse → publish pipeline, run at <b>no cost</b></span></p><div class="cta"><span class="ko">보기 →</span><span class="en">Open →</span></div></a>
-  </section>
-
-  <footer><span class="ko">⚠️ 함께 움직인 관계(연관)이며 인과를 증명하지 않습니다 · 환율 예측이나 투자 조언이 아닙니다</span><span class="en">⚠️ Association, not proof of causation · not an FX forecast or investment advice</span></footer>
+  <footer>
+    <span><span class="ko">함께 움직인 관계이며 인과 증명은 아님 · 방문객 통계 <b id="mLatest"></b>까지</span><span class="en">Association, not proof of causation · visitor data through <b id="mLatestEn"></b></span></span>
+    <a id="docs" href="architecture.html?lang=ko"><span class="ko">개발 문서</span><span class="en">Developer docs</span></a>
+  </footer>
 </div>
 <script>
 const R = __RESULTS__;
 const PANEL = __PANEL__;
 const FXD = __FXDAILY__, UPDATED = "__UPDATED__";
 const PANEL_LAST = "__PANELLAST__";
-const K = R.kpi, E = R.yoy.post.lags[0].elasticity, SE = R.yoy.post.lags[0].se, lo95 = E - 1.96 * SE, hi95 = E + 1.96 * SE;
+const K = R.kpi, E = R.yoy.post.lags[0].elasticity, CP = R.corr.post;
 let LANG = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko";
-const HREF = { dash: l => l === "ko" ? "dashboard.ko.html" : "dashboard.html", talk: l => `talk.html?lang=${l}`, comp: l => `competition.html?lang=${l}`, retro: l => `talk.html?lang=${l}#5`, arch: l => `architecture.html?lang=${l}` };
-const STATIC = new URLSearchParams(location.search).has("static");
-const pct = (x, d = 1) => (x >= 0 ? "+" : "") + (x * 100).toFixed(d) + "%";
-const neg = x => x.toFixed(2).replace("-", "−");
-const s1 = x => (x * 100).toFixed(1) + "%";
-const pp = x => (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(1) + "%p";
+const $ = id => document.getElementById(id);
+const pct = (x, d = 1) => (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(d) + "%";
+const KEY = "#1F7A74", KEY2 = "#B9D6D2", SUB = "#D9A520";
 
-// 성장 분해 (대시보드와 같은 계산): 방일 = 해외여행 × 일본 점유율, 최신 연도 1~M월 vs 전년 같은 기간
-const byM = Object.fromEntries(PANEL.map(r => [r.month, r]));
-const Ylast = +K.latest_month.slice(0, 4), lm = +K.latest_month.slice(5);
-const D = (() => { let v1 = 0, v0 = 0, o1 = 0, o0 = 0;
-  for (let m = 1; m <= lm; m++) { const a = byM[`${Ylast}-${String(m).padStart(2, "0")}`], b = byM[`${Ylast - 1}-${String(m).padStart(2, "0")}`]; v1 += a.visitors; v0 += b.visitors; o1 += a.outbound; o0 += b.outbound; }
-  const lv = Math.log(v1 / v0), lo = Math.log(o1 / o0);
-  return { g: v1 / v0 - 1, mkt: o1 / o0 - 1, s1: v1 / o1, s0: v0 / o0, shareOfGrowth: (lv - lo) / lv }; })();
+function drawSpark() {
+  if (FXD.length < 2) return;
+  const v = FXD.map(p => p.v), mn = Math.min(...v), mx = Math.max(...v);
+  const line = v.map((y, i) => `${i ? "L" : "M"}${(i / (v.length - 1) * 500).toFixed(1)},${(82 - (y - mn) / (mx - mn || 1) * 74).toFixed(1)}`).join("");
+  $("spark").innerHTML = `<path d="${line}L500,90L0,90Z" fill="${SUB}" opacity=".12"/><path d="${line}" fill="none" stroke="${SUB}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+}
+
+// 산점도: 가로 = 엔화 가격 변화, 세로 = 방문객 변화 → 오른쪽 아래로 내려가는 반비례 모양
+function drawScatter(ko) {
+  const S = CP.series, W = 720, H = 440, L = 52, Rr = 12, T0 = 12, B = 46, x0 = -0.12, x1 = 0.14, y0 = -0.15, y1 = 0.47;
+  const X = v => L + (v - x0) / (x1 - x0) * (W - L - Rr), Y = v => T0 + (1 - (v - y0) / (y1 - y0)) * (H - T0 - B);
+  const mean = a => a.reduce((p, q) => p + q, 0) / a.length;
+  const mx = mean(S.map(p => Math.log(1 + p.fx))), my = mean(S.map(p => Math.log(1 + p.v)));
+  const fit = Array.from({ length:25 }, (_, i) => -0.11 + 0.24 * i / 24).map(f => [X(f), Y(Math.exp(my + E * (Math.log(1 + f) - mx)) - 1)]);
+  const lab = v => Math.abs(v) < 1e-9 ? "0%" : pct(v, 0);
+  const gy = [-0.1, 0, 0.1, 0.2, 0.3, 0.4].map(v => `<line x1="${L}" x2="${W - Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v ? "#EEF1EF" : "#B9C4C0"}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="#5B6866">${lab(v)}</text>`).join("");
+  const gx = [-0.1, -0.05, 0, 0.05, 0.1].map(v => `<text x="${X(v)}" y="${H - B + 18}" text-anchor="middle" font-size="12" fill="#5B6866">${lab(v)}</text>`).join("");
+  const dots = S.map(p => `<circle cx="${X(p.fx).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="7" fill="${p.fx < 0 ? KEY : KEY2}" stroke="#fff" stroke-width="1.5"><title>${p.m.replace("-", ".")} · ${ko ? "엔화 가격" : "yen price"} ${pct(p.fx)} · ${ko ? "방문객" : "visitors"} ${pct(p.v)}</title></circle>`).join("");
+  $("sc").innerHTML = gy + gx + `<line x1="${X(0)}" x2="${X(0)}" y1="${T0}" y2="${H - B}" stroke="#B9C4C0"/>` +
+    `<path d="${fit.map((p, i) => (i ? "L" : "M") + p.map(n => n.toFixed(1)).join(",")).join("")}" fill="none" stroke="${SUB}" stroke-width="3"/>` + dots +
+    `<text x="${L}" y="${H - 6}" font-size="12.5" font-weight="700" fill="#1F2A2A">${ko ? "← 엔화가 싸짐" : "← Yen got cheaper"}</text><text x="${W - Rr}" y="${H - 6}" text-anchor="end" font-size="12.5" font-weight="700" fill="#1F2A2A">${ko ? "엔화가 비싸짐 →" : "Yen got pricier →"}</text>`;
+}
 
 function render() {
-  const ko = LANG === "ko", last = FXD[FXD.length - 1], first = FXD[0];
-  const fxNow = last ? last.v : K.fx_now, vs = fxNow / K.fx_5y_avg - 1, ratio = fxNow / K.fx_5y_avg, chg = Math.pow(ratio, E) - 1;
-  const cA = Math.pow(ratio, ratio < 1 ? hi95 : lo95) - 1, cB = Math.pow(ratio, ratio < 1 ? lo95 : hi95) - 1;
-  const fmt = (n, d = 2) => n.toLocaleString(ko ? "ko-KR" : "en-US", { minimumFractionDigits:d, maximumFractionDigits:d });
-  const per10 = pct(K.visitors_change_per_10pct_cheaper, 0), mon = new Date(2026, lm - 1, 1).toLocaleString("en-US", { month:"short" });
-  const L6 = R.yoy.post.lags[6], CP = R.corr.post, CQ = R.corr.pre;
-
-  document.getElementById("hl").innerHTML = ko ? `엔화 10%↓ ↔ 방일 한국인 <span class="y">${per10}</span>` : `Yen −10% ↔ Korean visitors <span class="y">${per10}</span>`;
-  document.getElementById("how").innerHTML = ko
-    ? `2024.04 이후 ${CP.n}개월 회귀 · <b>탄력성 ${neg(E)}</b> (95% 구간 ${neg(lo95)} ~ ${neg(hi95)})`
-    : `${CP.n}-month regression since 2024-04 · <b>elasticity ${neg(E)}</b> (95% range ${neg(lo95)} to ${neg(hi95)})`;
-
-  document.getElementById("fxNow").textContent = ko ? `${fmt(fxNow)}원` : `${fmt(fxNow)} KRW`;
-  document.getElementById("fxDate").textContent = last ? last.d.replace(/-/g, ".") : "";
-  const d90 = first ? fxNow / first.v - 1 : 0;
-  document.getElementById("fxChips").innerHTML =
-    `<span class="chip good">${ko ? "5년 평균" : "5-yr avg"} <span class="money">${fmt(K.fx_5y_avg, 0)}${ko ? "원" : " KRW"}</span> ${ko ? "대비" : "·"} <b>${pct(vs)}</b></span>` +
-    `<span class="chip">${ko ? `최근 ${FXD.length}영업일` : `Last ${FXD.length} business days`} <b>${pct(d90)}</b></span>`;
-  document.getElementById("vi").innerHTML = ko
-    ? `과거 탄력성을 지금 환율에 적용하면 방문객 <b class="t">${pct(chg, 0)}</b> <span class="r">(95% 범위 ${pct(cA, 0)} ~ ${pct(cB, 0)})</span>`
-    : `Past elasticity applied to today's rate: visitors <b class="t">${pct(chg, 0)}</b> <span class="r">(95% range ${pct(cA, 0)} to ${pct(cB, 0)})</span>`;
-  document.getElementById("fxFoot").innerHTML = ko ? `🟢 평일 18:00 자동 갱신 · 마지막 빌드 ${UPDATED} KST · 예측이 아니라 과거 관계 기반 참고치` : `🟢 Auto-refreshed weekdays 18:00 KST · last build ${UPDATED} KST · a past-pattern reference, not a forecast`;
-  document.getElementById("mLatest").textContent = PANEL_LAST; document.getElementById("mLatestEn").textContent = PANEL_LAST;
-
-  // sparkline
-  if (FXD.length > 1 && document.getElementById("spark")) {
-    const vals = FXD.map(p => p.v), mn = Math.min(...vals), mx = Math.max(...vals), W = 500, H = 110, pad = 8;
-    const pts = vals.map((v, i) => [i / (vals.length - 1) * W, pad + (1 - (v - mn) / (mx - mn || 1)) * (H - 2 * pad)]);
-    const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
-    const avgY = pad + (1 - (K.fx_5y_avg - mn) / (mx - mn || 1)) * (H - 2 * pad);
-    const lp = pts[pts.length - 1];
-    document.getElementById("spark").innerHTML = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A520" stop-opacity=".28"/><stop offset="1" stop-color="#D9A520" stop-opacity="0"/></linearGradient></defs>
-      <path d="${line} L${W},${H} L0,${H} Z" fill="url(#g)"/><path d="${line}" fill="none" stroke="#D9A520" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
-      ${avgY >= 0 && avgY <= H ? `<line x1="0" x2="${W}" y1="${avgY}" y2="${avgY}" stroke="#8A9592" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>` : ""}
-      <circle cx="${lp[0]}" cy="${lp[1]}" r="5" fill="#1F7A74" stroke="#fff" stroke-width="2"/>`;
-  }
-  // correlation scatter (x = 엔화가 작년보다 싸진 정도, y = 방문객 변화)
-  const S = CP.series;
-  const W = 720, H = 330, L = 66, Rr = 16, T0 = 14, B = 46, x0 = -0.14, x1 = 0.14, y0 = -0.17, y1 = 0.53;
-  const X = v => L + (v - x0) / (x1 - x0) * (W - L - Rr), Y = v => T0 + (1 - (v - y0) / (y1 - y0)) * (H - T0 - B);
-  const lx = S.map(p => Math.log(1 + p.fx)), ly = S.map(p => Math.log(1 + p.v)), mxl = lx.reduce((a, b) => a + b, 0) / lx.length, myl = ly.reduce((a, b) => a + b, 0) / ly.length;
-  const fitPts = []; for (let i = 0; i <= 24; i++) { const c = -0.12 + 0.24 * i / 24, fx = 1 / (1 + c) - 1; fitPts.push([X(c), Y(Math.exp(myl + E * (Math.log(1 + fx) - mxl)) - 1)]); }
-  let g = "";
-  for (let v = -0.1; v <= 0.41; v += 0.1) g += `<line x1="${L}" x2="${W - Rr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${Math.abs(v) < 1e-9 ? "#B9C4C0" : "#EEF1EF"}"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#8A9592">${Math.abs(v) < 1e-9 ? "0%" : pct(v, 0)}</text>`;
-  for (let v = -0.1; v <= 0.11; v += 0.05) g += `<line x1="${X(v)}" x2="${X(v)}" y1="${T0}" y2="${H - B}" stroke="${Math.abs(v) < 1e-9 ? "#B9C4C0" : "transparent"}"/><text x="${X(v)}" y="${H - B + 17}" text-anchor="middle" font-size="11" fill="#8A9592">${Math.abs(v) < 1e-9 ? "0%" : pct(v, 0)}</text>`;
-  g += `<rect x="${X(0)}" y="${T0}" width="${X(x1) - X(0)}" height="${Y(0.25) - T0}" fill="#1F7A74" opacity=".05" rx="8"/>`;
-  g += `<text x="${X(x1) - 8}" y="${T0 + 16}" text-anchor="end" font-size="12" font-weight="800" fill="#1F7A74">${ko ? "엔화가 쌌던 달 → 일본행 크게 증가 ↗" : "Cheaper yen → much stronger growth ↗"}</text>`;
-  g += `<text x="${X(x0) + 8}" y="${H - B - 8}" font-size="12" font-weight="800" fill="#A67C0F">${ko ? "↙ 엔화 비쌌던 달 → 둔화" : "↙ Pricier yen → slower"}</text>`;
-  g += `<path d="${fitPts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}" fill="none" stroke="#D9A520" stroke-width="3" stroke-dasharray="7 5"/>`;
-  g += S.map(p => { const c = 1 / (1 + p.fx) - 1; return `<circle cx="${X(c).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="7" fill="${c > 0 ? "#1F7A74" : "#9DB89A"}" stroke="#fff" stroke-width="1.5"><title>${p.m.replace("-", ".")} · ${ko ? "엔화" : "yen"} ${pct(c)} ${ko ? (c > 0 ? "저렴" : "비쌈") : (c > 0 ? "cheaper" : "pricier")} → ${ko ? "방문객" : "visitors"} ${pct(p.v)}</title></circle>`; }).join("");
-  g += `<text x="${(L + W - Rr) / 2}" y="${H - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#5B6866">${ko ? "엔화가 작년 같은 달보다 얼마나 쌌나 →" : "How much cheaper the yen was than a year earlier →"}</text>`;
-  g += `<text transform="translate(16 ${(T0 + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="700" fill="#5B6866">${ko ? "방문객 변화 (전년 같은 달 대비)" : "Visitor change vs same month last year"}</text>`;
-  document.getElementById("sc").innerHTML = g;
-  const pTxt = CP.p < 0.001 ? "p < 0.001" : "p = " + CP.p.toFixed(3), mx2 = Math.max(CP.cheaper_avg_visitors_yoy, CP.pricier_avg_visitors_yoy);
-  document.getElementById("proof").innerHTML = `
-    <div class="rbig"><span class="r">r = ${CP.r.toFixed(2).replace("-", "−")}</span><span class="lab">${ko ? "상관계수 · 강한 관계" : "correlation · strong"}</span></div>
-    <div class="rsub">${ko ? `원/100엔이 <b>내려갈수록(엔화가 쌀수록)</b> 방문객 증가율이 <b>올라갔다</b>. ${pTxt} · ${CP.n}개월 → 우연으로 이만큼 나올 확률은 <b>0.1% 미만</b>.` : `The <b>lower KRW per 100 JPY (the cheaper the yen)</b>, the <b>higher</b> visitor growth. ${pTxt} · ${CP.n} months → less than a <b>0.1%</b> chance of this by luck.`}</div>
-    <div class="cmp">
-      <div class="row"><span>${ko ? `엔화 싸진 달 (${CP.cheaper_months}개월)` : `Cheaper-yen months (${CP.cheaper_months})`}</span><span class="bar"><i style="width:${CP.cheaper_avg_visitors_yoy / mx2 * 100}%;background:#1F7A74"></i></span><span class="val" style="color:#1F7A74">${pct(CP.cheaper_avg_visitors_yoy)}</span></div>
-      <div class="row"><span>${ko ? `엔화 비싸진 달 (${CP.pricier_months}개월)` : `Pricier-yen months (${CP.pricier_months})`}</span><span class="bar"><i style="width:${CP.pricier_avg_visitors_yoy / mx2 * 100}%;background:#9DB89A"></i></span><span class="val" style="color:#5B7F5E">${pct(CP.pricier_avg_visitors_yoy)}</span></div>
-      <div style="font-size:11.5px;color:#8A9592">${ko ? "방일 한국인 평균 변화 (전년 같은 달 대비) → 약 " : "Average visitor change vs last year → about "}<b style="color:#1F2A2A">${(CP.cheaper_avg_visitors_yoy / CP.pricier_avg_visitors_yoy).toFixed(1)}${ko ? "배" : "×"}</b></div>
-    </div>
-    <div class="then">${ko ? `비교: 2016~2019년엔 <b>r = ${CQ.r.toFixed(2).replace("-", "−")}, p = ${CQ.p.toFixed(2)}</b> → 우연과 구분되지 않음.` : `For contrast: in 2016–2019 <b>r = ${CQ.r.toFixed(2).replace("-", "−")}, p = ${CQ.p.toFixed(2)}</b> → indistinguishable from chance.`}</div>`;
-
-  document.getElementById("ctaDash").href = HREF.dash(LANG); document.getElementById("ctaTalk").href = HREF.talk(LANG);
-  document.querySelectorAll(".go[data-href]").forEach(a => a.href = HREF[a.dataset.href](LANG));
+  const ko = LANG === "ko", last = FXD[FXD.length - 1], fx = last ? last.v : K.fx_now, a = CP.cheaper_avg_visitors_yoy, b = CP.pricier_avg_visitors_yoy;
+  $("hl").textContent = pct(K.visitors_change_per_10pct_cheaper, 0);
+  $("fxNow").textContent = fx.toFixed(1) + (ko ? "원" : " KRW");
+  $("fxVs").innerHTML = ko ? `5년 평균보다 <strong>${pct(fx / K.fx_5y_avg - 1)}</strong>` : `<strong>${pct(fx / K.fx_5y_avg - 1)}</strong> vs 5-yr average`;
+  $("fxDate").textContent = last ? (ko ? `최근 ${FXD.length}영업일 · ${last.d.replace(/-/g, ".")} 한국은행 기준` : `Last ${FXD.length} business days · Bank of Korea, ${last.d}`) : "";
+  $("scn").textContent = ko ? `점 하나 = 한 달 (${CP.n}개월) · 세로 = 방문객 증가율, 전년 같은 달 대비` : `One dot = one month (${CP.n} months) · vertical = visitor growth vs the same month last year`;
+  $("cmpt").textContent = ko ? `엔화가 싸진 달의 증가율이 ${(a / b).toFixed(0)}배 높았다` : `Growth was ${(a / b).toFixed(0)}× higher in cheaper-yen months`;
+  $("cmp").innerHTML = [[a, KEY, ko ? "엔화가 싸진 달" : "Yen cheaper", CP.cheaper_months], [b, KEY2, ko ? "엔화가 비싸진 달" : "Yen pricier", CP.pricier_months]].map(([v, c, n, m]) =>
+    `<div class="c"><div class="trk" style="flex-direction:column;justify-content:flex-end"><div class="v" style="width:100%">${pct(v)}</div><i style="height:${(v / Math.max(a, b) * 78).toFixed(1)}%;background:${c}"></i></div><div class="n">${n}<small>${m}${ko ? "개월" : " months"}</small></div></div>`).join("");
+  $("mLatest").textContent = PANEL_LAST.replace("-", "."); $("mLatestEn").textContent = PANEL_LAST;
+  $("ctaDash").href = ko ? "dashboard.ko.html" : "dashboard.html"; $("docs").href = `architecture.html?lang=${LANG}`;
+  drawSpark(); drawScatter(ko);
 }
 function apply(l) { LANG = l; document.body.className = l; document.documentElement.lang = l; history.replaceState(null, "", `?lang=${l}`); render(); }
 apply(LANG);
-TopNav.render(document.getElementById("nav"), "home", LANG, apply);
+TopNav.render($("nav"), "home", LANG, apply);
 </script>
 </body>
 </html>

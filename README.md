@@ -4,7 +4,7 @@
 
 > A growth-analytics mini-project that overlays the KRW/JPY exchange rate with monthly Korean visitors to Japan (2015–2026) to answer **"a 10% cheaper yen → X% more Japan trips"** with a number. (Growth data analyst portfolio, 2-day project, Dec 10–11, 2026)
 
-🌐 **Live site:** [https://cheesecat20215.github.io/weak-yen-japan-travel/](https://cheesecat20215.github.io/weak-yen-japan-travel/) (Home · Talk · Dashboard · Architecture · Insights · Travel album · Tech explained, EN/KO)
+🌐 **Live site:** [https://cheesecat20215.github.io/weak-yen-japan-travel/](https://cheesecat20215.github.io/weak-yen-japan-travel/) (Home · Dashboard · Insights, EN/KO)
 
 ## ⚡ 30-second summary (growth analytics portfolio)
 
@@ -130,15 +130,15 @@ Compute: `python analysis/ab_test_plan.py` → `data/ab_test_plan.json`, `docs/i
 ## 🖥️ Dashboard
 
 - [dashboard/dashboard.html](dashboard/dashboard.html) (English) · [dashboard/dashboard.ko.html](dashboard/dashboard.ko.html) (Korean)
-- 📊 **Four questions = four widgets (one screen)**: three KPIs (Korean visitors 8.07M +22.1% · Japan share 36.6% +6.0%p · FX elasticity −1.40) → ① **How much?** yen discount ↔ visitor growth · ② **Where from?** growth split (market vs share) · ③ **When?** response timing (0–2 months) · ④ **Always?** elasticity by period with 95% ranges. Each number appears once; sources, method and limits sit in a fold-out at the bottom
-- 📈 **Is it real? (correlation test)**: Home shows a 30-month scatter + correlation r = −0.78, the p-value and a cheaper-yen vs pricier-yen month comparison; the dashboard's first chart overlays visitor-change bars and a yen-discount line to show whether they rise and fall together
+- 📊 **One-screen dashboard**: four scorecards (yen today · Korean visitors · Japan's share · +16% when the yen is 10% cheaper) → ① **How much?** actual price of 100 JPY (line) ↔ visitor growth (bars), moving inversely · ② **Where from?** growth split (market vs Japan's share) · ③ **When?** response in % from the same month to six months later · ④ **Always?** effect by period with 95% ranges. Only two colours: teal (visitors) and mustard (yen)
+- 📈 **Evidence**: Home shows a 30-month scatter (x = change in yen price, y = visitor growth) and a cheaper-yen vs pricier-yen month comparison. Correlation r = −0.78
 - 📑 **Slides & documents**: [slides](docs/presentation_weak-yen_en.pptx) (15 slides, script in speaker notes) · [presentation script](docs/presentation_script_en.docx) · [tech explained](docs/tech_explained_en.docx). Upload to Google Drive to open them as Google Slides/Docs. Rebuild: `analysis/build_slides.ps1` · `analysis/build_docs.ps1`
-- 🏠 **Home**: [dashboard/index.html](dashboard/index.html). The question and answer (yen −10% ↔ visitors +16%, with the elasticity's 95% range) + today's yen (auto-refreshed on weekdays, with past elasticity applied) → **four findings** (how much · when · where from · always?) → the scatter check → a one-line data summary → where to go next. Regenerated with the latest FX every weekday
-- 💡 **Key insights**: [dashboard/competition.html](dashboard/competition.html). Five things the data showed (how much: +16% · where from: 90% of growth from share · when: the same month · always? not in 2016–2019 · validate: 80k per group) as 'what → why → so what + growth action' cards. Below, what a growth analyst would do next: north-star metric and funnel, three first experiments, four ways to make the analysis sturdier
+- 🏠 **Home**: [dashboard/index.html](dashboard/index.html). The one-line answer (+16%) and today's yen → two evidence charts. Regenerated with the latest FX every weekday
+- 💡 **Insights**: [dashboard/competition.html](dashboard/competition.html). Three findings (how much +16% · where from: 90% Japan's share · when: same month), each a number, a chart and one action. Limits sit in a fold-out
 - 📖 **Tech explained**: [dashboard/learn.html](dashboard/learn.html). Embeds the real architecture diagrams, with a flow script that follows the diagram numbers, 31 tool cards (🧩 what · 🍳 analogy · 🔧 in this project · 💰 cost · 🎤 interview line) and a 12-term glossary
 - 🎤 **Talk screen**: [dashboard/talk.html](dashboard/talk.html). Five tabs, ① topic & problem → ② data & method → ③ key insights → ④ dashboard demo → ⑤ retrospective, advanced with the → key. Tab ④ embeds the live home and dashboard pages; clicking a user-scenario step on the left jumps to and outlines that chart
 - 🎙️ **Presentation script**: [docs/PRESENTATION.md](docs/PRESENTATION.md). ① topic & problem → ② data & method → ③ key insights → ④ dashboard demo (user scenario) → ⑤ retrospective, target 8 min 20 s (the pptx/docx/Google Slides still follow the earlier order), with on-screen cues, likely questions and a checklist
-- 💰 Amounts on every page are highlighted in yellow. The top-right menu on every page links Home, Talk, Dashboard, Architecture, Insights, Travel album and Tech explained
+- 🧭 The menu has three pages: Home, Dashboard, Insights. Developer docs (Architecture, Tech explained) are linked from the bottom of Home; the [talk screen](dashboard/talk.html) and [travel album](dashboard/travel.html) are off the menu and open by address only
 - 🏗️ **Architecture** (single file, EN/KO toggle): [dashboard/architecture.html](dashboard/architecture.html). 7 tabs: today (v1) → as a service (AWS + MariaDB) → app → tech stack (21 tools: purpose, why chosen, alternatives) → security (five layers) → why (8 design decisions) → ops & cost. Each diagram has a reading-order panel and a ▶ walkthrough that steps through the flow; every box shows a 💰 monthly or per-use cost, and each tab shows a monthly min–max (today $0 → as a service $20–100)
 - Rebuild: `analysis/analyze.ps1` → `analysis/build_dashboard.ps1` (PowerShell only)
 
